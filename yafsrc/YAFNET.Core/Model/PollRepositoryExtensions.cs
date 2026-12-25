@@ -63,13 +63,13 @@ public static class PollRepositoryExtensions
         public void Remove(int pollId)
         {
             // delete vote records first
-            BoardContext.Current.GetRepository<PollVote>().Delete(p => p.PollID == pollId);
+            repository.GetRepository<PollVote>().Delete(p => p.PollID == pollId);
 
             // delete choices
-            BoardContext.Current.GetRepository<Choice>().Delete(p => p.PollID == pollId);
+            repository.GetRepository<Choice>().Delete(p => p.PollID == pollId);
 
             // update topics
-            BoardContext.Current.GetRepository<Topic>().UpdateOnly(
+            repository.GetRepository<Topic>().UpdateOnly(
                 () => new Topic
                 {
                     PollID = null

@@ -62,7 +62,7 @@ public static class ActivityRepositoryExtensions
 
             // the topic name is shown: only topics the user can (still) read, the topic could have been
             // moved to another forum or deleted
-            var readableForums = BoardContext.Current.GetRepository<VAccess>()
+            var readableForums = repository.GetRepository<VAccess>()
                 .GetUserAccess(userId).Where(v => v.ReadAccess > 0).Select(v => v.ForumID).ToHashSet();
 
             // (not the notifications of moderation actions: they show the deleted topics of the user too)
@@ -74,7 +74,7 @@ public static class ActivityRepositoryExtensions
             // the achievement is shown: only achievements that (still) exist
             if (notifications.Exists(n => n.Item1.ActivityFlags.UnlockedAchievement))
             {
-                var achievements = BoardContext.Current.GetRepository<Achievement>()
+                var achievements = repository.GetRepository<Achievement>()
                     .Get(a => a.BoardID == BoardContext.Current.PageBoardID).Select(a => a.ID).ToHashSet();
 
                 notifications.RemoveAll(
@@ -125,7 +125,7 @@ public static class ActivityRepositoryExtensions
                 a => a.UserID == userId && a.MessageID == messageId && a.Notification);
 
             // clear the cached unread counts after the update
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+            repository.DbEvent.Raise(new UpdateUserEvent(userId));
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ public static class ActivityRepositoryExtensions
                 a => a.UserID == userId && a.AchievementID == achievementId && a.Notification);
 
             // clear the cached unread counts after the update
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+            repository.DbEvent.Raise(new UpdateUserEvent(userId));
         }
 
         /// <summary>
@@ -173,7 +173,7 @@ public static class ActivityRepositoryExtensions
             if (updated > 0)
             {
                 // clear the cached unread counts after the update
-                BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+                repository.DbEvent.Raise(new UpdateUserEvent(userId));
             }
         }
 
@@ -194,7 +194,7 @@ public static class ActivityRepositoryExtensions
                 a => a.UserID == userId && a.TopicID == topicId && a.Notification);
 
             // clear the cached unread counts after the update
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+            repository.DbEvent.Raise(new UpdateUserEvent(userId));
         }
 
         /// <summary>

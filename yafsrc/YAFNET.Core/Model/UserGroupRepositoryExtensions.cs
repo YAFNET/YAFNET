@@ -122,14 +122,14 @@ public static class UserGroupRepositoryExtensions
             }
             else
             {
-                var group = BoardContext.Current.GetRepository<Group>()
+                var group = repository.GetRepository<Group>()
                     .GetSingle(x => x.BoardID == boardId && x.Name == role);
 
                 int? groupId;
 
                 if (group == null)
                 {
-                    groupId = BoardContext.Current.GetRepository<Group>()
+                    groupId = repository.GetRepository<Group>()
                         .Insert(new Group { Name = role, BoardID = boardId, Flags = 0 });
 
                     try
@@ -151,14 +151,14 @@ public static class UserGroupRepositoryExtensions
                                 GroupID = groupId.Value, ForumID = access.ForumID, AccessMaskID = access.AccessMaskID
                             }).ToList();
 
-                        BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
+                        repository.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
                     }
                     catch (Exception)
                     {
-                        var guestAccessMask = BoardContext.Current.GetRepository<AccessMask>()
+                        var guestAccessMask = repository.GetRepository<AccessMask>()
                             .GetSingle(a => a.BoardID == boardId && (a.Flags & 4) == 4);
 
-                        var forums = BoardContext.Current.GetRepository<Forum>().ListAll(boardId);
+                        var forums = repository.GetRepository<Forum>().ListAll(boardId);
 
                         var forumAccessList = new List<ForumAccess>();
 
@@ -170,7 +170,7 @@ public static class UserGroupRepositoryExtensions
                                     GroupID = groupId.Value
                                 }));
 
-                        BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
+                        repository.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
                     }
                 }
                 else

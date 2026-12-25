@@ -58,7 +58,7 @@ public static class UserRepositoryExtensions
         public async Task PromoteAsync(int userId)
         {
             // -- Get user and rank information
-            var rankInfo = await BoardContext.Current.GetRepository<Rank>().GetUserAndRankAsync(userId);
+            var rankInfo = await repository.GetRepository<Rank>().GetUserAndRankAsync(userId);
 
             if (!rankInfo.Item2.RankFlags.IsLadder)
             {
@@ -72,7 +72,7 @@ public static class UserRepositoryExtensions
             if (rankInfo.Item2.BoardID != rankInfo.Item1.BoardID)
             {
                 // -- get the highest rank user can get
-                var result = await BoardContext.Current.GetRepository<Rank>().GetAsync(x =>
+                var result = await repository.GetRepository<Rank>().GetAsync(x =>
                     x.BoardID == rankInfo.Item2.BoardID && (x.Flags & 2) == 2 &&
                     x.MinPosts <= rankInfo.Item1.NumPosts);
 
@@ -81,7 +81,7 @@ public static class UserRepositoryExtensions
             else
             {
                 // -- See if user got enough posts for next ladder group
-                var result = await BoardContext.Current.GetRepository<Rank>().GetAsync(x =>
+                var result = await repository.GetRepository<Rank>().GetAsync(x =>
                     x.BoardID == rankInfo.Item2.BoardID && (x.Flags & 2) == 2 &&
                     x.MinPosts <= rankInfo.Item1.NumPosts && x.MinPosts > rankInfo.Item2.MinPosts);
 
@@ -128,8 +128,8 @@ public static class UserRepositoryExtensions
         /// </returns>
         public async Task UpdateStyleAsync(int userId)
         {
-            var groupStyle = await BoardContext.Current.GetRepository<UserGroup>().GetGroupStyleForUserAsync(userId);
-            var rankStyle = await BoardContext.Current.GetRepository<Rank>().GetRankStyleForUserAsync(userId);
+            var groupStyle = await repository.GetRepository<UserGroup>().GetGroupStyleForUserAsync(userId);
+            var rankStyle = await repository.GetRepository<Rank>().GetRankStyleForUserAsync(userId);
 
             // also without a group or rank style: an old style (e.g. of a group the user was removed from) is cleared
             var style = rankStyle.IsSet() ? rankStyle : null;
@@ -332,7 +332,7 @@ public static class UserRepositoryExtensions
 
             if (fromUserId.HasValue)
             {
-                await BoardContext.Current.GetRepository<ReputationVote>().UpdateOrAddAsync(fromUserId.Value, userId);
+                await repository.GetRepository<ReputationVote>().UpdateOrAddAsync(fromUserId.Value, userId);
             }
         }
 
@@ -359,7 +359,7 @@ public static class UserRepositoryExtensions
 
             if (fromUserId.HasValue)
             {
-                await BoardContext.Current.GetRepository<ReputationVote>().UpdateOrAddAsync(fromUserId.Value, userId);
+                await repository.GetRepository<ReputationVote>().UpdateOrAddAsync(fromUserId.Value, userId);
             }
         }
 
@@ -541,7 +541,7 @@ public static class UserRepositoryExtensions
             }
             else
             {
-                var rankId = (await BoardContext.Current.GetRepository<Rank>()
+                var rankId = (await repository.GetRepository<Rank>()
                     .GetSingleAsync(r => r.BoardID == boardId && (r.Flags & 1) == 1)).ID;
 
                 if (displayName.IsNotSet())
@@ -593,91 +593,91 @@ public static class UserRepositoryExtensions
                 return;
             }
 
-            await BoardContext.Current.GetRepository<Message>().UpdateOnlyAsync(
+            await repository.GetRepository<Message>().UpdateOnlyAsync(
                 () => new Message { UserName = user.Name, UserDisplayName = user.DisplayName, UserID = guestUserId },
                 u => u.UserID == user.ID);
-            await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
+            await repository.GetRepository<Topic>().UpdateOnlyAsync(
                 () => new Topic { UserName = user.Name, UserDisplayName = user.DisplayName, UserID = guestUserId },
                 u => u.UserID == user.ID);
-            await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
+            await repository.GetRepository<Topic>().UpdateOnlyAsync(
                 () => new Topic
                     { LastUserName = user.Name, LastUserDisplayName = user.DisplayName, LastUserID = guestUserId },
                 u => u.LastUserID == user.ID);
-            await BoardContext.Current.GetRepository<Forum>().UpdateOnlyAsync(
+            await repository.GetRepository<Forum>().UpdateOnlyAsync(
                 () => new Forum
                     { LastUserName = user.Name, LastUserDisplayName = user.DisplayName, LastUserID = guestUserId },
                 u => u.LastUserID == user.ID);
 
-            await BoardContext.Current.GetRepository<Active>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<Activity>().DeleteAsync(x => x.FromUserID == user.ID || x.UserID == user.ID);
+            await repository.GetRepository<Active>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<Activity>().DeleteAsync(x => x.FromUserID == user.ID || x.UserID == user.ID);
             // the entries of the user stay (they are shown as entries of the guest): the log of a deleted spam bot
             // said why it was deleted, the entry was deleted with the user
-            await BoardContext.Current.GetRepository<EventLog>().UpdateOnlyAsync(
+            await repository.GetRepository<EventLog>().UpdateOnlyAsync(
                 () => new EventLog { UserID = null },
                 x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.FromUserId == user.ID);
-            await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.ToUserId == user.ID);
+            await repository.GetRepository<PrivateMessage>().DeleteAsync(x => x.FromUserId == user.ID);
+            await repository.GetRepository<PrivateMessage>().DeleteAsync(x => x.ToUserId == user.ID);
 
             // legacy private messages
-            if (await BoardContext.Current.GetRepository<UserPMessage>().TableExistsAsync())
+            if (await repository.GetRepository<UserPMessage>().TableExistsAsync())
             {
-                await BoardContext.Current.GetRepository<UserPMessage>().DeleteAsync(x => x.UserID == user.ID);
-                await BoardContext.Current.GetRepository<PMessage>().DeleteAsync(x => x.FromUserID == user.ID);
+                await repository.GetRepository<UserPMessage>().DeleteAsync(x => x.UserID == user.ID);
+                await repository.GetRepository<PMessage>().DeleteAsync(x => x.FromUserID == user.ID);
             }
 
-            await BoardContext.Current.GetRepository<Thanks>()
+            await repository.GetRepository<Thanks>()
                 .DeleteAsync(x => x.ThanksFromUserID == user.ID || x.ThanksToUserID == user.ID);
-            await BoardContext.Current.GetRepository<Buddy>().DeleteAsync(x => x.FromUserID == user.ID);
-            await BoardContext.Current.GetRepository<Buddy>().DeleteAsync(x => x.ToUserID == user.ID);
-            await BoardContext.Current.GetRepository<Attachment>().DeleteWithFilesAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<CheckEmail>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<Draft>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<Bookmark>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<UserWarning>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<UserNote>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<Buddy>().DeleteAsync(x => x.FromUserID == user.ID);
+            await repository.GetRepository<Buddy>().DeleteAsync(x => x.ToUserID == user.ID);
+            await repository.GetRepository<Attachment>().DeleteWithFilesAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<CheckEmail>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<Draft>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<Bookmark>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<UserWarning>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<UserNote>().DeleteAsync(x => x.UserID == user.ID);
 
             // the moderation actions about the user (the actions of a deleted moderator stay in the log)
-            await BoardContext.Current.GetRepository<ModerationAction>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<ModerationAction>().DeleteAsync(x => x.UserID == user.ID);
 
             // the mails to the user that are not sent yet or failed (not when another user has the address)
             if (user.Email.IsSet()
-                && !await BoardContext.Current.GetRepository<User>()
+                && !await repository
                        .ExistsAsync(x => x.Email == user.Email && x.ID != user.ID))
             {
-                await BoardContext.Current.GetRepository<MailQueue>().DeleteAsync(
+                await repository.GetRepository<MailQueue>().DeleteAsync(
                     x => x.ToEmail == user.Email && x.Status != (int)MailQueueStatus.Sent);
             }
 
-            await BoardContext.Current.GetRepository<ScheduledTopic>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<EventAttendee>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<WatchTopic>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<WatchForum>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<TopicReadTracking>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<ForumReadTracking>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<ScheduledTopic>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<EventAttendee>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<WatchTopic>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<WatchForum>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<TopicReadTracking>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<ForumReadTracking>().DeleteAsync(x => x.UserID == user.ID);
 
             // -- Delete user albums
-            var albums = BoardContext.Current.GetRepository<UserAlbum>().ListByUser(user.ID);
+            var albums = repository.GetRepository<UserAlbum>().ListByUser(user.ID);
 
             foreach (var album in albums)
             {
-                await BoardContext.Current.GetRepository<UserAlbumImage>().DeleteAsync(x => x.AlbumID == album.ID);
+                await repository.GetRepository<UserAlbumImage>().DeleteAsync(x => x.AlbumID == album.ID);
             }
 
-            await BoardContext.Current.GetRepository<UserAlbum>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<UserAlbum>().DeleteAsync(x => x.UserID == user.ID);
 
-            await BoardContext.Current.GetRepository<ReputationVote>().DeleteAsync(x => x.ReputationFromUserID == user.ID);
-            await BoardContext.Current.GetRepository<ReputationVote>().DeleteAsync(x => x.ReputationToUserID == user.ID);
-            await BoardContext.Current.GetRepository<UserGroup>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<ReputationVote>().DeleteAsync(x => x.ReputationFromUserID == user.ID);
+            await repository.GetRepository<ReputationVote>().DeleteAsync(x => x.ReputationToUserID == user.ID);
+            await repository.GetRepository<UserGroup>().DeleteAsync(x => x.UserID == user.ID);
 
-            await BoardContext.Current.GetRepository<UserForum>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<IgnoreUser>()
+            await repository.GetRepository<UserForum>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<IgnoreUser>()
                 .DeleteAsync(x => x.UserID == user.ID || x.IgnoredUserID == user.ID);
-            await BoardContext.Current.GetRepository<AdminPageUserAccess>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<UserMedal>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<UserAchievement>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<DeviceSubscription>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<AdminPageUserAccess>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<UserMedal>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<UserAchievement>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<DeviceSubscription>().DeleteAsync(x => x.UserID == user.ID);
 
-            await BoardContext.Current.GetRepository<ProfileCustom>().DeleteAsync(x => x.UserID == user.ID);
+            await repository.GetRepository<ProfileCustom>().DeleteAsync(x => x.UserID == user.ID);
 
             await repository.DeleteByIdAsync(user.ID);
         }
@@ -1222,22 +1222,22 @@ public static class UserRepositoryExtensions
             ClearMemberInitials();
 
             // -- here we sync a new display name everywhere
-            await BoardContext.Current.GetRepository<Forum>().UpdateOnlyAsync(
+            await repository.GetRepository<Forum>().UpdateOnlyAsync(
                 () => new Forum { LastUserDisplayName = displayName },
                 x => x.LastUserID == user.ID &&
                      (x.LastUserDisplayName == null || x.LastUserDisplayName == oldDisplayName));
 
-            await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
+            await repository.GetRepository<Topic>().UpdateOnlyAsync(
                 () => new Topic { LastUserDisplayName = displayName },
                 x => x.LastUserID == user.ID &&
                      (x.LastUserDisplayName == null || x.LastUserDisplayName == oldDisplayName));
 
-            await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
+            await repository.GetRepository<Topic>().UpdateOnlyAsync(
                 () => new Topic { UserDisplayName = displayName },
                 x => x.UserID == user.ID &&
                      (x.UserDisplayName == null || x.UserDisplayName == oldDisplayName));
 
-            await BoardContext.Current.GetRepository<Message>().UpdateOnlyAsync(
+            await repository.GetRepository<Message>().UpdateOnlyAsync(
                 () => new Message { UserDisplayName = displayName },
                 x => x.UserID == user.ID &&
                      (x.UserDisplayName == null || x.UserDisplayName == oldDisplayName));

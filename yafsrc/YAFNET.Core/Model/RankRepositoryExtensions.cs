@@ -155,7 +155,7 @@ public static class RankRepositoryExtensions
 
             if (style.IsSet() || oldStyle.IsSet())
             {
-                await BoardContext.Current.Get<IRaiseEventAsync>().RaiseAsync(new UpdateUserStylesEvent(boardId));
+                await repository.DbAsyncEvent.RaiseAsync(new UpdateUserStylesEvent(boardId));
             }
         }
 

@@ -485,7 +485,7 @@ public static class TopicRepositoryExtensions
             int forumId,
             string newTopicSubject)
         {
-            var message = await BoardContext.Current.GetRepository<Message>().GetByIdAsync(messageId);
+            var message = await repository.GetRepository<Message>().GetByIdAsync(messageId);
 
             var topic = new Topic
             {
@@ -1100,7 +1100,7 @@ public static class TopicRepositoryExtensions
 
             topic.ID = topicId.ToType<int>();
 
-            var newMessage = await BoardContext.Current.GetRepository<Message>().SaveNewAsync(
+            var newMessage = await repository.GetRepository<Message>().SaveNewAsync(
                 forum,
                 topic,
                 user,
@@ -1203,10 +1203,10 @@ public static class TopicRepositoryExtensions
             await repository.UpdateOnlyAsync(() => new Topic { ForumID = newForumId }, t => t.ID == topic.ID);
 
             // the search index has the forum of the posts (the read access is checked with it)
-            await BoardContext.Current.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(topic.ID);
+            await repository.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(topic.ID);
 
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateForumStatsEvent(newForumId));
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateForumStatsEvent(oldForumId));
+            repository.DbEvent.Raise(new UpdateForumStatsEvent(newForumId));
+            repository.DbEvent.Raise(new UpdateForumStatsEvent(oldForumId));
         }
 
         /// <summary>
@@ -1286,12 +1286,12 @@ public static class TopicRepositoryExtensions
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task RestoreAsync(Topic topic)
         {
-            var firstMessage = await BoardContext.Current.GetRepository<Message>()
+            var firstMessage = await repository.GetRepository<Message>()
                 .GetSingleAsync(m => m.TopicID == topic.ID && m.Position == 0);
 
             if (firstMessage != null)
             {
-                await BoardContext.Current.GetRepository<Message>().RestoreAsync(topic.ForumID, topic.ID, firstMessage);
+                await repository.GetRepository<Message>().RestoreAsync(topic.ForumID, topic.ID, firstMessage);
             }
 
             var flags = topic.TopicFlags;
@@ -1340,7 +1340,7 @@ public static class TopicRepositoryExtensions
         {
             var topic = await repository.GetByIdAsync(topicId);
 
-            await BoardContext.Current.GetRepository<Forum>().UpdateOnlyAsync(
+            await repository.GetRepository<Forum>().UpdateOnlyAsync(
                 () => new Forum
                 {
                     LastPosted = null,
@@ -1352,7 +1352,7 @@ public static class TopicRepositoryExtensions
                 },
                 x => x.LastTopicID == topicId);
 
-            await BoardContext.Current.GetRepository<Active>().UpdateOnlyAsync(
+            await repository.GetRepository<Active>().UpdateOnlyAsync(
                 () => new Active { TopicID = null },
                 t => t.TopicID == topicId);
 
@@ -1361,16 +1361,16 @@ public static class TopicRepositoryExtensions
             {
                 await repository.DeleteAsync(x => x.TopicMovedID == topicId);
 
-                await BoardContext.Current.GetRepository<Message>().UpdateOnlyAsync(
+                await repository.GetRepository<Message>().UpdateOnlyAsync(
                     () => new Message { ReplyTo = null },
                     t => t.TopicID == topicId);
 
                 // -- remove all messages
-                var messages = await BoardContext.Current.GetRepository<Message>().GetAsync(x => x.TopicID == topicId);
+                var messages = await repository.GetRepository<Message>().GetAsync(x => x.TopicID == topicId);
 
                 foreach (var x in messages)
                 {
-                    await BoardContext.Current.GetRepository<Message>().DeleteAsync(
+                    await repository.GetRepository<Message>().DeleteAsync(
                         forumId,
                         topicId,
                         x,
@@ -1381,14 +1381,14 @@ public static class TopicRepositoryExtensions
                         true);
                 }
 
-                await BoardContext.Current.GetRepository<TopicTag>().DeleteAsync(x => x.TopicID == topicId);
-                await BoardContext.Current.GetRepository<TopicEvent>().DeleteEventAsync(topicId);
-                await BoardContext.Current.GetRepository<Activity>().DeleteAsync(x => x.TopicID == topicId);
-                await BoardContext.Current.GetRepository<Draft>().DeleteAsync(x => x.TopicID == topicId);
-                await BoardContext.Current.GetRepository<WatchTopic>().DeleteAsync(x => x.TopicID == topicId);
-                await BoardContext.Current.GetRepository<TopicReadTracking>().DeleteAsync(x => x.TopicID == topicId);
-                await BoardContext.Current.GetRepository<Topic>().DeleteAsync(x => x.TopicMovedID == topicId);
-                await BoardContext.Current.GetRepository<Topic>().DeleteAsync(x => x.ID == topicId);
+                await repository.GetRepository<TopicTag>().DeleteAsync(x => x.TopicID == topicId);
+                await repository.GetRepository<TopicEvent>().DeleteEventAsync(topicId);
+                await repository.GetRepository<Activity>().DeleteAsync(x => x.TopicID == topicId);
+                await repository.GetRepository<Draft>().DeleteAsync(x => x.TopicID == topicId);
+                await repository.GetRepository<WatchTopic>().DeleteAsync(x => x.TopicID == topicId);
+                await repository.GetRepository<TopicReadTracking>().DeleteAsync(x => x.TopicID == topicId);
+                await repository.DeleteAsync(x => x.TopicMovedID == topicId);
+                await repository.DeleteAsync(x => x.ID == topicId);
             }
             else
             {
@@ -1400,7 +1400,7 @@ public static class TopicRepositoryExtensions
 
                 await repository.UpdateOnlyAsync(() => new Topic { Flags = flags.BitValue }, x => x.ID == topicId);
 
-                await BoardContext.Current.GetRepository<Message>().DbAccess.ExecuteAsync(
+                await repository.GetRepository<Message>().DbAccess.ExecuteAsync(
                     db =>
                     {
                         var expression = repository.DbAccess.From<Message>();
@@ -1410,12 +1410,12 @@ public static class TopicRepositoryExtensions
                     });
 
                 // the deleted posts are not counted anymore (like when a post is deleted)
-                var authors = (await BoardContext.Current.GetRepository<Message>().GetAsync(m => m.TopicID == topicId))
+                var authors = (await repository.GetRepository<Message>().GetAsync(m => m.TopicID == topicId))
                     .Select(m => m.UserID).Distinct().ToList();
 
                 foreach (var authorId in authors)
                 {
-                    await BoardContext.Current.GetRepository<Message>().UpdateUserPostCountAsync(authorId);
+                    await repository.GetRepository<Message>().UpdateUserPostCountAsync(authorId);
                 }
             }
 
@@ -1430,7 +1430,7 @@ public static class TopicRepositoryExtensions
                     EventLogTypes.Information);
             }
 
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateForumStatsEvent(forumId));
+            repository.DbEvent.Raise(new UpdateForumStatsEvent(forumId));
         }
 
         /// <summary>

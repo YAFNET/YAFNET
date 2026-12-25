@@ -70,4 +70,15 @@ public class BasicRepository<T> : IRepository<T>
     /// </summary>
     /// <value>The asynchronous event raiser.</value>
     public IRaiseEventAsync DbAsyncEvent { get; }
+
+    /// <summary>
+    /// Gets the repository of another entity with the same database access, event raisers and board id.
+    /// </summary>
+    /// <typeparam name="TOther">The type of the other entity.</typeparam>
+    /// <returns>The repository.</returns>
+    public IRepository<TOther> GetRepository<TOther>()
+        where TOther : IEntity
+    {
+        return new BasicRepository<TOther>(this.DbAccess, this.DbEvent, this.DbAsyncEvent, this);
+    }
 }

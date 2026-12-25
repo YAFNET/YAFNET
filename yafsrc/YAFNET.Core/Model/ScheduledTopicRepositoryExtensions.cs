@@ -92,12 +92,12 @@ public static class ScheduledTopicRepositoryExtensions
 
             var logger = BoardContext.Current.Get<ILogger<ScheduledTopic>>();
 
-            var user = await BoardContext.Current.GetRepository<User>().GetByIdAsync(scheduled.UserID);
-            var forum = await BoardContext.Current.GetRepository<Forum>().GetByIdAsync(scheduled.ForumID);
+            var user = await repository.GetRepository<User>().GetByIdAsync(scheduled.UserID);
+            var forum = await repository.GetRepository<Forum>().GetByIdAsync(scheduled.ForumID);
 
             var access = user is null || forum is null
                              ? null
-                             : (await BoardContext.Current.GetRepository<VAccess>().GetUserAccessAsync(user.ID)).Find(
+                             : (await repository.GetRepository<VAccess>().GetUserAccessAsync(user.ID)).Find(
                                     v => v.ForumID == forum.ID);
 
             if (access is null || !(access.ReadAccess > 0) || !(access.PostAccess > 0) || forum.ForumFlags.IsLocked)
@@ -128,7 +128,7 @@ public static class ScheduledTopicRepositoryExtensions
                 ip = "127.0.0.1";
             }
 
-            var (topic, message) = await BoardContext.Current.GetRepository<Topic>().SaveNewAsync(
+            var (topic, message) = await repository.GetRepository<Topic>().SaveNewAsync(
                 forum,
                 scheduled.Subject,
                 string.Empty,
@@ -147,27 +147,27 @@ public static class ScheduledTopicRepositoryExtensions
 
             if (topic.Priority > 0 && scheduled.PriorityEnd.HasValue)
             {
-                await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
+                await repository.GetRepository<Topic>().UpdateOnlyAsync(
                     () => new Topic { PriorityEnd = scheduled.PriorityEnd },
                     t => t.ID == topic.ID);
             }
 
             if (scheduled.Version.IsSet())
             {
-                await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
+                await repository.GetRepository<Topic>().UpdateOnlyAsync(
                     () => new Topic { Version = scheduled.Version },
                     t => t.ID == topic.ID);
             }
 
             if (scheduled.Tags.IsSet())
             {
-                await BoardContext.Current.GetRepository<TopicTag>().AddTagsToTopicAsync(scheduled.Tags, topic.ID);
-                await BoardContext.Current.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(topic.ID);
+                await repository.GetRepository<TopicTag>().AddTagsToTopicAsync(scheduled.Tags, topic.ID);
+                await repository.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(topic.ID);
             }
 
             if (scheduled.Watch)
             {
-                await BoardContext.Current.GetRepository<WatchTopic>().AddAsync(user.ID, topic.ID);
+                await repository.GetRepository<WatchTopic>().AddAsync(user.ID, topic.ID);
             }
 
             if (flags.IsApproved)

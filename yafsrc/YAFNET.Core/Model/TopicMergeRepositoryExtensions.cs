@@ -53,7 +53,7 @@ public static class TopicMergeRepositoryExtensions
                 throw new ArgumentException("A topic can't be merged into itself.", nameof(target));
             }
 
-            var messages = BoardContext.Current.GetRepository<Message>();
+            var messages = repository.GetRepository<Message>();
 
             // the posts of both topics, sorted by their dates
             await messages.UpdateOnlyAsync(() => new Message { TopicID = target.ID }, m => m.TopicID == source.ID);
@@ -120,16 +120,16 @@ public static class TopicMergeRepositoryExtensions
                 await repository.UpdateOnlyAsync(() => new Topic { PollID = source.PollID }, t => t.ID == target.ID);
             }
 
-            await MoveWatchesAsync(source.ID, target.ID);
-            await MoveTagsAsync(source.ID, target.ID);
-            await MoveDraftsAsync(source.ID, target.ID);
-            await BoardContext.Current.GetRepository<TopicEvent>().MoveEventAsync(source.ID, target.ID);
+            await MoveWatchesAsync(repository.GetRepository<WatchTopic>(), source.ID, target.ID);
+            await MoveTagsAsync(repository.GetRepository<TopicTag>(), source.ID, target.ID);
+            await MoveDraftsAsync(repository.GetRepository<Draft>(), source.ID, target.ID);
+            await repository.GetRepository<TopicEvent>().MoveEventAsync(source.ID, target.ID);
 
-            await BoardContext.Current.GetRepository<Activity>().UpdateOnlyAsync(
+            await repository.GetRepository<Activity>().UpdateOnlyAsync(
                 () => new Activity { TopicID = target.ID },
                 a => a.TopicID == source.ID);
 
-            await BoardContext.Current.GetRepository<Active>().UpdateOnlyAsync(
+            await repository.GetRepository<Active>().UpdateOnlyAsync(
                 () => new Active { TopicID = target.ID },
                 a => a.TopicID == source.ID);
 
@@ -138,7 +138,7 @@ public static class TopicMergeRepositoryExtensions
 
             if (leavePointer)
             {
-                await BoardContext.Current.GetRepository<TopicReadTracking>().DeleteAsync(x => x.TopicID == source.ID);
+                await repository.GetRepository<TopicReadTracking>().DeleteAsync(x => x.TopicID == source.ID);
 
                 await repository.UpdateOnlyAsync(
                     () => new Topic
@@ -153,7 +153,7 @@ public static class TopicMergeRepositoryExtensions
                     },
                     t => t.ID == source.ID);
 
-                await BoardContext.Current.GetRepository<Forum>().UpdateOnlyAsync(
+                await repository.GetRepository<Forum>().UpdateOnlyAsync(
                     () => new Forum
                     {
                         LastPosted = null,
@@ -178,13 +178,13 @@ public static class TopicMergeRepositoryExtensions
 
             await messages.UpdateSearchIndexOfTopicAsync(target.ID);
 
-            await BoardContext.Current.Get<IRaiseEventAsync>().RaiseAsync(new UpdateTopicLastPostEvent(target.ForumID, target.ID));
+            await repository.DbAsyncEvent.RaiseAsync(new UpdateTopicLastPostEvent(target.ForumID, target.ID));
 
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateForumStatsEvent(target.ForumID));
+            repository.DbEvent.Raise(new UpdateForumStatsEvent(target.ForumID));
 
             if (source.ForumID != target.ForumID)
             {
-                BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateForumStatsEvent(source.ForumID));
+                repository.DbEvent.Raise(new UpdateForumStatsEvent(source.ForumID));
             }
         }
     }
@@ -192,13 +192,12 @@ public static class TopicMergeRepositoryExtensions
     /// <summary>
     /// The watchers of the merged topic watch the other topic.
     /// </summary>
+    /// <param name="watches">The repository.</param>
     /// <param name="sourceId">The merged topic.</param>
     /// <param name="targetId">The topic it was merged into.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-    private static async Task MoveWatchesAsync(int sourceId, int targetId)
+    private static async Task MoveWatchesAsync(IRepository<WatchTopic> watches, int sourceId, int targetId)
     {
-        var watches = BoardContext.Current.GetRepository<WatchTopic>();
-
         var watching = (await watches.GetAsync(w => w.TopicID == targetId)).Select(w => w.UserID).ToList();
 
         await watches.UpdateOnlyAsync(
@@ -211,13 +210,12 @@ public static class TopicMergeRepositoryExtensions
     /// <summary>
     /// The other topic gets the tags of the merged topic.
     /// </summary>
+    /// <param name="tags">The repository.</param>
     /// <param name="sourceId">The merged topic.</param>
     /// <param name="targetId">The topic it was merged into.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-    private static async Task MoveTagsAsync(int sourceId, int targetId)
+    private static async Task MoveTagsAsync(IRepository<TopicTag> tags, int sourceId, int targetId)
     {
-        var tags = BoardContext.Current.GetRepository<TopicTag>();
-
         var targetTags = (await tags.GetAsync(t => t.TopicID == targetId)).Select(t => t.TagID).ToHashSet();
 
         foreach (var tag in (await tags.GetAsync(t => t.TopicID == sourceId)).Where(t => !targetTags.Contains(t.TagID)))
@@ -231,13 +229,12 @@ public static class TopicMergeRepositoryExtensions
     /// <summary>
     /// The reply drafts of the merged topic are replies to the other topic (a user who has a draft there keeps it).
     /// </summary>
+    /// <param name="drafts">The repository.</param>
     /// <param name="sourceId">The merged topic.</param>
     /// <param name="targetId">The topic it was merged into.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-    private static async Task MoveDraftsAsync(int sourceId, int targetId)
+    private static async Task MoveDraftsAsync(IRepository<Draft> drafts, int sourceId, int targetId)
     {
-        var drafts = BoardContext.Current.GetRepository<Draft>();
-
         var writers = (await drafts.GetAsync(d => d.TopicID == targetId)).Select(d => d.UserID).ToList();
 
         await drafts.UpdateOnlyAsync(

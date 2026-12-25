@@ -645,30 +645,30 @@ public static class ForumRepositoryExtensions
 
             await repository.UpdateOnlyAsync(() => new Forum { LastMessageID = null, LastTopicID = null }, f => f.ID == forumId);
 
-            await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
+            await repository.GetRepository<Topic>().UpdateOnlyAsync(
                 () => new Topic { LastMessageID = null },
                 t => t.ForumID == forumId);
 
-            await BoardContext.Current.GetRepository<Active>().DeleteAsync(x => x.ForumID == forumId);
+            await repository.GetRepository<Active>().DeleteAsync(x => x.ForumID == forumId);
 
-            await BoardContext.Current.GetRepository<WatchForum>().DeleteAsync(x => x.ForumID == forumId);
-            await BoardContext.Current.GetRepository<Draft>().DeleteAsync(x => x.ForumID == forumId);
-            await BoardContext.Current.GetRepository<ScheduledTopic>().DeleteAsync(x => x.ForumID == forumId);
-            await BoardContext.Current.GetRepository<ForumReadTracking>().DeleteAsync(x => x.ForumID == forumId);
+            await repository.GetRepository<WatchForum>().DeleteAsync(x => x.ForumID == forumId);
+            await repository.GetRepository<Draft>().DeleteAsync(x => x.ForumID == forumId);
+            await repository.GetRepository<ScheduledTopic>().DeleteAsync(x => x.ForumID == forumId);
+            await repository.GetRepository<ForumReadTracking>().DeleteAsync(x => x.ForumID == forumId);
 
             // --- Delete topics, messages and attachments
-            var topics = await BoardContext.Current.GetRepository<Topic>().GetAsync(g => g.ForumID == forumId);
+            var topics = await repository.GetRepository<Topic>().GetAsync(g => g.ForumID == forumId);
 
             foreach (var topicId in topics.Select(t => t.ID))
             {
-                await BoardContext.Current.GetRepository<WatchTopic>().DeleteAsync(x => x.TopicID == topicId);
+                await repository.GetRepository<WatchTopic>().DeleteAsync(x => x.TopicID == topicId);
 
-                await BoardContext.Current.GetRepository<Topic>().DeleteAsync(forumId, topicId, true);
+                await repository.GetRepository<Topic>().DeleteAsync(forumId, topicId, true);
             }
 
-            await BoardContext.Current.GetRepository<ForumAccess>().DeleteAsync(x => x.ForumID == forumId);
-            await BoardContext.Current.GetRepository<UserForum>().DeleteAsync(x => x.ForumID == forumId);
-            await BoardContext.Current.GetRepository<Forum>().DeleteByIdAsync(forumId);
+            await repository.GetRepository<ForumAccess>().DeleteAsync(x => x.ForumID == forumId);
+            await repository.GetRepository<UserForum>().DeleteAsync(x => x.ForumID == forumId);
+            await repository.DeleteByIdAsync(forumId);
 
             return true;
         }
@@ -693,63 +693,63 @@ public static class ForumRepositoryExtensions
                 await repository.UpdateOnlyAsync(() => new Forum { ParentID = null }, f => f.ParentID == oldForumId);
             }
 
-            await BoardContext.Current.GetRepository<Forum>().UpdateOnlyAsync(
+            await repository.UpdateOnlyAsync(
                 () => new Forum { LastMessageID = null, LastTopicID = null },
                 f => f.ID == oldForumId);
-            await BoardContext.Current.GetRepository<Active>().UpdateOnlyAsync(
+            await repository.GetRepository<Active>().UpdateOnlyAsync(
                 () => new Active { ForumID = newForumId },
                 f => f.ForumID == oldForumId);
 
-            await BoardContext.Current.GetRepository<WatchForum>().DeleteAsync(x => x.ForumID == oldForumId);
+            await repository.GetRepository<WatchForum>().DeleteAsync(x => x.ForumID == oldForumId);
 
             // the drafts of new topics in the old forum are drafts of the new forum
-            await BoardContext.Current.GetRepository<Draft>().UpdateOnlyAsync(
+            await repository.GetRepository<Draft>().UpdateOnlyAsync(
                 () => new Draft { ForumID = newForumId },
                 x => x.ForumID == oldForumId);
-            await BoardContext.Current.GetRepository<ScheduledTopic>().UpdateOnlyAsync(
+            await repository.GetRepository<ScheduledTopic>().UpdateOnlyAsync(
                 () => new ScheduledTopic { ForumID = newForumId },
                 x => x.ForumID == oldForumId);
-            await BoardContext.Current.GetRepository<ForumReadTracking>().DeleteAsync(x => x.ForumID == oldForumId);
+            await repository.GetRepository<ForumReadTracking>().DeleteAsync(x => x.ForumID == oldForumId);
 
             // -- the links of moved topics to topics of the new forum are removed (they were shown next to the topic)
-            var newForumTopics = (await BoardContext.Current.GetRepository<Topic>().GetAsync(
+            var newForumTopics = (await repository.GetRepository<Topic>().GetAsync(
                     t => t.ForumID == newForumId && t.TopicMovedID == null)).Select(t => t.ID).ToHashSet();
 
-            var links = (await BoardContext.Current.GetRepository<Topic>().GetAsync(
+            var links = (await repository.GetRepository<Topic>().GetAsync(
                     t => t.ForumID == oldForumId && t.TopicMovedID != null))
                 .Where(t => newForumTopics.Contains(t.TopicMovedID!.Value)).Select(t => t.ID).ToList();
 
             if (links.Count != 0)
             {
-                await BoardContext.Current.GetRepository<Topic>().DeleteAsync(t => links.Contains(t.ID));
+                await repository.GetRepository<Topic>().DeleteAsync(t => links.Contains(t.ID));
             }
 
             // -- Move topics, messages and attachments
-            var topics = await BoardContext.Current.GetRepository<Topic>().GetAsync(t => t.ForumID == oldForumId);
+            var topics = await repository.GetRepository<Topic>().GetAsync(t => t.ForumID == oldForumId);
 
             foreach (var topic in topics)
             {
-                await BoardContext.Current.GetRepository<Topic>().MoveAsync(topic, oldForumId, newForumId, false, 0);
+                await repository.GetRepository<Topic>().MoveAsync(topic, oldForumId, newForumId, false, 0);
             }
 
-            await BoardContext.Current.GetRepository<ForumAccess>().DeleteAsync(x => x.ForumID == oldForumId);
+            await repository.GetRepository<ForumAccess>().DeleteAsync(x => x.ForumID == oldForumId);
 
             // a user with an own access mask in both forums keeps the one of the new forum
             // (one access mask per user and forum, the update would fail)
-            var usersOfNewForum = (await BoardContext.Current.GetRepository<UserForum>().GetAsync(x => x.ForumID == newForumId))
+            var usersOfNewForum = (await repository.GetRepository<UserForum>().GetAsync(x => x.ForumID == newForumId))
                 .Select(x => x.UserID).ToList();
 
             if (usersOfNewForum.Count != 0)
             {
-                await BoardContext.Current.GetRepository<UserForum>().DeleteAsync(
+                await repository.GetRepository<UserForum>().DeleteAsync(
                     x => x.ForumID == oldForumId && usersOfNewForum.Contains(x.UserID));
             }
 
-            await BoardContext.Current.GetRepository<UserForum>().UpdateOnlyAsync(
+            await repository.GetRepository<UserForum>().UpdateOnlyAsync(
                 () => new UserForum { ForumID = newForumId },
                 f => f.ForumID == oldForumId);
 
-            await BoardContext.Current.GetRepository<Forum>().DeleteAsync(x => x.ID == oldForumId);
+            await repository.DeleteAsync(x => x.ID == oldForumId);
 
             return true;
         }

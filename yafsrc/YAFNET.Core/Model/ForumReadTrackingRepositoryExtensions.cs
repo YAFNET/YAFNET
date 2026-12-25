@@ -63,7 +63,7 @@ public static class ForumReadTrackingRepositoryExtensions
 
             // -- Delete TopicReadTracking for forum...
             // Remark : not needed ?!
-            // BoardContext.Current.GetRepository<TopicReadTracking>().Delete(x => x.UserID == userId)
+            // repository.GetRepository<TopicReadTracking>().Delete(x => x.UserID == userId)
         }
 
         /// <summary>

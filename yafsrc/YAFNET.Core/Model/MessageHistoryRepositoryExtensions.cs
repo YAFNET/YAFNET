@@ -91,7 +91,7 @@ public static class MessageHistoryRepositoryExtensions
                 });
 
             // Load Current Message
-            var currentMessage = BoardContext.Current.GetRepository<Message>().GetMessageAsTuple(messageId);
+            var currentMessage = repository.GetRepository<Message>().GetMessageAsTuple(messageId);
 
             if (currentMessage is null)
             {
@@ -104,7 +104,7 @@ public static class MessageHistoryRepositoryExtensions
 
             if (currentMessage.Item2.EditedBy is { } editedBy && editedBy != editor.ID)
             {
-                editor = BoardContext.Current.GetRepository<User>().GetById(editedBy) ?? editor;
+                editor = repository.GetRepository<User>().GetById(editedBy) ?? editor;
             }
 
             var current = new MessageHistoryTopic

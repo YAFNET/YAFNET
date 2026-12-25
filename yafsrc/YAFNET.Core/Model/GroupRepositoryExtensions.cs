@@ -179,13 +179,13 @@ public static class GroupRepositoryExtensions
                         UsrAlbumImages = userAlbumImages
                     });
 
-                await BoardContext.Current.GetRepository<ForumAccess>().InitialAssignGroupAsync(groupId.Value, accessMaskId);
+                await repository.GetRepository<ForumAccess>().InitialAssignGroupAsync(groupId.Value, accessMaskId);
             }
 
             if (style.IsSet() || oldStyle.IsSet())
             {
                 // -- group styles override rank styles
-                await BoardContext.Current.Get<IRaiseEventAsync>().RaiseAsync(new UpdateUserStylesEvent(boardId));
+                await repository.DbAsyncEvent.RaiseAsync(new UpdateUserStylesEvent(boardId));
             }
 
             return groupId.Value;

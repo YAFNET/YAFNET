@@ -72,7 +72,7 @@ public static class TopicTagRepositoryExtensions
 
             var tags = tagsString.Split(',');
 
-            var boardTags = await BoardContext.Current.GetRepository<Tag>().GetByBoardIdAsync();
+            var boardTags = await repository.GetRepository<Tag>().GetByBoardIdAsync();
 
             // a tag entered twice is added once (the topic tag has a primary key of tag and topic)
             var added = new HashSet<string>();
@@ -106,7 +106,7 @@ public static class TopicTagRepositoryExtensions
                     else
                     {
                         // save new Tag
-                        var newTagId = BoardContext.Current.GetRepository<Tag>().Add(tag);
+                        var newTagId = repository.GetRepository<Tag>().Add(tag);
 
                         boardTags.Add(new Tag { ID = newTagId, TagName = tag });
 

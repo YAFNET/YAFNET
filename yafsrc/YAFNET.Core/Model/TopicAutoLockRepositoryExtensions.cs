@@ -55,7 +55,7 @@ public static class TopicAutoLockRepositoryExtensions
         /// <returns>The number of locked topics.</returns>
         public async Task<int> AutoLockAsync(DateTime now)
         {
-            var forums = await BoardContext.Current.GetRepository<Forum>().GetAsync(
+            var forums = await repository.GetRepository<Forum>().GetAsync(
                 f => f.AutoLockDays > 0 || f.AutoLockSolvedDays > 0);
 
             var locked = 0;

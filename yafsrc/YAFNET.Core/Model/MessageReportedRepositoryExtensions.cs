@@ -140,12 +140,12 @@ public static class MessageReportedRepositoryExtensions
                 }
             }
 
-            var reportAudit = await BoardContext.Current.GetRepository<MessageReportedAudit>()
+            var reportAudit = await repository.GetRepository<MessageReportedAudit>()
                 .GetSingleAsync(m => m.MessageID == message.ID && m.UserID == userId);
 
             if (reportAudit == null)
             {
-                await BoardContext.Current.GetRepository<MessageReportedAudit>().InsertAsync(
+                await repository.GetRepository<MessageReportedAudit>().InsertAsync(
                     new MessageReportedAudit
                     {
                         MessageID = message.ID,
@@ -157,7 +157,7 @@ public static class MessageReportedRepositoryExtensions
             }
             else
             {
-                await BoardContext.Current.GetRepository<MessageReportedAudit>().UpdateOnlyAsync(
+                await repository.GetRepository<MessageReportedAudit>().UpdateOnlyAsync(
                     () => new MessageReportedAudit
                     {
                         ReportedNumber = reportAudit.ReportedNumber < 2147483647 ? reportAudit.ReportedNumber + 1 : reportAudit.ReportedNumber,
@@ -171,7 +171,7 @@ public static class MessageReportedRepositoryExtensions
 
             flags.IsReported = true;
 
-            await BoardContext.Current.GetRepository<Message>().UpdateFlagsAsync(message.ID, flags.BitValue);
+            await repository.GetRepository<Message>().UpdateFlagsAsync(message.ID, flags.BitValue);
         }
 
         /// <summary>

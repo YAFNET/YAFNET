@@ -88,7 +88,7 @@ public static class TopicEventRepositoryExtensions
                 return;
             }
 
-            await BoardContext.Current.GetRepository<EventAttendee>().DeleteAsync(a => a.TopicEventID == topicEvent.ID);
+            await repository.GetRepository<EventAttendee>().DeleteAsync(a => a.TopicEventID == topicEvent.ID);
             await repository.DeleteByIdAsync(topicEvent.ID);
         }
 
@@ -117,7 +117,7 @@ public static class TopicEventRepositoryExtensions
         /// <returns><c>true</c> if the member is an attendee now, <c>false</c> if the member was removed.</returns>
         public async Task<bool> ToggleAttendeeAsync(int eventId, int userId)
         {
-            var attendees = BoardContext.Current.GetRepository<EventAttendee>();
+            var attendees = repository.GetRepository<EventAttendee>();
 
             if (await attendees.DeleteAsync(a => a.TopicEventID == eventId && a.UserID == userId) > 0)
             {

@@ -61,7 +61,7 @@ public static class ActiveAccessRepositoryExtensions
                 return;
             }
 
-            var accessList = BoardContext.Current.GetRepository<VAccess>().GetUserAccess(userId)
+            var accessList = repository.GetRepository<VAccess>().GetUserAccess(userId)
                 .DistinctBy(a => new { a.UserID, a.ForumID }).ToList();
 
             var activeList = new List<ActiveAccess>();

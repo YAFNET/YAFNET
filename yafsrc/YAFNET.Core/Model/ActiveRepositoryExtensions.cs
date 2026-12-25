@@ -182,7 +182,7 @@ public static class ActiveRepositoryExtensions
             repository.DeleteActive(activeTime);
 
             // -- we don't delete guest access
-            BoardContext.Current.GetRepository<ActiveAccess>().Delete(activeTime);
+            repository.GetRepository<ActiveAccess>().Delete(activeTime);
 
             var expression = repository.DbAccess.From<User>();
 

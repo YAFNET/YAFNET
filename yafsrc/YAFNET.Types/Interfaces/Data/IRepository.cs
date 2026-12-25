@@ -41,5 +41,23 @@ public interface IRepository<T> : IEntity, IHaveBoardID
     ///     Gets the event raiser for the repository events (e.g. to clear caches after a change).
     /// </summary>
     IRaiseEvent DbEvent { get; }
+
+    /// <summary>
+    ///     Gets the asynchronous event raiser.
+    /// </summary>
+    IRaiseEventAsync DbAsyncEvent { get; }
+
+    /// <summary>
+    /// Gets the repository of another entity with the same database access, event raisers and board id. The queries
+    /// that need other tables use it instead of the services of the current request.
+    /// </summary>
+    /// <typeparam name="TOther">
+    /// The type of the other entity.
+    /// </typeparam>
+    /// <returns>
+    /// The repository.
+    /// </returns>
+    IRepository<TOther> GetRepository<TOther>()
+        where TOther : IEntity;
 }
 #pragma warning restore S2326
