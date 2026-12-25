@@ -34,34 +34,22 @@ using Microsoft.Extensions.Logging;
 /// Formats the messages of the posts: BB codes to HTML, bad words, emoticons and the helpers that clean up
 /// a message (quotes, hidden content, custom BB codes).
 /// </summary>
-public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
+/// <param name="processReplaceRuleFactory">Creates the replace rules.</param>
+/// <param name="bbCodeService">The bbcode service.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="badWordReplace">The bad word replace.</param>
+/// <param name="logger">The logger.</param>
+public partial class FormatMessage(
+    Func<IEnumerable<bool>, IProcessReplaceRules> processReplaceRuleFactory,
+    IBBCodeService bbCodeService,
+    Func<BoardSettings> boardSettings,
+    IBadWordReplace badWordReplace,
+    ILogger<FormatMessage> logger) : IFormatMessage
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Services.FormatMessage"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    /// <param name="processReplaceRuleFactory">
-    /// The factory of the replace rules engine for a combination of flags.
-    /// </param>
-    public FormatMessage(
-        IServiceLocator serviceLocator,
-        Func<IEnumerable<bool>, IProcessReplaceRules> processReplaceRuleFactory)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.ProcessReplaceRuleFactory = processReplaceRuleFactory;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Gets or sets the factory of the replace rules engine for a combination of flags (cached per combination).
     /// </summary>
-    public Func<IEnumerable<bool>, IProcessReplaceRules> ProcessReplaceRuleFactory { get; set; }
+    public Func<IEnumerable<bool>, IProcessReplaceRules> ProcessReplaceRuleFactory { get; set; } = processReplaceRuleFactory;
 
     /// <summary>
     /// Detects the BB codes of a message that are not in a list of allowed BB codes.
@@ -142,7 +130,7 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
             targetBlankOverride ?? false,
             messageLastEdited ?? DateTime.UtcNow);
 
-        formattedMessage = await this.Get<IBBCodeService>().FormatMessageWithCustomBBCodeAsync(
+        formattedMessage = await bbCodeService.FormatMessageWithCustomBBCodeAsync(
             formattedMessage,
             messageId,
             messageAuthorUserId);
@@ -191,15 +179,15 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
         bool targetBlankOverride,
         DateTime messageLastEdited)
     {
-        var boardSettings = this.Get<BoardSettings>();
+        var settings = boardSettings();
 
-        var useNoFollow = boardSettings.UseNoFollowLinks;
+        var useNoFollow = settings.UseNoFollowLinks;
 
         // check to see if no follow should be disabled since the message is properly aged
-        if (useNoFollow && boardSettings.DisableNoFollowLinksAfterDay > 0)
+        if (useNoFollow && settings.DisableNoFollowLinksAfterDay > 0)
         {
             var messageAge = DateTime.UtcNow - messageLastEdited;
-            if (messageAge.Days > boardSettings.DisableNoFollowLinksAfterDay)
+            if (messageAge.Days > settings.DisableNoFollowLinksAfterDay)
             {
                 // disable no follow
                 useNoFollow = false;
@@ -217,7 +205,7 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
         if (!ruleEngine.HasRules)
         {
             // get rules for YafBBCode
-            this.Get<IBBCodeService>().CreateBBCodeRules(
+            bbCodeService.CreateBBCodeRules(
                 messageId,
                 ruleEngine,
                 true,
@@ -226,10 +214,10 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
         }
 
         // the good words are text in the html of the message
-        message = this.Get<IBadWordReplace>().ReplaceHtml(message);
+        message = badWordReplace.ReplaceHtml(message);
 
         // process...
-        message = this.Get<IBBCodeService>().LocalizePostedImageAlt(await ruleEngine.ProcessAsync(message));
+        message = bbCodeService.LocalizePostedImageAlt(await ruleEngine.ProcessAsync(message));
 
         // Format Emoticons
         try
@@ -272,7 +260,7 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
 
         var formattedMessage = await this.FormatAsync(message, messageId, false, DateTime.UtcNow);
 
-        formattedMessage = await this.Get<IBBCodeService>().FormatMessageWithCustomBBCodeAsync(
+        formattedMessage = await bbCodeService.FormatMessageWithCustomBBCodeAsync(
             formattedMessage,
             messageId,
             messageAuthorId);
@@ -294,7 +282,7 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
             return message;
         }
 
-        return await this.Get<IBBCodeService>().ConvertHtmlToBBCodeForEditAsync(message);
+        return await bbCodeService.ConvertHtmlToBBCodeForEditAsync(message);
     }
 
     /// <summary>
@@ -547,7 +535,7 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// </param>
     private void LogRegexTimeout(RegexMatchTimeoutException ex, string method)
     {
-        this.Get<ILogger<FormatMessage>>().LogWarning(
+        logger.LogWarning(
             ex,
             "Regex timed out in {Method} and was skipped (pattern: {Pattern})",
             method,

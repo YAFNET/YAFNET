@@ -35,7 +35,23 @@ namespace YAF.Core.Services;
 /// <summary>
 /// Converts BB code to HTML and HTML to BB code, and handles the custom BB codes of the board.
 /// </summary>
-public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
+/// <param name="processReplaceRulesFactory">Creates the replace rules.</param>
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="objectStore">The object store.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="bbCodeRepository">The BB code repository.</param>
+public partial class BBCodeService(
+    Func<IEnumerable<bool>, IProcessReplaceRules> processReplaceRulesFactory,
+    BoardContext boardContext,
+    IObjectStore objectStore,
+    ILogger<BBCodeService> logger,
+    Func<BoardSettings> boardSettings,
+    Func<ILocalization> localization,
+    IDataCache dataCache,
+    IRepository<Types.Models.BBCode> bbCodeRepository) : IBBCodeService
 {
     /// <summary>
     ///   The options of the regular expressions of the custom BB codes.
@@ -54,38 +70,16 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Type> ModuleTypes = new();
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="BBCodeService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    /// <param name="processReplaceRulesFactory">
-    /// The factory of the replace rules engine for a combination of flags.
-    /// </param>
-    public BBCodeService(
-        IServiceLocator serviceLocator,
-        Func<IEnumerable<bool>, IProcessReplaceRules> processReplaceRulesFactory)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.ProcessReplaceRulesFactory = processReplaceRulesFactory;
-    }
-
-    /// <summary>
     ///   Gets or sets the factory of the replace rules engine for a combination of flags (cached per combination).
     /// </summary>
-    public Func<IEnumerable<bool>, IProcessReplaceRules> ProcessReplaceRulesFactory { get; set; }
-
-    /// <summary>
-    ///   Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
+    public Func<IEnumerable<bool>, IProcessReplaceRules> ProcessReplaceRulesFactory { get; set; } = processReplaceRulesFactory;
 
     /// <summary>
     /// Gets the custom BB codes that are rendered by a module class, with their compiled search expressions
     /// (cached; codes with an invalid search expression are logged and skipped).
     /// </summary>
     protected IDictionary<Types.Models.BBCode, Regex> CustomBBCode =>
-        this.Get<IObjectStore>().GetOrSet(
+        objectStore.GetOrSet(
            Constants.Cache.CustomBBCodeRegExDictionary, () =>
             {
                 var bbcodeTable = this.GetCustomBBCodes();
@@ -94,7 +88,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
 
                 // an invalid search expression must not break the rendering of every post
                 moduleCodes.Where(b => !ValidationHelper.IsValidRegex(b.SearchRegex)).ForEach(
-                    b => this.Get<ILogger<BBCodeService>>().Log(
+                    b => logger.Log(
                         null,
                         this,
                         $"Custom BBCode {b.Name} has an invalid search expression and is ignored."));
@@ -143,7 +137,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
 
             if (module is null || !typeof(BBCodeControl).IsAssignableFrom(module))
             {
-                this.Get<ILogger<BBCodeService>>().Log(
+                logger.Log(
                     null,
                     this,
                     $"The module {codeRow.ModuleClass} of the custom BBCode {codeRow.Name} was not found.");
@@ -251,7 +245,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
         // get the rules engine from the creator...
         var ruleEngine = this.ProcessReplaceRulesFactory(
             [
-                      doFormatting, targetBlankOverride, this.Get<BoardSettings>().UseNoFollowLinks, forBbCodeEditing
+                      doFormatting, targetBlankOverride, boardSettings().UseNoFollowLinks, forBbCodeEditing
                   ]);
 
         if (!ruleEngine.HasRules)
@@ -603,7 +597,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
         bool useNoFollow,
         bool isEditMode = false)
     {
-        var target = this.Get<BoardSettings>().BlankLinks || targetBlankOverride ? "target=\"_blank\"" : string.Empty;
+        var target = boardSettings().BlankLinks || targetBlankOverride ? "target=\"_blank\"" : string.Empty;
 
         var noFollow = useNoFollow ? "rel=\"nofollow\"" : string.Empty;
 
@@ -876,7 +870,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
                     [
                         "http", "height"
                     ],
-                    ["http://", this.Get<BoardSettings>().ImageThumbnailMaxHeight.ToString()]) {
+                    ["http://", boardSettings().ImageThumbnailMaxHeight.ToString()]) {
                     RuleRank = 70
                 });
 
@@ -890,7 +884,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
                     [
                         "http", "height"
                     ],
-                    ["http://", this.Get<BoardSettings>().ImageThumbnailMaxHeight.ToString()]) {
+                    ["http://", boardSettings().ImageThumbnailMaxHeight.ToString()]) {
                     RuleRank = 71
                 });
 
@@ -904,7 +898,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
                     [
                         "http", "description", "height"
                     ],
-                    ["http://", string.Empty, this.Get<BoardSettings>().ImageThumbnailMaxHeight.ToString()]) {
+                    ["http://", string.Empty, boardSettings().ImageThumbnailMaxHeight.ToString()]) {
                     RuleRank = 72
                 });
 
@@ -925,7 +919,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
             // Ensure the newline rule is processed after the HR rule, otherwise the newline characters in the HR regex will never match
             ruleEngine.AddRule(horizontalLineRule);
 
-            if (this.Get<BoardSettings>().EditorEnterMode is EnterMode.Br)
+            if (boardSettings().EditorEnterMode is EnterMode.Br)
             {
                 ruleEngine.AddRule(breakRule);
             }
@@ -1021,7 +1015,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
             return html;
         }
 
-        var text = WebUtility.HtmlEncode(this.Get<ILocalization>().GetText("COMMON", "POSTED_IMAGE"));
+        var text = WebUtility.HtmlEncode(localization().GetText("COMMON", "POSTED_IMAGE"));
 
         return html.Replace(Placeholder, $"alt=\"{text}\"", StringComparison.Ordinal);
     }
@@ -1059,9 +1053,9 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
             // insert localized value...
             var localValue = defaultValue;
 
-            if (this.Get<ILocalization>().GetTextExists("BBCODEMODULE", tagValue))
+            if (localization().GetTextExists("BBCODEMODULE", tagValue))
             {
-                localValue = this.Get<ILocalization>().GetText("BBCODEMODULE", tagValue);
+                localValue = localization().GetText("BBCODEMODULE", tagValue);
             }
 
             sb.Insert(m.Groups[0].Index, localValue);
@@ -1089,7 +1083,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     public async Task<string> MakeHtmlAsync(string inputString, bool doFormatting, bool targetBlankOverride)
     {
         var ruleEngine = this.ProcessReplaceRulesFactory(
-            [doFormatting, targetBlankOverride, this.Get<BoardSettings>().UseNoFollowLinks]);
+            [doFormatting, targetBlankOverride, boardSettings().UseNoFollowLinks]);
 
         if (!ruleEngine.HasRules)
         {
@@ -1098,7 +1092,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
                 ruleEngine,
                 doFormatting,
                 targetBlankOverride,
-                this.Get<BoardSettings>().UseNoFollowLinks);
+                boardSettings().UseNoFollowLinks);
         }
 
         return this.LocalizePostedImageAlt(await ruleEngine.ProcessAsync(inputString));
@@ -1160,13 +1154,13 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
 
         if (javaScriptScriptBuilder.ToString().Trim().Length > 0)
         {
-            BoardContext.Current.InlineElements.InsertJsBlock($"{scriptId}_script", javaScriptScriptBuilder.ToString());
+            boardContext.InlineElements.InsertJsBlock($"{scriptId}_script", javaScriptScriptBuilder.ToString());
         }
 
         if (cssBuilder.ToString().Trim().Length > 0)
         {
             // register the CSS from all custom bbcode...
-            BoardContext.Current.InlineElements.InsertInternalCss($"{scriptId}_css", cssBuilder.ToString());
+            boardContext.InlineElements.InsertInternalCss($"{scriptId}_css", cssBuilder.ToString());
         }
     }
 
@@ -1176,10 +1170,10 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     /// <returns> The custom BB codes. </returns>
     public IEnumerable<Types.Models.BBCode> GetCustomBBCodes()
     {
-        return this.Get<IDataCache>().GetOrSet(
+        return dataCache.GetOrSet(
             Constants.Cache.CustomBBCode,
             // in the execution order of the codes, lowest first (it was not used, the order of the database was used)
-            () => this.GetRepository<Types.Models.BBCode>().GetByBoardId().OrderBy(b => b.ExecOrder).ThenBy(b => b.ID)
+            () => bbCodeRepository.GetByBoardId().OrderBy(b => b.ExecOrder).ThenBy(b => b.ID)
                 .ToList());
     }
 
@@ -1191,17 +1185,17 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     {
         // the same cached list as GetCustomBBCodes (a cached task under the same key was never found by it,
         // the list was loaded from the database again on every call, and the other way round)
-        var cached = this.Get<IDataCache>().Get<List<Types.Models.BBCode>>(Constants.Cache.CustomBBCode);
+        var cached = dataCache.Get<List<Types.Models.BBCode>>(Constants.Cache.CustomBBCode);
 
         if (cached != null)
         {
             return cached;
         }
 
-        var list = (await this.GetRepository<Types.Models.BBCode>().GetByBoardIdAsync())
+        var list = (await bbCodeRepository.GetByBoardIdAsync())
             .OrderBy(b => b.ExecOrder).ThenBy(b => b.ID).ToList();
 
-        return this.Get<IDataCache>().GetOrSet(Constants.Cache.CustomBBCode, () => list);
+        return dataCache.GetOrSet(Constants.Cache.CustomBBCode, () => list);
     }
 
     /// <summary>

@@ -39,31 +39,55 @@ using YAF.Types.Objects;
 /// Sends the notifications of the forum: the emails (and push notifications) to moderators, watching users,
 /// new users, admins and users whose roles, medals or suspension changed.
 /// </summary>
-public class SendNotification : ISendNotification, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="dataBroker">The data broker.</param>
+/// <param name="linkBuilder">The link builder.</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
+/// <param name="userDisplayName">The user display name.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="badWordReplace">The bad word replace.</param>
+/// <param name="formatMessage">The format message.</param>
+/// <param name="activityStream">The activity stream.</param>
+/// <param name="vapidConfiguration">The vapid configuration.</param>
+/// <param name="sendPushNotification">The send push notification.</param>
+/// <param name="mailService">The mail service.</param>
+/// <param name="aspNetUsersHelper">Gets the asp net users helper.</param>
+/// <param name="userRepository">The user repository.</param>
+/// <param name="messageRepository">The message repository.</param>
+/// <param name="vAccessRepository">The vaccess repository.</param>
+/// <param name="groupRepository">The group repository.</param>
+/// <param name="privateMessageRepository">The private message repository.</param>
+/// <param name="checkEmailRepository">The check email repository.</param>
+public class SendNotification(
+    BoardContext boardContext,
+    Func<BoardSettings> boardSettings,
+    DataBroker dataBroker,
+    ILinkBuilder linkBuilder,
+    Func<ILocalization> localization,
+    IUserDisplayName userDisplayName,
+    ILogger<SendNotification> logger,
+    IBadWordReplace badWordReplace,
+    IFormatMessage formatMessage,
+    IActivityStream activityStream,
+    VapidConfiguration vapidConfiguration,
+    ISendPushNotification sendPushNotification,
+    IMailService mailService,
+    Func<IAspNetUsersHelper> aspNetUsersHelper,
+    IRepository<User> userRepository,
+    IRepository<Message> messageRepository,
+    IRepository<VAccess> vAccessRepository,
+    IRepository<Group> groupRepository,
+    IRepository<PrivateMessage> privateMessageRepository,
+    IRepository<CheckEmail> checkEmailRepository) : ISendNotification
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SendNotification"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public SendNotification(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Gets the board settings.
     /// </summary>
     /// <value>
     /// The board settings.
     /// </value>
-    public BoardSettings BoardSettings => this.Get<BoardSettings>();
+    public BoardSettings BoardSettings => boardSettings();
 
     /// <summary>
     /// Sends an email to every moderator of a forum that a new message needs approval.
@@ -74,17 +98,17 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     public async Task ToModeratorsThatMessageNeedsApprovalAsync(int forumId, int newMessageId, bool isSpamMessage)
     {
         // the moderators by id (the names are only unique per board)
-        var moderatorIds = (await this.Get<DataBroker>().GetModeratorsAsync()).Where(f => f.ForumID.Equals(forumId))
+        var moderatorIds = (await dataBroker.GetModeratorsAsync()).Where(f => f.ForumID.Equals(forumId))
             .Select(moderator => moderator.ModeratorID).Distinct().ToList();
 
-        var forumLink = this.Get<ILinkBuilder>().ForumUrl;
+        var forumLink = linkBuilder.ForumUrl;
 
-        var adminLink = this.Get<ILinkBuilder>().GetAbsoluteLink(ForumPages.Moderate_UnapprovedPosts, new {f = forumId});
+        var adminLink = linkBuilder.GetAbsoluteLink(ForumPages.Moderate_UnapprovedPosts, new {f = forumId});
 
         // send each message...
         foreach (var moderatorId in moderatorIds)
         {
-            var user = await this.GetRepository<User>().GetByIdAsync(moderatorId);
+            var user = await userRepository.GetByIdAsync(moderatorId);
 
             if (user == null || user.Email.IsNotSet())
             {
@@ -94,7 +118,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
             var languageFile = UserHelper.GetUserLanguageFile(user);
 
             var subject = string.Format(
-                this.Get<ILocalization>().GetText(
+                localization().GetText(
                     "COMMON",
                     isSpamMessage
                         ? "NOTIFICATION_ON_MODERATOR_SPAMMESSAGE_APPROVAL"
@@ -147,13 +171,13 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         try
         {
             // the moderators by id (the names are only unique per board)
-            var moderatorIds = (await this.Get<DataBroker>().GetModeratorsAsync())
+            var moderatorIds = (await dataBroker.GetModeratorsAsync())
                 .Where(f => f.ForumID.Equals(pageForumId)).Select(moderator => moderator.ModeratorID).Distinct().ToList();
 
             // send each message...
             foreach (var moderatorId in moderatorIds)
             {
-                var user = await this.GetRepository<User>().GetByIdAsync(moderatorId);
+                var user = await userRepository.GetByIdAsync(moderatorId);
 
                 if (user == null || user.Email.IsNotSet())
                 {
@@ -163,7 +187,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
                 var languageFile = UserHelper.GetUserLanguageFile(user);
 
                 var subject = string.Format(
-                    this.Get<ILocalization>().GetText(
+                    localization().GetText(
                         "COMMON",
                         "NOTIFICATION_ON_MODERATOR_REPORTED_MESSAGE",
                         languageFile),
@@ -178,8 +202,8 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
                                                                ["{user}"] = user.Name,
                                                                ["{reason}"] = reportText,
                                                                ["{reporter}"] =
-                                                                   this.Get<IUserDisplayName>().GetNameById(reporter),
-                                                               ["{adminlink}"] = this.Get<ILinkBuilder>()
+                                                                   userDisplayName.GetNameById(reporter),
+                                                               ["{adminlink}"] = linkBuilder
                                                                    .GetAbsoluteLink(
                                                                        ForumPages.Moderate_ReportedPosts,
                                                                        new {f = pageForumId})
@@ -194,7 +218,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         catch (Exception x)
         {
             // report exception to the forum's event log
-            this.Get<ILogger<SendNotification>>().ReportNotificationFailed(x, BoardContext.Current.PageUserID);
+            logger.ReportNotificationFailed(x, boardContext.PageUserID);
         }
     }
 
@@ -206,9 +230,9 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     /// </param>
     public Task ToWatchingUsersAsync(int messageId)
     {
-        var message = this.GetRepository<Message>().GetMessage(messageId);
+        var message = messageRepository.GetMessage(messageId);
 
-        return this.Get<ISendNotification>().ToWatchingUsersAsync(message);
+        return this.ToWatchingUsersAsync(message);
     }
 
     /// <summary>
@@ -228,25 +252,25 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         var forumEmail = this.BoardSettings.ForumEmail;
 
         // cleaned body as text, without hidden content (hide, hide-reply, hide-thanks, ...): it is only shown in the forum
-        var bodyText = this.Get<IBadWordReplace>()
+        var bodyText = badWordReplace
             .Replace(
                 BBCodeHelper.StripBBCode(
                     HtmlTagHelper.StripHtml(
                         HtmlTagHelper.CleanHtmlString(
-                            this.Get<IFormatMessage>().RemoveHiddenBBCodeContent(message.MessageText)))))
+                            formatMessage.RemoveHiddenBBCodeContent(message.MessageText)))))
             .RemoveMultipleWhitespace();
 
-        var watchUsers = await this.GetRepository<User>().WatchMailListAsync(message.TopicID, message.UserID);
+        var watchUsers = await userRepository.WatchMailListAsync(message.TopicID, message.UserID);
 
         // the mail contains the post, only watchers who (still) can read the forum get it
         var forumId = message.Topic.ForumID;
 
-        var readers = (await this.GetRepository<VAccess>().GetAsync(v => v.ForumID == forumId && v.ReadAccess > 0))
+        var readers = (await vAccessRepository.GetAsync(v => v.ForumID == forumId && v.ReadAccess > 0))
             .Select(v => v.UserID).ToHashSet();
 
         watchUsers.RemoveAll(u => !readers.Contains(u.ID));
 
-        var topicLink = this.Get<ILinkBuilder>().GetAbsoluteLink(
+        var topicLink = linkBuilder.GetAbsoluteLink(
             ForumPages.Post,
             new { m = message.ID, name = message.Topic.TopicName });
 
@@ -256,12 +280,12 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
                                      {
                                          ["{topic}"] =
                                              HttpUtility.HtmlDecode(
-                                                 this.Get<IBadWordReplace>().Replace(message.Topic.TopicName)),
-                                         ["{postedby}"] = this.Get<IUserDisplayName>().GetNameById(message.UserID),
+                                                 badWordReplace.Replace(message.Topic.TopicName)),
+                                         ["{postedby}"] = userDisplayName.GetNameById(message.UserID),
                                          ["{body}"] = bodyText,
                                          ["{bodytruncated}"] = bodyText.Truncate(160),
                                          ["{link}"] = topicLink,
-                                         ["{subscriptionlink}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
+                                         ["{subscriptionlink}"] = linkBuilder.GetAbsoluteLink(
                                              ForumPages.Profile_Subscriptions)
                                      }
                              };
@@ -274,7 +298,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
             {
                 if (newTopic)
                 {
-                    this.Get<IActivityStream>().AddWatchTopicToStream(
+                    activityStream.AddWatchTopicToStream(
                         user,
                         message.TopicID,
                         message.ID,
@@ -284,7 +308,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
                 }
                 else
                 {
-                    this.Get<IActivityStream>().AddWatchReplyToStream(
+                    activityStream.AddWatchReplyToStream(
                         user,
                         message.TopicID,
                         message.ID,
@@ -294,19 +318,19 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
                 }
             }
 
-            var languageFile = user.LanguageFile.IsSet() && this.Get<BoardSettings>().AllowUserLanguage
+            var languageFile = user.LanguageFile.IsSet() && boardSettings().AllowUserLanguage
                 ? user.LanguageFile
-                : this.Get<BoardSettings>().Language;
+                : boardSettings().Language;
 
 
             var subject = string.Format(
-                this.Get<ILocalization>().GetText("COMMON", "TOPIC_NOTIFICATION_SUBJECT", languageFile),
+                localization().GetText("COMMON", "TOPIC_NOTIFICATION_SUBJECT", languageFile),
                 boardName);
 
             // Send push Notifications
-            if (this.Get<VapidConfiguration>().IsPwaEnabled())
+            if (vapidConfiguration.IsPwaEnabled())
             {
-                await this.Get<ISendPushNotification>()
+                await sendPushNotification
                     .SendTopicPushNotificationAsync(user, message, newTopic, subject, topicLink, languageFile);
             }
 
@@ -329,7 +353,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         if (mailMessages.HasItems())
         {
             // Now send all mails
-            await this.SendNotificationMailAsync(() => this.Get<IMailService>().SendAllAsync(mailMessages), "Watch");
+            await this.SendNotificationMailAsync(() => mailService.SendAllAsync(mailMessages), "Watch");
         }
     }
 
@@ -350,7 +374,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         string pass,
         string templateName)
     {
-        var subject = this.Get<ILocalization>().GetTextFormatted(
+        var subject = localization().GetTextFormatted(
             "NOTIFICATION_ON_NEW_FACEBOOK_USER_SUBJECT",
             this.BoardSettings.Name);
 
@@ -372,7 +396,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     /// <param name="medalName">Name of the medal.</param>
     public async Task ToUserWithNewMedalAsync(int toUserId, string medalName)
     {
-        var toUser = await this.GetRepository<User>().GetByIdAsync(toUserId);
+        var toUser = await userRepository.GetByIdAsync(toUserId);
 
         if (toUser == null)
         {
@@ -382,7 +406,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         var languageFile = UserHelper.GetUserLanguageFile(toUser);
 
         var subject = string.Format(
-            this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ON_MEDAL_AWARDED_SUBJECT", languageFile),
+            localization().GetText("COMMON", "NOTIFICATION_ON_MEDAL_AWARDED_SUBJECT", languageFile),
             this.BoardSettings.Name);
 
         var notifyUser = new TemplateEmail("NOTIFICATION_ON_MEDAL_AWARDED")
@@ -406,7 +430,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         var languageFile = UserHelper.GetUserLanguageFile(user);
 
         var subject = string.Format(
-            this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", languageFile),
+            localization().GetText("COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", languageFile),
             this.BoardSettings.Name);
 
         var templateEmail = new TemplateEmail("NOTIFICATION_ROLE_UNASSIGNMENT")
@@ -435,7 +459,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         var languageFile = UserHelper.GetUserLanguageFile(user);
 
         var subject = string.Format(
-            this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", languageFile),
+            localization().GetText("COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", languageFile),
             this.BoardSettings.Name);
 
         var templateEmail = new TemplateEmail("NOTIFICATION_ROLE_ASSIGNMENT")
@@ -470,7 +494,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         var emails = this.BoardSettings.NotificationOnUserRegisterEmailList.Split(';');
 
         var subject = string.Format(
-            this.Get<ILocalization>().GetText(
+            localization().GetText(
                 "COMMON",
                 "NOTIFICATION_ON_USER_REGISTER_EMAIL_SUBJECT",
                 this.BoardSettings.Language),
@@ -481,7 +505,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
                                   TemplateLanguageFile = this.BoardSettings.Language,
                                   TemplateParams =
                                       {
-                                          ["{adminlink}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
+                                          ["{adminlink}"] = linkBuilder.GetAbsoluteLink(
                                               ForumPages.Admin_EditUser,
                                               new {u = userId}),
                                           ["{user}"] = user.UserName,
@@ -505,14 +529,14 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     public async Task SendSpamBotNotificationToAdminsAsync(AspNetUsers user, int userId)
     {
         // the admin groups of the board (by the admin flag, the name can be changed)
-        var adminGroupIds = this.GetRepository<Group>().List(boardId: BoardContext.Current.PageBoardID)
+        var adminGroupIds = groupRepository.List(boardId: boardContext.PageBoardID)
             .Where(group => group.GroupFlags.IsAdmin).Select(group => group.ID).ToList();
 
         var emails = new List<string>();
 
         foreach (var adminGroupId in adminGroupIds)
         {
-            emails.AddRange(await this.GetRepository<User>().GroupEmailsAsync(adminGroupId));
+            emails.AddRange(await userRepository.GroupEmailsAsync(adminGroupId));
         }
 
         emails = [.. emails.Distinct(StringComparer.OrdinalIgnoreCase)];
@@ -526,14 +550,14 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
 
             // the text of the page COMMON (the subject was the missing text of the tag COMMON)
             var subject = string.Format(
-                this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ON_BOT_USER_REGISTER_EMAIL_SUBJECT"),
+                localization().GetText("COMMON", "NOTIFICATION_ON_BOT_USER_REGISTER_EMAIL_SUBJECT"),
                 this.BoardSettings.Name);
 
             var notifyAdmin = new TemplateEmail("NOTIFICATION_ON_BOT_USER_REGISTER")
                                   {
                                       TemplateParams =
                                           {
-                                              ["{adminlink}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
+                                              ["{adminlink}"] = linkBuilder.GetAbsoluteLink(
                                                   ForumPages.Admin_EditUser,
                                                   new {u = userId}),
                                               ["{user}"] = user.UserName,
@@ -558,7 +582,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
             return;
         }
 
-        var subject = this.Get<ILocalization>().GetTextFormatted(
+        var subject = localization().GetTextFormatted(
             "NOTIFICATION_ON_WELCOME_USER_SUBJECT",
             this.BoardSettings.Name);
 
@@ -572,14 +596,14 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         if (this.BoardSettings.AllowPrivateMessages
             && this.BoardSettings.SendWelcomeNotificationAfterRegister.Equals(2))
         {
-            var hostUsers = await this.GetRepository<User>()
-                .GetAsync(u => u.BoardID == BoardContext.Current.PageBoardID && (u.Flags & 1) == 1);
+            var hostUsers = await userRepository
+                .GetAsync(u => u.BoardID == boardContext.PageBoardID && (u.Flags & 1) == 1);
 
                 var hostUser = hostUsers.FirstOrDefault();
 
                 if (hostUser != null)
                 {
-                    await this.GetRepository<PrivateMessage>().InsertAsync(
+                    await privateMessageRepository.InsertAsync(
                         new PrivateMessage
                             {
                                 Created = DateTime.UtcNow,
@@ -612,20 +636,20 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         string newUsername = null)
     {
         var token = HttpUtility.UrlEncode(
-            await this.Get<IAspNetUsersHelper>().GenerateEmailConfirmationResetTokenAsync(user),
+            await aspNetUsersHelper().GenerateEmailConfirmationResetTokenAsync(user),
             Encoding.UTF8);
 
         // save verification record...
-        await this.GetRepository<CheckEmail>().SaveAsync(userId, token, user.Email);
+        await checkEmailRepository.SaveAsync(userId, token, user.Email);
 
-        var subject = this.Get<ILocalization>().GetTextFormatted("VERIFICATION_EMAIL_SUBJECT", this.BoardSettings.Name);
+        var subject = localization().GetTextFormatted("VERIFICATION_EMAIL_SUBJECT", this.BoardSettings.Name);
 
         var verifyEmail = new TemplateEmail("VERIFYEMAIL")
                               {
                                   TemplateParams =
                                       {
                                           ["{link}"] =
-                                              this.Get<ILinkBuilder>().GetAbsoluteLink(
+                                              linkBuilder.GetAbsoluteLink(
                                                   ForumPages.Account_Approve,
                                                   new {code = token}),
                                           ["{key}"] = token,
@@ -651,7 +675,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         var userName = user.DisplayOrUserName();
 
         var subject = string.Format(
-            this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ON_SUSPENDING_USER_SUBJECT", languageFile),
+            localization().GetText("COMMON", "NOTIFICATION_ON_SUSPENDING_USER_SUBJECT", languageFile),
             this.BoardSettings.Name);
 
         var notifyUser = new TemplateEmail("NOTIFICATION_ON_SUSPENDING_USER")
@@ -681,7 +705,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         var userName = user.DisplayOrUserName();
 
         var subject = string.Format(
-            this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ON_SUSPENDING_USER_SUBJECT", languageFile),
+            localization().GetText("COMMON", "NOTIFICATION_ON_SUSPENDING_USER_SUBJECT", languageFile),
             this.BoardSettings.Name);
 
         var notifyUser = new TemplateEmail("NOTIFICATION_ON_SUSPENDING_ENDED_USER")
@@ -709,16 +733,16 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         // re-send verification email instead of lost password...
         var verifyEmail = new TemplateEmail("RESET_PASS");
 
-        var subject = this.Get<ILocalization>().GetTextFormatted(
+        var subject = localization().GetTextFormatted(
             "RESET_PASS_EMAIL_SUBJECT",
-            this.Get<BoardSettings>().Name);
+            boardSettings().Name);
 
-        verifyEmail.TemplateParams["{link}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
+        verifyEmail.TemplateParams["{link}"] = linkBuilder.GetAbsoluteLink(
             ForumPages.Account_ResetPassword,
             new {code = token});
 
-        verifyEmail.TemplateParams["{forumname}"] = this.Get<BoardSettings>().Name;
-        verifyEmail.TemplateParams["{forumlink}"] = $"{this.Get<ILinkBuilder>().ForumUrl}";
+        verifyEmail.TemplateParams["{forumname}"] = boardSettings().Name;
+        verifyEmail.TemplateParams["{forumlink}"] = $"{linkBuilder.ForumUrl}";
 
         return verifyEmail.SendEmailAsync(new MailboxAddress(user.UserName, user.Email), subject);
     }
@@ -737,7 +761,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         }
         catch (Exception x)
         {
-            this.Get<ILogger<SendNotification>>().NotificationFailed(x, notification);
+            logger.NotificationFailed(x, notification);
         }
     }
 }

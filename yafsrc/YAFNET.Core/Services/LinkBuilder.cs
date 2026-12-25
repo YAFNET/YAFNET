@@ -31,7 +31,21 @@ using YAF.Types.Objects;
 /// Builds the links of the forum pages and the redirects to them. A route value <c>name</c> is cleaned for the url
 /// (the slug) and the area of the forum is added.
 /// </summary>
-public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="boardConfiguration">The board configuration.</param>
+/// <param name="linkGenerator">The link generator.</param>
+/// <param name="httpContextAccessor">The http context accessor.</param>
+/// <param name="options">The route options (the urls in lower case).</param>
+/// <param name="badWordReplace">The bad word replace.</param>
+/// <param name="boardInfo">The board info.</param>
+public class LinkBuilder(
+    BoardContext boardContext,
+    BoardConfiguration boardConfiguration,
+    LinkGenerator linkGenerator,
+    IHttpContextAccessor httpContextAccessor,
+    IOptions<RouteOptions> options,
+    IBadWordReplace badWordReplace,
+    BoardInfo boardInfo) : ILinkBuilder
 {
     /// <summary>
     /// The area of the forum, see <see cref="Area"/>.
@@ -39,41 +53,14 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     private string area;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="LinkBuilder"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public LinkBuilder(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
     /// Gets the area of the forum (of the board configuration, which does not change while the application runs).
-    /// The services of the links are resolved once, a page builds hundreds of links.
     /// </summary>
-    private string Area => this.area ??= this.Get<BoardConfiguration>().Area ?? string.Empty;
-
-    /// <summary>
-    /// Gets the link generator (a single instance).
-    /// </summary>
-    private LinkGenerator LinkGenerator => field ??= this.Get<LinkGenerator>();
-
-    /// <summary>
-    /// Gets the accessor of the current http context (a single instance).
-    /// </summary>
-    private IHttpContextAccessor HttpContextAccessor => field ??= this.Get<IHttpContextAccessor>();
+    private string Area => this.area ??= boardConfiguration.Area ?? string.Empty;
 
     /// <summary>
     /// Gets the absolute url of the forum index.
     /// </summary>
-    public string ForumUrl => this.Get<ILinkBuilder>().GetAbsoluteLink(ForumPages.Index);
+    public string ForumUrl => this.GetAbsoluteLink(ForumPages.Index);
 
     /// <summary>
     /// Gets the link of the profile of a user.
@@ -86,7 +73,7 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetUserProfileLink(User user)
     {
-        return this.Get<ILinkBuilder>().GetLink(
+        return this.GetLink(
             ForumPages.UserProfile,
             new {u = user.ID, name = user.DisplayOrUserName()});
     }
@@ -105,7 +92,7 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetUserProfileLink(int userId, string userName)
     {
-        return this.Get<ILinkBuilder>().GetLink(ForumPages.UserProfile, new {u = userId, name = userName});
+        return this.GetLink(ForumPages.UserProfile, new {u = userId, name = userName});
     }
 
     /// <summary>
@@ -119,7 +106,7 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetForumLink(Forum forum)
     {
-        return this.Get<ILinkBuilder>().GetLink(ForumPages.Topics, new {f = forum.ID, name = forum.Name});
+        return this.GetLink(ForumPages.Topics, new {f = forum.ID, name = forum.Name});
     }
 
     /// <summary>
@@ -136,7 +123,7 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetForumLink(int forumId, string forumName)
     {
-        return this.Get<ILinkBuilder>().GetLink(
+        return this.GetLink(
             ForumPages.Topics,
             new {f = forumId, name = forumName});
     }
@@ -156,10 +143,10 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     public string GetCategoryLink(int categoryId, string categoryName)
     {
         return CategoryRouteHelper.BuildUrl(
-            this.Get<BoardConfiguration>().Area,
+            boardConfiguration.Area,
             categoryId,
             categoryName,
-            this.Get<IOptions<RouteOptions>>().Value);
+            options.Value);
     }
 
     /// <summary>
@@ -173,7 +160,7 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetTopicLink(Topic topic)
     {
-        return this.Get<ILinkBuilder>().GetTopicLink(topic.ID, topic.TopicName);
+        return this.GetTopicLink(topic.ID, topic.TopicName);
     }
 
     /// <summary>
@@ -190,9 +177,9 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetTopicLink(int topicId, string topicName)
     {
-        var topicSubject = this.Get<IBadWordReplace>().Replace(topicName);
+        var topicSubject = badWordReplace.Replace(topicName);
 
-        return this.Get<ILinkBuilder>().GetLink(
+        return this.GetLink(
             ForumPages.Posts,
             new {t = topicId, name = topicSubject });
     }
@@ -211,9 +198,9 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetMessageLink(Topic topic, int messageId)
     {
-        var topicSubject = this.Get<IBadWordReplace>().Replace(topic.TopicName);
+        var topicSubject = badWordReplace.Replace(topic.TopicName);
 
-        return this.Get<ILinkBuilder>().GetLink(
+        return this.GetLink(
             ForumPages.Post,
             new { name = topicSubject, m = messageId });
     }
@@ -232,9 +219,9 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetMessageLink(string topicName, int messageId)
     {
-        var topicSubject = this.Get<IBadWordReplace>().Replace(topicName);
+        var topicSubject = badWordReplace.Replace(topicName);
 
-        return this.Get<ILinkBuilder>().GetLink(
+        return this.GetLink(
             ForumPages.Post,
             new { name = topicSubject, m = messageId });
     }
@@ -250,7 +237,7 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetLink(ForumPages page)
     {
-        return this.Get<ILinkBuilder>().GetLink(page, null);
+        return this.GetLink(page, null);
     }
 
     /// <summary>
@@ -283,13 +270,11 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
         }
 
         var pageName = page.GetPageName();
-        var linkGenerator = this.LinkGenerator;
-
         // IUrlHelper requires a current HttpContext, which isn't available outside an
         // HTTP request (e.g. background tasks like the digest sender). LinkGenerator can
         // build the same page links without one, falling back to ambient request values
         // (area/pathbase/etc.) only when an HttpContext is actually present.
-        var httpContext = this.HttpContextAccessor.HttpContext;
+        var httpContext = httpContextAccessor.HttpContext;
 
         return httpContext is not null
             ? linkGenerator.GetPathByPage(httpContext, pageName, values: routeValues)
@@ -307,7 +292,7 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetAbsoluteLink(ForumPages page)
     {
-        return this.Get<ILinkBuilder>().GetAbsoluteLink(page, null);
+        return this.GetAbsoluteLink(page, null);
     }
 
     /// <summary>
@@ -324,9 +309,9 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetAbsoluteLink(ForumPages page, object values)
     {
-        var url = this.Get<ILinkBuilder>().GetLink(page, values);
+        var url = this.GetLink(page, values);
 
-        return $"{this.Get<BoardInfo>().ForumBaseUrl}{url}";
+        return $"{boardInfo.ForumBaseUrl}{url}";
     }
 
     /// <summary>
@@ -335,7 +320,7 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// <returns>The redirect.</returns>
     public IActionResult AccessDenied()
     {
-        return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.AccessDenied);
+        return this.RedirectInfoPage(InfoMessage.AccessDenied);
     }
 
     /// <summary>
@@ -347,7 +332,7 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// <returns>The redirect.</returns>
     public IActionResult Redirect(ForumPages page)
     {
-        return this.Get<ILinkBuilder>().Redirect(page, null);
+        return this.Redirect(page, null);
     }
 
     /// <summary>
@@ -371,25 +356,25 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
             routeValues["name"] = UrlRewriteHelper.CleanStringForUrl(routeValues["name"]?.ToString() ?? string.Empty);
         }
 
-        if (this.Get<BoardConfiguration>().Area.IsSet())
+        if (boardConfiguration.Area.IsSet())
         {
-            routeValues.AddOrUpdate("area", this.Get<BoardConfiguration>().Area);
+            routeValues.AddOrUpdate("area", boardConfiguration.Area);
         }
 
-        if (BoardContext.Current.CurrentForumPage is not null)
+        if (boardContext.CurrentForumPage is not null)
         {
-            return BoardContext.Current.CurrentForumPage.RedirectToPage(page.GetPageName(), null, routeValues);
+            return boardContext.CurrentForumPage.RedirectToPage(page.GetPageName(), null, routeValues);
         }
 
-        if (BoardContext.Current.CurrentForumController is not null)
+        if (boardContext.CurrentForumController is not null)
         {
-            return BoardContext.Current.CurrentForumController.RedirectToPage(page.GetPageName(), null, routeValues);
+            return boardContext.CurrentForumController.RedirectToPage(page.GetPageName(), null, routeValues);
         }
 
         // outside a page or controller (e.g. a middleware) redirect to the full link, including the values
         var link = this.GetLink(page, values);
 
-        this.Get<IHttpContextAccessor>().HttpContext?.Response.Redirect(link.IsSet() ? link : page.GetPageName());
+        httpContextAccessor.HttpContext?.Response.Redirect(link.IsSet() ? link : page.GetPageName());
 
         return new EmptyResult();
     }
@@ -403,7 +388,7 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// <returns>The redirect.</returns>
     public IActionResult RedirectInfoPage(InfoMessage infoMessage)
     {
-        return this.Get<ILinkBuilder>().Redirect(
+        return this.Redirect(
             ForumPages.Info,
             new {info = infoMessage.ToType<int>()});
     }

@@ -456,7 +456,7 @@ public class LuceneSearchTests
         {
             var watch = System.Diagnostics.Stopwatch.StartNew();
 
-            var search = new Search(this.board.Current.ServiceLocator);
+            var search = this.board.Create<Search>();
             search.AddSearchIndexItem(this.Message(2, 10, this.forumA, "Topic", "the second fox"));
             search.UpdateSearchIndexItem(this.Message(1, 10, this.forumA, "Topic", "the edited fox"), true);
             search.DeleteSearchIndexRecordByMessageId(3);
@@ -481,7 +481,7 @@ public class LuceneSearchTests
     [Description("When the application stops it waits for the changes in the queue (at most the timeout)")]
     public void Wait_For_Pending_Writes_Test()
     {
-        var search = new Search(this.board.Current.ServiceLocator);
+        var search = this.board.Create<Search>();
         search.AddSearchIndexItem(this.Message(1, 10, this.forumA, "Topic", "the pending fox"));
         search.Dispose();
 
@@ -498,7 +498,7 @@ public class LuceneSearchTests
     {
         for (var i = 1; i <= 20; i++)
         {
-            var search = new Search(this.board.Current.ServiceLocator);
+            var search = this.board.Create<Search>();
             search.AddSearchIndexItem(this.Message(i, 10 + i % 2, this.forumA, "Topic", "ordered fox"));
             search.UpdateSearchIndexItem(this.Message(i, 10 + i % 2, this.forumA, "Topic", "ordered fox again"));
 
@@ -511,11 +511,11 @@ public class LuceneSearchTests
         }
 
         // the odd messages are in topic 11, the even ones are deleted
-        new Search(this.board.Current.ServiceLocator).DeleteSearchIndexRecordByTopicId(11);
+        this.board.Create<Search>().DeleteSearchIndexRecordByTopicId(11);
 
         this.NewSearch().CountHits("fox").Should().Be(0);
 
-        new Search(this.board.Current.ServiceLocator).AddSearchIndexItem(this.Message(99, 12, this.forumA, "Topic", "last fox"));
+        this.board.Create<Search>().AddSearchIndexItem(this.Message(99, 12, this.forumA, "Topic", "last fox"));
 
         this.NewSearch().CountHits("fox").Should().Be(1);
     }
@@ -1218,7 +1218,7 @@ public class LuceneSearchTests
     /// </summary>
     private Search NewSearch()
     {
-        var search = new Search(this.board.Current.ServiceLocator);
+        var search = this.board.Create<Search>();
         search.Optimize();
 
         return search;

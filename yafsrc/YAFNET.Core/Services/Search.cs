@@ -57,8 +57,27 @@ using YAF.Types.Objects;
 /// posts the current user can see.
 /// </summary>
 /// <seealso cref="ISearch" />
-/// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
-public class Search : ISearch, IHaveServiceLocator, IDisposable
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="webHostEnvironment">The web host environment.</param>
+/// <param name="boardConfiguration">The board configuration.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="logger">The logger.</param>
+/// <param name="formatMessage">The format message.</param>
+/// <param name="linkBuilder">The link builder.</param>
+/// <param name="dateTimeService">The date time service.</param>
+/// <param name="styleTransform">Gets the style transform.</param>
+/// <param name="vAccessRepository">The vaccess repository.</param>
+public class Search(
+    BoardContext boardContext,
+    IWebHostEnvironment webHostEnvironment,
+    BoardConfiguration boardConfiguration,
+    Func<BoardSettings> boardSettings,
+    ILogger<Search> logger,
+    IFormatMessage formatMessage,
+    ILinkBuilder linkBuilder,
+    IDateTimeService dateTimeService,
+    Func<IStyleTransform> styleTransform,
+    IRepository<VAccess> vAccessRepository) : ISearch, IDisposable
 {
     /// <summary>
     /// The Lucene version of the analyzer and the query parser.
@@ -79,7 +98,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <summary>
     /// The search index folder.
     /// </summary>
-    private readonly string searchIndexFolder;
+    private readonly string searchIndexFolder = GetFolder(webHostEnvironment, boardConfiguration);
 
     /// <summary>
     /// The fields that are searched without a field in the search (and the name of the author).
@@ -126,7 +145,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <summary>
     /// The queue of the changes of the index folder.
     /// </summary>
-    private readonly SearchIndexQueue queue;
+    private readonly SearchIndexQueue queue = GetQueue(GetFolder(webHostEnvironment, boardConfiguration));
 
     /// <summary>
     /// The last change of this instance, a search waits for it (it finds what the same request has written).
@@ -144,31 +163,6 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     private static readonly HashSet<string> SimilarCheckFields = ["Topic", "ForumId", "Flags"];
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Services.Search" /> class.
-    /// </summary>
-    /// <param name="serviceLocator">The service locator.</param>
-    public Search(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-
-        var environment = this.Get<IWebHostEnvironment>();
-
-        this.searchIndexFolder = SearchIndexFolder.Get(
-            environment.ContentRootPath,
-            environment.WebRootPath,
-            this.Get<BoardConfiguration>().SearchIndexFolder);
-
-        this.queue = Queues.GetOrAdd(
-            Path.GetFullPath(this.searchIndexFolder),
-            folder => new SearchIndexQueue(() => OpenWriter(folder)));
-    }
-
-    /// <summary>
-    /// Gets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; }
-
-    /// <summary>
     /// Gets a value indicating whether the search index exists.
     /// </summary>
     public bool IndexExists
@@ -184,7 +178,28 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <summary>
     /// Gets the language of the board, null if there is no analyzer for it.
     /// </summary>
-    private string Language => SearchAnalyzer.GetLanguage(this.Get<BoardSettings>().Culture);
+    private string Language => SearchAnalyzer.GetLanguage(boardSettings().Culture);
+
+    /// <summary>
+    /// Gets the search index folder.
+    /// </summary>
+    /// <param name="environment">The web host environment.</param>
+    /// <param name="configuration">The board configuration.</param>
+    /// <returns>The folder.</returns>
+    private static string GetFolder(IWebHostEnvironment environment, BoardConfiguration configuration)
+    {
+        return SearchIndexFolder.Get(environment.ContentRootPath, environment.WebRootPath, configuration.SearchIndexFolder);
+    }
+
+    /// <summary>
+    /// Gets the queue of the changes of an index folder.
+    /// </summary>
+    /// <param name="folder">The search index folder.</param>
+    /// <returns>The queue.</returns>
+    private static SearchIndexQueue GetQueue(string folder)
+    {
+        return Queues.GetOrAdd(Path.GetFullPath(folder), path => new SearchIndexQueue(() => OpenWriter(path)));
+    }
 
     /// <summary>
     /// Opens a writer of the index (a stale write lock is removed if the lock can't be obtained).
@@ -446,7 +461,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         }
         catch (Exception exception)
         {
-            this.Get<ILogger<Search>>().SearchFailed(exception);
+            logger.SearchFailed(exception);
         }
 
         return new Tuple<List<SearchMessage>, int>([], 0);
@@ -499,7 +514,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             }
             catch (Exception exception)
             {
-                this.Get<ILogger<Search>>().SearchFailed(exception);
+                logger.SearchFailed(exception);
             }
         }
 
@@ -569,7 +584,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     {
         // hidden content (hide, hide-reply, hide-thanks, group-hide...) is only shown to some users, it is not
         // indexed: otherwise every user could find posts by it and see it in the highlighted part of the result
-        var text = this.Get<IFormatMessage>().RemoveHiddenBBCodeContent(message.Message ?? string.Empty);
+        var text = formatMessage.RemoveHiddenBBCodeContent(message.Message ?? string.Empty);
 
         var name = message.UserName ?? message.UserDisplayName ?? string.Empty;
         var userDisplayName = message.UserDisplayName ?? string.Empty;
@@ -756,13 +771,13 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
                    {
                        Topic = HttpUtility.HtmlEncode(doc.Get("Topic")),
                        TopicId = doc.Get("TopicId").ToType<int>(),
-                       TopicUrl = this.Get<ILinkBuilder>().GetTopicLink(doc.Get("TopicId").ToType<int>(), doc.Get("Topic")),
+                       TopicUrl = linkBuilder.GetTopicLink(doc.Get("TopicId").ToType<int>(), doc.Get("Topic")),
                        Posted = doc.Get("Posted"),
                        UserId = doc.Get("UserId").ToType<int>(),
                        UserName = HttpUtility.HtmlEncode(doc.Get("Author")),
                        UserDisplayName = HttpUtility.HtmlEncode(doc.Get("AuthorDisplay")),
                        ForumName = doc.Get("ForumName"),
-                       ForumUrl = this.Get<ILinkBuilder>().GetForumLink(
+                       ForumUrl = linkBuilder.GetForumLink(
                            doc.Get("ForumId").ToType<int>(),
                            doc.Get("ForumName")),
                        UserStyle = doc.Get("AuthorStyle")
@@ -886,7 +901,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             }
         }
 
-        var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
+        var formattedMessage = await formatMessage.FormatMessageWithAllBBCodesAsync(
             message, doc.Get("MessageId").ToType<int>(),
             doc.Get("UserId").ToType<int>(),
             messageFlags: new MessageFlags(doc.Get("Flags").ToType<int>()));
@@ -918,9 +933,9 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
                 DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
                 out var postedDateTime))
         {
-            posted = this.Get<BoardSettings>().ShowRelativeTime
+            posted = boardSettings().ShowRelativeTime
                          ? postedDateTime.ToRelativeTime()
-                         : this.Get<IDateTimeService>().Format(DateTimeFormat.BothTopic, postedDateTime);
+                         : dateTimeService.Format(DateTimeFormat.BothTopic, postedDateTime);
 
             postedTime = postedDateTime.ToIsoUtc();
         }
@@ -942,12 +957,12 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             TopicTags = HttpUtility.HtmlEncode(doc.Get("TopicTags")),
             ForumId = doc.Get("ForumId").ToType<int>(),
             Description = HttpUtility.HtmlEncode(doc.Get("Description")),
-            TopicUrl = this.Get<ILinkBuilder>().GetTopicLink(
+            TopicUrl = linkBuilder.GetTopicLink(
                 doc.Get("TopicId").ToType<int>(),
                 doc.Get("Topic")),
-            MessageUrl = this.Get<ILinkBuilder>().GetMessageLink(doc.Get("Topic"),
+            MessageUrl = linkBuilder.GetMessageLink(doc.Get("Topic"),
                 doc.Get("MessageId").ToType<int>()),
-            ForumUrl = this.Get<ILinkBuilder>().GetForumLink(
+            ForumUrl = linkBuilder.GetForumLink(
                 doc.Get("ForumId").ToType<int>(),
                 doc.Get("ForumName")),
             UserDisplayName = HttpUtility.HtmlEncode(doc.Get("AuthorDisplay")),
@@ -964,8 +979,8 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <returns>The style for the style attribute, or an empty string.</returns>
     private string UserStyle(string style)
     {
-        return style.IsSet() && this.Get<BoardSettings>().UseStyledNicks
-                   ? HttpUtility.HtmlEncode(this.Get<IStyleTransform>().Decode(style))
+        return style.IsSet() && boardSettings().UseStyledNicks
+                   ? HttpUtility.HtmlEncode(styleTransform().Decode(style))
                    : string.Empty;
     }
 
@@ -978,14 +993,14 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     {
         var userId = doc.Get("UserId").ToType<int>();
 
-        if (userId <= 0 || userId == BoardContext.Current.GuestUserID)
+        if (userId <= 0 || userId == boardContext.GuestUserID)
         {
             return string.Empty;
         }
 
-        var name = this.Get<BoardSettings>().EnableDisplayName ? doc.Get("AuthorDisplay") : doc.Get("Author");
+        var name = boardSettings().EnableDisplayName ? doc.Get("AuthorDisplay") : doc.Get("Author");
 
-        return this.Get<ILinkBuilder>().GetUserProfileLink(userId, name);
+        return linkBuilder.GetUserProfileLink(userId, name);
     }
 
     /// <summary>
@@ -1018,7 +1033,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         }
 
         // Insert forum access here
-        var userAccessList = await this.GetRepository<VAccess>().GetAsync(v => v.UserID == BoardContext.Current.PageUserID);
+        var userAccessList = await vAccessRepository.GetAsync(v => v.UserID == boardContext.PageUserID);
 
         // filter forum
         if (forumId > 0)
@@ -1042,7 +1057,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            var settings = this.Get<BoardSettings>();
+            var settings = boardSettings();
 
             var authorField = settings.EnableDisplayName ? "AuthorDisplay" : "Author";
             string[] fields = searchField.IsSet() ? [searchField] : [.. DefaultFields, authorField];
@@ -1340,7 +1355,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         }
 
         // Insert forum access here
-        var userAccessList = this.GetRepository<VAccess>().Get(v => v.UserID == BoardContext.Current.PageUserID);
+        var userAccessList = vAccessRepository.Get(v => v.UserID == boardContext.PageUserID);
 
         if (!userAccessList.Exists(access => access.ReadAccess > 0))
         {
@@ -1363,7 +1378,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
                 accessFilter.Add(new FilterClause(new TermsFilter(new Term("TopicId", filter)), Occur.MUST_NOT));
             }
 
-            var hitsLimit = this.Get<BoardSettings>().ReturnSearchMax;
+            var hitsLimit = boardSettings().ReturnSearchMax;
 
             if (hitsLimit == 0)
             {
@@ -1407,9 +1422,6 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <returns>A task that completes when the change is committed (<see langword="true"/>) or failed.</returns>
     private Task<bool> Enqueue(Action<IndexWriter> write)
     {
-        // the logger of the request, the worker writes after the request has ended
-        var logger = this.Get<ILogger<Search>>();
-
         var task = this.queue.Enqueue(
             write,
             ex =>

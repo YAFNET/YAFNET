@@ -39,48 +39,34 @@ using YAF.Types.Objects.Model;
 ///     Database operations of several steps, some of them cached: the page load data of a request, the lazy data
 ///     of a user, the board layout, the topics of the digest and the moderators.
 /// </summary>
-public class DataBroker : IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="logger">The logger.</param>
+/// <param name="aspNetUsersHelper">Gets the asp net users helper.</param>
+/// <param name="userRepository">The user repository.</param>
+/// <param name="forumRepository">The forum repository.</param>
+/// <param name="categoryRepository">The category repository.</param>
+/// <param name="activeAccessRepository">The active access repository.</param>
+/// <param name="messageRepository">The message repository.</param>
+/// <param name="topicRepository">The topic repository.</param>
+/// <param name="activeRepository">The active repository.</param>
+/// <param name="registryRepository">The registry repository.</param>
+public class DataBroker(
+    BoardContext boardContext,
+    IDataCache dataCache,
+    Func<BoardSettings> boardSettings,
+    ILogger<DataBroker> logger,
+    Func<IAspNetUsersHelper> aspNetUsersHelper,
+    IRepository<User> userRepository,
+    IRepository<Forum> forumRepository,
+    IRepository<Category> categoryRepository,
+    IRepository<ActiveAccess> activeAccessRepository,
+    IRepository<Message> messageRepository,
+    IRepository<Topic> topicRepository,
+    IRepository<Active> activeRepository,
+    IRepository<Registry> registryRepository)
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="DataBroker"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    /// <param name="boardSettings">
-    /// The board settings.
-    /// </param>
-    /// <param name="dataCache">
-    /// The data cache.
-    /// </param>
-    public DataBroker(
-        IServiceLocator serviceLocator,
-        BoardSettings boardSettings,
-        IDataCache dataCache)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.BoardSettings = boardSettings;
-        this.DataCache = dataCache;
-    }
-
-    /// <summary>
-    /// Gets or sets the board settings.
-    /// </summary>
-    /// <value>
-    /// The board settings.
-    /// </value>
-    public BoardSettings BoardSettings { get; set; }
-
-    /// <summary>
-    ///     Gets or sets the data cache.
-    /// </summary>
-    public IDataCache DataCache { get; set; }
-
-    /// <summary>
-    ///     Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     ///     Gets the lazy loaded data of a user (unread messages and notifications, friend requests, suspension,
     ///     time zone...), cached for the lazy data cache timeout of the board.
@@ -90,16 +76,16 @@ public class DataBroker : IHaveServiceLocator
     public Task<UserLazyData> ActiveUserLazyDataAsync(int userId)
     {
         // get a row with user lazy data...
-        return this.DataCache.GetOrSetAsync(
+        return dataCache.GetOrSetAsync(
             string.Format(Constants.Cache.ActiveUserLazyData, userId),
             () =>
-                this.GetRepository<User>().LazyDataAsync(
+                userRepository.LazyDataAsync(
                     userId,
-                    BoardContext.Current.PageBoardID,
-                    this.BoardSettings.EnableBuddyList,
-                    this.BoardSettings.AllowPrivateMessages,
-                    this.BoardSettings.EnableAlbum),
-            TimeSpan.FromMinutes(this.BoardSettings.ActiveUserLazyDataCacheTimeout));
+                    boardContext.PageBoardID,
+                    boardSettings().EnableBuddyList,
+                    boardSettings().AllowPrivateMessages,
+                    boardSettings().EnableAlbum),
+            TimeSpan.FromMinutes(boardSettings().ActiveUserLazyDataCacheTimeout));
     }
 
     /// <summary>
@@ -141,19 +127,19 @@ public class DataBroker : IHaveServiceLocator
                 categoryId = null;
             }
 
-            return await this.GetRepository<Forum>().ListReadAsync(
+            return await forumRepository.ListReadAsync(
                 boardId,
                 userId,
                 categoryId,
                 parentId,
-                this.BoardSettings.UseReadTrackingByDatabase,
+                boardSettings().UseReadTrackingByDatabase,
                 pageIndex,
                 pageSize);
         }
         catch (Exception ex)
         {
             // the page shows no forums, the reason is in the event log
-            this.Get<ILogger<DataBroker>>().BoardForumsLoadFailed(ex);
+            logger.BoardForumsLoadFailed(ex);
 
             return [];
         }
@@ -252,7 +238,7 @@ public class DataBroker : IHaveServiceLocator
         var activeFlags = new ActiveFlags { IsActiveNow = true };
 
         // -- find a guest id should do it every time to be sure that guest access rights are in ActiveAccess table
-        var guestUser = this.Get<IAspNetUsersHelper>().GuestUser(boardId);
+        var guestUser = aspNetUsersHelper().GuestUser(boardId);
 
         if (userKey == null)
         {
@@ -275,7 +261,7 @@ public class DataBroker : IHaveServiceLocator
         }
         else
         {
-            currentUser = this.GetRepository<User>()
+            currentUser = userRepository
                 .GetSingle(u => u.BoardID == boardId && u.ProviderUserKey == userKey);
 
             if (currentUser != null)
@@ -312,7 +298,7 @@ public class DataBroker : IHaveServiceLocator
         }
 
         // -- Check valid ForumID
-        var forum = forumId is > 0 ? this.GetRepository<Forum>().GetById(forumId.Value) : null;
+        var forum = forumId is > 0 ? forumRepository.GetById(forumId.Value) : null;
 
         if (forum == null)
         {
@@ -320,7 +306,7 @@ public class DataBroker : IHaveServiceLocator
         }
 
         // -- Check valid CategoryID
-        var category = categoryId is > 0 ? this.GetRepository<Category>().GetById(categoryId.Value) : null;
+        var category = categoryId is > 0 ? categoryRepository.GetById(categoryId.Value) : null;
 
         if (category == null)
         {
@@ -344,26 +330,26 @@ public class DataBroker : IHaveServiceLocator
 
         // -- update active access
         // -- ensure that access right are in place
-        this.GetRepository<ActiveAccess>().InsertPageAccess(boardId, userId, isGuest);
+        activeAccessRepository.InsertPageAccess(boardId, userId, isGuest);
 
         if (userId != guestUser.ID)
         {
             // -- ensure that guest access right are in place
-            this.GetRepository<ActiveAccess>().InsertPageAccess(boardId, guestUser.ID, true);
+            activeAccessRepository.InsertPageAccess(boardId, guestUser.ID, true);
         }
 
         // -- find the ForumID/TopicID of the message (also when the request sends others: the access is
         // -- checked for the forum, a forum id of another forum must not give access to the message/topic)
         if (messageId.HasValue)
         {
-            var expression = this.GetRepository<Message>().DbAccess.From<Message>();
+            var expression = messageRepository.DbAccess.From<Message>();
 
             var id = messageId;
             expression.Join<Topic>((m, t) => t.ID == m.TopicID).Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
                 .Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
                 .Where<Message, Category>((m, c) => m.ID == id.Value && c.BoardID == boardId && (c.Flags & 1) == 1);
 
-            var result = this.GetRepository<ActiveAccess>().DbAccess.Execute(
+            var result = activeAccessRepository.DbAccess.Execute(
                 db => db.SelectMulti<Message, Topic, Forum, Category>(expression).ToTuples()).FirstOrDefault();
 
             if (result != null)
@@ -383,14 +369,14 @@ public class DataBroker : IHaveServiceLocator
 
         if (topicId.HasValue && topic is null)
         {
-            var expression = this.GetRepository<Topic>().DbAccess.From<Topic>();
+            var expression = topicRepository.DbAccess.From<Topic>();
 
             var id = topicId;
             expression.Join<Forum>((t, f) => f.ID == t.ForumID)
                 .Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
                 .Where<Topic, Category>((t, c) => t.ID == id.Value && c.BoardID == boardId && (c.Flags & 1) == 1);
 
-            var result = this.GetRepository<ActiveAccess>().DbAccess
+            var result = activeAccessRepository.DbAccess
                 .Execute(db => db.SelectMulti<Topic, Forum, Category>(expression).ToTuples()).FirstOrDefault();
 
             if (result != null)
@@ -411,13 +397,13 @@ public class DataBroker : IHaveServiceLocator
 
         if (forumId.HasValue && !categoryId.HasValue)
         {
-            var expression = this.GetRepository<Forum>().DbAccess.From<Forum>();
+            var expression = forumRepository.DbAccess.From<Forum>();
 
             var id = forumId;
             expression.Join<Category>((f, c) => c.ID == f.CategoryID)
                 .Where<Forum, Category>((f, c) => f.ID == id.Value && c.BoardID == boardId).Take(1);
 
-            var result = this.GetRepository<ActiveAccess>().DbAccess
+            var result = activeAccessRepository.DbAccess
                 .Execute(db => db.Single<Category>(expression));
 
             if (result != null)
@@ -438,7 +424,7 @@ public class DataBroker : IHaveServiceLocator
             if (forumId is null or 0)
             {
                 // -- update last visit
-                this.GetRepository<User>().UpdateOnly(
+                userRepository.UpdateOnly(
                     () => new User { LastVisit = DateTime.UtcNow, IP = ip },
                     u => u.ID == userId);
             }
@@ -452,7 +438,7 @@ public class DataBroker : IHaveServiceLocator
                 // index) keeps the location of the last page (the user stays in "users browsing this topic")
                 if (keepLocation)
                 {
-                    this.GetRepository<Active>().UpdateOnly(
+                    activeRepository.UpdateOnly(
                         () => new Active {
                             UserID = userId,
                             IP = ip,
@@ -467,7 +453,7 @@ public class DataBroker : IHaveServiceLocator
                     return;
                 }
 
-                this.GetRepository<Active>().UpdateOnly(
+                activeRepository.UpdateOnly(
                     () => new Active {
                         UserID = userId,
                         IP = ip,
@@ -488,9 +474,9 @@ public class DataBroker : IHaveServiceLocator
 
             // -- crawlers send a new session id with every request, they are found by browser and ip
             var exists = isCrawler
-                ? this.GetRepository<Active>().Exists(
+                ? activeRepository.Exists(
                     x => x.BoardID == boardId && x.Browser == browser && x.IP == ip && (x.Flags & 8) == 8)
-                : this.GetRepository<Active>().Exists(x => x.BoardID == boardId && x.SessionID == sessionId);
+                : activeRepository.Exists(x => x.BoardID == boardId && x.SessionID == sessionId);
 
             if (exists)
             {
@@ -502,7 +488,7 @@ public class DataBroker : IHaveServiceLocator
                 else
                 {
                     // -- search crawler by other parameters then session id
-                    this.GetRepository<Active>().UpdateOnly(
+                    activeRepository.UpdateOnly(
                         () => new Active {
                             UserID = userId,
                             IP = ip,
@@ -526,7 +512,7 @@ public class DataBroker : IHaveServiceLocator
                 try
                 {
                     // -- we set @ActiveFlags ready flags
-                    this.GetRepository<Active>().Insert(
+                    activeRepository.Insert(
                         new Active {
                             UserID = userId,
                             SessionID = sessionId,
@@ -546,7 +532,7 @@ public class DataBroker : IHaveServiceLocator
                             Flags = activeFlags.BitValue
                         });
                 }
-                catch (DbException) when (!isCrawler && this.GetRepository<Active>().Exists(
+                catch (DbException) when (!isCrawler && activeRepository.Exists(
                                               x => x.BoardID == boardId && x.SessionID == sessionId))
                 {
                     // -- a parallel request of the same session (e.g. the first page and its requests)
@@ -555,7 +541,7 @@ public class DataBroker : IHaveServiceLocator
                 }
 
                 // -- update max user stats
-                this.GetRepository<Registry>().UpdateMaxStats(boardId, this.BoardSettings.MaxUsers);
+                registryRepository.UpdateMaxStats(boardId, boardSettings().MaxUsers);
 
                 // -- parameter to update active users cache if this is a new user
                 if (!isGuest)
@@ -567,7 +553,7 @@ public class DataBroker : IHaveServiceLocator
             // -- remove duplicate users
             if (!isGuest)
             {
-                this.GetRepository<Active>().Delete(
+                activeRepository.Delete(
                     x => x.UserID == userId && x.BoardID == boardId && x.SessionID != sessionId);
             }
         }
@@ -578,7 +564,7 @@ public class DataBroker : IHaveServiceLocator
         if (pageLoad is null)
         {
             // -- the access rows were cleared (by a change of the groups/access masks) after they were checked
-            this.GetRepository<ActiveAccess>().InsertPageAccess(boardId, userId, isGuest);
+            activeAccessRepository.InsertPageAccess(boardId, userId, isGuest);
 
             pageLoad = this.SelectPageLoad(userId, forumId, activeUpdate, previousVisit, isCrawler, guestUser.ID);
         }
@@ -604,7 +590,7 @@ public class DataBroker : IHaveServiceLocator
         bool isCrawler,
         int guestUserId)
     {
-        return this.GetRepository<ActiveAccess>().DbAccess.Execute(
+        return activeAccessRepository.DbAccess.Execute(
             db =>
             {
                 var expression = db.From<ActiveAccess>();
@@ -695,9 +681,9 @@ public class DataBroker : IHaveServiceLocator
     public List<PagedTopic> GetDigestTopics(int boardId, int userId, DateTime timeFrame, int maxCount)
     {
         // If the user is not logged in (Active Access Table is empty), we need to make sure the Active Access Tables are set
-        this.GetRepository<ActiveAccess>().InsertPageAccess(boardId, userId, false);
+        activeAccessRepository.InsertPageAccess(boardId, userId, false);
 
-        var forums = this.GetRepository<Forum>().ListAllWithAccess(boardId, userId);
+        var forums = forumRepository.ListAllWithAccess(boardId, userId);
 
         var topics = new List<PagedTopic>();
 
@@ -708,7 +694,7 @@ public class DataBroker : IHaveServiceLocator
                     var forum1 = forum.Item1;
 
                     // add topics
-                    var forumTopics = this.GetRepository<Topic>().ListPaged(
+                    var forumTopics = topicRepository.ListPaged(
                         forum1.ID,
                         userId,
                         timeFrame,
@@ -729,9 +715,9 @@ public class DataBroker : IHaveServiceLocator
     /// <returns> The moderators. </returns>
     public Task<List<SimpleModerator>> GetModeratorsAsync()
     {
-        return this.DataCache.GetOrSetAsync(
+        return dataCache.GetOrSetAsync(
             Constants.Cache.ForumModerators,
-            () => this.GetRepository<User>().GetForumModeratorsAsync(),
-            TimeSpan.FromMinutes(this.Get<BoardSettings>().BoardModeratorsCacheTimeout));
+            () => userRepository.GetForumModeratorsAsync(),
+            TimeSpan.FromMinutes(boardSettings().BoardModeratorsCacheTimeout));
     }
 }

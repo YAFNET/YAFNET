@@ -229,7 +229,8 @@ public class DatabaseBackupTests
                 b.RegisterInstance(new BoardConfiguration { BackupFolder = "App_Data/Backups" });
                 b.RegisterInstance(Environment("C:/app", "C:/app/wwwroot")).As<IWebHostEnvironment>();
                 b.RegisterType<DatabaseBackupService>().As<IDatabaseBackupService>();
-            });
+            },
+            useDatabase: true);
 
         testBoard.Resolve<IDatabaseBackupService>().BackupFolder.Should()
             .Be(Path.GetFullPath(Path.Combine("C:/app", "App_Data", "Backups")));
@@ -403,7 +404,8 @@ public class DatabaseBackupTests
                 b.RegisterInstance(new BoardConfiguration { BackupFolder = string.Empty });
                 b.RegisterInstance(Environment(this.folder, Path.Combine(this.folder, "wwwroot"))).As<IWebHostEnvironment>();
                 b.RegisterType<DatabaseBackupService>().As<IDatabaseBackupService>();
-            });
+            },
+            useDatabase: true);
 
         var backupService = testBoard.Resolve<IDatabaseBackupService>();
 

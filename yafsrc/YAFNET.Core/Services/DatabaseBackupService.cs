@@ -43,7 +43,23 @@ using YAF.Types.Objects;
 /// Creates, lists and deletes the zipped database backups, with the native backup of the database type
 /// (the <see cref="IDbBackupProvider"/> named with the provider name of the database access).
 /// </summary>
-public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServiceLocator
+/// <param name="backupProviders">The backup providers, by the provider name of the database access.</param>
+/// <param name="boardConfiguration">The board configuration.</param>
+/// <param name="webHostEnvironment">The web host environment.</param>
+/// <param name="dbAccessFactory">Gets the database access.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="logger">The logger.</param>
+/// <param name="boardRepository">The board repository.</param>
+/// <param name="registryRepository">The registry repository.</param>
+public partial class DatabaseBackupService(
+    IIndex<string, IDbBackupProvider> backupProviders,
+    BoardConfiguration boardConfiguration,
+    IWebHostEnvironment webHostEnvironment,
+    Func<IDbAccess> dbAccessFactory,
+    Func<BoardSettings> boardSettings,
+    ILogger<DatabaseBackupService> logger,
+    IRepository<Board> boardRepository,
+    IRepository<Registry> registryRepository) : IDatabaseBackupService
 {
     /// <summary>
     /// How long the result of the support check is cached.
@@ -61,34 +77,13 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     private static (DbBackupSupport Support, DateTime ValidUntil)? cachedSupport;
 
     /// <summary>
-    /// The backup providers, by the provider name.
-    /// </summary>
-    private readonly IIndex<string, IDbBackupProvider> backupProviders;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="DatabaseBackupService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">The service locator.</param>
-    /// <param name="backupProviders">The backup providers.</param>
-    public DatabaseBackupService(IServiceLocator serviceLocator, IIndex<string, IDbBackupProvider> backupProviders)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.backupProviders = backupProviders;
-    }
-
-    /// <summary>
-    /// Gets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; }
-
-    /// <summary>
     /// Gets the full path of the backup folder of the application.
     /// </summary>
     public string BackupFolder
     {
         get
         {
-            var folder = this.Get<BoardConfiguration>().BackupFolder;
+            var folder = boardConfiguration.BackupFolder;
 
             if (folder.IsNotSet())
             {
@@ -103,9 +98,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     /// Gets the content root path of the application.
     /// </summary>
     private string ContentRootPath =>
-        this.ServiceLocator.TryGet(typeof(IWebHostEnvironment), out var environment)
-            ? ((IWebHostEnvironment)environment).ContentRootPath
-            : AppContext.BaseDirectory;
+        webHostEnvironment.ContentRootPath ?? AppContext.BaseDirectory;
 
     /// <summary>
     /// Checks if a database backup can be made (the result is cached for an hour).
@@ -162,8 +155,8 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
 
         try
         {
-            var dbAccess = this.Get<IDbAccess>();
-            var provider = this.backupProviders[dbAccess.Information.ProviderName];
+            var dbAccess = dbAccessFactory();
+            var provider = backupProviders[dbAccess.Information.ProviderName];
             var folder = this.BackupFolder;
 
             Directory.CreateDirectory(folder);
@@ -210,7 +203,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
 
             this.SaveLastBackup(created);
 
-            this.DeleteOldBackups(this.Get<BoardSettings>().DatabaseBackupKeep);
+            this.DeleteOldBackups(boardSettings().DatabaseBackupKeep);
 
             return new DbBackupFile { Name = Path.GetFileName(zipPath), Size = new FileInfo(zipPath).Length, Created = created };
         }
@@ -309,9 +302,9 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     {
         try
         {
-            var dbAccess = this.Get<IDbAccess>();
+            var dbAccess = dbAccessFactory();
 
-            if (!this.backupProviders.TryGetValue(dbAccess.Information.ProviderName, out var provider))
+            if (!backupProviders.TryGetValue(dbAccess.Information.ProviderName, out var provider))
             {
                 return DbBackupSupport.NotSupported($"There is no database backup for {dbAccess.Information.ProviderName}.");
             }
@@ -319,8 +312,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
             var folder = this.BackupFolder;
 
             // the backups must not be downloadable as static files
-            if (this.ServiceLocator.TryGet(typeof(IWebHostEnvironment), out var environment)
-                && ((IWebHostEnvironment)environment).WebRootPath is { } webRoot
+            if (webHostEnvironment.WebRootPath is { } webRoot
                 && IsInFolder(folder, webRoot))
             {
                 return DbBackupSupport.NotSupported($"The backup folder ({folder}) must not be in wwwroot.");
@@ -344,7 +336,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
         }
         catch (Exception ex)
         {
-            this.Get<ILogger<DatabaseBackupService>>().BackupSupportCheckFailed(ex);
+            logger.BackupSupportCheckFailed(ex);
 
             return DbBackupSupport.NotSupported(ex.Message);
         }
@@ -390,16 +382,15 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     /// <returns>A task that completes when the files are added.</returns>
     private async Task AddFilesAsync(ZipArchive zip)
     {
-        if (!this.ServiceLocator.TryGet(typeof(IWebHostEnvironment), out var environment)
-            || ((IWebHostEnvironment)environment).WebRootPath is not { } webRoot
+        if (webHostEnvironment.WebRootPath is not { } webRoot
             || !Directory.Exists(webRoot))
         {
             return;
         }
 
-        var boardIds = await this.GetRepository<Board>().GetAllBoardIdsAsync();
+        var boardIds = await boardRepository.GetAllBoardIdsAsync();
 
-        foreach (var folder in GetFileFolders(this.Get<BoardConfiguration>(), boardIds))
+        foreach (var folder in GetFileFolders(boardConfiguration, boardIds))
         {
             var path = Path.GetFullPath(Path.Combine(webRoot, folder));
 
@@ -419,7 +410,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    this.Get<ILogger<DatabaseBackupService>>().BackupFileSkipped(file, ex.Message);
+                    logger.BackupFileSkipped(file, ex.Message);
                 }
             }
         }
@@ -433,9 +424,9 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     {
         var value = created.ToString("o", CultureInfo.InvariantCulture);
 
-        this.Get<BoardSettings>().LastDatabaseBackup = value;
+        boardSettings().LastDatabaseBackup = value;
 
-        this.GetRepository<Registry>().Save(nameof(BoardSettings.LastDatabaseBackup), value);
+        registryRepository.Save(nameof(BoardSettings.LastDatabaseBackup), value);
     }
 
     /// <summary>
@@ -467,7 +458,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
         }
         catch (Exception ex)
         {
-            this.Get<ILogger<DatabaseBackupService>>().FileDeleteFailed(path, ex.Message);
+            logger.FileDeleteFailed(path, ex.Message);
         }
     }
 }

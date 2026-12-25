@@ -121,6 +121,17 @@ public sealed class TestBoardContext : IDisposable
         builder.RegisterInstance(Substitute.For<System.Net.Http.IHttpClientFactory>()).As<System.Net.Http.IHttpClientFactory>();
         builder.RegisterInstance(Substitute.For<IActivityStream>()).As<IActivityStream>();
         builder.RegisterInstance(new VapidConfiguration());
+        builder.RegisterInstance(Substitute.For<IStyleTransform>()).As<IStyleTransform>();
+        builder.RegisterInstance(Substitute.For<ISendPushNotification>()).As<ISendPushNotification>();
+        builder.RegisterInstance(Substitute.For<IMailService>()).As<IMailService>();
+        builder.RegisterInstance(Substitute.For<IFormatMessage>()).As<IFormatMessage>();
+        builder.RegisterInstance(Substitute.For<IBBCodeService>()).As<IBBCodeService>();
+        builder.RegisterInstance(Substitute.For<IDateTimeService>()).As<IDateTimeService>();
+        builder.RegisterInstance(Substitute.For<YAF.Types.Interfaces.Identity.IAspNetUsersHelper>())
+            .As<YAF.Types.Interfaces.Identity.IAspNetUsersHelper>();
+        builder.RegisterInstance(Substitute.For<YAF.Types.Interfaces.Identity.IAspNetRolesHelper>())
+            .As<YAF.Types.Interfaces.Identity.IAspNetRolesHelper>();
+        builder.RegisterType<DataBroker>().AsSelf().InstancePerLifetimeScope();
         builder.RegisterType<BoardFolders>().AsSelf().SingleInstance();
         builder.RegisterType<BoardInfo>().AsSelf().InstancePerLifetimeScope();
         builder.RegisterType<DefaultUserDisplayName>().As<IUserDisplayName>().InstancePerLifetimeScope();
