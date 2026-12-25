@@ -238,6 +238,36 @@ public class UpgradeServiceTests
     }
 
     [Test]
+    [Description("The missing roles of the users: a login without a forum user is skipped, a user of another board gets the roles of that board")]
+    public async Task Upgrade_Users_Without_Roles_Test()
+    {
+        var upgrade = this.CreateUpgradeService(
+            b =>
+            {
+                b.RegisterType<AspNetUsersHelper>().As<IAspNetUsersHelper>();
+                b.RegisterType<AspNetRolesHelper>().As<IAspNetRolesHelper>();
+            });
+        var secondBoard = this.AddBoard();
+
+        this.InsertRoles(new AspNetRoles("r1", "Second Members"));
+
+        using (var db = this.board.Database.Open())
+        {
+            await db.InsertAsync(new Group { BoardID = secondBoard, Name = "Second Members", Flags = 4 });
+            await db.InsertAsync(new AspNetUsers { Id = "orphan", UserName = "orphan", Email = "orphan@example.com" });
+            await db.InsertAsync(new AspNetUsers { Id = "bob", UserName = "bob", Email = "bob@example.com" });
+        }
+
+        this.board.Database.AddUser("bob", u => { u.BoardID = secondBoard; u.ProviderUserKey = "bob"; });
+
+        this.Registry.Save("version", "84");
+
+        (await upgrade.UpgradeAsync()).Should().BeTrue();
+
+        (await this.Repository<AspNetUserRoles>().GetAsync(_ => true)).Select(r => $"{r.UserId}:{r.RoleId}").Should().Equal("bob:r1");
+    }
+
+    [Test]
     [Description("If both roles exist the members of \"Registered\" are moved to \"Registered Users\" and \"Registered\" is deleted")]
     public async Task Upgrade_Merges_Registered_Role_Test()
     {

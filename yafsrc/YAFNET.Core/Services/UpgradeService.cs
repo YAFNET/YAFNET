@@ -191,9 +191,10 @@ public class UpgradeService(
             {
                 var roles = await aspNetRolesHelper().GetRolesForUserAsync(user);
 
-                var yafUser = await aspNetUsersHelper().GetUserFromProviderUserKeyAsync(user.Id);
+                // the user can be a member of another board, a login without a forum user gets its roles with the forum user
+                var yafUser = await aspNetUsersHelper().GetUserFromProviderUserKeyAsync(user.Id, false);
 
-                if (roles.NullOrEmpty())
+                if (yafUser != null && roles.NullOrEmpty())
                 {
                     // FIX initial roles (if any) for this user
                     await aspNetRolesHelper().SetupUserRolesAsync(yafUser.BoardID, user);
