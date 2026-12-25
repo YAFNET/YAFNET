@@ -58,7 +58,7 @@
     <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3">
       <TreatAsUsed>true</TreatAsUsed>
     </PackageReference>
-    <PackageReference Include="YAFNET.Orm" Version="1.1.0" />
+    <PackageReference Include="YAFNET.Orm" Version="1.2.0" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.configuration" />
