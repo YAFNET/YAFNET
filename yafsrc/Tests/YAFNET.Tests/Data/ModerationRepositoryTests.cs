@@ -268,6 +268,29 @@ public class ModerationRepositoryTests
 
     [Test]
     [Description("spamOnly keeps only the spam event types")]
+    public void EventLog_Lists_The_Entries_Of_A_Deleted_User_Test()
+    {
+        var now = DateTime.UtcNow;
+
+        // written after the user was deleted
+        this.EventLog.Insert(
+            new EventLog
+            {
+                BoardID = TestDatabase.BoardId, UserID = 987654, EventTime = now, Source = "Spam", Description = "A deleted bot",
+                EventType = EventLogTypes.SpamBotDetected
+            });
+
+        var entry = this.EventLog.ListPaged(TestDatabase.BoardId, this.board.Current.GuestUserID, 0, 10, now.AddDays(-1), now.AddDays(1), null)
+            .Should().ContainSingle(e => e.Description == "A deleted bot").Subject;
+
+        entry.UserID.Should().Be(0, "the user does not exist anymore");
+        entry.TotalRows.Should().BePositive();
+
+        this.EventLog.CountByType(TestDatabase.BoardId, this.board.Current.GuestUserID, now.AddDays(-1), now.AddDays(1))
+            .Should().ContainKey((int)EventLogTypes.SpamBotDetected);
+    }
+
+    [Test]
     public void EventLog_ListPaged_SpamOnly_Test()
     {
         var now = DateTime.UtcNow;

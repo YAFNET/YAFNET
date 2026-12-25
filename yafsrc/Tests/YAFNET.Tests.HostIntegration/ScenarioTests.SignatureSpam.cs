@@ -83,6 +83,8 @@ public partial class ScenarioTests
             }
 
             // deleted, nothing is saved
+            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.LogUserDeleted"] = "true" });
+
             using (var bot = await this.SignInAsync("SigBot"))
             {
                 var (response, body) = await HtmlForms.SubmitAsync(
@@ -94,11 +96,17 @@ public partial class ScenarioTests
                 OkPage(response, body);
 
                 this.Scalar("select count(*) from yaf_User where Name = 'SigBot'").Should().Be(0, $"the bot is deleted: {Shorten(body)}");
+
+                // the entry is written after the bot was deleted
+                var (logResponse, log) = await HtmlForms.GetAsync(admin, "/Admin/AuditLog");
+
+                OkPage(logResponse, log);
+                log.Should().Contain("User SigBot was deleted by the automatic spam check system.", "the entry is listed without its user");
             }
         }
         finally
         {
-            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.BotHandlingOnRegister"] = "0" });
+            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.BotHandlingOnRegister"] = "0", ["Input.LogUserDeleted"] = "false" });
         }
     }
 }

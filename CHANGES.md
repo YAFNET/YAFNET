@@ -44,6 +44,7 @@ YetAnotherForum.NET Changelog
 * Deleting a topic permanently: the topic was deleted twice (again with its last post) and the event log had two entries for it
 * With more than about 100 simultaneous requests (e.g. a wave of crawlers) the forum hardly answered anymore, pages took up to a minute or failed with "The connection pool has been exhausted": since v4.2.0 every request kept its database connection until its end, so the requests could use up the whole connection pool; they keep only half of it now, further requests open a connection for each command
 * Admin > Host Settings: saving failed ("Null object cannot be converted to a value type") if the database had a value of the board for a number or yes/no setting of the host settings (e.g. from an old version); the value of the board is removed now
+* Event Log, Audit Log and Spam Log: an entry that was written after its user was deleted was not listed, e.g. "User ... was deleted by the automatic spam check system"; it is listed without a user now
 * Admin > Edit User: the tab "Kill User" failed when the editor was open for a longer time (the cached user was gone), it opens the editor again now like the other tabs
 * My Account: the page failed for a member who had thanked a member that was deleted with an old version (before March 2023 the activities with a user were kept when the user was deleted); these activities are skipped now
 

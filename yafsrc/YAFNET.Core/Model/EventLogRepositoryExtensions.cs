@@ -118,7 +118,8 @@ public static class EventLogRepositoryExtensions
                 {
                     var expression = repository.DbAccess.From<EventLog>();
 
-                    expression.Join<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
+                    // an entry can be written after its user was deleted (e.g. by the spam check), it is listed without a user
+                    expression.LeftJoin<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
 
                     var board = boardId ?? repository.BoardID;
 
@@ -177,7 +178,11 @@ public static class EventLogRepositoryExtensions
                     // Set Paging
                     expression.Page(pageIndex + 1, pageSize);
 
-                    return db.Select<PagedEventLog>(expression);
+                    var entries = db.Select<PagedEventLog>(expression);
+
+                    entries.FindAll(e => e.Name is null).ForEach(e => e.UserID = 0);
+
+                    return entries;
                 });
         }
 
@@ -203,7 +208,8 @@ public static class EventLogRepositoryExtensions
                 {
                     var expression = repository.DbAccess.From<EventLog>();
 
-                    expression.Join<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
+                    // an entry can be written after its user was deleted (e.g. by the spam check), it is listed without a user
+                    expression.LeftJoin<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
 
                     expression.Where<EventLog, User>(
                         (a, b) => (a.BoardID == boardId || (a.BoardID == null && b.BoardID == boardId))
