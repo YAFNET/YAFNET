@@ -36,7 +36,13 @@
 
     if (activity.Item1.ActivityFlags.GivenThanks)
     {
-        var user = await BoardContext.Current.GetRepository<User>().GetByIdAsync(activity.Item1.FromUserID.Value);
+        var user = await BoardContext.Current.GetRepository<User>().GetByIdAsync(activity.Item1.FromUserID ?? 0);
+
+        // older versions kept the activities with a user when the user was deleted
+        if (user is null)
+        {
+            continue;
+        }
 
         var userLink = Html.UserLink(user);
 
@@ -50,7 +56,13 @@
 
     if (activity.Item1.ActivityFlags.BecomeFriends)
     {
-        var user = await BoardContext.Current.GetRepository<User>().GetByIdAsync(activity.Item1.FromUserID.Value);
+        var user = await BoardContext.Current.GetRepository<User>().GetByIdAsync(activity.Item1.FromUserID ?? 0);
+
+        // older versions kept the activities with a user when the user was deleted
+        if (user is null)
+        {
+            continue;
+        }
 
         var userLink = Html.UserLink(user);
 

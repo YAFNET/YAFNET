@@ -21,6 +21,7 @@
 namespace YAF.Tests.HostIntegration;
 
 using YAF.Tests.HostIntegration.TestInfrastructure;
+using YAF.Types.Flags;
 
 /// <summary>
 /// Admin > Prune starts the prune task; My Account filters the activity stream by its kinds and resets the filter.
@@ -86,5 +87,43 @@ public partial class ScenarioTests
         OkPage(reset, resetBody);
 
         resetBody.Should().Contain(Subject);
+    }
+
+    [Test]
+    public async Task My_Account_Shows_The_Activities_Without_The_Deleted_Users()
+    {
+        const string Subject = "Activity of a deleted user topic";
+
+        await this.PostTopicAsync(HostApplication.AdminName, Subject, "A topic for the activity stream");
+
+        var adminId = this.Scalar($"select UserID from yaf_User where Name = '{HostApplication.AdminName}'");
+
+        // older versions kept the activities with a user when the user was deleted
+        const int DeletedUserId = 987654;
+
+        foreach (var flags in new[] { new ActivityFlags { GivenThanks = true }, new ActivityFlags { BecomeFriends = true } })
+        {
+            this.Scalar(
+                $"""
+                 insert into yaf_Activity (UserID, FromUserID, Flags, Created, Notification)
+                 values ({adminId}, {DeletedUserId}, {flags.BitValue}, datetime('now'), 0);
+                 select 1
+                 """);
+        }
+
+        try
+        {
+            using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+            var (response, body) = await HtmlForms.GetAsync(admin, "/MyAccount");
+
+            OkPage(response, body);
+
+            body.Should().Contain(Subject, "the other activities are shown");
+        }
+        finally
+        {
+            this.Scalar($"delete from yaf_Activity where FromUserID = {DeletedUserId}; select 1");
+        }
     }
 }
