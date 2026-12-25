@@ -2027,7 +2027,7 @@ public class BoardSettings
                 "AllowedFileExtensions",
                 "bmp,doc,gif,jpg,jpeg,webp,mov,mp3,mpg,png,rar,tif,txt,xls,xml,zip");
 
-        set => this.Registry.SetValue("AllowedFileExtensions", value.ToLower());
+        set => this.Registry.SetValue("AllowedFileExtensions", value?.ToLower());
     }
 
     /// <summary>
