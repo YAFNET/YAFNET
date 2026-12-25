@@ -31,6 +31,41 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 /// </summary>
 public partial class ScenarioTests
 {
+    /// <summary>
+    /// The poster of a reply gets to the page of the post (/post/{id}): it needs the real-time updates like the page of
+    /// the topic, otherwise the poster does not see the next replies of the other members.
+    /// </summary>
+    [Test]
+    public async Task Topic_And_Post_Page_Have_The_Real_Time_Updates()
+    {
+        var messageId = await this.PostTopicInForumAsync(
+            HostApplication.AdminName,
+            this.Scalar("select min(ForumID) from yaf_Forum"),
+            "Live updates topic");
+        var topicId = this.Scalar($"select TopicID from yaf_Message where MessageID = {messageId}");
+
+        using var guest = this.Host.CreateBrowser();
+
+        foreach (var url in new[] { $"/topic/{topicId}/live-updates-topic", $"/post/{messageId}/live-updates-topic" })
+        {
+            var (page, body) = await HtmlForms.GetAsync(guest, url);
+
+            OkPage(page, body);
+
+            var info = Regex.Match(body, "<div id=\"live-posts\"[^>]*>").Value;
+
+            info.Should().Contain($"data-topic-id=\"{topicId}\"", url);
+            info.Should().Contain("data-last-page=\"true\"", url);
+            info.Should().Contain($"data-last-message-id=\"{messageId}\"", url);
+
+            var newPostsUrl = WebUtility.HtmlDecode(Regex.Match(info, "data-new-posts-url=\"([^\"]+)\"").Groups[1].Value);
+
+            using var newPosts = await guest.GetAsync($"{newPostsUrl}{(newPostsUrl.Contains('?') ? '&' : '?')}pageIndex=0&after=0");
+
+            (await newPosts.Content.ReadAsStringAsync()).Should().Contain($"id=\"post{messageId}\"", url);
+        }
+    }
+
     [Test]
     public async Task Post_Page_Of_A_Forum_Closed_To_Guests_Asks_The_Guest_To_Sign_In()
     {

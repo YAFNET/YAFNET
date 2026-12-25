@@ -291,6 +291,8 @@
     </div>
 </form>
 
+@await Html.PartialAsync("_LivePostsInfo", Model.Messages)
+
 @for (var index = 0; index < Model.Messages.Count; index++)
 {
     @await Html.PartialAsync("_DisplayPost",  Model.Messages[index], new ViewDataDictionary(ViewData){ {"index", index}})

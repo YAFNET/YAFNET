@@ -1,0 +1,41 @@
+﻿@using YAF.Core.Context
+@using YAF.Core.Extensions
+@using YAF.Core.Helpers
+@using YAF.Core.Utilities
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Types.Interfaces.Services
+@using YAF.Types.Objects.Model
+@using YAF.Web.HtmlHelpers
+
+@model List<PagedMessage>
+
+@inject BoardContext Current
+
+@* what the script of the real-time updates needs to add new posts below the posts of the page (topic page and post page) *@
+@{
+    // the posts added by the real-time updates use these functions, also when no post of the page registered them
+    if (Current.BoardSettings.EnableLiveUpdates)
+    {
+        Current.InlineElements.InsertJsBlock(nameof(JavaScriptBlocks.MultiQuoteButtonJs), JavaScriptBlocks.MultiQuoteButtonJs);
+
+        if (!Current.IsGuest)
+        {
+            Current.InlineElements.InsertJsBlock(nameof(JavaScriptBlocks.SetReactionJs), JavaScriptBlocks.SetReactionJs());
+        }
+    }
+
+    var postsTotal = Model.NullOrEmpty() ? 0 : Model[0].TotalRows;
+    var isLastPage = (Current.PageIndex + 1) * Current.BoardSettings.PostsPerPage >= postsTotal;
+}
+
+<div id="live-posts" class="d-none"
+     data-topic-id="@Current.PageTopicID"
+     data-page="@Current.PageIndex"
+     data-last-page="@(isLastPage ? "true" : "false")"
+     data-last-message-id="@(Model.NullOrEmpty() ? 0 : Model.Max(x => x.MessageID))"
+     data-new-posts-url="@Url.Page("Posts", "NewPosts", new { t = Current.PageTopicID, name = Current.PageTopic.TopicName })"
+     data-post-url="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Post, new { m = int.MaxValue, name = Current.PageTopic.TopicName }))"
+     data-hover-card-delay="@(Current.Get<IPermissions>().Check(Current.BoardSettings.ProfileViewPermissions) || Current.BoardSettings.EnableUserInfoHoverCards ? (int?)Current.BoardSettings.HoverCardOpenDelay : null)"
+     data-new-reply-text="@Html.LocalizedText("COMMON", "LIVE_NEW_REPLY")"></div>
