@@ -49,6 +49,6 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="YAFNET.Orm.MySql" Version="1.1.0" />
-    <PackageReference Include="YAFNET.Orm.PostgreSQL" Version="1.1.0" />
+    <PackageReference Include="YAFNET.Orm.PostgreSQL" Version="1.2.0" />
   </ItemGroup>
 </Project>
