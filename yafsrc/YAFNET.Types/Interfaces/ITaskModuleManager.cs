@@ -22,6 +22,8 @@
 namespace YAF.Types.Interfaces;
 
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 
 /// <summary>
 /// Manages the background tasks of the application.
@@ -76,9 +78,16 @@ public interface ITaskModuleManager
     /// The function that creates the task.
     /// </param>
     /// <returns>
-    /// <c>true</c> if the task was started; <c>false</c> if a task with the name exists or the tasks can't be started yet.
+    /// <c>true</c> if the task was started; <c>false</c> if a task with the name exists or the application stops.
     /// </returns>
     bool StartTask(string instanceName, Func<IBackgroundTask> startTask);
+
+    /// <summary>
+    /// Stops all tasks and waits for the runs in progress (when the application stops). No task can be started after it.
+    /// </summary>
+    /// <param name="cancellationToken">Canceled when the runs are no longer awaited.</param>
+    /// <returns>A task that completes when no run is in progress or the waiting was canceled.</returns>
+    Task StopAsync(CancellationToken cancellationToken);
 
     /// <summary>
     /// Tries to get a task.

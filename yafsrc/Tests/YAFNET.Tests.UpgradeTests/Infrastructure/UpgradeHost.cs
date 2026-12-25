@@ -258,30 +258,8 @@ public sealed class UpgradeHost : IAsyncDisposable
     {
         // only stopped: disposing the container disposes the database provider factory,
         // which is shared by all applications of the process
+        // the background tasks are stopped too, it waits for a run that still uses the database
         await this.App.StopAsync();
-
-        // the background tasks are kept by the process, they would run with the database of the next test
-        var tasks = BoardContext.Current.Get<ITaskModuleManager>();
-        var runs = new List<Task>();
-
-        foreach (var name in tasks.GetTaskManagerInstances())
-        {
-            if (tasks.TryGetTask(name, out var task))
-            {
-                task.Dispose();
-
-                if (task is IntermittentBackgroundTask backgroundTask)
-                {
-                    runs.Add(backgroundTask.WaitForCurrentRunAsync());
-                }
-            }
-
-            tasks.TryRemoveTask(name);
-        }
-
-        // a run that is in progress still uses the database, which is deleted next: its error would be written into the
-        // event log of the next test
-        await Task.WhenAll(runs).WaitAsync(TimeSpan.FromMinutes(1));
 
         try
         {

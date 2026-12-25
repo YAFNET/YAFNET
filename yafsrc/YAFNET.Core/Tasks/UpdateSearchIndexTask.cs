@@ -36,7 +36,7 @@ using YAF.Types.Models;
 /// Updates the search index with the posts changed since the last update (all posts on the first or a forced update),
 /// every <see cref="BoardSettings.UpdateSearchIndexEveryXHours"/> hours at night or when the update is forced.
 /// </summary>
-public class UpdateSearchIndexTask : LongBackgroundTask
+public class UpdateSearchIndexTask : IntermittentBackgroundTask
 {
     /// <summary>
     /// The boards whose missing index was created again since the start of the application.
@@ -50,6 +50,9 @@ public class UpdateSearchIndexTask : LongBackgroundTask
     {
         // set interval values...
         this.StartDelayMs = 30000;
+
+        // checks every minute if the update is due (an admin can request it)
+        this.RunPeriodMs = 60000;
     }
 
     /// <summary>
@@ -78,7 +81,7 @@ public class UpdateSearchIndexTask : LongBackgroundTask
         {
             Thread.BeginCriticalRegion();
 
-            // during the installation (the first page starts the task) the board settings are of no board
+            // during the installation the board settings are of no board
             if (BoardContext.Current == null || BoardContext.Current.BoardSettings.BoardId == 0)
             {
                 return;
@@ -88,6 +91,7 @@ public class UpdateSearchIndexTask : LongBackgroundTask
 
             var forceUpdate = BoardContext.Current.BoardSettings.ForceUpdateSearchIndex;
 
+            var lastUpdate = BoardContext.Current.BoardSettings.LastSearchIndexUpdated;
             var lastSend = GetLastSend();
 
             if (!IsTimeToUpdateSearchIndex(lastSend))
@@ -113,6 +117,13 @@ public class UpdateSearchIndexTask : LongBackgroundTask
                      where forum.LastPosted.HasValue && forum.LastPosted.Value > lastSend
                      select this.GetRepository<Message>().GetAllSearchMessagesByForum(forum.ID, topicTags, changedSince))
             {
+                // the application stops: the next start does the whole update again
+                if (this.StoppingToken.IsCancellationRequested)
+                {
+                    RequestUpdateAgain(lastUpdate, forceUpdate);
+                    return;
+                }
+
                 await this.Get<ISearch>().AddSearchIndexAsync(messages);
             }
 
@@ -146,6 +157,22 @@ public class UpdateSearchIndexTask : LongBackgroundTask
         {
             boardSettings.ForceUpdateSearchIndex = true;
         }
+    }
+
+    /// <summary>
+    /// Restores the state before an update that was not finished (the start of an update saves it as done), so the
+    /// posts that were not indexed are not missing in the search.
+    /// </summary>
+    /// <param name="lastUpdate">The time of the last update before this one.</param>
+    /// <param name="forceUpdate">Whether all posts are indexed.</param>
+    private static void RequestUpdateAgain(string lastUpdate, bool forceUpdate)
+    {
+        var boardSettings = BoardContext.Current.BoardSettings;
+
+        boardSettings.LastSearchIndexUpdated = lastUpdate;
+        boardSettings.ForceUpdateSearchIndex = forceUpdate;
+
+        BoardContext.Current.Get<BoardSettingsService>().SaveRegistry(boardSettings);
     }
 
     /// <summary>

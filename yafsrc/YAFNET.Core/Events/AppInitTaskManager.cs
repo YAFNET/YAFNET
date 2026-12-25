@@ -22,24 +22,32 @@
 namespace YAF.Core.Events;
 
 using System;
-using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Logger;
+using YAF.Core.Tasks;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The task manager of the application: starts the clean up task and all <see cref="IStartTasks"/> modules
-/// when the first <see cref="HttpContextInitEvent"/> is raised.
+/// The task manager of the application. The <see cref="BackgroundTaskService"/> starts the tasks of the forum with it
+/// and stops them when the application stops.
 /// </summary>
 [ExportService(ServiceLifetimeScope.Singleton)]
-public class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpContextInitEvent>, IHaveServiceLocator
+public class AppInitTaskManager : BaseTaskModuleManager, IHaveServiceLocator
 {
     /// <summary>
-    ///   The http context of the event that initialized the task manager, tasks only start after it is set.
+    /// Only one task is started at a time, and none while the application stops.
     /// </summary>
-    private HttpContext appInstance;
+    private readonly Lock startLock = new();
+
+    /// <summary>
+    /// The application stops, no task is started anymore.
+    /// </summary>
+    private bool isStopping;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AppInitTaskManager"/> class.
@@ -62,18 +70,12 @@ public class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpContex
     public ILogger Logger { get; set; }
 
     /// <summary>
-    ///   Gets the order in which the handler runs (handlers with lower values run first).
-    /// </summary>
-    public int Order => 5;
-
-    /// <summary>
     /// Gets or sets ServiceLocator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
     /// Starts a task that is not running yet: creates it, injects its services and runs it.
-    /// Nothing is started before the task manager was initialized by the <see cref="HttpContextInitEvent"/>.
     /// </summary>
     /// <param name="instanceName">
     /// Unique name of this task
@@ -82,74 +84,62 @@ public class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpContex
     /// Creates the task to run
     /// </param>
     /// <returns>
-    /// <see langword="true"/> if the task was started; <see langword="false"/> if the task manager is not
-    /// initialized yet or a task with this name exists already.
+    /// <see langword="true"/> if the task was started; <see langword="false"/> if the application stops or a task
+    /// with this name exists already.
     /// </returns>
     public override bool StartTask(string instanceName, Func<IBackgroundTask> startTask)
     {
         ArgumentNullException.ThrowIfNull(instanceName);
         ArgumentNullException.ThrowIfNull(startTask);
 
-        if (this.appInstance == null)
+        lock (this.startLock)
         {
-            return false;
+            if (this.isStopping || this.TaskExists(instanceName))
+            {
+                return false;
+            }
+
+            var task = startTask();
+
+            this.Get<IInjectServices>().Inject(task);
+
+            // added when it runs: the clean up task removes the tasks that are not running
+            task.Run();
+
+            return this.TaskManager.TryAdd(instanceName, task);
         }
-
-        // add and start this module...
-        if (this.TaskExists(instanceName))
-        {
-            return false;
-        }
-
-        var injectServices = this.Get<IInjectServices>();
-
-        TaskManager.AddOrUpdate(
-            instanceName,
-            _ =>
-                {
-                    var task = startTask();
-                    injectServices.Inject(task);
-                    task.Run();
-                    return task;
-                },
-            (_, task) =>
-                {
-                    task?.Dispose();
-
-                    var newTask = startTask();
-                    injectServices.Inject(newTask);
-                    newTask.Run();
-                    return newTask;
-                });
-
-        return true;
     }
 
     /// <summary>
-    /// Initializes the task manager with the http context of the event, starts the <see cref="CleanUpTask"/>
-    /// and calls every <see cref="IStartTasks"/> module (a module that fails is logged and skipped).
+    /// Stops all tasks and waits for the runs in progress; the ones that are not finished in time are logged.
     /// </summary>
-    /// <param name="event">
-    ///     The event.
-    /// </param>
-    public void Handle(HttpContextInitEvent @event)
+    /// <param name="cancellationToken">Canceled when the runs are no longer awaited.</param>
+    /// <returns>A task that completes when no run is in progress or the waiting was canceled.</returns>
+    public async override Task StopAsync(CancellationToken cancellationToken)
     {
-        this.appInstance = @event.HttpContext;
+        lock (this.startLock)
+        {
+            this.isStopping = true;
+        }
 
-        // create intermittent cleanup task...
-        this.StartTask(nameof(CleanUpTask), () => new CleanUpTask { TaskManager = this });
+        var tasks = this.TaskManager.ToArray();
 
-        this.Get<IEnumerable<IStartTasks>>().ForEach(
-            instance =>
-                {
-                    try
-                    {
-                        instance.Start(this);
-                    }
-                    catch (Exception ex)
-                    {
-                        this.Logger.AppInitTaskFailed(ex, instance.GetType().Name);
-                    }
-                });
+        foreach (var (name, task) in tasks)
+        {
+            task.Dispose();
+            this.TryRemoveTask(name);
+        }
+
+        var runs = tasks.Where(t => t.Value is IntermittentBackgroundTask)
+            .Select(t => (Name: t.Key, Run: ((IntermittentBackgroundTask)t.Value).WaitForCurrentRunAsync())).ToList();
+
+        try
+        {
+            await Task.WhenAll(runs.Select(r => r.Run)).WaitAsync(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            this.Logger.TasksNotFinished(string.Join(", ", runs.Where(r => !r.Run.IsCompleted).Select(r => r.Name)));
+        }
     }
 }

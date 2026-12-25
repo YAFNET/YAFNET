@@ -234,6 +234,14 @@ public static partial class ForumLog
     public static partial void AppInitTaskFailed(this ILogger logger, Exception exception, string task);
 
     /// <summary>
+    /// Logs that the application stopped while background tasks were still working.
+    /// </summary>
+    /// <param name="logger">The logger.</param>
+    /// <param name="tasks">The value of <c>{Tasks}</c>.</param>
+    [LoggerMessage(EventId = 10062, Level = LogLevel.Warning, Message = "The application stopped before these background tasks were finished: {Tasks}")]
+    public static partial void TasksNotFinished(this ILogger logger, string tasks);
+
+    /// <summary>
     /// Logs that the forum user of an identity user could not be created.
     /// </summary>
     /// <param name="logger">The logger.</param>

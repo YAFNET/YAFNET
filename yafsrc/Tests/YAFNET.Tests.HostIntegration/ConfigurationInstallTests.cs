@@ -104,6 +104,35 @@ public class ConfigurationInstallTests
     }
 
     [Test]
+    public async Task The_Background_Tasks_Start_Without_A_Visitor_And_Stop_With_The_Application()
+    {
+        await this.StartAsync(Install("ConfiguredAdmin", HostApplication.Password));
+
+        var tasks = this.host.App.Services.GetRequiredService<ITaskModuleManager>();
+
+        tasks.TaskCount.Should().Be(0, "the forum is not installed");
+
+        // installs the forum and redirects: no page of the forum is shown
+        using (var browser = this.host.CreateBrowser())
+        {
+            using var response = await browser.GetAsync("/");
+        }
+
+        // the service checks every 10 seconds if the forum is ready
+        for (var i = 0; i < 300 && !tasks.IsTaskRunning("MailSendTask"); i++)
+        {
+            await Task.Delay(100);
+        }
+
+        tasks.IsTaskRunning("MailSendTask").Should().BeTrue();
+        tasks.IsTaskRunning("DigestSendTask").Should().BeTrue();
+
+        await this.host.App.StopAsync();
+
+        tasks.TaskCount.Should().Be(0);
+    }
+
+    [Test]
     public async Task Invalid_Install_Configuration_Shows_The_Wizard()
     {
         // the admin name is set, the password is missing

@@ -91,6 +91,28 @@ public class SearchTaskAndModelTests
     }
 
     [Test]
+    [Description("An update that is interrupted by the stop of the application is done again (it is saved as done when it starts)")]
+    public async Task Interrupted_Update_Test()
+    {
+        var alice = this.db.AddUser("Alice");
+        var forum = this.db.AddForum();
+        this.db.AddMessage(this.db.AddTopic(forum, alice, "Searchable"), alice, "a post");
+        await this.board.Current.GetRepository<Forum>().UpdateOnlyAsync(() => new Forum { LastPosted = DateTime.UtcNow }, f => f.ID == forum);
+
+        this.board.BoardSettings.LastSearchIndexUpdated = "01/02/2026 03:04:05";
+        this.board.BoardSettings.ForceUpdateSearchIndex = true;
+
+        var task = this.NewTask();
+        task.Dispose();
+
+        await task.RunOnceAsync();
+
+        this.board.Search.Indexed.Should().BeEmpty();
+        this.board.BoardSettings.ForceUpdateSearchIndex.Should().BeTrue();
+        this.board.BoardSettings.LastSearchIndexUpdated.Should().Be("01/02/2026 03:04:05");
+    }
+
+    [Test]
     [Description("A forced update works with an unreadable time of the last update, forums without posts are skipped")]
     public async Task Forced_Update_Invalid_Last_Update_Test()
     {

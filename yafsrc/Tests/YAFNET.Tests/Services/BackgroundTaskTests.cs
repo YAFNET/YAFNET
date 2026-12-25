@@ -30,7 +30,6 @@ using Microsoft.Extensions.Logging.Abstractions;
 using YAF.Core.Events;
 using YAF.Core.Tasks;
 using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
 using YAF.Types.Interfaces;
 
 /// <summary>
@@ -56,18 +55,6 @@ public class BackgroundTaskTests
     {
         this.started.ForEach(t => t.Dispose());
         this.started.Clear();
-
-        var manager = this.NewManager();
-
-        foreach (var name in manager.GetTaskManagerInstances().Where(n => n.StartsWith("test-") || n == nameof(CleanUpTask)))
-        {
-            if (manager.TryGetTask(name, out var task))
-            {
-                task.Dispose();
-            }
-
-            manager.TryRemoveTask(name);
-        }
 
         this.board?.Dispose();
     }
@@ -261,16 +248,12 @@ public class BackgroundTaskTests
     }
 
     [Test]
-    [Description("The task manager only starts tasks after the application started, and every name only once")]
+    [Description("The task manager starts every name only once, the clean up task removes the finished tasks")]
     public async Task Task_Manager_Test()
     {
         var manager = this.NewManager();
 
-        manager.StartTask("test-before", () => new CountingTask()).Should().BeFalse("the application has not started");
-
-        manager.Handle(new HttpContextInitEvent(this.board.HttpContext));
-
-        manager.TaskExists(nameof(CleanUpTask)).Should().BeTrue("the clean up task is started with the application");
+        manager.StartTask(nameof(CleanUpTask), () => new CleanUpTask { TaskManager = manager }).Should().BeTrue();
 
         var release = new TaskCompletionSource();
         manager.StartTask("test-long", () => new LongTask(release.Task)).Should().BeTrue();
@@ -290,6 +273,80 @@ public class BackgroundTaskTests
 
         manager.TryRemoveTask("test-unknown").Should().BeFalse();
         FluentActions.Invoking(() => manager.StartTask(null, () => new CountingTask())).Should().Throw<ArgumentNullException>();
+
+        await manager.StopAsync(CancellationToken.None);
+    }
+
+    [Test]
+    [Description("When the application stops the task manager waits for the runs in progress and starts no more tasks")]
+    public async Task Stop_Waits_For_Runs_Test()
+    {
+        var manager = this.NewManager();
+        var release = new TaskCompletionSource();
+        var working = new LongTask(release.Task) { StartDelayMs = 0 };
+        var waiting = new CountingTask { StartDelayMs = 60000, RunPeriodMs = 60000 };
+
+        manager.StartTask("test-working", () => working).Should().BeTrue();
+        manager.StartTask("test-waiting", () => waiting).Should().BeTrue();
+
+        await WaitUntil(() => !working.WaitForCurrentRunAsync().IsCompleted);
+
+        var stop = manager.StopAsync(CancellationToken.None);
+
+        await Task.Delay(100);
+        stop.IsCompleted.Should().BeFalse("a run is in progress");
+
+        release.SetResult();
+        await stop.WaitAsync(TimeSpan.FromSeconds(10));
+
+        working.Runs.Should().Be(1);
+        waiting.Runs.Should().Be(0);
+        manager.TaskCount.Should().Be(0);
+        manager.StartTask("test-after", () => new CountingTask()).Should().BeFalse("the application stops");
+    }
+
+    [Test]
+    [Description("The task manager does not wait longer for a run than the shutdown timeout of the application")]
+    public async Task Stop_Timeout_Test()
+    {
+        var manager = this.NewManager();
+        var release = new TaskCompletionSource();
+        var working = new LongTask(release.Task) { StartDelayMs = 0 };
+
+        manager.StartTask("test-working", () => working);
+
+        await WaitUntil(() => !working.WaitForCurrentRunAsync().IsCompleted);
+
+        using var timeout = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));
+
+        await manager.StopAsync(timeout.Token).WaitAsync(TimeSpan.FromSeconds(10));
+
+        working.WaitForCurrentRunAsync().IsCompleted.Should().BeFalse();
+        release.SetResult();
+    }
+
+    [Test]
+    [Description("All tasks of the forum are started once, the backup only when it is turned on")]
+    public async Task Forum_Tasks_Test()
+    {
+        var manager = this.NewManager();
+        var tasks = new ForumTasks();
+
+        tasks.Start(manager);
+
+        var count = manager.TaskCount;
+
+        manager.GetTaskManagerInstances().Should().Contain(
+                [nameof(MailSendTask), nameof(DigestSendTask), nameof(UpdateSearchIndexTask), nameof(ScheduledTopicsTask)])
+            .And.NotContain(nameof(DatabaseBackupTask));
+
+        this.board.BoardSettings.DatabaseBackupEnabled = true;
+        tasks.Start(manager);
+
+        manager.TaskExists(nameof(DatabaseBackupTask)).Should().BeTrue();
+        manager.TaskCount.Should().Be(count + 1);
+
+        await manager.StopAsync(CancellationToken.None);
     }
 
     private AppInitTaskManager NewManager()

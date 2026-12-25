@@ -36,14 +36,15 @@ using YAF.Types.Models;
 /// Sends the digest emails of the board to the users who want the digest, when it is time (every
 /// <see cref="BoardSettings.DigestSendEveryXHours"/> hours, at night before 6 am) or when the send is forced.
 /// </summary>
-public class DigestSendTask : LongBackgroundTask
+public class DigestSendTask : IntermittentBackgroundTask
 {
     /// <summary>
     ///   Initializes a new instance of the <see cref = "DigestSendTask" /> class.
     /// </summary>
     public DigestSendTask()
     {
-        this.RunPeriodMs = 300 * 1000;
+        // checks every minute if the digest is due (an admin can request it)
+        this.RunPeriodMs = 60 * 1000;
         this.StartDelayMs = 30 * 1000;
     }
 

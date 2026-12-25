@@ -40,6 +40,30 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
     private Task currentRun = Task.CompletedTask;
 
     /// <summary>
+    /// Canceled when the task is disposed.
+    /// </summary>
+    private readonly CancellationTokenSource stopping = new();
+
+    /// <summary>
+    /// Whether the task was disposed.
+    /// </summary>
+    private bool isDisposed;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="IntermittentBackgroundTask"/> class.
+    /// </summary>
+    public IntermittentBackgroundTask()
+    {
+        this.StoppingToken = this.stopping.Token;
+    }
+
+    /// <summary>
+    /// Gets the token that is canceled when the task is disposed, e.g. when the application stops. A long run can
+    /// check it to end early (also after the dispose).
+    /// </summary>
+    protected CancellationToken StoppingToken { get; }
+
+    /// <summary>
     /// Gets or sets the delay in milliseconds before the first run.
     /// </summary>
     public long StartDelayMs { get; set; }
@@ -96,7 +120,10 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
     {
         StartInBackground(async () => {
             // both values are milliseconds: wait before the first run, then between the runs
-            await Task.Delay(TimeSpan.FromMilliseconds(Math.Max(0, this.StartDelayMs)));
+            if (!await this.DelayAsync(this.StartDelayMs))
+            {
+                return;
+            }
 
             // a disposed task is no longer running and stops
             while (this.TryBeginRun(out var run))
@@ -130,9 +157,53 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
                     return;
                 }
 
-                await Task.Delay(TimeSpan.FromMilliseconds(this.RunPeriodMs));
+                if (!await this.DelayAsync(this.RunPeriodMs))
+                {
+                    return;
+                }
             }
         });
+    }
+
+    /// <summary>
+    /// Waits, until the time is over or the task is disposed.
+    /// </summary>
+    /// <param name="milliseconds">The time in milliseconds.</param>
+    /// <returns><see langword="false"/> if the task was disposed.</returns>
+    protected async Task<bool> DelayAsync(long milliseconds)
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromMilliseconds(Math.Max(0, milliseconds)), this.StoppingToken);
+
+            return true;
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Stops the task: it does not run again, a run in progress can end early (<see cref="StoppingToken"/>).
+    /// </summary>
+    /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+
+        lock (this.LockObject)
+        {
+            if (!disposing || this.isDisposed)
+            {
+                return;
+            }
+
+            this.isDisposed = true;
+        }
+
+        this.stopping.Cancel();
+        this.stopping.Dispose();
     }
 
     /// <summary>

@@ -24,6 +24,8 @@ namespace YAF.Core.Tasks;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 
 /// <summary>
 ///     The base class of the task managers: keeps the background tasks of the application by their names.
@@ -31,9 +33,9 @@ using System.Collections.Generic;
 public abstract class BaseTaskModuleManager : ITaskModuleManager
 {
     /// <summary>
-    /// The tasks of the application by their names (shared by all task managers).
+    /// The tasks of the application by their names.
     /// </summary>
-    protected readonly static ConcurrentDictionary<string, IBackgroundTask> TaskManager = new();
+    protected readonly ConcurrentDictionary<string, IBackgroundTask> TaskManager = new();
 
     /// <summary>
     ///     Gets the number of tasks in the task manager.
@@ -106,6 +108,13 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     /// <see langword="true"/> if the task was started.
     /// </returns>
     public abstract bool StartTask(string instanceName, Func<IBackgroundTask> startTask);
+
+    /// <summary>
+    /// Stops all tasks and waits for the runs in progress. No task can be started after it.
+    /// </summary>
+    /// <param name="cancellationToken">Canceled when the runs are no longer awaited.</param>
+    /// <returns>A task that completes when no run is in progress or the waiting was canceled.</returns>
+    public abstract Task StopAsync(CancellationToken cancellationToken);
 
     /// <summary>
     /// Checks if a task exists in the task manager. It may not be running.

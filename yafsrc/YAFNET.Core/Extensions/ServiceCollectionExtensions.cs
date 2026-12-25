@@ -45,6 +45,7 @@ using WebEssentials.AspNetCore.Pwa;
 
 using YAF.Core.Hubs;
 using YAF.Core.Plugins;
+using YAF.Core.Tasks;
 using YAF.Types.Objects;
 
 namespace YAF.Core.Extensions;
@@ -281,6 +282,9 @@ public static class ServiceCollectionExtensionsExtensions
             }
 
             services.AddYafInstallLanguages();
+
+            // starts and stops the background tasks with the application
+            services.AddHostedService<BackgroundTaskService>();
 
             // Mail Configuration
             services.Configure<MailConfiguration>(configuration.GetSection("MailConfiguration"));

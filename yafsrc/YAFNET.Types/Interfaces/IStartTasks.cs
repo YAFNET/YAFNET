@@ -22,7 +22,9 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// Starts background tasks when the application starts. The classes are registered in the dependency injection container.
+/// Starts background tasks when the application has started and the forum is installed. The classes are registered in
+/// the dependency injection container. They are called again every minute: the task manager does not start a task that
+/// exists already, a task that has finished is started again.
 /// </summary>
 public interface IStartTasks
 {
