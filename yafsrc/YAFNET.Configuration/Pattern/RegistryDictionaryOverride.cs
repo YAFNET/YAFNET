@@ -122,8 +122,8 @@ public class RegistryDictionaryOverride : RegistryDictionary
 
             if (this.OverrideDictionary.ContainsKey(name) && this.OverrideDictionary[name] is not null)
             {
-                // set the overriden value to null/erase it...
-                this.OverrideDictionary.SetValue(name, (T)Convert.ChangeType(null, typeof(T)));
+                // remove the value of the board, null is saved as an empty value
+                this.OverrideDictionary[name] = null;
             }
         }
 

@@ -170,6 +170,30 @@ public class BoardSettingsTests
     }
 
     [Test]
+    [Description("A value for the whole installation removes the value of the board: it failed for numbers and yes/no settings, so the host settings could not be saved")]
+    public void Host_Value_Removes_The_Board_Value_Test()
+    {
+        var host = new RegistryDictionaryOverride { ["LogError"] = "0", ["EventLogMaxDays"] = "10", ["ForumEmail"] = "host@example.com" };
+        var board = new RegistryDictionary { ["LogError"] = "0", ["EventLogMaxDays"] = "20", ["ForumEmail"] = "board@example.com" };
+        var settings = new BoardSettings(1, "Board", "Description", host, board);
+
+        settings.EventLogMaxDays.Should().Be(20);
+
+        host.SetValue("LogError", true);
+        host.SetValue("EventLogMaxDays", 30);
+        host.SetValue("MaxUsersWhen", DateTime.MinValue);
+        host.SetValue("ForumEmail", "new@example.com");
+
+        host.GetValue("LogError", false).Should().BeTrue();
+        settings.EventLogMaxDays.Should().Be(30);
+        host.GetValue("ForumEmail", string.Empty).Should().Be("new@example.com");
+
+        // the empty values are saved, so the rows of the board have no value anymore
+        board.Should().ContainKeys("LogError", "EventLogMaxDays", "ForumEmail");
+        board.Values.Should().AllSatisfy(value => value.Should().BeNull());
+    }
+
+    [Test]
     [Description("The host settings page reads and writes the settings by type: every setting is in one list")]
     public void Setting_Collection_Test()
     {
