@@ -236,6 +236,14 @@ public class EditBoardModel : AdminPage
 
         int? b = this.Input.Id == 0 ? null : this.Input.Id;
 
+        // the browser accepts spaces for a required field
+        var missing = this.GetMissingField(!b.HasValue && this.Input.CreateAdminUser);
+
+        if (missing is not null)
+        {
+            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITBOARD", missing), MessageTypes.warning);
+        }
+
         if (!b.HasValue && this.Input.CreateAdminUser && this.Input.UserPass1 != this.Input.UserPass2)
         {
             return this.PageBoardContext.Notify(
@@ -253,7 +261,7 @@ public class EditBoardModel : AdminPage
             cult.Where(dataRow => dataRow.CultureTag == this.Input.Culture).ForEach(row => langFile = row.CultureFile);
 
             // Save current board settings (the description is optional, an empty field is not sent)
-            this.GetRepository<Board>().Save(b.Value, this.Input.Name?.Trim() ?? string.Empty, this.Input.Description?.Trim() ?? string.Empty, langFile,
+            this.GetRepository<Board>().Save(b.Value, this.Input.Name.Trim(), this.Input.Description?.Trim() ?? string.Empty, langFile,
                 this.Input.Culture);
         }
         else
@@ -364,5 +372,34 @@ public class EditBoardModel : AdminPage
         loadWrapper("SpamWords.xml", s => this.Get<IDataImporter>().SpamWordsImport(newBoardId, s));
 
         return newBoardId;
+    }
+
+    /// <summary>
+    /// Gets the message of the first required field without a value, null if all are filled.
+    /// </summary>
+    /// <param name="withAdminUser">The board gets a new admin user, its fields are required too.</param>
+    private string GetMissingField(bool withAdminUser)
+    {
+        if (this.Input.Name.IsNotSet())
+        {
+            return "MSG_NAME_BOARD";
+        }
+
+        if (!withAdminUser)
+        {
+            return null;
+        }
+
+        if (this.Input.UserName.IsNotSet())
+        {
+            return "MSG_NAME_ADMIN";
+        }
+
+        if (this.Input.UserEmail.IsNotSet())
+        {
+            return "MSG_EMAIL_ADMIN";
+        }
+
+        return this.Input.UserPass1.IsNotSet() ? "MSG_PASS_ADMIN" : null;
     }
 }

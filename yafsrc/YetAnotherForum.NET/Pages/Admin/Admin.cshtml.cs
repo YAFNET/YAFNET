@@ -213,6 +213,11 @@ public class AdminModel : AdminPage
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.HostAdminPermissionsAreRequired);
         }
 
+        if (mask.IsNotSet())
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
         if (await this.GetRepository<BannedIP>().ExistsAsync(x => x.Mask == mask))
         {
             await this.BindDataAsync(p, p2);

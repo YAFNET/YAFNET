@@ -361,6 +361,12 @@ public class EditForumModel : AdminPage
             return this.Warning(this.GetText("ADMIN_EDITFORUM", "MSG_CATEGORY"));
         }
 
+        // the browser accepts spaces for a required field
+        if (this.Input.Name.IsNotSet())
+        {
+            return this.Warning(this.GetText("ADMIN_EDITFORUM", "MSG_NAME_FORUM"));
+        }
+
         // Forum (a copy is a new forum, the id is the one of the copied forum)
         int? forumId = this.Input.Id == 0 || this.Input.Copy ? null : this.Input.Id;
 
@@ -496,10 +502,10 @@ public class EditForumModel : AdminPage
     public override void OnPageHandlerExecuting(Microsoft.AspNetCore.Mvc.Filters.PageHandlerExecutingContext context)
     {
         // the forum of the route and the forum of the form (the save uses the form)
-        var id = context.HandlerArguments.TryGetValue("fa", out var argument) && argument is int argumentId ? argumentId : 0;
-
-        if (id > 0 && !this.IsBoardForum(id)
-            || this.Input?.Id is > 0 && !this.IsBoardForum(this.Input.Id)
+        var id = context.HandlerArguments.TryGetValue("fa", out var argument) && argument is int argumentId ? argumentId : 0;
+
+        if (id > 0 && !this.IsBoardForum(id)
+            || this.Input?.Id is > 0 && !this.IsBoardForum(this.Input.Id)
             || this.Input is not null && (this.Input.CategoryID > 0 && !this.GetRepository<Category>().Exists(
                                               c => c.ID == this.Input.CategoryID && c.BoardID == this.PageBoardContext.PageBoardID)
                                           || this.Input.ParentID is > 0 && !this.IsBoardForum(this.Input.ParentID.Value)))

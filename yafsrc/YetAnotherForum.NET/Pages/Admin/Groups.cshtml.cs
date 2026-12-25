@@ -102,6 +102,11 @@ public class GroupsModel : AdminPage
     /// <returns>Microsoft.AspNetCore.Mvc.IActionResult.</returns>
     public async Task<IActionResult> OnPostAddAsync(string role)
     {
+        if (role.IsNotSet())
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
         // save role and get its ID
         var groupFlags = new GroupFlags();
 

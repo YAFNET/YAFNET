@@ -163,6 +163,14 @@ public class EditGroupModel : AdminPage
             roleId = this.Input.Id;
         }
 
+        // the browser accepts spaces for a required field
+        if (this.Input.Name.IsNotSet())
+        {
+            this.BindData(roleId);
+
+            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITGROUP", "MSG_NAME"), MessageTypes.warning);
+        }
+
         // get new and old name
         var roleName = this.Input.Name;
         var oldRoleName = string.Empty;

@@ -115,6 +115,14 @@ public class EditCategoryModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSave()
     {
+        // the browser accepts spaces for a required field
+        if (this.Input.Name.IsNotSet())
+        {
+            this.CreateImagesList();
+
+            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITCATEGORY", "MSG_VALUE"), MessageTypes.warning);
+        }
+
         string categoryImage = null;
 
         if (this.Input.CategoryImage.IsSet() && this.Input.CategoryImage != this.GetText("COMMON", "NONE"))

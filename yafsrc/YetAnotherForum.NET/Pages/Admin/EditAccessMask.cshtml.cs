@@ -79,6 +79,12 @@ public class EditAccessMaskModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync()
     {
+        // the browser accepts spaces for a required field
+        if (this.Input.Name.IsNotSet())
+        {
+            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITACCESSMASKS", "MSG_MASK_NAME"), MessageTypes.warning);
+        }
+
         var flags = new AccessFlags
                     {
                         ReadAccess = this.Input.ReadAccess,
