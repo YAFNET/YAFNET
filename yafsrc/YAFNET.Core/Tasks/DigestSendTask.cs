@@ -65,11 +65,6 @@ public class DigestSendTask : IntermittentBackgroundTask
     public override string TaskDescription => "Sends digest emails.";
 
     /// <summary>
-    /// Gets or sets the clock that decides whether the digest is due (the system clock, tests set a fixed time).
-    /// </summary>
-    public TimeProvider TimeProvider { get; set; } = TimeProvider.System;
-
-    /// <summary>
     /// Sends the digest if it is time.
     /// </summary>
     /// <returns>A task that represents the work.</returns>

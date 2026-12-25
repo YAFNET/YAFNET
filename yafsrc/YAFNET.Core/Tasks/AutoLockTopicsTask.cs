@@ -60,7 +60,7 @@ public class AutoLockTopicsTask : IntermittentBackgroundTask
     {
         try
         {
-            var locked = await this.GetRepository<Topic>().AutoLockAsync(DateTime.UtcNow);
+            var locked = await this.GetRepository<Topic>().AutoLockAsync(this.TimeProvider.GetUtcNow().UtcDateTime);
 
             if (locked > 0)
             {

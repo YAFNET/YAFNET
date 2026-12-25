@@ -69,9 +69,11 @@ public class MailSendTask : IntermittentBackgroundTask
 
             await processor.ProcessAsync();
 
-            if (DateTime.UtcNow - this.lastCleanUp > TimeSpan.FromHours(1))
+            var now = this.TimeProvider.GetUtcNow().UtcDateTime;
+
+            if (now - this.lastCleanUp > TimeSpan.FromHours(1))
             {
-                this.lastCleanUp = DateTime.UtcNow;
+                this.lastCleanUp = now;
 
                 await processor.CleanUpAsync();
             }

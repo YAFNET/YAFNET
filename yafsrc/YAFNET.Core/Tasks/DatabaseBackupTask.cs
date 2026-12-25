@@ -66,7 +66,7 @@ public class DatabaseBackupTask : IntermittentBackgroundTask
     /// <summary>
     /// Gets the current time of the server.
     /// </summary>
-    protected virtual DateTime Now => DateTime.Now;
+    protected virtual DateTime Now => this.TimeProvider.GetLocalNow().DateTime;
 
     /// <summary>
     /// Checks if the backup of the night is due.

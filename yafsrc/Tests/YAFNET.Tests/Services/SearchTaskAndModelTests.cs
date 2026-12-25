@@ -155,6 +155,33 @@ public class SearchTaskAndModelTests
         this.board.Search.Indexed.Should().BeEmpty();
     }
 
+    [TestCase(5, 25, true)]
+    [TestCase(5, 23, false)]
+    [TestCase(6, 25, false)]
+    [Description("The update is due when the last one is older than the hours of the setting, and only before 6 am (server time)")]
+    public async Task Nightly_Window_Test(int hour, int hoursSinceUpdate, bool due)
+    {
+        var clock = new ManualTimeProvider
+        {
+            UtcNow = new DateTimeOffset(new DateTime(2026, 11, 20, hour, 30, 0, DateTimeKind.Local)).ToUniversalTime()
+        };
+
+        var lastUpdate = clock.UtcNow.UtcDateTime.AddHours(-hoursSinceUpdate).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        this.board.BoardSettings.LastSearchIndexUpdated = lastUpdate;
+        this.board.BoardSettings.UpdateSearchIndexEveryXHours = 24;
+        this.board.BoardSettings.SearchIndexFormat = "1:en";
+
+        var task = this.NewTask();
+
+        task.TimeProvider = clock;
+
+        await task.RunOnceAsync();
+
+        this.board.BoardSettings.LastSearchIndexUpdated.Should().Be(
+            due ? clock.UtcNow.UtcDateTime.ToString(System.Globalization.CultureInfo.InvariantCulture) : lastUpdate);
+    }
+
     [Test]
     [Description("After the update of the forum or a change of its language all posts are indexed again, once")]
     public async Task Outdated_Index_Test()

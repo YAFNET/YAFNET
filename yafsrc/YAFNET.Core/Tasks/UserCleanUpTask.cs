@@ -90,9 +90,11 @@ public class UserCleanUpTask : IntermittentBackgroundTask
     /// <returns>A task that represents the work.</returns>
     private async Task CleanUpUsersAsync(int boardId)
     {
+        var now = this.TimeProvider.GetUtcNow().UtcDateTime;
+
         // Check for users ...
         var users = await this.GetRepository<User>().GetAsync(
-                        u => u.BoardID == boardId && u.Suspended.HasValue && u.Suspended < DateTime.UtcNow);
+                        u => u.BoardID == boardId && u.Suspended.HasValue && u.Suspended < now);
 
         // un-suspend these users...
         foreach (var user in users)

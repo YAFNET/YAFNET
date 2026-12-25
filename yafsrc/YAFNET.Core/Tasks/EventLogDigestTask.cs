@@ -83,11 +83,6 @@ public class EventLogDigestTask : IntermittentBackgroundTask
     public override string TaskDescription => "Sends the daily mail with the errors and warnings of the event log to the administrators.";
 
     /// <summary>
-    /// Gets or sets the clock that decides whether the mail is due (the system clock, tests set a fixed time).
-    /// </summary>
-    public TimeProvider TimeProvider { get; set; } = TimeProvider.System;
-
-    /// <summary>
     /// Groups the errors and warnings by their type, source and message: the number of their occurrences (a
     /// repeated error is one entry with its occurrences) and the time of the last one, the most frequent first.
     /// </summary>
