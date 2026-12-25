@@ -122,23 +122,45 @@ public static class ServiceCollectionExtensionsExtensions
                     options.User.RequireUniqueEmail = true;
                 });
 
-            services.AddDefaultIdentity<AspNetUsers>(o => o.SignIn.RequireConfirmedAccount = true)
+            // the same as AddDefaultIdentity but without its default UI: its pages (/Identity/Account/Register...) know
+            // neither the settings nor the checks of the forum, a guest could register with registrations turned off
+            services.AddAuthentication(
+                options =>
+                {
+                    options.DefaultScheme = IdentityConstants.ApplicationScheme;
+                    options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
+                }).AddIdentityCookies();
+
+            services.AddIdentityCore<AspNetUsers>(
+                    options =>
+                    {
+                        options.Stores.MaxLengthForKeys = 128;
+                        options.SignIn.RequireConfirmedAccount = true;
+                    })
+                .AddSignInManager()
                 .AddUserManager<AspNetUserManager<AspNetUsers>>().AddRoles<AspNetRoles>().AddDefaultTokenProviders();
 
             // the login cookie of a database that is gone (e.g. a new install on the same host) is not valid:
             // the check of the user failed with "no such table" and every page (also the install) showed an error
             services.ConfigureApplicationCookie(
-                options => options.Events.OnValidatePrincipal = async context =>
+                options =>
                 {
-                    try
+                    options.LoginPath = "/Account/Login";
+                    options.LogoutPath = "/Account/Logout";
+                    options.AccessDeniedPath = "/Info";
+
+                    options.Events.OnValidatePrincipal = async context =>
                     {
-                        await SecurityStampValidator.ValidatePrincipalAsync(context);
-                    }
-                    catch (DbException)
-                    {
-                        context.RejectPrincipal();
-                        await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
-                    }
+                        try
+                        {
+                            await SecurityStampValidator.ValidatePrincipalAsync(context);
+                        }
+                        catch (DbException)
+                        {
+                            context.RejectPrincipal();
+                            await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+                        }
+                    };
                 });
 
             return services;

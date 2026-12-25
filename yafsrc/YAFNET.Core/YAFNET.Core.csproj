@@ -23,7 +23,6 @@
     <PackageReference Include="Lucene.Net.Highlighter" />
     <PackageReference Include="Lucene.Net.QueryParser" />
     <PackageReference Include="MailKit" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" />
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
     <PackageReference Include="OEmbed.Core" />
     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
