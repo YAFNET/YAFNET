@@ -17,14 +17,14 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="MySqlBackup.NET.MySqlConnector" Version="2.7.1" />
-    <PackageReference Include="MySqlConnector" Version="3.0.0" />
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
+    <PackageReference Include="MySqlBackup.NET.MySqlConnector" />
+    <PackageReference Include="MySqlConnector" />
+    <PackageReference Include="SonarAnalyzer.CSharp">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
-    <PackageReference Include="YAFNET.Orm.MySql" Version="1.1.0" />
+    <PackageReference Include="System.ComponentModel.Composition" />
+    <PackageReference Include="YAFNET.Orm.MySql" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\YAFNET.Configuration\YAFNET.Configuration.csproj" />
@@ -32,6 +32,6 @@
     <ProjectReference Include="..\..\YAFNET.Types\YAFNET.Types.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Autofac" Version="9.3.5" />
+    <PackageReference Include="Autofac" />
   </ItemGroup>
 </Project>

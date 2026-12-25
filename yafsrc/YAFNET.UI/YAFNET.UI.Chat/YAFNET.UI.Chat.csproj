@@ -64,13 +64,13 @@
   </ItemGroup>
 
   <ItemGroup>
-	<PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
+	<PackageReference Include="SonarAnalyzer.CSharp">
 	  <PrivateAssets>all</PrivateAssets>
 	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	</PackageReference>
-	<PackageReference Include="YAFNET.Core" Version="4.2.2" />
-	<PackageReference Include="YAFNET.Types" Version="4.2.2" />
-	<PackageReference Include="YAFNET.Web" Version="4.2.2" />
+	<PackageReference Include="YAFNET.Core" />
+	<PackageReference Include="YAFNET.Types" />
+	<PackageReference Include="YAFNET.Web" />
   </ItemGroup>
 
 	<Target Name="MyPreCompileTarget" BeforeTargets="Build">

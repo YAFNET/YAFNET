@@ -9,9 +9,9 @@
 	  <AssemblyName>YAF.Web</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="HtmlProperties" Version="1.0.2" />
-    <PackageReference Include="OEmbed.Core" Version="2.1.0" />
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
+    <PackageReference Include="HtmlProperties" />
+    <PackageReference Include="OEmbed.Core" />
+    <PackageReference Include="SonarAnalyzer.CSharp">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>

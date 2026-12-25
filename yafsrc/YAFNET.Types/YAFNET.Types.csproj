@@ -11,18 +11,18 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="GoogleAuthenticator" Version="3.2.0" />
-    <PackageReference Include="MailKit" Version="4.18.2" />
-    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0">
+    <PackageReference Include="GoogleAuthenticator" />
+    <PackageReference Include="MailKit" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
+    <PackageReference Include="SonarAnalyzer.CSharp">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="System.Runtime.Caching" Version="11.0.1" />
-    <PackageReference Include="YAFNET.Orm" Version="1.1.0" />
+    <PackageReference Include="System.Runtime.Caching" />
+    <PackageReference Include="YAFNET.Orm" />
   </ItemGroup>
 
 	<ItemGroup>

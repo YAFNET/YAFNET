@@ -1,0 +1,64 @@
+<Project>
+  <!-- everything the YAF-*.csproj projects have in common, they only differ in the data provider -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <AssemblyName>YAF</AssemblyName>
+    <RootNamespace>YAF</RootNamespace>
+    <!-- the same secrets for all database projects (dotnet user-secrets set "BoardConfiguration:Install:AdminPassword" "...") -->
+    <UserSecretsId>YetAnotherForum.NET</UserSecretsId>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <CopyRefAssembliesToPublishDirectory>true</CopyRefAssembliesToPublishDirectory>
+    <CompressionEnabled>false</CompressionEnabled>
+    <!-- webpack compiles the TypeScript files (build.js) -->
+    <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
+    <TypeScriptToolsVersion>Latest</TypeScriptToolsVersion>
+    <ActiveDebugProfile>Debug</ActiveDebugProfile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FarsiLibrary.Core" />
+    <PackageReference Include="HtmlProperties" />
+    <PackageReference Include="SimdLinq" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+    <PackageReference Include="SonarAnalyzer.CSharp">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="StackTraceBeautify" />
+    <PackageReference Include="UAParser.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\YAFNET.Core\YAFNET.Core.csproj" />
+    <ProjectReference Include="..\YAFNET.Types\YAFNET.Types.csproj" />
+    <ProjectReference Include="..\YAFNET.Web\YAFNET.Web.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the sources of the scripts and styles are not published, but shown in the IDE -->
+    <Content Remove="wwwroot\lib\**" />
+    <None Include="wwwroot\lib\**" />
+    <Content Remove="wwwroot\Search_Data\**" />
+    <Content Remove="node_modules\**" />
+    <Content Remove="package-lock.json" />
+    <Content Remove="appsettings.Development.json" />
+    <Content Remove="project.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="appsettings-*.json" CopyToOutputDirectory="Never" />
+    <Content Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="MyPreCompileTarget" BeforeTargets="Build">
+    <!-- Ensure Node.js is installed -->
+    <Exec Command="node --version" ContinueOnError="true">
+      <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />
+    </Exec>
+    <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE." />
+    <Message Importance="high" Text="WARN Make sure you have restored all dependencies using 'npm' before you build this project." />
+    <Exec WorkingDirectory="$(ProjectDir)" Command="node build.js --if-changed" />
+  </Target>
+</Project>

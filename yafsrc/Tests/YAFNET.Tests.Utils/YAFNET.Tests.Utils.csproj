@@ -12,13 +12,13 @@
     <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
-    <PackageReference Include="Microsoft.Playwright" Version="1.66.1" />
-    <PackageReference Include="MimeKit" Version="4.18.2" />
-	  <PackageReference Include="NUnit" Version="5.0.0" />
-	  <PackageReference Include="SmtpServer" Version="11.1.0" />
-	  <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
+    <PackageReference Include="AwesomeAssertions" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Playwright" />
+    <PackageReference Include="MimeKit" />
+	  <PackageReference Include="NUnit" />
+	  <PackageReference Include="SmtpServer" />
+	  <PackageReference Include="SonarAnalyzer.CSharp">
 	    <PrivateAssets>all</PrivateAssets>
 	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	  </PackageReference>

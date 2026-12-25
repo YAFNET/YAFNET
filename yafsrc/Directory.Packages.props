@@ -1,0 +1,76 @@
+<Project>
+  <!-- the versions of all NuGet packages: the projects only have the names (PackageReference without a version) -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- a computer with a second package source (e.g. a local folder) can build too -->
+    <NoWarn>$(NoWarn);NU1507</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Acornima" Version="1.9.6" />
+    <PackageVersion Include="AngleSharp" Version="1.11.3" />
+    <PackageVersion Include="Autofac" Version="9.3.5" />
+    <PackageVersion Include="Autofac.Extensions.DependencyInjection" Version="11.0.3" />
+    <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+    <PackageVersion Include="FarsiLibrary.Core" Version="2.8.2" />
+    <PackageVersion Include="GoogleAuthenticator" Version="3.2.0" />
+    <PackageVersion Include="HtmlProperties" Version="1.0.2" />
+    <PackageVersion Include="LighthousePlaywright.Net" Version="1.0.5" />
+    <PackageVersion Include="Lucene.Net" Version="4.8.0-beta00018" />
+    <PackageVersion Include="Lucene.Net.Analysis.Common" Version="4.8.0-beta00018" />
+    <PackageVersion Include="Lucene.Net.Highlighter" Version="4.8.0-beta00018" />
+    <PackageVersion Include="Lucene.Net.QueryParser" Version="4.8.0-beta00018" />
+    <PackageVersion Include="MailKit" Version="4.18.2" />
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.FileProviders.Embedded" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
+    <PackageVersion Include="MimeKit" Version="4.18.2" />
+    <PackageVersion Include="MySqlBackup.NET.MySqlConnector" Version="2.7.1" />
+    <PackageVersion Include="MySqlConnector" Version="3.0.0" />
+    <PackageVersion Include="Npgsql" Version="11.0.0" />
+    <PackageVersion Include="NSubstitute" Version="6.2.0" />
+    <PackageVersion Include="NUnit" Version="5.0.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageVersion Include="OEmbed.Core" Version="2.1.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.22.0" />
+    <PackageVersion Include="SimdLinq" Version="1.3.2" />
+    <PackageVersion Include="SkiaSharp" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+    <PackageVersion Include="SmtpServer" Version="11.1.0" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
+    <PackageVersion Include="SourceGear.sqlite3" Version="3.55.0" />
+    <PackageVersion Include="StackTraceBeautify" Version="2.0.1" />
+    <PackageVersion Include="System.ComponentModel.Composition" Version="11.0.1" />
+    <PackageVersion Include="System.Data.SQLite" Version="2.0.5" />
+    <PackageVersion Include="System.Runtime.Caching" Version="11.0.1" />
+    <PackageVersion Include="System.ServiceModel.Syndication" Version="11.0.1" />
+    <PackageVersion Include="UAParser.Core" Version="4.0.7" />
+    <PackageVersion Include="YAFNET.Orm" Version="1.1.0" />
+    <PackageVersion Include="YAFNET.Orm.MySql" Version="1.1.0" />
+    <PackageVersion Include="YAFNET.Orm.PostgreSQL" Version="1.1.0" />
+    <PackageVersion Include="YAFNET.Orm.Sqlite" Version="1.1.0" />
+    <PackageVersion Include="YAFNET.Orm.Sqlite.Data" Version="1.1.0" />
+    <PackageVersion Include="YAFNET.Orm.SqlServer" Version="1.1.0" />
+  </ItemGroup>
+  <!-- the released packages of the forum, used by YAFNET.RazorPages and YAFNET.UI.Chat -->
+  <ItemGroup>
+    <PackageVersion Include="YAFNET.Core" Version="4.2.2" />
+    <PackageVersion Include="YAFNET.Types" Version="4.2.2" />
+    <PackageVersion Include="YAFNET.Web" Version="4.2.2" />
+  </ItemGroup>
+</Project>

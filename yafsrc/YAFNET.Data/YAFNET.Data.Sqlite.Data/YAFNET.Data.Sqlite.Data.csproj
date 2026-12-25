@@ -19,12 +19,12 @@
     <Compile Include="..\YAFNET.Data.Sqlite\**\*.cs" Exclude="..\YAFNET.Data.Sqlite\bin\**;..\YAFNET.Data.Sqlite\obj\**" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
+    <PackageReference Include="SonarAnalyzer.CSharp">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
-    <PackageReference Include="YAFNET.Orm.Sqlite.Data" Version="1.1.0" />
+    <PackageReference Include="System.ComponentModel.Composition" />
+    <PackageReference Include="YAFNET.Orm.Sqlite.Data" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\YAFNET.Configuration\YAFNET.Configuration.csproj" />
@@ -32,7 +32,7 @@
     <ProjectReference Include="..\..\YAFNET.Types\YAFNET.Types.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Autofac" Version="9.3.5" />
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Autofac" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
   </ItemGroup>
 </Project>

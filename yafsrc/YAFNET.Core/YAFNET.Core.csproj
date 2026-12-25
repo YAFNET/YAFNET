@@ -14,25 +14,25 @@
     <LangVersion>preview</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="11.0.3" />
-    <PackageReference Include="FarsiLibrary.Core" Version="2.8.2" />
-    <PackageReference Include="GoogleAuthenticator" Version="3.2.0" />
-    <PackageReference Include="HtmlProperties" Version="1.0.2" />
-    <PackageReference Include="Lucene.Net" Version="4.8.0-beta00018" />
-    <PackageReference Include="Lucene.Net.Analysis.Common" Version="4.8.0-beta00018" />
-    <PackageReference Include="Lucene.Net.Highlighter" Version="4.8.0-beta00018" />
-    <PackageReference Include="Lucene.Net.QueryParser" Version="4.8.0-beta00018" />
-    <PackageReference Include="MailKit" Version="4.18.2" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.16" />
-    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.1" />
-    <PackageReference Include="OEmbed.Core" Version="2.1.0" />
-    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
-    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
-    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.22.0" />
-    <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.22.0" />
-    <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.22.0" />
-    <PackageReference Include="SimdLinq" Version="1.3.2" />
-    <PackageReference Include="YAFNET.Orm" Version="1.1.0" />
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" />
+    <PackageReference Include="FarsiLibrary.Core" />
+    <PackageReference Include="GoogleAuthenticator" />
+    <PackageReference Include="HtmlProperties" />
+    <PackageReference Include="Lucene.Net" />
+    <PackageReference Include="Lucene.Net.Analysis.Common" />
+    <PackageReference Include="Lucene.Net.Highlighter" />
+    <PackageReference Include="Lucene.Net.QueryParser" />
+    <PackageReference Include="MailKit" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
+    <PackageReference Include="OEmbed.Core" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Http" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" />
+    <PackageReference Include="SimdLinq" />
+    <PackageReference Include="YAFNET.Orm" />
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
@@ -43,16 +43,16 @@
     <ProjectReference Include="..\YAFNET.Types\YAFNET.Types.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Autofac" Version="9.3.5" />
-    <PackageReference Include="SkiaSharp" Version="4.159.0" />
-    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
+    <PackageReference Include="Autofac" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+    <PackageReference Include="SonarAnalyzer.CSharp">
 	    <PrivateAssets>all</PrivateAssets>
 	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="StackTraceBeautify" Version="2.0.1" />
-    <PackageReference Include="System.Runtime.Caching" Version="11.0.1" />
-    <PackageReference Include="System.ServiceModel.Syndication" Version="11.0.1" />
-    <PackageReference Include="UAParser.Core" Version="4.0.7" />
+    <PackageReference Include="StackTraceBeautify" />
+    <PackageReference Include="System.Runtime.Caching" />
+    <PackageReference Include="System.ServiceModel.Syndication" />
+    <PackageReference Include="UAParser.Core" />
   </ItemGroup>
 </Project>

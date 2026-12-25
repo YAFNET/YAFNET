@@ -19,10 +19,10 @@
 		<None Remove="appsettings.json" />
 	</ItemGroup>
 	<ItemGroup>
-	  <PackageReference Include="LighthousePlaywright.Net" Version="1.0.5" />
-	  <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-	  <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
-	  <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
+	  <PackageReference Include="LighthousePlaywright.Net" />
+	  <PackageReference Include="Microsoft.NET.Test.Sdk" />
+	  <PackageReference Include="NUnit3TestAdapter" />
+	  <PackageReference Include="SonarAnalyzer.CSharp">
 	    <PrivateAssets>all</PrivateAssets>
 	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	  </PackageReference>
