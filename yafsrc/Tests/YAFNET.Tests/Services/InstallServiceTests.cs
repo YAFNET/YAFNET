@@ -136,7 +136,7 @@ public class InstallServiceTests
 
         var registry = this.board.Current.GetRepository<Registry>();
         registry.GetSingle(r => r.Name == "version" && r.BoardID == null).Value.Should()
-            .Be(new BoardInfo(this.board.Resolve<IServiceLocator>()).AppVersion.ToString());
+            .Be(this.board.Create<BoardInfo>().AppVersion.ToString());
 
         // the views are created too
         using var db = this.board.Resolve<IDbAccess>().CreateConnectionOpen();

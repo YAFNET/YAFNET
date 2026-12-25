@@ -56,9 +56,8 @@ public class SendPushNotificationTests
             b =>
             {
                 b.RegisterInstance(displayName).As<IUserDisplayName>();
-                b.Register(c => new BadWordReplace(this.board.Cache, NullLogger<BadWordReplace>.Instance, () => c.Resolve<YAF.Types.Interfaces.Data.IRepository<YAF.Types.Models.ReplaceWords>>()))
-                    .As<IBadWordReplace>();
-            });
+            },
+            useDatabase: true);
 
         this.board.Localization
             .Add("DEFAULT", "WATCH_TOPIC_MSG", "{0} replied in {1}")
@@ -87,7 +86,7 @@ public class SendPushNotificationTests
     {
         var message = new Message { UserID = 7, Topic = new Topic { TopicName = "Tom &amp; Jerry &lt;3 darn" } };
 
-        var push = new SendPushNotification(this.board.Resolve<IServiceLocator>());
+        var push = this.board.Create<SendPushNotification>();
 
         push.GetTopicNotificationText(message, false, null).Should().Be("Alice replied in Tom & Jerry <3 ****");
         push.GetTopicNotificationText(message, true, null).Should().Be("Alice started Tom & Jerry <3 ****");
@@ -99,7 +98,7 @@ public class SendPushNotificationTests
     {
         var message = new Message { UserID = 7, Topic = new Topic { TopicName = "Tom &amp; Jerry" } };
 
-        var push = new SendPushNotification(this.board.Resolve<IServiceLocator>());
+        var push = this.board.Create<SendPushNotification>();
 
         var notification = push.GetTopicNotification(message, false, "Betreff", "https://forum/Post/1", "german.json");
 

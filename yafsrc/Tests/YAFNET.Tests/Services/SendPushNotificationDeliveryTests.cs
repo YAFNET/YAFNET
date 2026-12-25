@@ -218,7 +218,7 @@ public class SendPushNotificationDeliveryTests
     [Description("The notification of a new topic has another icon than the one of a reply")]
     public void Topic_Notification_Icon_Test()
     {
-        var push = new SendPushNotification(this.board.Resolve<IServiceLocator>());
+        var push = this.board.Create<SendPushNotification>();
         var post = new Message { UserID = this.alice, Topic = new Topic { TopicName = "Push topic" } };
 
         var reply = push.GetTopicNotification(post, false, "Subject", "https://forum/Post/1", null);
@@ -230,7 +230,7 @@ public class SendPushNotificationDeliveryTests
 
     private Task SendAsync()
     {
-        var push = new SendPushNotification(this.board.Resolve<IServiceLocator>());
+        var push = this.board.Create<SendPushNotification>();
 
         var user = this.board.Current.GetRepository<User>().GetById(this.alice);
         var post = this.board.Current.GetRepository<Message>().GetById(this.message);

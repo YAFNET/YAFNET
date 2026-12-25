@@ -29,24 +29,16 @@ using YAF.Types.Models;
 /// Adds the entries of the activity stream of the users (their own posts, thanks, friends) and their
 /// notifications (mentions, quotes, thanks, replies in watched topics and forums, achievements).
 /// </summary>
-public class ActivityStream : IActivityStream, IHaveServiceLocator
+/// <param name="raiseEvent">The raise event.</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="activityRepository">The activity repository.</param>
+/// <param name="userRepository">The user repository.</param>
+public class ActivityStream(
+    IRaiseEvent raiseEvent,
+    IDataCache dataCache,
+    IRepository<Activity> activityRepository,
+    IRepository<User> userRepository) : IActivityStream
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ActivityStream"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public ActivityStream(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; protected set; }
-
     /// <summary>
     /// Adds a new topic to the activity stream of its author (no notification).
     /// </summary>
@@ -79,9 +71,9 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
 
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+        raiseEvent.Raise(new ActivityNotificationEvent(user.Name));
     }
 
     /// <summary>
@@ -116,9 +108,9 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
 
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+        raiseEvent.Raise(new ActivityNotificationEvent(user.Name));
     }
 
     /// <summary>
@@ -158,12 +150,12 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
 
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+        raiseEvent.Raise(new ActivityNotificationEvent(user.Name));
 
         // the notification count of the user is in the cached lazy data
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
+        dataCache.Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
     }
 
     /// <summary>
@@ -203,12 +195,12 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
 
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+        raiseEvent.Raise(new ActivityNotificationEvent(user.Name));
 
         // the notification count of the user is in the cached lazy data
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
+        dataCache.Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
     }
 
     /// <summary>
@@ -241,13 +233,13 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
 
-        var user = this.GetRepository<User>().GetById(userId);
+        var user = userRepository.GetById(userId);
 
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+        raiseEvent.Raise(new ActivityNotificationEvent(user.Name));
 
-        this.Get<IDataCache>().Remove(
+        dataCache.Remove(
             string.Format(Constants.Cache.ActiveUserLazyData, userId));
     }
 
@@ -281,13 +273,13 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
 
-        var user = this.GetRepository<User>().GetById(userId);
+        var user = userRepository.GetById(userId);
 
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+        raiseEvent.Raise(new ActivityNotificationEvent(user.Name));
 
-        this.Get<IDataCache>().Remove(
+        dataCache.Remove(
             string.Format(Constants.Cache.ActiveUserLazyData, userId));
     }
 
@@ -321,13 +313,13 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
 
-        var user = this.GetRepository<User>().GetById(userId);
+        var user = userRepository.GetById(userId);
 
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+        raiseEvent.Raise(new ActivityNotificationEvent(user.Name));
 
-        this.Get<IDataCache>().Remove(
+        dataCache.Remove(
             string.Format(Constants.Cache.ActiveUserLazyData, userId));
     }
 
@@ -361,7 +353,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
     }
 
     /// <summary>
@@ -382,7 +374,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
     }
 
     /// <summary>
@@ -403,11 +395,11 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
 
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+        raiseEvent.Raise(new ActivityNotificationEvent(user.Name));
 
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
+        dataCache.Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
     }
 
     /// <summary>
@@ -432,10 +424,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
                                Created = DateTime.UtcNow
                            };
 
-        this.GetRepository<Activity>().Insert(activity);
+        activityRepository.Insert(activity);
 
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+        raiseEvent.Raise(new ActivityNotificationEvent(user.Name));
 
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
+        dataCache.Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
     }
 }

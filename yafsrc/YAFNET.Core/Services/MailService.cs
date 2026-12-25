@@ -39,29 +39,16 @@ using YAF.Types.Objects;
 ///     Sends the mails of the forum: they are saved in the mail queue and sent by the <see cref="IMailQueueProcessor"/>,
 ///     so a mail is not lost when the mail server is not reachable or throttles the sending.
 /// </summary>
-public class MailService : IMailService, IHaveServiceLocator
+/// <param name="transport">The mail sender.</param>
+/// <param name="mailQueueProcessor">The mail queue processor.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="mailQueueRepository">Gets the mail queue repository.</param>
+public class MailService(
+    IMailSender transport,
+    IMailQueueProcessor mailQueueProcessor,
+    ILogger<MailService> logger,
+    Func<IRepository<MailQueue>> mailQueueRepository) : IMailService
 {
-    /// <summary>
-    /// The transport.
-    /// </summary>
-    private readonly IMailSender transport;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="MailService"/> class.
-    /// </summary>
-    /// <param name="transport">
-    /// The transport (SMTP).
-    /// </param>
-    public MailService(IMailSender transport)
-    {
-        this.transport = transport;
-    }
-
-    /// <summary>
-    ///     Gets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
-
     /// <summary>
     /// Gets or sets the clock (the system clock, tests set a fixed time).
     /// </summary>
@@ -98,20 +85,20 @@ public class MailService : IMailService, IHaveServiceLocator
         var now = MailQueueProcessor.Truncate(this.TimeProvider.GetUtcNow().UtcDateTime);
 
         // the mail server throttles the sending: the mails wait for the end of the pause
-        var nextAttempt = this.transport.PausedUntil is { } paused && paused.UtcDateTime > now
+        var nextAttempt = transport.PausedUntil is { } paused && paused.UtcDateTime > now
                               ? MailQueueProcessor.Truncate(paused.UtcDateTime)
                               : now;
 
         var queue = mailMessages.Select(m => MailQueueMessage.ToQueue(m, now, nextAttempt)).ToList();
 
-        await this.GetRepository<MailQueue>().DbAccess.ExecuteAsync(
+        await mailQueueRepository().DbAccess.ExecuteAsync(
             async db =>
             {
                 await db.InsertAllAsync(queue);
                 return queue.Count;
             });
 
-        this.Get<IMailQueueProcessor>().Wake();
+        mailQueueProcessor.Wake();
     }
 
     /// <summary>
@@ -130,7 +117,7 @@ public class MailService : IMailService, IHaveServiceLocator
         Exception firstError = null;
         MailThrottledException throttled = null;
 
-        await this.transport.SendAsync(
+        await transport.SendAsync(
             mailMessages,
             (_, result) =>
             {
@@ -141,11 +128,11 @@ public class MailService : IMailService, IHaveServiceLocator
                         break;
                     case MailSendOutcome.Throttled:
                         throttled ??= result.Error as MailThrottledException ?? new MailThrottledException(
-                                          (this.transport.PausedUntil ?? this.TimeProvider.GetUtcNow()).ToLocalTime(),
+                                          (transport.PausedUntil ?? this.TimeProvider.GetUtcNow()).ToLocalTime(),
                                           result.Error);
                         break;
                     default:
-                        this.Get<ILogger<MailService>>().MailFailed(result.Error);
+                        logger.MailFailed(result.Error);
                         firstError ??= result.Error;
                         break;
                 }
@@ -155,7 +142,7 @@ public class MailService : IMailService, IHaveServiceLocator
 
         if (throttled is not null)
         {
-            this.Get<ILogger<MailService>>().MailThrottled(throttled.Message, throttled.InnerException?.Message);
+            logger.MailThrottled(throttled.Message, throttled.InnerException?.Message);
 
             throw throttled;
         }

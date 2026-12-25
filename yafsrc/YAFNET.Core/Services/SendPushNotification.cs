@@ -44,7 +44,27 @@ using YAF.Types.Models;
 /// <summary>
 /// Sends the browser push notifications (Web Push) of new topics and replies to the devices of the users.
 /// </summary>
-public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
+/// <param name="boardContext">Gets the current board context.</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
+/// <param name="userDisplayName">The user display name.</param>
+/// <param name="badWordReplace">The bad word replace.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="vapidConfiguration">The vapid configuration.</param>
+/// <param name="httpClientFactory">The http client factory.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="deviceSubscriptionRepository">The device subscription repository.</param>
+/// <param name="activityRepository">The activity repository.</param>
+public class SendPushNotification(
+    Func<BoardContext> boardContext,
+    Func<ILocalization> localization,
+    IUserDisplayName userDisplayName,
+    IBadWordReplace badWordReplace,
+    Func<BoardSettings> boardSettings,
+    VapidConfiguration vapidConfiguration,
+    IHttpClientFactory httpClientFactory,
+    ILogger<SendPushNotification> logger,
+    IRepository<DeviceSubscription> deviceSubscriptionRepository,
+    IRepository<Activity> activityRepository) : ISendPushNotification
 {
     /// <summary>
     /// The options of the notification payload (as before with Newtonsoft.Json: indented, texts not escaped,
@@ -55,22 +75,6 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
         WriteIndented = true,
         Encoder = MinimalJsonEncoder.Instance
     };
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SendPushNotification"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public SendPushNotification(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
     /// Sends the push notification of a new topic or reply to all devices of a user (with the number of unread
@@ -85,10 +89,12 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
     public async Task SendTopicPushNotificationAsync(User user, Message message, bool newTopic, string subject, string topicLink, string languageFile)
     {
         // Get the user's push subscription(s)
-        var subscriptions = await this.GetRepository<DeviceSubscription>()
-            .GetAsync(d => d.BoardID == BoardContext.Current.PageBoardID && d.UserID == user.ID);
+        var boardId = boardContext().PageBoardID;
 
-        var unreadWatchTopics = this.GetRepository<Activity>().GetUnreadWatchTopics(user.ID);
+        var subscriptions = await deviceSubscriptionRepository
+            .GetAsync(d => d.BoardID == boardId && d.UserID == user.ID);
+
+        var unreadWatchTopics = activityRepository.GetUnreadWatchTopics(user.ID);
 
         if (subscriptions.NullOrEmpty())
         {
@@ -130,8 +136,8 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
                    Actions = new PushNotificationAction
                              {
                                  Url = topicLink,
-                                 Action = this.Get<ILocalization>().GetText("MESSAGEHISTORY", "TOMESSAGE", languageFile),
-                                 Close = this.Get<ILocalization>().GetText("POSTS", "CLOSE_TEXT", languageFile)
+                                 Action = localization().GetText("MESSAGEHISTORY", "TOMESSAGE", languageFile),
+                                 Close = localization().GetText("POSTS", "CLOSE_TEXT", languageFile)
                              }
                };
     }
@@ -145,13 +151,13 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
     /// <returns>The text.</returns>
     public string GetTopicNotificationText(Message message, bool newTopic, string languageFile)
     {
-        var postedUserName = this.Get<IUserDisplayName>().GetNameById(message.UserID);
+        var postedUserName = userDisplayName.GetNameById(message.UserID);
 
         // the notification is text: the topic name is stored html encoded (like in the mail, with the bad words replaced)
-        var topicName = HttpUtility.HtmlDecode(this.Get<IBadWordReplace>().Replace(message.Topic.TopicName));
+        var topicName = HttpUtility.HtmlDecode(badWordReplace.Replace(message.Topic.TopicName));
 
         return string.Format(
-            this.Get<ILocalization>().GetText("ACCOUNT", newTopic ? "WATCH_FORUM_MSG" : "WATCH_TOPIC_MSG", languageFile),
+            localization().GetText("ACCOUNT", newTopic ? "WATCH_FORUM_MSG" : "WATCH_TOPIC_MSG", languageFile),
             postedUserName,
             topicName);
     }
@@ -163,9 +169,9 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
     /// <param name="notification">The notification.</param>
     private async Task SendPushNotificationAsync(DeviceSubscription deviceSubscription, PushNotification notification)
     {
-        var subject = $"mailto:{this.Get<BoardSettings>().ForumEmail}";
-        var publicKey = this.Get<VapidConfiguration>().PublicKey;
-        var privateKey = this.Get<VapidConfiguration>().PrivateKey;
+        var subject = $"mailto:{boardSettings().ForumEmail}";
+        var publicKey = vapidConfiguration.PublicKey;
+        var privateKey = vapidConfiguration.PrivateKey;
 
         // subscriptions stored before the endpoint was checked, the forum must not send requests to any address
         if (!PushEndpointHelper.IsAllowedEndpoint(deviceSubscription.EndPoint))
@@ -177,7 +183,7 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
         var vapidDetails = new VapidDetails(subject, publicKey, privateKey);
 
         // the client of the factory, it is not disposed by the web push client
-        using var webPushClient = new WebPushClient(this.Get<IHttpClientFactory>().CreateClient());
+        using var webPushClient = new WebPushClient(httpClientFactory.CreateClient());
 
         var subscription = new PushSubscription(
             deviceSubscription.EndPoint,
@@ -202,7 +208,7 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
         }
         catch (Exception x)
         {
-            this.Get<ILogger<SendPushNotification>>().Log(null, this, x, EventLogTypes.Information);
+            logger.Log(null, this, x, EventLogTypes.Information);
         }
     }
 
@@ -212,7 +218,7 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
     /// <param name="deviceSubscription">The device subscription.</param>
     private Task DeleteSubscriptionAsync(DeviceSubscription deviceSubscription)
     {
-        return this.GetRepository<DeviceSubscription>().DeleteAsync(
+        return deviceSubscriptionRepository.DeleteAsync(
             d => d.UserID == deviceSubscription.UserID && d.BoardID == deviceSubscription.BoardID
                                                        && d.Device == deviceSubscription.Device);
     }

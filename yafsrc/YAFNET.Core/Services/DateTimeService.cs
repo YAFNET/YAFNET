@@ -28,24 +28,14 @@ using FarsiLibrary.Core.Utils;
 /// <summary>
 /// Formats dates and times in the time zone, language and calendar of the current user (for guests with the time zone).
 /// </summary>
-public class DateTimeService : IDateTimeService, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
+public class DateTimeService(
+    BoardContext boardContext,
+    Func<BoardSettings> boardSettings,
+    Func<ILocalization> localization) : IDateTimeService
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="DateTimeService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public DateTimeService(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     ///   Gets the time zone offset
     ///   for the current user.
@@ -54,15 +44,15 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     {
         get
         {
-            if (BoardContext.Current.PageData == null)
+            if (boardContext.PageData == null)
             {
-                return new TimeSpan(0, this.Get<BoardSettings>().ServerTimeCorrection, 0);
+                return new TimeSpan(0, boardSettings().ServerTimeCorrection, 0);
             }
 
-            var min = BoardContext.Current.TimeZoneUserOffSet;
+            var min = boardContext.TimeZoneUserOffSet;
             var hrs = min / 60;
 
-            return new TimeSpan(hrs, min % 60 + this.Get<BoardSettings>().ServerTimeCorrection, 0);
+            return new TimeSpan(hrs, min % 60 + boardSettings().ServerTimeCorrection, 0);
         }
     }
 
@@ -78,19 +68,19 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     public string FormatDateLong(DateTime dateTime)
     {
         string dateFormat;
-        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
+        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
 
         try
         {
             dateFormat =
-                FormatDateTimeWithText(this.Get<ILocalization>(), "FORMAT_DATE_LONG", dateTime);
+                FormatDateTimeWithText(localization(), "FORMAT_DATE_LONG", dateTime);
         }
         catch (Exception)
         {
             dateFormat = dateTime.ToString("D");
         }
 
-        return BoardContext.Current.BoardSettings.UseFarsiCalender
+        return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("D")
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -112,14 +102,14 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
         try
         {
             dateFormat =
-                FormatDateTimeWithText(this.Get<ILocalization>(), "FORMAT_DATE_LONG", date);
+                FormatDateTimeWithText(localization(), "FORMAT_DATE_LONG", date);
         }
         catch (Exception)
         {
             dateFormat = date.ToString("D");
         }
 
-        return BoardContext.Current.BoardSettings.UseFarsiCalender
+        return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(date).ToString("D")
                    : dateFormat;
     }
@@ -136,19 +126,19 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     public string FormatDateShort(DateTime dateTime)
     {
         string dateFormat;
-        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
+        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
 
         try
         {
             dateFormat =
-                FormatDateTimeWithText(BoardContext.Current.Get<ILocalization>(), "FORMAT_DATE_SHORT", dateTime);
+                FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_SHORT", dateTime);
         }
         catch (Exception)
         {
             dateFormat = dateTime.ToString("d");
         }
 
-        return BoardContext.Current.BoardSettings.UseFarsiCalender
+        return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("d")
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -164,21 +154,21 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     /// </returns>
     public string FormatDateTime(DateTime dateTime)
     {
-        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
+        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
 
         string dateFormat;
 
         try
         {
             dateFormat =
-                FormatDateTimeWithText(BoardContext.Current.Get<ILocalization>(), "FORMAT_DATE_TIME_LONG", dateTime);
+                FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_TIME_LONG", dateTime);
         }
         catch (Exception)
         {
             dateFormat = dateTime.ToString("F");
         }
 
-        return BoardContext.Current.BoardSettings.UseFarsiCalender
+        return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString()
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -196,19 +186,19 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     {
         string dateFormat;
 
-        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
+        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
 
         try
         {
             dateFormat =
-                FormatDateTimeWithText(BoardContext.Current.Get<ILocalization>(), "FORMAT_DATE_TIME_SHORT", dateTime);
+                FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_TIME_SHORT", dateTime);
         }
         catch (Exception)
         {
             dateFormat = dateTime.ToString("G");
         }
 
-        return BoardContext.Current.BoardSettings.UseFarsiCalender
+        return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("G")
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -230,8 +220,8 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
             dateTime = DateTime.SpecifyKind(dateTime, DateTimeKind.Unspecified);
         }
 
-        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
-        var nowDateTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, BoardContext.Current.TimeZoneInfoUser);
+        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
+        var nowDateTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, boardContext.TimeZoneInfoUser);
 
         string dateFormat;
         try
@@ -240,18 +230,18 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
             {
                 // today
                 dateFormat =
-                    FormatStringWithText(BoardContext.Current.Get<ILocalization>(), "TodayAt", dateTime);
+                    FormatStringWithText(boardContext.Get<ILocalization>(), "TodayAt", dateTime);
             }
             else if (dateTime.Date == nowDateTime.AddDays(-1).Date)
             {
                 // yesterday
                 dateFormat =
-                    FormatStringWithText(BoardContext.Current.Get<ILocalization>(), "YesterdayAt", dateTime);
+                    FormatStringWithText(boardContext.Get<ILocalization>(), "YesterdayAt", dateTime);
             }
             else
             {
                 dateFormat =
-                    FormatDateTimeWithText(BoardContext.Current.Get<ILocalization>(), "FORMAT_DATE_TIME_SHORT", dateTime);
+                    FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_TIME_SHORT", dateTime);
             }
         }
         catch (Exception)
@@ -259,7 +249,7 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
             dateFormat = dateTime.ToString("G");
         }
 
-        return BoardContext.Current.BoardSettings.UseFarsiCalender
+        return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("G")
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -277,19 +267,19 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     {
         string dateFormat;
 
-        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
+        dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
 
         try
         {
             dateFormat =
-                FormatDateTimeWithText(BoardContext.Current.Get<ILocalization>(), "FORMAT_TIME", dateTime);
+                FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_TIME", dateTime);
         }
         catch (Exception)
         {
             dateFormat = dateTime.ToString("T");
         }
 
-        return BoardContext.Current.BoardSettings.UseFarsiCalender
+        return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("T")
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -301,7 +291,7 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     /// <returns>The time in the time zone of the user.</returns>
     public DateTime GetUserDateTime(DateTime dateTime)
     {
-        return GetUserDateTime(dateTime, BoardContext.Current.TimeZoneInfoUser);
+        return GetUserDateTime(dateTime, boardContext.TimeZoneInfoUser);
     }
 
     /// <summary>
@@ -325,13 +315,13 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     /// <returns>The formatted date, for guests with the time zone.</returns>
     private string ReturnFormat(string dateFormat, DateTime userDateTime)
     {
-        if (!BoardContext.Current.IsGuest)
+        if (!boardContext.IsGuest)
         {
             return dateFormat;
         }
 
         // the offset of the date itself, so summer and winter time are right
-        var offset = BoardContext.Current.TimeZoneInfoUser.GetUtcOffset(userDateTime);
+        var offset = boardContext.TimeZoneInfoUser.GetUtcOffset(userDateTime);
 
         var sign = offset < TimeSpan.Zero ? "-" : "+";
 
@@ -340,7 +330,7 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
         // the space is added here, translations would drop a leading space of the text
         return $"{dateFormat} {string.Format(
             CultureInfo.InvariantCulture,
-            this.Get<ILocalization>().GetText("TIMEZONES", "NAME_UTC"),
+            localization().GetText("TIMEZONES", "NAME_UTC"),
             offsetText)}";
     }
 

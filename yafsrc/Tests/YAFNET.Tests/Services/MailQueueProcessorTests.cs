@@ -26,6 +26,7 @@ using System.Threading.Tasks;
 
 using Autofac;
 
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
 using MimeKit;
@@ -421,7 +422,7 @@ public class MailQueueProcessorTests
     {
         var downConfig = Options.Create(new MailConfiguration { Host = "127.0.0.1", Port = FakeSmtpServer.UnusedPort });
         var downSender = new SmtpMailSender(downConfig) { TimeProvider = this.clock };
-        var downProcessor = new MailQueueProcessor(downSender, downConfig) { TimeProvider = this.clock };
+        var downProcessor = new MailQueueProcessor(downSender, downConfig, NullLogger<MailQueueProcessor>.Instance, this.Repository) { TimeProvider = this.clock };
 
         // queued while the mail server is down
         this.Queue("first@example.com");
@@ -435,7 +436,7 @@ public class MailQueueProcessorTests
         using var server = new FakeSmtpServer();
 
         var upConfig = Options.Create(new MailConfiguration { Host = "127.0.0.1", Port = server.Port });
-        var restarted = new MailQueueProcessor(new SmtpMailSender(upConfig), upConfig) { TimeProvider = this.clock };
+        var restarted = new MailQueueProcessor(new SmtpMailSender(upConfig), upConfig, NullLogger<MailQueueProcessor>.Instance, this.Repository) { TimeProvider = this.clock };
 
         this.clock.Advance(TimeSpan.FromMinutes(1));
 
@@ -445,7 +446,12 @@ public class MailQueueProcessorTests
 
     private MailQueueProcessor NewProcessor(IMailSender mailSender)
     {
-        return new MailQueueProcessor(mailSender, Options.Create(this.config)) { TimeProvider = this.clock };
+        return new MailQueueProcessor(mailSender, Options.Create(this.config), NullLogger<MailQueueProcessor>.Instance, this.Repository) { TimeProvider = this.clock };
+    }
+
+    private YAF.Types.Interfaces.Data.IRepository<MailQueue> Repository()
+    {
+        return this.board.Current.GetRepository<MailQueue>();
     }
 
     private int Queue(

@@ -36,24 +36,22 @@ using YAF.Types.Models;
 /// Creates the syndication (Atom) feeds of the forum: the latest posts of the board, the posts of a topic and the
 /// topics of a forum.
 /// </summary>
-public class SyndicationFeeds : IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="formatMessage">The format message.</param>
+/// <param name="boardInfo">The board info.</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
+/// <param name="linkBuilder">The link builder.</param>
+/// <param name="topicRepository">The topic repository.</param>
+/// <param name="messageRepository">The message repository.</param>
+public class SyndicationFeeds(
+    BoardContext boardContext,
+    IFormatMessage formatMessage,
+    BoardInfo boardInfo,
+    Func<ILocalization> localization,
+    ILinkBuilder linkBuilder,
+    IRepository<Topic> topicRepository,
+    IRepository<Message> messageRepository)
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SyndicationFeeds"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public SyndicationFeeds(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    ///     Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Formats the content of a message for a feed (see <see cref="IFormatMessage.FormatSyndicationMessageAsync"/>).
     /// </summary>
@@ -70,7 +68,7 @@ public class SyndicationFeeds : IHaveServiceLocator
         int messageAuthorUserId,
         MessageFlags messageFlags = null)
     {
-        text = await this.Get<IFormatMessage>().FormatSyndicationMessageAsync(
+        text = await formatMessage.FormatSyndicationMessageAsync(
             text,
             messageId,
             messageAuthorUserId,
@@ -90,16 +88,16 @@ public class SyndicationFeeds : IHaveServiceLocator
     {
         var syndicationItems = new List<SyndicationItem>();
 
-        var urlAlphaNum = FormatUrlForFeed(this.Get<BoardInfo>().ForumBaseUrl);
+        var urlAlphaNum = FormatUrlForFeed(boardInfo.ForumBaseUrl);
 
-        var feed = new FeedItem(this.Get<ILocalization>().GetText("ACTIVE_DISCUSSIONS"), RssFeeds.LatestPosts, urlAlphaNum);
+        var feed = new FeedItem(localization().GetText("ACTIVE_DISCUSSIONS"), RssFeeds.LatestPosts, urlAlphaNum);
 
-        var topics = this.GetRepository<Topic>().RssLatest(
-            BoardContext.Current.PageBoardID,
-            BoardContext.Current.BoardSettings.ActiveDiscussionsCount <= 50
-                ? BoardContext.Current.BoardSettings.ActiveDiscussionsCount
+        var topics = topicRepository.RssLatest(
+            boardContext.PageBoardID,
+            boardContext.BoardSettings.ActiveDiscussionsCount <= 50
+                ? boardContext.BoardSettings.ActiveDiscussionsCount
                 : 50,
-            BoardContext.Current.PageUserID);
+            boardContext.PageUserID);
 
         foreach (var topic in topics)
         {
@@ -131,10 +129,10 @@ public class SyndicationFeeds : IHaveServiceLocator
                     topic.Item1.ID,
                     topic.Item1.UserID,
                     topic.Item1.MessageFlags),
-                this.Get<ILinkBuilder>().GetAbsoluteLink(
+                linkBuilder.GetAbsoluteLink(
                     ForumPages.Posts,
                     new { t = topic.Item2.ID, name = topic.Item2.TopicName }),
-                $"urn:{urlAlphaNum}:ft{RssFeeds.LatestPosts}:tid{topic.Item2.ID}:mid{topic.Item2.LastMessageID}:{BoardContext.Current.PageBoardID}"
+                $"urn:{urlAlphaNum}:ft{RssFeeds.LatestPosts}:tid{topic.Item2.ID}:mid{topic.Item2.LastMessageID}:{boardContext.PageBoardID}"
                     .Unidecode(),
                 lastPosted,
                 feed);
@@ -158,21 +156,21 @@ public class SyndicationFeeds : IHaveServiceLocator
     {
         var syndicationItems = new List<SyndicationItem>();
 
-        var posts = this.GetRepository<Message>().PostListPaged(
+        var posts = messageRepository.PostListPaged(
             topicId,
-            BoardContext.Current.PageUserID,
+            boardContext.PageUserID,
             false,
             false,
             DateTimeHelper.SqlDbMinTime(),
             DateTime.UtcNow,
             0,
-            BoardContext.Current.BoardSettings.PostsPerPage,
+            boardContext.BoardSettings.PostsPerPage,
             -1);
 
-        var urlAlphaNum = FormatUrlForFeed(this.Get<BoardInfo>().ForumBaseUrl);
+        var urlAlphaNum = FormatUrlForFeed(boardInfo.ForumBaseUrl);
 
         var feed = new FeedItem(
-            $"{this.Get<ILocalization>().GetText("PROFILE", "TOPIC")}{BoardContext.Current.PageTopic.TopicName} - {BoardContext.Current.BoardSettings.PostsPerPage}",
+            $"{localization().GetText("PROFILE", "TOPIC")}{boardContext.PageTopic.TopicName} - {boardContext.BoardSettings.PostsPerPage}",
             RssFeeds.Posts,
             urlAlphaNum);
 
@@ -192,15 +190,15 @@ public class SyndicationFeeds : IHaveServiceLocator
 
             syndicationItems.AddSyndicationItem(
                 row.Topic,
-                await this.Get<IFormatMessage>().FormatSyndicationMessageAsync(
+                await formatMessage.FormatSyndicationMessageAsync(
                     row.Message,
                     row.MessageID,
                     row.UserID,
                     new MessageFlags(row.Flags)),
-                this.Get<ILinkBuilder>().GetAbsoluteLink(
+                linkBuilder.GetAbsoluteLink(
                     ForumPages.Posts,
                     new { m = row.MessageID, name = row.Topic, t = row.TopicID }),
-                $"urn:{urlAlphaNum}:ft{RssFeeds.Posts}:meid{row.MessageID}:{BoardContext.Current.PageBoardID}"
+                $"urn:{urlAlphaNum}:ft{RssFeeds.Posts}:meid{row.MessageID}:{boardContext.PageBoardID}"
                     .Unidecode(),
                 posted,
                 feed);
@@ -224,15 +222,15 @@ public class SyndicationFeeds : IHaveServiceLocator
     {
         var syndicationItems = new List<SyndicationItem>();
 
-        var topics = this.GetRepository<Topic>().RssList(
+        var topics = topicRepository.RssList(
             forumId,
-            BoardContext.Current.PageUserID,
-            BoardContext.Current.BoardSettings.TopicsFeedItemsCount);
+            boardContext.PageUserID,
+            boardContext.BoardSettings.TopicsFeedItemsCount);
 
-        var urlAlphaNum = FormatUrlForFeed(this.Get<BoardInfo>().ForumBaseUrl);
+        var urlAlphaNum = FormatUrlForFeed(boardInfo.ForumBaseUrl);
 
         var feed = new FeedItem(
-            $"{this.Get<ILocalization>().GetText("DEFAULT", "FORUM")}:{BoardContext.Current.PageForum.Name}",
+            $"{localization().GetText("DEFAULT", "FORUM")}:{boardContext.PageForum.Name}",
             RssFeeds.Topics,
             urlAlphaNum);
 
@@ -251,7 +249,7 @@ public class SyndicationFeeds : IHaveServiceLocator
             feed.Contributors.Add(
                 SyndicationItemExtensions.NewSyndicationPerson(string.Empty, topic.LastUserID.Value, null, null));
 
-            var postLink = this.Get<ILinkBuilder>().GetAbsoluteLink(
+            var postLink = linkBuilder.GetAbsoluteLink(
                 ForumPages.Posts,
                 new { m = topic.LastMessageID.Value, name = topic.Topic, t = topic.TopicID });
 
@@ -265,7 +263,7 @@ public class SyndicationFeeds : IHaveServiceLocator
                 topic.Topic,
                 content,
                 postLink,
-                $"urn:{urlAlphaNum}:ft{RssFeeds.Topics}:tid{topic.TopicID}:lmid{topic.LastMessageID}:{BoardContext.Current.PageBoardID}"
+                $"urn:{urlAlphaNum}:ft{RssFeeds.Topics}:tid{topic.TopicID}:lmid{topic.LastMessageID}:{boardContext.PageBoardID}"
                     .Unidecode(),
                 lastPosted,
                 feed);

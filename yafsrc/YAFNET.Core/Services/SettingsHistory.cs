@@ -35,7 +35,15 @@ using YAF.Types.Models;
 /// The history of the settings: every save on a settings page that changes a value is kept as a version with the
 /// old and the new values, a version or a single value can be rolled back.
 /// </summary>
-public class SettingsHistory(IServiceLocator serviceLocator) : IHaveServiceLocator
+/// <param name="boardSettingsService">The board settings service.</param>
+/// <param name="registryRepository">The registry repository.</param>
+/// <param name="settingsVersionRepository">The settings version repository.</param>
+/// <param name="settingsChangeRepository">The settings change repository.</param>
+public class SettingsHistory(
+    BoardSettingsService boardSettingsService,
+    IRepository<Registry> registryRepository,
+    IRepository<SettingsVersion> settingsVersionRepository,
+    IRepository<SettingsChange> settingsChangeRepository)
 {
     /// <summary>
     /// The settings that the forum changes itself (statistics, the state of the tasks): they are not in the history.
@@ -64,11 +72,6 @@ public class SettingsHistory(IServiceLocator serviceLocator) : IHaveServiceLocat
             .Where(p => p.CanRead && p.CanWrite && p.GetIndexParameters().Length == 0)
             .GroupBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase));
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
 
     /// <summary>
     /// Checks if the value of a setting is a secret (a password or a key of a service), it is not shown.
@@ -101,7 +104,7 @@ public class SettingsHistory(IServiceLocator serviceLocator) : IHaveServiceLocat
     /// <returns>The new version, or <see langword="null"/> if no value changed.</returns>
     public SettingsVersion Record(BoardSettings boardSettings, string source, int? userId, int? revertOf = null)
     {
-        var repository = this.GetRepository<Registry>();
+        var repository = registryRepository;
 
         var changes = Compare(boardSettings.Registry, Saved(repository.List()), false)
             .Concat(Compare(boardSettings.RegistryBoard, Saved(repository.List(boardSettings.BoardId)), true))
@@ -121,11 +124,11 @@ public class SettingsHistory(IServiceLocator serviceLocator) : IHaveServiceLocat
                               RevertOf = revertOf
                           };
 
-        version.ID = this.GetRepository<SettingsVersion>().Insert(version);
+        version.ID = settingsVersionRepository.Insert(version);
 
         changes.ForEach(change => change.SettingsVersionID = version.ID);
 
-        var changeRepository = this.GetRepository<SettingsChange>();
+        var changeRepository = settingsChangeRepository;
 
         changes.ForEach(change => changeRepository.Insert(change));
 
@@ -150,14 +153,14 @@ public class SettingsHistory(IServiceLocator serviceLocator) : IHaveServiceLocat
     {
         search = search?.Trim().Replace(" ", string.Empty);
 
-        var versions = this.GetRepository<SettingsVersion>()
+        var versions = settingsVersionRepository
             .Get(v => boardId == null || v.BoardID == boardId)
             .OrderByDescending(v => v.Created).ThenByDescending(v => v.ID)
             .ToList();
 
         var ids = versions.Select(v => v.ID).ToList();
 
-        var changes = (ids.Count == 0 ? [] : this.GetRepository<SettingsChange>().Get(c => ids.Contains(c.SettingsVersionID)))
+        var changes = (ids.Count == 0 ? [] : settingsChangeRepository.Get(c => ids.Contains(c.SettingsVersionID)))
                               .Where(c => (!boardOnly || c.IsBoard) && (search.IsNotSet() || c.Name.Contains(search, StringComparison.OrdinalIgnoreCase)))
                               .ToLookup(c => c.SettingsVersionID);
 
@@ -179,18 +182,18 @@ public class SettingsHistory(IServiceLocator serviceLocator) : IHaveServiceLocat
     /// <returns>The settings that were rolled back and the settings that were changed again later.</returns>
     public (List<string> Restored, List<string> Skipped) Revert(int versionId, string name, bool boardOnly, int? userId)
     {
-        var version = this.GetRepository<SettingsVersion>().GetById(versionId);
+        var version = settingsVersionRepository.GetById(versionId);
 
         if (version is null)
         {
             return ([], []);
         }
 
-        var changes = this.GetRepository<SettingsChange>().Get(c => c.SettingsVersionID == versionId)
+        var changes = settingsChangeRepository.Get(c => c.SettingsVersionID == versionId)
             .Where(c => (name.IsNotSet() || c.Name.Equals(name, StringComparison.OrdinalIgnoreCase)) && (!boardOnly || c.IsBoard))
             .ToList();
 
-        var boardSettings = this.Get<BoardSettingsService>().LoadBoardSettings(version.BoardID, null);
+        var boardSettings = boardSettingsService.LoadBoardSettings(version.BoardID, null);
 
         var restored = new List<string>();
         var skipped = new List<string>();
@@ -216,7 +219,7 @@ public class SettingsHistory(IServiceLocator serviceLocator) : IHaveServiceLocat
         if (restored.Count > 0)
         {
             this.Record(boardSettings, ForumPages.Admin_SettingsHistory.ToString(), userId, version.ID);
-            this.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+            boardSettingsService.SaveRegistry(boardSettings);
         }
 
         return (restored, skipped);

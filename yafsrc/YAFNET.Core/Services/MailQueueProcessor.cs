@@ -42,7 +42,15 @@ using YAF.Types.Objects;
 /// not be sent now (not reachable, a temporary error) is sent again later (after 1, 5, 15, 30 minutes, 1, 2, then
 /// every 4 hours, for 3 days), when the mail server throttles the sending no mail is sent for an hour.
 /// </summary>
-public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
+/// <param name="transport">The mail sender.</param>
+/// <param name="mailConfiguration">The mail configuration.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="mailQueueRepository">Gets the mail queue repository.</param>
+public class MailQueueProcessor(
+    IMailSender transport,
+    IOptions<MailConfiguration> mailConfiguration,
+    ILogger<MailQueueProcessor> logger,
+    Func<IRepository<MailQueue>> mailQueueRepository) : IMailQueueProcessor
 {
     /// <summary>
     /// The most mails of one connection.
@@ -75,14 +83,9 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
     private static readonly int[] RetryMinutes = [1, 5, 15, 30, 60, 120, 240];
 
     /// <summary>
-    /// The transport.
-    /// </summary>
-    private readonly IMailSender transport;
-
-    /// <summary>
     /// The mail configuration.
     /// </summary>
-    private readonly MailConfiguration mailConfig;
+    private readonly MailConfiguration mailConfig = mailConfiguration.Value ?? new MailConfiguration();
 
     /// <summary>
     /// Only one sender at a time (in this application).
@@ -93,22 +96,6 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
     /// 1 when the queue should be sent (again).
     /// </summary>
     private int pending;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="MailQueueProcessor"/> class.
-    /// </summary>
-    /// <param name="transport">The transport.</param>
-    /// <param name="mailConfiguration">The mail configuration.</param>
-    public MailQueueProcessor(IMailSender transport, IOptions<MailConfiguration> mailConfiguration)
-    {
-        this.transport = transport;
-        this.mailConfig = mailConfiguration.Value ?? new MailConfiguration();
-    }
-
-    /// <summary>
-    /// Gets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
     /// Gets or sets the clock (the system clock, tests set a fixed time).
@@ -143,7 +130,7 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
                     catch (Exception ex)
                     {
                         // the mails stay in the queue, the task sends them
-                        this.Get<ILogger<MailQueueProcessor>>().MailQueueFailed(ex);
+                        logger.MailQueueFailed(ex);
                     }
                 });
         }
@@ -199,7 +186,7 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
     {
         var now = this.Now();
 
-        return this.GetRepository<MailQueue>().CleanUpAsync(now - KeepSent, now - KeepFailed);
+        return mailQueueRepository().CleanUpAsync(now - KeepSent, now - KeepFailed);
     }
 
     /// <summary>
@@ -209,12 +196,12 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
     /// <returns>The number of sent mails, and whether more mails can be sent now.</returns>
     private async Task<(int Sent, bool More)> SendBatchAsync(CancellationToken cancellationToken)
     {
-        if (this.transport.PausedUntil.HasValue)
+        if (transport.PausedUntil.HasValue)
         {
             return (0, false);
         }
 
-        var repository = this.GetRepository<MailQueue>();
+        var repository = mailQueueRepository();
         var now = this.Now();
         var size = BatchSize;
 
@@ -238,8 +225,6 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
         {
             return (0, false);
         }
-
-        var logger = this.Get<ILogger<MailQueueProcessor>>();
 
         var rows = new List<MailQueue>();
         var messages = new List<MimeMessage>();
@@ -267,7 +252,7 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
         DateTime? throttledUntil = null;
         Exception throttleError = null;
 
-        await this.transport.SendAsync(
+        await transport.SendAsync(
             messages,
             async (index, result) =>
             {
@@ -294,7 +279,7 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
                     case MailSendOutcome.Throttled:
                         // the attempt does not count, the mail is sent after the pause
                         stop = true;
-                        throttledUntil = this.transport.PausedUntil?.UtcDateTime ?? at + SmtpMailSender.ThrottlePause;
+                        throttledUntil = transport.PausedUntil?.UtcDateTime ?? at + SmtpMailSender.ThrottlePause;
                         throttleError ??= result.Error;
                         ForumTelemetry.Mail("throttled");
                         await repository.RetryLaterAsync(

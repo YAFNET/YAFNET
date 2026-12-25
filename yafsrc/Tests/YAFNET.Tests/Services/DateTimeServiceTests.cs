@@ -235,6 +235,6 @@ public class DateTimeServiceTests
 
     private DateTimeService CreateService()
     {
-        return new DateTimeService(this.board.Resolve<IServiceLocator>());
+        return this.board.Create<DateTimeService>();
     }
 }

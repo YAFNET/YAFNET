@@ -21,6 +21,13 @@
 
 namespace YAF.Tests.HostIntegration;
 
+using System.Collections.Generic;
+using System.Linq;
+
+using Autofac;
+using Autofac.Core;
+
+using YAF.Core;
 using YAF.Core.Context;
 using YAF.Core.Extensions;
 using YAF.Types.Interfaces;
@@ -37,22 +44,38 @@ public partial class ScenarioTests
     {
         var context = BoardContext.Current;
 
-        context.Get<IFriends>().Should().BeOfType<YAF.Core.Services.Friends>();
-        context.Get<IUserDisplayName>().Should().BeOfType<YAF.Core.Services.DefaultUserDisplayName>();
-        context.Get<IUserMedalService>().Should().BeOfType<YAF.Core.Services.UserMedalService>();
-        context.Get<ILatestInformationService>().Should().BeOfType<YAF.Core.Services.LatestInformationService>();
-        context.Get<IReactions>().Should().BeOfType<YAF.Core.Services.Reactions>();
-        context.Get<IReputation>().ConvertPointsToPercentage(0).Should().BeInRange(0, 100);
+        var container = ((AutoFacServiceLocatorProvider)context.ServiceLocator).Container;
 
-        context.Get<IPermissions>().Should().BeOfType<YAF.Core.Services.Permissions>();
-        context.Get<IAlbum>().Should().BeOfType<YAF.Core.Services.Album>();
-        context.Get<ITwoFactorAuthService>().Should().BeOfType<YAF.Core.Services.TwoFactorAuthService>();
-        context.Get<YAF.Core.Services.PollService>().Should().NotBeNull();
-        context.Get<YAF.Core.Services.CommunityHealth>().Should().NotBeNull();
-        context.Get<YAF.Core.Services.ForumExperts>().Should().NotBeNull();
-        context.Get<YAF.Core.Services.Conversations>().Should().NotBeNull();
-        context.Get<IBadWordReplace>().Replace("word").Should().NotBeNull();
-        context.Get<ISpamWordCheck>().Should().BeOfType<YAF.Core.Services.SpamWordCheck>();
+        // the session service and the ignored users need the session of a request
+        Type[] needRequest = [typeof(YAF.Core.Services.SessionService), typeof(YAF.Core.Services.UserIgnored)];
+
+        var services = container.ComponentRegistry.Registrations
+            .Where(r => r.Activator.LimitType.Namespace?.StartsWith("YAF.Core.Services", StringComparison.Ordinal) == true
+                        && !r.Activator.LimitType.IsGenericType
+                        && !needRequest.Contains(r.Activator.LimitType))
+            .Select(r => (Type: r.Activator.LimitType, Service: r.Services.OfType<TypedService>().FirstOrDefault()))
+            .Where(x => x.Service is not null)
+            .ToList();
+
+        services.Select(x => x.Type.Name).Should().Contain(["Friends", "Reactions", "MailService", "BoardSettingsService"]);
+
+        var errors = new List<string>();
+
+        foreach (var (type, service) in services)
+        {
+            try
+            {
+                container.ResolveService(service);
+            }
+            catch (DependencyResolutionException ex)
+            {
+                errors.Add($"{type.Name}: {ex.GetBaseException().Message}");
+            }
+        }
+
+        errors.Should().BeEmpty();
+
+        context.Get<IReputation>().ConvertPointsToPercentage(0).Should().BeInRange(0, 100);
 
         // a local avatar needs no request (the url helper does)
         context.Get<IAvatars>().GetAvatarUrlForUser(1, "/images/avatars/cat.png", false)

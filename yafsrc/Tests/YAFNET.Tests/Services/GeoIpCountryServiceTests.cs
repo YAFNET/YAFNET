@@ -191,6 +191,6 @@ public class GeoIpCountryServiceTests
 
     private IGeoIpCountryService CreateService()
     {
-        return new GeoIpCountryService(this.board.Current.ServiceLocator);
+        return this.board.Create<GeoIpCountryService>();
     }
 }

@@ -32,8 +32,27 @@ using YAF.Types.Models;
 /// The moderation log: what the moderators did with the posts, topics and accounts of the members, and the appeals of
 /// the members against it (another moderator decides).
 /// </summary>
-/// <param name="serviceLocator">The service locator.</param>
-public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="activityStream">The activity stream.</param>
+/// <param name="raiseEvent">The raise event.</param>
+/// <param name="moderationActionRepository">The moderation action repository.</param>
+/// <param name="activeAccessRepository">The active access repository.</param>
+/// <param name="userRepository">The user repository.</param>
+/// <param name="messageRepository">The message repository.</param>
+/// <param name="topicRepository">The topic repository.</param>
+/// <param name="userWarningRepository">The user warning repository.</param>
+public class ModerationLog(
+    BoardContext boardContext,
+    Func<BoardSettings> boardSettings,
+    IActivityStream activityStream,
+    IRaiseEvent raiseEvent,
+    IRepository<ModerationAction> moderationActionRepository,
+    IRepository<ActiveAccess> activeAccessRepository,
+    IRepository<User> userRepository,
+    IRepository<Message> messageRepository,
+    IRepository<Topic> topicRepository,
+    IRepository<UserWarning> userWarningRepository) : IModerationLog
 {
     /// <summary>
     /// The most characters of the reason, the subject and the details of an entry.
@@ -44,11 +63,6 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
     /// The most characters of an appeal and of the answer.
     /// </summary>
     private const int MaxAppealLength = 1000;
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
 
     /// <summary>
     /// Checks whether a member can appeal against an action of this kind (not against an action that undid an
@@ -98,7 +112,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
         string details = null,
         int? itemId = null)
     {
-        var context = BoardContext.Current;
+        var context = boardContext;
 
         // a moderator who deletes or moves the own post does not moderate
         if (userId == context.PageUserID)
@@ -122,7 +136,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
                             Created = DateTime.UtcNow
                         };
 
-        entry.ID = await this.GetRepository<ModerationAction>().InsertAsync(entry);
+        entry.ID = await moderationActionRepository.InsertAsync(entry);
 
         this.Notify(entry, false);
 
@@ -139,7 +153,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
         int pageIndex,
         int pageSize)
     {
-        var expression = this.GetRepository<ModerationAction>().DbAccess.From<ModerationAction>()
+        var expression = moderationActionRepository.DbAccess.From<ModerationAction>()
             .Where(a => a.BoardID == boardId);
 
         if (mine)
@@ -148,7 +162,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
         }
         else if (!isAdmin)
         {
-            var access = await this.GetRepository<ActiveAccess>().GetAsync(a => a.UserID == userId);
+            var access = await activeAccessRepository.GetAsync(a => a.UserID == userId);
 
             // an empty list would be no valid sql
             List<int?> readable = [-1, .. access.Where(a => a.ReadAccess).Select(a => (int?)a.ForumID)];
@@ -166,11 +180,11 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
             expression.And(a => a.AppealStatus == (int)AppealStatus.Open);
         }
 
-        var total = await this.GetRepository<ModerationAction>().DbAccess.ExecuteAsync(db => db.RowCountAsync(expression));
+        var total = await moderationActionRepository.DbAccess.ExecuteAsync(db => db.RowCountAsync(expression));
 
         expression.OrderByDescending(a => a.Created).ThenByDescending(a => a.ID).Page(pageIndex + 1, pageSize);
 
-        var actions = await this.GetRepository<ModerationAction>().DbAccess.ExecuteAsync(db => db.SelectAsync(expression));
+        var actions = await moderationActionRepository.DbAccess.ExecuteAsync(db => db.SelectAsync(expression));
 
         return (actions, total);
     }
@@ -178,7 +192,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
     /// <inheritdoc />
     public bool CanAppeal(ModerationAction action, int userId)
     {
-        var days = this.Get<BoardSettings>().AppealDays;
+        var days = boardSettings().AppealDays;
 
         return days > 0 && action.UserID == userId && action.AppealStatus == (int)AppealStatus.None
                && IsAppealable((ModerationActionType)action.Action) && action.Created.AddDays(days) >= DateTime.UtcNow;
@@ -195,7 +209,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
         var appealText = Limit(text, MaxAppealLength);
         var appealed = DateTime.UtcNow;
 
-        var updated = await this.GetRepository<ModerationAction>().UpdateOnlyAsync(
+        var updated = await moderationActionRepository.UpdateOnlyAsync(
             () => new ModerationAction
                       {
                           AppealStatus = (int)AppealStatus.Open, AppealText = appealText, Appealed = appealed
@@ -226,7 +240,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
             return false;
         }
 
-        return await this.GetRepository<ActiveAccess>().ExistsAsync(
+        return await activeAccessRepository.ExistsAsync(
                    a => a.UserID == userId && a.ForumID == action.ForumID.Value && a.ModeratorAccess);
     }
 
@@ -238,7 +252,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
         var answerText = Limit(answer, MaxAppealLength);
 
         // only once (two moderators could decide at the same time)
-        var updated = await this.GetRepository<ModerationAction>().UpdateOnlyAsync(
+        var updated = await moderationActionRepository.UpdateOnlyAsync(
             () => new ModerationAction
                       {
                           AppealStatus = (int)status, DecidedBy = userId, Decided = decided, Answer = answerText
@@ -295,14 +309,14 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
             return;
         }
 
-        var user = this.GetRepository<User>().GetById(action.UserID.Value);
+        var user = userRepository.GetById(action.UserID.Value);
 
         if (user is null || user.UserFlags.IsGuest)
         {
             return;
         }
 
-        this.Get<IActivityStream>().AddModerationToStream(user, action, decided);
+        activityStream.AddModerationToStream(user, action, decided);
     }
 
     /// <summary>
@@ -317,14 +331,14 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
         {
             case ModerationActionType.DeletePost when action.MessageID.HasValue:
                 {
-                    var message = await this.GetRepository<Message>().GetByIdAsync(action.MessageID.Value);
+                    var message = await messageRepository.GetByIdAsync(action.MessageID.Value);
 
                     if (message is null || !message.MessageFlags.IsDeleted)
                     {
                         return;
                     }
 
-                    var topic = await this.GetRepository<Topic>().GetByIdAsync(message.TopicID);
+                    var topic = await topicRepository.GetByIdAsync(message.TopicID);
 
                     if (topic is null)
                     {
@@ -334,11 +348,11 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
                     // the first post deletes the topic with it
                     if (message.Position == 0 && topic.TopicFlags.IsDeleted)
                     {
-                        await this.GetRepository<Topic>().RestoreAsync(topic);
+                        await topicRepository.RestoreAsync(topic);
                     }
                     else
                     {
-                        await this.GetRepository<Message>().RestoreAsync(topic.ForumID, topic.ID, message, false);
+                        await messageRepository.RestoreAsync(topic.ForumID, topic.ID, message, false);
                     }
 
                     return;
@@ -346,11 +360,11 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
 
             case ModerationActionType.DeleteTopic when action.TopicID.HasValue:
                 {
-                    var topic = await this.GetRepository<Topic>().GetByIdAsync(action.TopicID.Value);
+                    var topic = await topicRepository.GetByIdAsync(action.TopicID.Value);
 
                     if (topic is not null && topic.TopicFlags.IsDeleted)
                     {
-                        await this.GetRepository<Topic>().RestoreAsync(topic);
+                        await topicRepository.RestoreAsync(topic);
                     }
 
                     return;
@@ -358,7 +372,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
 
             case ModerationActionType.LockTopic when action.TopicID.HasValue:
                 {
-                    var topic = await this.GetRepository<Topic>().GetByIdAsync(action.TopicID.Value);
+                    var topic = await topicRepository.GetByIdAsync(action.TopicID.Value);
 
                     if (topic is null || !topic.TopicFlags.IsLocked)
                     {
@@ -369,29 +383,29 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
 
                     flags.IsLocked = false;
 
-                    this.GetRepository<Topic>().Lock(topic.ID, flags.BitValue);
+                    topicRepository.Lock(topic.ID, flags.BitValue);
 
                     return;
                 }
 
             case ModerationActionType.Warn when action.ItemID.HasValue:
-                await this.GetRepository<UserWarning>().DeleteAsync(
+                await userWarningRepository.DeleteAsync(
                     w => w.ID == action.ItemID.Value && w.UserID == action.UserID);
 
                 return;
 
             case ModerationActionType.Suspend when action.UserID.HasValue:
                 {
-                    var user = await this.GetRepository<User>().GetByIdAsync(action.UserID.Value);
+                    var user = await userRepository.GetByIdAsync(action.UserID.Value);
 
                     if (user?.Suspended is null)
                     {
                         return;
                     }
 
-                    await this.GetRepository<User>().SuspendAsync(user.ID);
+                    await userRepository.SuspendAsync(user.ID);
 
-                    this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(user.ID));
+                    raiseEvent.Raise(new UpdateUserEvent(user.ID));
 
                     return;
                 }

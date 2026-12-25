@@ -34,26 +34,24 @@ using YAF.Types.Models;
 /// Loads the board settings from the registry table and saves them.
 /// </summary>
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
-public class BoardSettingsService : IHaveServiceLocator
+/// <param name="boardContext">Gets the current board context.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="settingsHistory">Gets the settings history.</param>
+/// <param name="currentBoardSettings">The current board settings.</param>
+/// <param name="boardRepository">The board repository.</param>
+/// <param name="registryRepository">The registry repository.</param>
+public class BoardSettingsService(
+    Func<BoardContext> boardContext,
+    ILogger<BoardSettingsService> logger,
+    Func<SettingsHistory> settingsHistory,
+    CurrentBoardSettings currentBoardSettings,
+    IRepository<Board> boardRepository,
+    IRepository<Registry> registryRepository)
 {
-    /// <summary>Initializes a new instance of the <see cref="T:YAF.Core.Services.BoardSettingsService" /> class.</summary>
-    /// <param name="logger">The logger.</param>
-    /// <param name="serviceLocator">The service locator.</param>
-    public BoardSettingsService(ILogger<BoardSettingsService> logger, IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.Logger = logger;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Gets or sets the logger.
     /// </summary>
-    public ILogger Logger { get; set; }
+    public ILogger Logger { get; set; } = logger;
 
     /// <summary>Loads the board settings: the global registry values and the values of the board.</summary>
     /// <param name="boardId">The board identifier.</param>
@@ -64,7 +62,7 @@ public class BoardSettingsService : IHaveServiceLocator
     {
         if (board == null)
         {
-            board = this.GetRepository<Board>().GetById(boardId);
+            board = boardRepository.GetById(boardId);
 
             if (board == null)
             {
@@ -76,7 +74,7 @@ public class BoardSettingsService : IHaveServiceLocator
         var registryBoard = new RegistryDictionary();
 
         // get all the registry values for the forum
-        var registryList = this.GetRepository<Registry>().List();
+        var registryList = registryRepository.List();
 
         // get all the registry settings into our hash table
         registryList.ForEach(
@@ -88,7 +86,7 @@ public class BoardSettingsService : IHaveServiceLocator
                     }
                 });
 
-        var registryBoardList = this.GetRepository<Registry>().List(boardId);
+        var registryBoardList = registryRepository.List(boardId);
 
         // get all the registry settings into our hash table
         registryBoardList.ForEach(
@@ -116,17 +114,17 @@ public class BoardSettingsService : IHaveServiceLocator
     {
         if (source is not null)
         {
-            this.Get<SettingsHistory>().Record(boardSettings, source, BoardContext.Current?.PageUser?.ID);
+            settingsHistory().Record(boardSettings, source, boardContext()?.PageUser?.ID);
         }
 
         // loop through all values and commit them to the DB
         boardSettings.Registry.Keys.Where(key => !key.Equals("version", StringComparison.OrdinalIgnoreCase)).ForEach(
-            key => this.GetRepository<Registry>().Save(key, boardSettings.Registry[key]));
+            key => registryRepository.Save(key, boardSettings.Registry[key]));
 
         boardSettings.RegistryBoard.Keys.ForEach(
-            key => this.GetRepository<Registry>().Save(key, boardSettings.RegistryBoard[key], boardSettings.BoardId));
+            key => registryRepository.Save(key, boardSettings.RegistryBoard[key], boardSettings.BoardId));
 
         // Reset Board Settings
-        this.Get<CurrentBoardSettings>().Reset();
+        currentBoardSettings.Reset();
     }
 }

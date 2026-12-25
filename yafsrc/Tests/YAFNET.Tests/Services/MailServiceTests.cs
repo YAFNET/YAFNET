@@ -220,7 +220,7 @@ public class MailServiceTests
     {
         using var server = new FakeSmtpServer(refused: ["refused@example.com"]);
 
-        var service = new MailService(Sender(server.Port));
+        var service = this.board.Create<MailService>(Sender(server.Port));
 
         await service.Invoking(s => s.SendNowAsync([Mail("refused@example.com")]))
             .Should().ThrowAsync<MailKit.Net.Smtp.SmtpCommandException>();
@@ -232,7 +232,7 @@ public class MailServiceTests
     [Description("The test mail is sent at once: a mail server that is not reachable throws its error, nothing is queued")]
     public async Task SendNow_Server_Not_Reachable_Throws_Test()
     {
-        var service = new MailService(Sender(FakeSmtpServer.UnusedPort));
+        var service = this.board.Create<MailService>(Sender(FakeSmtpServer.UnusedPort));
 
         await service.Invoking(s => s.SendNowAsync([Mail("first@example.com")])).Should().ThrowAsync<Exception>();
 
@@ -245,7 +245,7 @@ public class MailServiceTests
     {
         using var server = new FakeSmtpServer(throttleAfter: 0);
 
-        var service = new MailService(Sender(server.Port));
+        var service = this.board.Create<MailService>(Sender(server.Port));
 
         await service.Invoking(s => s.SendNowAsync([Mail("first@example.com")]))
             .Should().ThrowAsync<MailThrottledException>();
@@ -258,7 +258,7 @@ public class MailServiceTests
         var clock = new ManualTimeProvider();
         var sender = Substitute.For<IMailSender>();
 
-        var service = new MailService(sender) { TimeProvider = clock };
+        var service = this.NewService(sender, clock);
 
         var second = Mail("second@example.com");
         second.Subject = "Grüße – ünïcode";
@@ -292,7 +292,7 @@ public class MailServiceTests
         var sender = Substitute.For<IMailSender>();
         sender.PausedUntil.Returns(clock.UtcNow.AddMinutes(40));
 
-        await new MailService(sender) { TimeProvider = clock }.SendAllAsync([Mail("first@example.com")]);
+        await this.NewService(sender, clock).SendAllAsync([Mail("first@example.com")]);
 
         this.QueuedMails().Should().ContainSingle().Which.NextAttempt.Should().Be(clock.UtcNow.AddMinutes(40).UtcDateTime);
     }
@@ -302,6 +302,14 @@ public class MailServiceTests
         using var connection = this.board.Database.Open();
 
         return [.. connection.Select<MailQueue>().OrderBy(m => m.ID)];
+    }
+
+    private MailService NewService(IMailSender sender, TimeProvider clock)
+    {
+        var service = this.board.Create<MailService>(sender);
+        service.TimeProvider = clock;
+
+        return service;
     }
 
     private static SmtpMailSender Sender(int port, TimeProvider clock = null, string password = null)

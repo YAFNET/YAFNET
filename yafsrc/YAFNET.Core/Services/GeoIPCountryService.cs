@@ -38,7 +38,11 @@ using YAF.Types.Objects;
 /// The file is a binary tree: a node has two records (for the next bit 0 and 1 of the address) of three bytes (little endian).
 /// A record is the number of the next node, or from <see cref="FirstCountry"/> on the number of a country.
 /// </remarks>
-public class GeoIpCountryService : IGeoIpCountryService, IHaveServiceLocator
+/// <param name="webHostEnvironment">The web host environment.</param>
+/// <param name="dataCache">The data cache.</param>
+public class GeoIpCountryService(
+    IWebHostEnvironment webHostEnvironment,
+    IDataCache dataCache) : IGeoIpCountryService
 {
     /// <summary>
     /// The name of the database file.
@@ -81,28 +85,14 @@ public class GeoIpCountryService : IGeoIpCountryService, IHaveServiceLocator
         """.Split([' ', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="GeoIpCountryService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">The service locator.</param>
-    public GeoIpCountryService(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
     /// Gets the path of the database file.
     /// </summary>
-    private string FilePath => Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, FileName);
+    private string FilePath => Path.Combine(webHostEnvironment.WebRootPath, FileName);
 
     /// <inheritdoc />
     public bool DatabaseExists()
     {
-        return this.Get<IDataCache>().GetOrSet(Constants.Cache.GeoIpDataCheck, () => File.Exists(this.FilePath));
+        return dataCache.GetOrSet(Constants.Cache.GeoIpDataCheck, () => File.Exists(this.FilePath));
     }
 
     /// <inheritdoc />
@@ -183,7 +173,7 @@ public class GeoIpCountryService : IGeoIpCountryService, IHaveServiceLocator
     /// <returns>The content of the file, empty if it does not exist.</returns>
     private byte[] LoadDatabase()
     {
-        return this.Get<IDataCache>().GetOrSet(
+        return dataCache.GetOrSet(
             Constants.Cache.GeoIpData,
             () => File.Exists(this.FilePath) ? File.ReadAllBytes(this.FilePath) : []);
     }

@@ -113,6 +113,24 @@ public sealed class TestBoardContext : IDisposable
         builder.RegisterInstance(this.LinkBuilder).As<ILinkBuilder>();
         builder.RegisterInstance(this.Notifications).As<ISendNotification>();
 
+        // the services other services need in their constructor (always registered in production)
+        var environment = Substitute.For<Microsoft.AspNetCore.Hosting.IWebHostEnvironment>();
+        environment.WebRootPath.Returns((string)null);
+        environment.ContentRootPath.Returns((string)null);
+        builder.RegisterInstance(environment).As<Microsoft.AspNetCore.Hosting.IWebHostEnvironment>();
+        builder.RegisterInstance(Substitute.For<System.Net.Http.IHttpClientFactory>()).As<System.Net.Http.IHttpClientFactory>();
+        builder.RegisterInstance(Substitute.For<IActivityStream>()).As<IActivityStream>();
+        builder.RegisterInstance(new VapidConfiguration());
+        builder.RegisterType<BoardFolders>().AsSelf().SingleInstance();
+        builder.RegisterType<BoardInfo>().AsSelf().InstancePerLifetimeScope();
+        builder.RegisterType<DefaultUserDisplayName>().As<IUserDisplayName>().InstancePerLifetimeScope();
+        builder.RegisterType<BadWordReplace>().As<IBadWordReplace>().SingleInstance();
+        builder.RegisterType<SpamWordCheck>().As<ISpamWordCheck>().SingleInstance();
+        builder.RegisterType<BoardSettingsService>().AsSelf().InstancePerLifetimeScope();
+        builder.RegisterType<SettingsHistory>().AsSelf().InstancePerLifetimeScope();
+        builder.RegisterType<YAF.Core.Helpers.CurrentBoardSettings>().AsSelf().InstancePerLifetimeScope();
+        builder.RegisterType<YAF.Core.Services.Cache.TreatCacheKeyWithBoard>().As<ITreatCacheKey>().InstancePerLifetimeScope();
+
         if (useDatabase)
         {
             this.Database = new TestDatabase();
@@ -334,6 +352,29 @@ public sealed class TestBoardContext : IDisposable
         {
             ControllerContext = new Microsoft.AspNetCore.Mvc.ControllerContext { HttpContext = this.HttpContext }
         };
+    }
+
+    /// <summary>
+    /// Creates a service like the container does, also when it is not registered.
+    /// </summary>
+    /// <typeparam name="T">The type of the service.</typeparam>
+    /// <param name="parts">The constructor parameters that are used instead of the registered services.</param>
+    /// <returns>The service.</returns>
+    public T Create<T>(params object[] parts)
+        where T : class
+    {
+        var scope = this.container.BeginLifetimeScope(
+            b =>
+            {
+                var registration = b.RegisterType<T>().AsSelf().ExternallyOwned();
+
+                foreach (var part in parts)
+                {
+                    registration.WithParameter((p, _) => p.ParameterType.IsInstanceOfType(part), (_, _) => part);
+                }
+            });
+
+        return scope.Resolve<T>();
     }
 
     /// <summary>

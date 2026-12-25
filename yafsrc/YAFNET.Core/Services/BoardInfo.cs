@@ -33,18 +33,18 @@ using YAF.Types.Objects;
 /// <remarks>
 /// Initializes a new instance of the <see cref="BoardInfo"/> class.
 /// </remarks>
-/// <param name="serviceLocator">The service locator.</param>
-public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
+/// <param name="httpContextAccessor">The http context accessor.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="webHostEnvironment">The web host environment.</param>
+public class BoardInfo(
+    IHttpContextAccessor httpContextAccessor,
+    Func<BoardSettings> boardSettings,
+    IWebHostEnvironment webHostEnvironment)
 {
-    /// <summary>
-    /// Gets or sets the ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
-
     /// <summary>
     /// Gets the version name of YAF.NET (see <see cref="AppVersionNameFromCode"/>).
     /// </summary>
-    public string AppVersionName => this.Get<BoardInfo>().AppVersionNameFromCode();
+    public string AppVersionName => this.AppVersionNameFromCode();
 
     /// <summary>
     /// Gets or sets the database version of YAF.NET.
@@ -85,7 +85,7 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
 
         var number = version.ReleaseNumber >= 1
                          ? version.ReleaseNumber.ToString()
-                         : this.Get<BoardInfo>().AppVersionDate.ToString("yyyyMMddHHmm", CultureInfo.InvariantCulture);
+                         : this.AppVersionDate.ToString("yyyyMMddHHmm", CultureInfo.InvariantCulture);
 
         versionString.Append($" {version.ReleaseType.ToString().ToUpper(CultureInfo.InvariantCulture)} {number}");
 
@@ -129,8 +129,8 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
         {
             // No HttpContext is available outside an HTTP request (e.g. background tasks
             // like the digest sender), so fall back to the configured base URL mask.
-            var baseUrlMask = this.Get<IHttpContextAccessor>().HttpContext?.Request.BaseUrl()
-                               ?? this.Get<BoardSettings>().BaseUrlMask;
+            var baseUrlMask = httpContextAccessor.HttpContext?.Request.BaseUrl()
+                               ?? boardSettings().BaseUrlMask;
 
             return TreatBaseUrl(baseUrlMask);
         }
@@ -140,7 +140,7 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// Gets the web root path.
     /// </summary>
     /// <value>The web root path.</value>
-    public string WebRootPath => Config.WebRootPath.IsSet() ? Config.WebRootPath : this.Get<IWebHostEnvironment>().WebRootPath;
+    public string WebRootPath => Config.WebRootPath.IsSet() ? Config.WebRootPath : webHostEnvironment.WebRootPath;
 
     /// <summary>
     /// Removes the ending slash of the base URL.

@@ -37,7 +37,13 @@ using YAF.Types.Objects;
 /// Gets information about IP addresses: the location (the IP locator service of the board settings) and the reports
 /// and blacklist of AbuseIPDB.
 /// </summary>
-public class IpInfoService : IIpInfoService, IHaveServiceLocator
+/// <param name="logger">The logger.</param>
+/// <param name="httpClientFactory">The http client factory.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+public class IpInfoService(
+    ILogger<IpInfoService> logger,
+    IHttpClientFactory httpClientFactory,
+    Func<BoardSettings> boardSettings) : IIpInfoService
 {
     /// <summary>
     /// The fixed address of the public AbuseIPDB api, it does not depend on the environment.
@@ -45,22 +51,6 @@ public class IpInfoService : IIpInfoService, IHaveServiceLocator
 #pragma warning disable S1075
     private readonly static Uri AbuseIpDbEndpoint = new("https://api.abuseipdb.com/api/v2/");
 #pragma warning restore S1075
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="IpInfoService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public IpInfoService(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
     /// Gets the location of an IP address from the IP locator service of the board settings. A status other than
@@ -91,7 +81,7 @@ public class IpInfoService : IIpInfoService, IHaveServiceLocator
             return userIpLocator;
         }
 
-        this.Get<ILogger<IpInfoService>>().Log(
+        logger.Log(
             null,
             this,
             $"Geolocation Service reports: {userIpLocator.StatusMessage}",
@@ -112,7 +102,7 @@ public class IpInfoService : IIpInfoService, IHaveServiceLocator
     {
         var blackListUri = new Uri(AbuseIpDbEndpoint, $"blacklist?confidenceMinimum={confidenceMinimum}&limit={limit}");
 
-        var httpClient = this.Get<IHttpClientFactory>().CreateClient();
+        var httpClient = httpClientFactory.CreateClient();
 
         httpClient.DefaultRequestHeaders.Add("Key", apiKey);
         httpClient.DefaultRequestHeaders.Add("Accept", "application/json");
@@ -140,7 +130,7 @@ public class IpInfoService : IIpInfoService, IHaveServiceLocator
 
         var checkUri = new Uri(AbuseIpDbEndpoint, $"check?ipAddress={HttpUtility.UrlEncode(ipAddress)}&maxAgeInDays={maxAgeInDays}");
 
-        var httpClient = this.Get<IHttpClientFactory>().CreateClient();
+        var httpClient = httpClientFactory.CreateClient();
 
         httpClient.DefaultRequestHeaders.Add("Key", apiKey);
         httpClient.DefaultRequestHeaders.Add("Accept", "application/json");
@@ -160,22 +150,22 @@ public class IpInfoService : IIpInfoService, IHaveServiceLocator
     /// </returns>
     private async Task<IpLocator> GetDataAsync(string ip)
     {
-        if (this.Get<BoardSettings>().IPLocatorUrlPath.IsNotSet())
+        if (boardSettings().IPLocatorUrlPath.IsNotSet())
         {
             return null;
         }
 
-        if (!this.Get<BoardSettings>().EnableIPInfoService)
+        if (!boardSettings().EnableIPInfoService)
         {
             return null;
         }
 
         try
         {
-            var url = $"{this.Get<BoardSettings>().IPLocatorUrlPath}&format=json";
+            var url = $"{boardSettings().IPLocatorUrlPath}&format=json";
             var path = string.Format(url, IPHelper.GetIpAddressAsString(ip));
 
-            var client = this.Get<IHttpClientFactory>().CreateClient();
+            var client = httpClientFactory.CreateClient();
 
             return await client.GetFromJsonAsync<IpLocator>(path);
         }

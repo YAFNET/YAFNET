@@ -31,17 +31,20 @@ using YAF.Types.Models;
 /// The read tracking of the current user: when the user read the forums and topics, stored in the database
 /// (if the board uses the database read tracking and the user is no guest) or in the session.
 /// </summary>
-public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="sessionService">Gets the session service (it needs a request).</param>
+/// <param name="forumReadTrackingRepository">The forum read tracking repository.</param>
+/// <param name="topicReadTrackingRepository">The topic read tracking repository.</param>
+/// <param name="topicRepository">The topic repository.</param>
+/// <param name="messageRepository">The message repository.</param>
+public class ReadTrackCurrentUser(
+    BoardContext boardContext,
+    Func<ISessionService> sessionService,
+    IRepository<ForumReadTracking> forumReadTrackingRepository,
+    IRepository<TopicReadTracking> topicReadTrackingRepository,
+    IRepository<Topic> topicRepository,
+    IRepository<Message> messageRepository) : IReadTrackCurrentUser
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ReadTrackCurrentUser" /> class.
-    /// </summary>
-    /// <param name="serviceLocator">The service locator.</param>
-    public ReadTrackCurrentUser(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
     /// <summary>
     ///     Gets the time the user last read anything: the newest read time of a forum or topic in the database, or the
     ///     last visit of the session (the minimum date if there is none).
@@ -54,9 +57,9 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
 
             if (this.UseDatabaseReadTracking)
             {
-                var lastForumRead = this.GetRepository<ForumReadTracking>().Get(t => t.UserID == this.CurrentUserId).MaxBy(t => t.LastAccessDate);
+                var lastForumRead = forumReadTrackingRepository.Get(t => t.UserID == this.CurrentUserId).MaxBy(t => t.LastAccessDate);
 
-                var lastTopicRead = this.GetRepository<TopicReadTracking>().Get(t => t.UserID == this.CurrentUserId).MaxBy(t => t.LastAccessDate);
+                var lastTopicRead = topicReadTrackingRepository.Get(t => t.UserID == this.CurrentUserId).MaxBy(t => t.LastAccessDate);
 
                 if (lastForumRead != null && lastTopicRead != null)
                 {
@@ -87,14 +90,9 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
     ///     Gets the current user id.
     /// </summary>
-    protected int CurrentUserId => BoardContext.Current.PageUserID;
+    protected int CurrentUserId => boardContext.PageUserID;
 
     /// <summary>
     ///     Gets a value indicating whether this user is guest.
@@ -102,7 +100,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     /// <value>
     ///     <c>true</c> if this user is guest; otherwise, <c>false</c>.
     /// </value>
-    protected bool IsGuest => BoardContext.Current.IsGuest;
+    protected bool IsGuest => boardContext.IsGuest;
 
     /// <summary>
     /// Gets a value indicating whether the read times are stored in the database (the board setting is on and the
@@ -111,13 +109,13 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     /// <value>
     ///   <c>true</c> if the read times are stored in the database; otherwise, <c>false</c> (session).
     /// </value>
-    protected bool UseDatabaseReadTracking => BoardContext.Current.BoardSettings.UseReadTrackingByDatabase && !this.IsGuest;
+    protected bool UseDatabaseReadTracking => boardContext.BoardSettings.UseReadTrackingByDatabase && !this.IsGuest;
 
     /// <summary>
     /// Gets the session service of the request (resolved once, it has the lifetime of the request like this
     /// service; the forum index reads the last visit for every forum).
     /// </summary>
-    private ISessionService SessionService => field ??= this.Get<ISessionService>();
+    private ISessionService SessionService => field ??= sessionService();
 
     /// <summary>
     ///     Gets the time the user last read a forum.
@@ -133,7 +131,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
 
         if (this.UseDatabaseReadTracking)
         {
-            readTime = readTimeOverride ?? this.GetRepository<ForumReadTracking>().LastRead(this.CurrentUserId, forumId);
+            readTime = readTimeOverride ?? forumReadTrackingRepository.LastRead(this.CurrentUserId, forumId);
         }
         else
         {
@@ -157,7 +155,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
 
         if (this.UseDatabaseReadTracking)
         {
-            readTime = readTimeOverride ?? this.GetRepository<TopicReadTracking>().LastRead(this.CurrentUserId, topicId);
+            readTime = readTimeOverride ?? topicReadTrackingRepository.LastRead(this.CurrentUserId, topicId);
         }
         else
         {
@@ -182,7 +180,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
         }
 
         return this.UseDatabaseReadTracking
-                   ? this.GetRepository<TopicReadTracking>().LastRead(this.CurrentUserId, topicId)
+                   ? topicReadTrackingRepository.LastRead(this.CurrentUserId, topicId)
                    : this.GetSessionTopicRead(topicId);
     }
 
@@ -194,7 +192,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     {
         if (this.UseDatabaseReadTracking)
         {
-            this.GetRepository<ForumReadTracking>().AddOrUpdate(this.CurrentUserId, forumId);
+            forumReadTrackingRepository.AddOrUpdate(this.CurrentUserId, forumId);
         }
         else
         {
@@ -210,7 +208,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     {
         if (this.UseDatabaseReadTracking)
         {
-            this.GetRepository<TopicReadTracking>().AddOrUpdate(this.CurrentUserId, topicId);
+            topicReadTrackingRepository.AddOrUpdate(this.CurrentUserId, topicId);
         }
         else
         {
@@ -244,15 +242,15 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
         if (forumRead > readTime)
         {
             // the other topics with posts between the two times were read with the forum, they stay read
-            var keepRead = this.GetRepository<Topic>()
+            var keepRead = topicRepository
                 .Get(t => t.ForumID == forumId && t.ID != topicId && t.LastPosted > readTime && t.LastPosted <= forumRead)
                 .Select(t => t.ID)
                 .ToList();
 
             if (this.UseDatabaseReadTracking)
             {
-                this.GetRepository<TopicReadTracking>().KeepRead(this.CurrentUserId, keepRead, forumRead);
-                this.GetRepository<ForumReadTracking>().SetLastRead(this.CurrentUserId, forumId, readTime);
+                topicReadTrackingRepository.KeepRead(this.CurrentUserId, keepRead, forumRead);
+                forumReadTrackingRepository.SetLastRead(this.CurrentUserId, forumId, readTime);
             }
             else
             {
@@ -265,7 +263,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
 
         if (this.UseDatabaseReadTracking)
         {
-            this.GetRepository<TopicReadTracking>().SetLastRead(this.CurrentUserId, topicId, readTime);
+            topicReadTrackingRepository.SetLastRead(this.CurrentUserId, topicId, readTime);
         }
         else
         {
@@ -290,7 +288,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     /// </returns>
     public async Task<bool> MarkTopicUnreadAsync(int forumId, int topicId, int? messageId)
     {
-        var messages = this.GetRepository<Message>();
+        var messages = messageRepository;
 
         DateTime? readTime;
 

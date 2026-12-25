@@ -21,6 +21,7 @@
 
 namespace YAF.Core.Services;
 
+using System;
 using System.Threading.Tasks;
 
 using YAF.Core.Services.CheckForSpam;
@@ -28,24 +29,14 @@ using YAF.Core.Services.CheckForSpam;
 /// <summary>
 /// Checks posts for spam (spam words, too many urls) and users for spam bots (internal check, StopForumSpam, BotScout).
 /// </summary>
-public class SpamCheck : ISpamCheck, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="spamWordCheck">The spam word check.</param>
+public class SpamCheck(
+    BoardContext boardContext,
+    Func<BoardSettings> boardSettings,
+    ISpamWordCheck spamWordCheck) : ISpamCheck
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SpamCheck"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public SpamCheck(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Checks a post of the current user for spam: the spam words (if a spam service is set) and the number of urls.
     /// Users with enough posts are not checked.
@@ -67,16 +58,16 @@ public class SpamCheck : ISpamCheck, IHaveServiceLocator
     {
         result = string.Empty;
 
-        if (BoardContext.Current.PageUser.NumPosts >= this.Get<BoardSettings>().IgnoreSpamWordCheckPostCount)
+        if (boardContext.PageUser.NumPosts >= boardSettings().IgnoreSpamWordCheckPostCount)
         {
             return false;
         }
 
         var isSpamContent = false;
 
-        if (this.Get<BoardSettings>().SpamService is not SpamService.NoService)
+        if (boardSettings().SpamService is not SpamService.NoService)
         {
-            isSpamContent = this.Get<ISpamWordCheck>().CheckForSpamWord(postMessage, out result);
+            isSpamContent = spamWordCheck.CheckForSpamWord(postMessage, out result);
         }
 
         if (isSpamContent)
@@ -85,7 +76,7 @@ public class SpamCheck : ISpamCheck, IHaveServiceLocator
         }
 
         // Check for Urls
-        isSpamContent = this.Get<ISpamCheck>().ContainsSpamUrls(postMessage, out result);
+        isSpamContent = this.ContainsSpamUrls(postMessage, out result);
 
         return isSpamContent;
     }
@@ -118,12 +109,12 @@ public class SpamCheck : ISpamCheck, IHaveServiceLocator
             return (result, true);
         }
 
-        if (this.Get<BoardSettings>().BotSpamService == BotSpamService.NoService)
+        if (boardSettings().BotSpamService == BotSpamService.NoService)
         {
             return (result, false);
         }
 
-        switch (this.Get<BoardSettings>().BotSpamService)
+        switch (boardSettings().BotSpamService)
         {
             case BotSpamService.StopForumSpam:
                 {
@@ -134,7 +125,7 @@ public class SpamCheck : ISpamCheck, IHaveServiceLocator
 
             case BotSpamService.BotScout:
                 {
-                    if (this.Get<BoardSettings>().BotScoutApiKey.IsSet())
+                    if (boardSettings().BotScoutApiKey.IsSet())
                     {
                         var botScout = new BotScout();
 
@@ -152,7 +143,7 @@ public class SpamCheck : ISpamCheck, IHaveServiceLocator
                     var stopForumSpam = new StopForumSpam();
                     var botScout = new BotScout();
 
-                    if (!this.Get<BoardSettings>().BotScoutApiKey.IsSet())
+                    if (!boardSettings().BotScoutApiKey.IsSet())
                     {
                         return await stopForumSpam.IsBotAsync(ipAddress, emailAddress, userName);
                     }
@@ -170,7 +161,7 @@ public class SpamCheck : ISpamCheck, IHaveServiceLocator
                     var stopForumSpam = new StopForumSpam();
                     var botScout = new BotScout();
 
-                    if (!this.Get<BoardSettings>().BotScoutApiKey.IsSet())
+                    if (!boardSettings().BotScoutApiKey.IsSet())
                     {
                         return await stopForumSpam.IsBotAsync(ipAddress, emailAddress, userName);
                     }
@@ -204,20 +195,20 @@ public class SpamCheck : ISpamCheck, IHaveServiceLocator
         result = string.Empty;
 
         // Check posts for urls if the user has only x posts
-        if (BoardContext.Current.PageUser.NumPosts > this.Get<BoardSettings>().IgnoreSpamWordCheckPostCount
-            || BoardContext.Current.IsAdmin || BoardContext.Current.ForumModeratorAccess)
+        if (boardContext.PageUser.NumPosts > boardSettings().IgnoreSpamWordCheckPostCount
+            || boardContext.IsAdmin || boardContext.ForumModeratorAccess)
         {
             return false;
         }
 
         var urlCount = UrlHelper.CountUrls(message);
 
-        if (urlCount <= this.Get<BoardSettings>().AllowedNumberOfUrls)
+        if (urlCount <= boardSettings().AllowedNumberOfUrls)
         {
             return false;
         }
 
-        result = $"The user posted {urlCount} urls but allowed only {this.Get<BoardSettings>().AllowedNumberOfUrls}";
+        result = $"The user posted {urlCount} urls but allowed only {boardSettings().AllowedNumberOfUrls}";
 
         return true;
     }

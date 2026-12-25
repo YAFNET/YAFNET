@@ -30,24 +30,16 @@ using YAF.Types.Models;
 /// <summary>
 /// Creates the digest emails of the users.
 /// </summary>
-public class DigestService : IDigestService, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="dataBroker">The data broker.</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
+public class DigestService(
+    BoardContext boardContext,
+    Func<BoardSettings> boardSettings,
+    DataBroker dataBroker,
+    Func<ILocalization> localization) : IDigestService
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="DigestService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public DigestService(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; }
-
     /// <summary>
     /// Creates the digest email of a user: the topics with posts since the last digest interval, in the language of the user.
     /// </summary>
@@ -67,13 +59,13 @@ public class DigestService : IDigestService, IHaveServiceLocator
         ArgumentNullException.ThrowIfNull(toEmail);
 
         // get topic hours...
-        var topicHours = -this.Get<BoardSettings>().DigestSendEveryXHours;
+        var topicHours = -boardSettings().DigestSendEveryXHours;
 
         // post times are stored in utc
         var since = DateTime.UtcNow.AddHours(topicHours);
 
-        var topicsData = this.Get<DataBroker>().GetDigestTopics(
-            BoardContext.Current.PageBoardID,
+        var topicsData = dataBroker.GetDigestTopics(
+            boardContext.PageBoardID,
             user.ID,
             since,
             9999);
@@ -92,17 +84,17 @@ public class DigestService : IDigestService, IHaveServiceLocator
 
         var topics = newTopics.Concat(activeTopics).GroupBy(x => x.TopicID).Select(x => x.First()).ToList();
 
-        var languageFile = user.LanguageFile.IsSet() && this.Get<BoardSettings>().AllowUserLanguage
+        var languageFile = user.LanguageFile.IsSet() && boardSettings().AllowUserLanguage
                                ? user.LanguageFile
-                               : this.Get<BoardSettings>().Language;
+                               : boardSettings().Language;
 
         var email = new TemplateDigestEmail(topics)
                         {
                             TemplateLanguageFile = languageFile
                         };
         var subject = string.Format(
-            this.Get<ILocalization>().GetText("DIGEST", "SUBJECT", languageFile),
-            this.Get<BoardSettings>().Name);
+            localization().GetText("DIGEST", "SUBJECT", languageFile),
+            boardSettings().Name);
 
         return email.CreateEmail(boardAddress, new MailboxAddress(toName, toEmail), subject);
     }

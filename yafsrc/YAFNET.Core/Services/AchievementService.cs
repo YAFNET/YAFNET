@@ -36,8 +36,33 @@ using YAF.Types.Objects;
 /// <summary>
 /// The achievements (trophies) the users unlock automatically.
 /// </summary>
-/// <param name="serviceLocator">The service locator.</param>
-public class AchievementService(IServiceLocator serviceLocator) : IAchievementService, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="activityStream">The activity stream.</param>
+/// <param name="raiseEvent">The raise event.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="achievementRepository">The achievement repository.</param>
+/// <param name="userRepository">The user repository.</param>
+/// <param name="topicRepository">The topic repository.</param>
+/// <param name="thanksRepository">The thanks repository.</param>
+/// <param name="userAchievementRepository">The user achievement repository.</param>
+/// <param name="activityRepository">The activity repository.</param>
+public class AchievementService(
+    BoardContext boardContext,
+    IDataCache dataCache,
+    Func<ILocalization> localization,
+    Func<BoardSettings> boardSettings,
+    IActivityStream activityStream,
+    IRaiseEvent raiseEvent,
+    ILogger<AchievementService> logger,
+    IRepository<Achievement> achievementRepository,
+    IRepository<User> userRepository,
+    IRepository<Topic> topicRepository,
+    IRepository<Thanks> thanksRepository,
+    IRepository<UserAchievement> userAchievementRepository,
+    IRepository<Activity> activityRepository) : IAchievementService
 {
     /// <summary>
     /// The most achievements a user can show in the profile and with the posts.
@@ -49,17 +74,12 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
     /// </summary>
     private readonly static TimeSpan CheckInterval = TimeSpan.FromHours(1);
 
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
-
     /// <inheritdoc />
     public List<Achievement> GetBoardAchievements(int boardId)
     {
-        return this.Get<IDataCache>().GetOrSet(
+        return dataCache.GetOrSet(
             string.Format(Constants.Cache.Achievements, boardId),
-            () => this.GetRepository<Achievement>().Get(a => a.BoardID == boardId).OrderBy(a => a.Type)
+            () => achievementRepository.Get(a => a.BoardID == boardId).OrderBy(a => a.Type)
                 .ThenBy(a => a.Threshold).ThenBy(a => a.ExtraThreshold ?? 0).ThenBy(a => a.ID).ToList(),
             TimeSpan.FromMinutes(30));
     }
@@ -73,7 +93,7 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
         }
 
         return achievement.TextKey.IsSet()
-                   ? this.Get<ILocalization>().GetText("ACHIEVEMENT_DEFAULTS", $"{achievement.TextKey}_NAME")
+                   ? localization().GetText("ACHIEVEMENT_DEFAULTS", $"{achievement.TextKey}_NAME")
                    : string.Empty;
     }
 
@@ -87,20 +107,20 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
 
         // a default achievement keeps the localized description until the administrator writes one
         return achievement.TextKey.IsSet()
-                   ? this.Get<ILocalization>().GetText("ACHIEVEMENT_DEFAULTS", $"{achievement.TextKey}_DESC")
+                   ? localization().GetText("ACHIEVEMENT_DEFAULTS", $"{achievement.TextKey}_DESC")
                    : string.Empty;
     }
 
     /// <inheritdoc />
     public string GetTypeName(AchievementType type)
     {
-        return this.Get<ILocalization>().GetText("ACHIEVEMENTS", $"TYPE_{type.ToString().ToUpperInvariant()}");
+        return localization().GetText("ACHIEVEMENTS", $"TYPE_{type.ToString().ToUpperInvariant()}");
     }
 
     /// <inheritdoc />
     public string GetRarityName(AchievementRarity rarity)
     {
-        return this.Get<ILocalization>().GetText("ACHIEVEMENTS", $"RARITY_{rarity.ToString().ToUpperInvariant()}");
+        return localization().GetText("ACHIEVEMENTS", $"RARITY_{rarity.ToString().ToUpperInvariant()}");
     }
 
     /// <inheritdoc />
@@ -114,7 +134,7 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
         }
 
         return string.Format(
-            this.Get<ILocalization>().GetText("ACHIEVEMENTS", "GOAL_AND"),
+            localization().GetText("ACHIEVEMENTS", "GOAL_AND"),
             goal,
             this.FormatGoal(achievement.AchievementExtraType!.Value, achievement.ExtraThreshold!.Value));
     }
@@ -124,7 +144,7 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
     {
         var values = new Dictionary<AchievementType, int>();
 
-        var user = await this.GetRepository<User>().GetByIdAsync(userId);
+        var user = await userRepository.GetByIdAsync(userId);
 
         if (user is null)
         {
@@ -138,12 +158,12 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
                 AchievementType.Posts => user.NumPosts,
 
                 // the visible topics the user has started (not the deleted, moved or not approved ones)
-                AchievementType.Topics => (int)await this.GetRepository<Topic>().CountAsync(
+                AchievementType.Topics => (int)await topicRepository.CountAsync(
                                               t => t.UserID == userId && (t.Flags & 8) != 8 && t.TopicMovedID == null
                                                    && t.NumPosts > 0),
-                AchievementType.ReactionsReceived => (int)await this.GetRepository<Thanks>()
+                AchievementType.ReactionsReceived => (int)await thanksRepository
                                                          .CountAsync(t => t.ThanksToUserID == userId),
-                AchievementType.ReactionsGiven => (int)await this.GetRepository<Thanks>()
+                AchievementType.ReactionsGiven => (int)await thanksRepository
                                                       .CountAsync(t => t.ThanksFromUserID == userId),
                 AchievementType.MembershipDays => Math.Max(0, (int)(DateTime.UtcNow - user.Joined).TotalDays),
                 AchievementType.Reputation => user.Points,
@@ -157,11 +177,11 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
     /// <inheritdoc />
     public async Task<List<Achievement>> CheckUserAsync(int userId)
     {
-        var user = await this.GetRepository<User>().GetByIdAsync(userId);
+        var user = await userRepository.GetByIdAsync(userId);
 
         // only the approved members (not the guest)
         if (user is null || user.UserFlags.IsGuest || !user.UserFlags.IsApproved
-            || !this.Get<BoardSettings>().EnableAchievements)
+            || !boardSettings().EnableAchievements)
         {
             return [];
         }
@@ -192,24 +212,24 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
         foreach (var achievementId in reached.Select(a => a.ID))
         {
             // a second request of the user (e.g. a reaction while a post is saved) may have awarded it already
-            if (await this.GetRepository<UserAchievement>()
+            if (await userAchievementRepository
                     .ExistsAsync(u => u.UserID == userId && u.AchievementID == achievementId))
             {
                 continue;
             }
 
-            await this.GetRepository<UserAchievement>().InsertAsync(
+            await userAchievementRepository.InsertAsync(
                 new UserAchievement { UserID = userId, AchievementID = achievementId, DateAwarded = now },
                 selectIdentity: false);
 
             // the notification (bell)
-            this.Get<IActivityStream>().AddAchievementToStream(user, achievementId);
+            activityStream.AddAchievementToStream(user, achievementId);
         }
 
         this.ClearUserCache(userId);
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.AchievementCounts, user.BoardID));
+        dataCache.Remove(string.Format(Constants.Cache.AchievementCounts, user.BoardID));
 
-        this.Get<IRaiseEvent>().Raise(
+        raiseEvent.Raise(
             new AchievementUnlockedEvent(userId, user.Name, [.. reached.Select(a => a.ID)]));
 
         return reached;
@@ -220,12 +240,12 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
     {
         var key = string.Format(Constants.Cache.UserAchievementsChecked, userId);
 
-        if (this.Get<IDataCache>().Get(key) != null)
+        if (dataCache.Get(key) != null)
         {
             return;
         }
 
-        this.Get<IDataCache>().Set(key, DateTime.UtcNow, CheckInterval);
+        dataCache.Set(key, DateTime.UtcNow, CheckInterval);
 
         try
         {
@@ -234,14 +254,14 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
         catch (Exception ex)
         {
             // the check runs on every page (layout): a failure must not break the page, it is logged
-            this.Get<ILogger<AchievementService>>().AchievementsCheckFailed(ex);
+            logger.AchievementsCheckFailed(ex);
         }
     }
 
     /// <inheritdoc />
     public async Task<int> CheckBoardAsync(int boardId)
     {
-        var userIds = await this.GetRepository<User>().DbAccess.ExecuteAsync(
+        var userIds = await userRepository.DbAccess.ExecuteAsync(
                           db => db.ColumnAsync<int>(
                               db.From<User>().Where(
                                       u => u.BoardID == boardId && (u.Flags & 4) != 4 && (u.Flags & 2) == 2)
@@ -260,9 +280,9 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
     /// <inheritdoc />
     public List<UserAchievement> GetUserAchievements(int userId)
     {
-        return this.Get<IDataCache>().GetOrSet(
+        return dataCache.GetOrSet(
             string.Format(Constants.Cache.UserAchievements, userId),
-            () => this.GetRepository<UserAchievement>().Get(u => u.UserID == userId),
+            () => userAchievementRepository.Get(u => u.UserID == userId),
             TimeSpan.FromMinutes(10));
     }
 
@@ -323,16 +343,16 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
     /// <inheritdoc />
     public async Task MarkSeenAsync(int userId, int achievementId)
     {
-        await this.GetRepository<UserAchievement>().UpdateOnlyAsync(
+        await userAchievementRepository.UpdateOnlyAsync(
             () => new UserAchievement { Seen = true },
             u => u.UserID == userId && u.AchievementID == achievementId);
 
         // the user has seen the dialog: the notification is read (the user is not told twice)
-        await this.GetRepository<Activity>().UpdateOnlyAsync(
+        await activityRepository.UpdateOnlyAsync(
             () => new Activity { Notification = false },
             a => a.UserID == userId && a.AchievementID == achievementId && a.Notification);
 
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+        raiseEvent.Raise(new UpdateUserEvent(userId));
 
         this.ClearUserCache(userId);
     }
@@ -354,7 +374,7 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
             return false;
         }
 
-        await this.GetRepository<UserAchievement>().UpdateOnlyAsync(
+        await userAchievementRepository.UpdateOnlyAsync(
             () => new UserAchievement { Featured = featured },
             u => u.UserID == userId && u.AchievementID == achievementId);
 
@@ -373,21 +393,21 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
             return 0;
         }
 
-        return this.GetBoardAchievements(BoardContext.Current.PageBoardID).Where(a => ids.Contains(a.ID))
+        return this.GetBoardAchievements(boardContext.PageBoardID).Where(a => ids.Contains(a.ID))
             .Sum(a => a.Points);
     }
 
     /// <inheritdoc />
     public void ClearBoardCache(int boardId)
     {
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.Achievements, boardId));
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.AchievementCounts, boardId));
+        dataCache.Remove(string.Format(Constants.Cache.Achievements, boardId));
+        dataCache.Remove(string.Format(Constants.Cache.AchievementCounts, boardId));
     }
 
     /// <inheritdoc />
     public void ClearUserCache(int userId)
     {
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.UserAchievements, userId));
+        dataCache.Remove(string.Format(Constants.Cache.UserAchievements, userId));
     }
 
     /// <summary>
@@ -433,7 +453,7 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
     /// <returns>The infos.</returns>
     private IEnumerable<AchievementInfo> GetInfos(List<UserAchievement> userAchievements)
     {
-        var achievements = this.GetBoardAchievements(BoardContext.Current.PageBoardID).ToDictionary(a => a.ID);
+        var achievements = this.GetBoardAchievements(boardContext.PageBoardID).ToDictionary(a => a.ID);
 
         return userAchievements.Where(u => achievements.ContainsKey(u.AchievementID))
             .Select(u => this.CreateInfo(achievements[u.AchievementID], u, null));
@@ -451,7 +471,7 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
         UserAchievement userAchievement,
         IReadOnlyDictionary<AchievementType, int> values)
     {
-        var culture = this.Get<ILocalization>().Culture;
+        var culture = localization().Culture;
 
         var (counts, members) = this.GetCounts(achievement.BoardID);
 
@@ -511,14 +531,14 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
     /// <returns>The counts per achievement and the number of the members.</returns>
     private (Dictionary<int, int> Counts, int Members) GetCounts(int boardId)
     {
-        return this.Get<IDataCache>().GetOrSet(
+        return dataCache.GetOrSet(
             string.Format(Constants.Cache.AchievementCounts, boardId),
             () =>
             {
-                var counts = this.GetRepository<UserAchievement>()
+                var counts = userAchievementRepository
                     .CountUsers([.. this.GetBoardAchievements(boardId).Select(a => a.ID)]);
 
-                var members = (int)this.GetRepository<User>().Count(
+                var members = (int)userRepository.Count(
                     u => u.BoardID == boardId && (u.Flags & 4) != 4 && (u.Flags & 2) == 2);
 
                 return (counts, members);
@@ -535,7 +555,7 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
     private string FormatGoal(AchievementType type, int threshold)
     {
         return string.Format(
-            this.Get<ILocalization>().GetText("ACHIEVEMENTS", $"GOAL_{type.ToString().ToUpperInvariant()}"),
-            threshold.ToString("N0", this.Get<ILocalization>().Culture));
+            localization().GetText("ACHIEVEMENTS", $"GOAL_{type.ToString().ToUpperInvariant()}"),
+            threshold.ToString("N0", localization().Culture));
     }
 }

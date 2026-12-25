@@ -36,14 +36,32 @@ using YAF.Types.Models;
 /// Publishes the scheduled topics in the name of their users (every minute by the background task, or at once by
 /// their user).
 /// </summary>
-/// <param name="serviceLocator">The service locator.</param>
-public class ScheduledTopicPublisher(IServiceLocator serviceLocator) : IScheduledTopicPublisher, IHaveServiceLocator
+/// <param name="logger">The logger.</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
+/// <param name="sendNotification">The send notification.</param>
+/// <param name="activityStream">The activity stream.</param>
+/// <param name="scheduledTopicRepository">The scheduled topic repository.</param>
+/// <param name="userRepository">The user repository.</param>
+/// <param name="forumRepository">The forum repository.</param>
+/// <param name="vAccessRepository">The vaccess repository.</param>
+/// <param name="topicRepository">The topic repository.</param>
+/// <param name="topicTagRepository">The topic tag repository.</param>
+/// <param name="messageRepository">The message repository.</param>
+/// <param name="watchTopicRepository">The watch topic repository.</param>
+public class ScheduledTopicPublisher(
+    ILogger<ScheduledTopicPublisher> logger,
+    Func<ILocalization> localization,
+    ISendNotification sendNotification,
+    IActivityStream activityStream,
+    IRepository<ScheduledTopic> scheduledTopicRepository,
+    IRepository<User> userRepository,
+    IRepository<Forum> forumRepository,
+    IRepository<VAccess> vAccessRepository,
+    IRepository<Topic> topicRepository,
+    IRepository<TopicTag> topicTagRepository,
+    IRepository<Message> messageRepository,
+    IRepository<WatchTopic> watchTopicRepository) : IScheduledTopicPublisher
 {
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
-
     /// <summary>
     /// Publishes the scheduled topics whose time has come.
     /// </summary>
@@ -51,7 +69,7 @@ public class ScheduledTopicPublisher(IServiceLocator serviceLocator) : ISchedule
     /// <returns>The number of published topics.</returns>
     public async Task<int> PublishDueAsync(DateTime now)
     {
-        var due = await this.GetRepository<ScheduledTopic>().GetAsync(s => s.PublishAt <= now);
+        var due = await scheduledTopicRepository.GetAsync(s => s.PublishAt <= now);
 
         var count = 0;
 
@@ -75,19 +93,17 @@ public class ScheduledTopicPublisher(IServiceLocator serviceLocator) : ISchedule
     public async Task<Message> PublishAsync(ScheduledTopic scheduled)
     {
         // the row is removed first: only one task publishes it
-        if (await this.GetRepository<ScheduledTopic>().DeleteAsync(s => s.ID == scheduled.ID) == 0)
+        if (await scheduledTopicRepository.DeleteAsync(s => s.ID == scheduled.ID) == 0)
         {
             return null;
         }
 
-        var logger = this.Get<ILogger<ScheduledTopicPublisher>>();
-
-        var user = await this.GetRepository<User>().GetByIdAsync(scheduled.UserID);
-        var forum = await this.GetRepository<Forum>().GetByIdAsync(scheduled.ForumID);
+        var user = await userRepository.GetByIdAsync(scheduled.UserID);
+        var forum = await forumRepository.GetByIdAsync(scheduled.ForumID);
 
         var access = user is null || forum is null
                          ? null
-                         : (await this.GetRepository<VAccess>().GetUserAccessAsync(user.ID)).Find(
+                         : (await vAccessRepository.GetUserAccessAsync(user.ID)).Find(
                                 v => v.ForumID == forum.ID);
 
         if (access is null || !(access.ReadAccess > 0) || !(access.PostAccess > 0) || forum.ForumFlags.IsLocked)
@@ -118,7 +134,7 @@ public class ScheduledTopicPublisher(IServiceLocator serviceLocator) : ISchedule
             ip = "127.0.0.1";
         }
 
-        var (topic, message) = await this.GetRepository<Topic>().SaveNewAsync(
+        var (topic, message) = await topicRepository.SaveNewAsync(
             forum,
             scheduled.Subject,
             string.Empty,
@@ -137,41 +153,41 @@ public class ScheduledTopicPublisher(IServiceLocator serviceLocator) : ISchedule
 
         if (topic.Priority > 0 && scheduled.PriorityEnd.HasValue)
         {
-            await this.GetRepository<Topic>().UpdateOnlyAsync(
+            await topicRepository.UpdateOnlyAsync(
                 () => new Topic { PriorityEnd = scheduled.PriorityEnd },
                 t => t.ID == topic.ID);
         }
 
         if (scheduled.Version.IsSet())
         {
-            await this.GetRepository<Topic>().UpdateOnlyAsync(
+            await topicRepository.UpdateOnlyAsync(
                 () => new Topic { Version = scheduled.Version },
                 t => t.ID == topic.ID);
         }
 
         if (scheduled.Tags.IsSet())
         {
-            await this.GetRepository<TopicTag>().AddTagsToTopicAsync(
+            await topicTagRepository.AddTagsToTopicAsync(
                 scheduled.Tags,
                 topic.ID,
-                this.Get<ILocalization>().GetText("COMMON", "COMMON_WORDS").StringToList(','));
-            await this.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(topic.ID);
+                localization().GetText("COMMON", "COMMON_WORDS").StringToList(','));
+            await messageRepository.UpdateSearchIndexOfTopicAsync(topic.ID);
         }
 
         if (scheduled.Watch)
         {
-            await this.GetRepository<WatchTopic>().AddAsync(user.ID, topic.ID);
+            await watchTopicRepository.AddAsync(user.ID, topic.ID);
         }
 
         if (flags.IsApproved)
         {
-            await this.Get<ISendNotification>().ToWatchingUsersAsync(message, true);
+            await sendNotification.ToWatchingUsersAsync(message, true);
 
             if (user.Activity)
             {
                 MentionHelper.NotifyMentionedAndQuotedUsers(scheduled.MessageText, forum.ID, topic.ID, message.ID, user.ID);
 
-                this.Get<IActivityStream>().AddTopicToStream(
+                activityStream.AddTopicToStream(
                     user,
                     topic.ID,
                     message.ID,
