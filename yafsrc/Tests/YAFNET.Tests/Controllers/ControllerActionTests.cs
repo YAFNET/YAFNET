@@ -424,6 +424,27 @@ public class ControllerActionTests
     }
 
     [Test]
+    [Description("The topic was erased while the dialog was open")]
+    public async Task MoveTopic_Erased_Topic_Test()
+    {
+        var target = this.db.AddForum("Target");
+
+        this.board.PageLoad.IsAdmin = true;
+        this.board.Localization.Add("INFO", "TITLE_ACCESSDENIED", "access denied");
+        this.board.GrantAccess(this.bob, target, TestDatabase.MemberAccess | AccessFlags.Flags.ModeratorAccess);
+
+        this.board.SetPage(this.forum, 0);
+
+        Notification(await this.CreateController<PostsModalController>().MoveTopic(new MoveTopicModal { ForumListSelected = target }))
+            .Message.Should().Be("access denied");
+
+        this.board.SetPage(0, 0);
+
+        Notification(await this.CreateController<PostsModalController>().MoveTopic(new MoveTopicModal { ForumListSelected = target }))
+            .Message.Should().Be("access denied");
+    }
+
+    [Test]
     [Description("A moderator edits the title and the options of a topic, it is written to the moderation log")]
     public async Task EditTopic_Moderator_Test()
     {

@@ -60,6 +60,14 @@ public class PostsModalController : ForumBaseController
     [Authorization(AuthorizationAccess.ModeratorAccess)]
     public async Task<IActionResult> MoveTopic([FromBody] MoveTopicModal model)
     {
+        // the topic was erased while the dialog was open
+        if (this.PageBoardContext.PageTopic is null || this.PageBoardContext.PageForum is null)
+        {
+            return this.Ok(new MessageModalNotification(
+                this.GetText("INFO", "TITLE_ACCESSDENIED"),
+                MessageTypes.danger));
+        }
+
         if (model.ForumListSelected == this.PageBoardContext.PageForum.ID)
         {
             return this.Ok(new MessageModalNotification(
