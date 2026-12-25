@@ -21,7 +21,8 @@
 
 namespace YAF.Tests.Utilities;
 
-using WebEssentials.AspNetCore.Pwa.WebPush;
+using YAF.Core.WebPush;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The VAPID keys of the web push: url safe base64, usually without padding.
@@ -38,27 +39,37 @@ public class WebPushKeyTests
         keys.PublicKey.Should().HaveLength(87).And.NotContain("=");
         keys.PrivateKey.Should().HaveLength(43).And.NotContain("=");
 
-        FluentActions.Invoking(() => VapidHelper.ValidatePublicKey(keys.PublicKey)).Should().NotThrow();
-        FluentActions.Invoking(() => VapidHelper.ValidatePrivateKey(keys.PrivateKey)).Should().NotThrow();
+        FluentActions.Invoking(() => Authorize(keys.PublicKey, keys.PrivateKey)).Should().NotThrow();
+        VapidHelper.GenerateVapidKeys().PrivateKey.Should().NotBe(keys.PrivateKey);
     }
 
     [Test]
-    [Description("Keys with padding are valid too")]
+    [Description("Keys with padding are valid too, the push service gets the public key without it")]
     public void Padded_Keys_Are_Valid_Test()
     {
         var keys = VapidHelper.GenerateVapidKeys();
 
-        FluentActions.Invoking(() => VapidHelper.ValidatePublicKey(keys.PublicKey + "=")).Should().NotThrow();
-        FluentActions.Invoking(() => VapidHelper.ValidatePrivateKey(keys.PrivateKey + "=")).Should().NotThrow();
+        Authorize(keys.PublicKey + "=", keys.PrivateKey + "=").Should().EndWith($", k={keys.PublicKey}");
     }
 
     [Test]
-    [Description("A key of the wrong length is refused")]
-    public void Wrong_Key_Length_Test()
+    [Description("Keys of the wrong length, empty keys and keys that are no base64 are refused")]
+    public void Wrong_Keys_Test()
     {
         var keys = VapidHelper.GenerateVapidKeys();
 
-        FluentActions.Invoking(() => VapidHelper.ValidatePublicKey(keys.PrivateKey)).Should().Throw<ArgumentException>();
-        FluentActions.Invoking(() => VapidHelper.ValidatePrivateKey(keys.PublicKey)).Should().Throw<ArgumentException>();
+        FluentActions.Invoking(() => Authorize(keys.PrivateKey, keys.PrivateKey)).Should().Throw<ArgumentException>();
+        FluentActions.Invoking(() => Authorize(keys.PublicKey, keys.PublicKey)).Should().Throw<ArgumentException>();
+        FluentActions.Invoking(() => Authorize(null, null)).Should().Throw<ArgumentException>();
+        FluentActions.Invoking(() => Authorize("not base64!", keys.PrivateKey)).Should().Throw<ArgumentException>();
+    }
+
+    private static string Authorize(string publicKey, string privateKey)
+    {
+        return VapidHelper.CreateAuthorization(
+            new VapidConfiguration { PublicKey = publicKey, PrivateKey = privateKey },
+            new Uri("https://push.example.com/1"),
+            "mailto:forum@example.com",
+            DateTimeOffset.UtcNow).ToString();
     }
 }

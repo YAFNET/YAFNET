@@ -29,7 +29,7 @@ using SkiaSharp;
 
 /// <summary>
 /// Creates the favicon, the icons of the installed app (PWA) and its start screens (apple-touch-startup-image)
-/// from the logo of the board, with the file names the forum links (see WebmanifestTagHelperComponent and the
+/// from the logo of the board, with the file names the forum links (see PwaTagHelperComponent and the
 /// manifest.json).
 /// </summary>
 public static class AppIconHelper
@@ -55,15 +55,21 @@ public static class AppIconHelper
     private static readonly int[] ManifestIconSizes = [192, 512];
 
     /// <summary>
+    /// The start screens of iOS and iPadOS in portrait orientation with the pixel ratio of the device.
+    /// </summary>
+    public static IReadOnlyList<(int Width, int Height, int PixelRatio)> SplashScreens { get; } =
+        [
+            (2048, 2732, 2), (1668, 2388, 2), (1536, 2048, 2), (1640, 2360, 2), (1668, 2224, 2), (1620, 2160, 2),
+            (1488, 2266, 2), (1320, 2868, 3), (1206, 2622, 3), (1260, 2736, 3), (1290, 2796, 3), (1179, 2556, 3),
+            (1170, 2532, 3), (1284, 2778, 3), (1125, 2436, 3), (1242, 2688, 3), (828, 1792, 2), (1242, 2208, 3),
+            (750, 1334, 2), (640, 1136, 2)
+        ];
+
+    /// <summary>
     /// The sizes of the start screens of iOS and iPadOS (apple-splash-{width}-{height}.webp), portrait and landscape.
     /// </summary>
     public static IReadOnlyList<(int Width, int Height)> SplashSizes { get; } =
-        new (int Width, int Height)[]
-            {
-                (2048, 2732), (1668, 2388), (1536, 2048), (1640, 2360), (1668, 2224), (1620, 2160), (1488, 2266),
-                (1320, 2868), (1206, 2622), (1260, 2736), (1290, 2796), (1179, 2556), (1170, 2532), (1284, 2778),
-                (1125, 2436), (1242, 2688), (828, 1792), (1242, 2208), (750, 1334), (640, 1136)
-            }.SelectMany(size => new[] { size, (size.Item2, size.Item1) }).ToList();
+        SplashScreens.SelectMany(screen => new[] { (screen.Width, screen.Height), (screen.Height, screen.Width) }).ToList();
 
     /// <summary>
     /// Gets the names of all files <see cref="CreateAppIcons"/> writes.

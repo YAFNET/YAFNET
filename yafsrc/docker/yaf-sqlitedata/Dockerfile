@@ -14,7 +14,6 @@ COPY ["YAFNET.Core/YAFNET.Core.csproj", "YAFNET.Core/"]
 COPY ["YAFNET.Configuration/YAFNET.Configuration.csproj", "YAFNET.Configuration/"]
 COPY ["YAFNET.Types/YAFNET.Types.csproj", "YAFNET.Types/"]
 COPY ["YAFNET.Data/YAFNET.Data.Sqlite.Data/YAFNET.Data.Sqlite.Data.csproj", "YAFNET.Data/YAFNET.Data.Sqlite.Data/"]
-COPY ["WebEssentials.PWA/WebEssentials.AspNetCore.Pwa.csproj", "WebEssentials.PWA/"]
 COPY ["YAFNET.Web/YAFNET.Web.csproj", "YAFNET.Web/"]
 COPY . .
 WORKDIR "/src/YetAnotherForum.NET"

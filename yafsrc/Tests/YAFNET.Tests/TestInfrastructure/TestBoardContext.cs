@@ -121,6 +121,7 @@ public sealed class TestBoardContext : IDisposable
         builder.RegisterInstance(Substitute.For<System.Net.Http.IHttpClientFactory>()).As<System.Net.Http.IHttpClientFactory>();
         builder.RegisterInstance(Substitute.For<IActivityStream>()).As<IActivityStream>();
         builder.RegisterInstance(new VapidConfiguration());
+        builder.RegisterInstance(TimeProvider.System);
         builder.RegisterInstance(Substitute.For<IStyleTransform>()).As<IStyleTransform>();
         builder.RegisterInstance(Substitute.For<ISendPushNotification>()).As<ISendPushNotification>();
         builder.RegisterInstance(Substitute.For<IMailService>()).As<IMailService>();

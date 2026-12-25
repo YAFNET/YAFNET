@@ -26,16 +26,20 @@ using System.Text.Json;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Html;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Options;
 
 using NSubstitute;
 
-using WebEssentials.AspNetCore.Pwa;
-
 using YAF.Core.Controllers;
+using YAF.Core.Pwa;
 using YAF.Tests.TestInfrastructure;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The service worker, the offline page and the web manifest of the progressive web app.
@@ -54,22 +58,13 @@ public class PwaControllerTests
     public void SetUp()
     {
         this.webRoot = Path.Combine(Path.GetTempPath(), $"yaf-pwa-{Guid.NewGuid():N}");
-        Directory.CreateDirectory(this.webRoot);
+        Directory.CreateDirectory(Path.Combine(this.webRoot, "js"));
 
         File.WriteAllText(
-            Path.Combine(this.webRoot, "customserviceworker.js"),
-            "const version = '{version}'; const routes = [{routes}]; const offline = '{offlineRoute}'; "
-            + "const html = '{offlineHtml}'; const ignore = [{ignoreRoutes}];");
+            Path.Combine(this.webRoot, "js", "serviceWorker.min.js"),
+            "const version = '{version}'; const routes = [{routes}]; const offline = '{offlineRoute}';");
 
-        this.options = new PwaOptions
-        {
-            CacheId = "v2",
-            RoutesToPreCache = "/, /forum/topics ,",
-            BaseRoute = "/forum/",
-            RoutesToIgnore = " /admin,/install",
-            ServiceWorkerCacheControlMaxAge = 120,
-            WebManifestCacheControlMaxAge = 60
-        };
+        this.options = new PwaOptions { CacheId = "v2", RoutesToPreCache = "/, /forum/topics ," };
 
         this.board = new TestBoardContext();
     }
@@ -98,12 +93,10 @@ public class PwaControllerTests
         var result = (ContentResult)await controller.ServiceWorkerAsync();
 
         result.Content.Should().Be(
-            "const version = 'v2::CustomStrategy'; const routes = ['/','/forum/topics']; "
-            + "const offline = '/forum/offline.html'; const html = '/forum/offline.html'; "
-            + "const ignore = ['/admin','/install'];");
+            "const version = 'v2'; const routes = [\"/\",\"/forum/topics\"]; const offline = '/offline.html';");
 
-        controller.Response.ContentType.Should().Be("application/javascript; charset=utf-8");
-        controller.Response.Headers.CacheControl.ToString().Should().Be("max-age=120");
+        result.ContentType.Should().Be("application/javascript; charset=utf-8");
+        controller.Response.Headers.CacheControl.ToString().Should().Be("max-age=2592000");
     }
 
     [Test]
@@ -115,29 +108,30 @@ public class PwaControllerTests
         var result = (ContentResult)await controller.OfflineAsync();
 
         result.Content.Should().Contain("<html");
-        controller.Response.ContentType.Should().Be("text/html");
+        result.ContentType.Should().Be("text/html; charset=utf-8");
     }
 
     [Test]
-    [Description("The web manifest has the name and description of the board, empty values are left out")]
+    [Description("The web manifest has the name and description of the board, members that are not in the file are not added")]
     public void Web_Manifest_Test()
     {
+        this.WriteManifest("{ \"name\": \"old\", \"short_name\": \"Forum\", \"start_url\": \"/\" }");
+
         this.board.BoardSettings.Name = "My \"Forum\"";
         this.board.BoardSettings.Description = "About <everything>";
 
         var controller = this.CreateController();
 
-        var result = (ContentResult)controller.WebManifest(
-            new WebManifest { Name = "old", ShortName = "Forum", StartUrl = "/" });
+        var result = (ContentResult)controller.WebManifest();
 
         using var json = JsonDocument.Parse(result.Content);
         json.RootElement.GetProperty("name").GetString().Should().Be("My \"Forum\"");
         json.RootElement.GetProperty("description").GetString().Should().Be("About <everything>");
         json.RootElement.GetProperty("short_name").GetString().Should().Be("Forum");
-        json.RootElement.TryGetProperty("lang", out _).Should().BeFalse("empty values are not written");
+        json.RootElement.TryGetProperty("lang", out _).Should().BeFalse("it is not in the file");
 
-        controller.Response.ContentType.Should().Be("application/manifest+json; charset=utf-8");
-        controller.Response.Headers.CacheControl.ToString().Should().Be("max-age=60");
+        result.ContentType.Should().Be("application/manifest+json; charset=utf-8");
+        controller.Response.Headers.CacheControl.ToString().Should().Be("max-age=2592000");
     }
 
     [Test]
@@ -149,22 +143,11 @@ public class PwaControllerTests
             "..", "..", "..", "..", "..", "YetAnotherForum.NET", "wwwroot", "manifest.json");
 
         var json = File.ReadAllText(forumManifest).Replace("\"scope\"", "\"id\": \"/?app=yaf\", \"scope\"");
-        File.WriteAllText(Path.Combine(this.webRoot, "manifest.json"), json);
-
-        var environment = Substitute.For<IWebHostEnvironment>();
-        environment.WebRootFileProvider.Returns(new PhysicalFileProvider(this.webRoot));
-
-        var services = new ServiceCollection();
-        services.AddSingleton(environment);
-        services.AddWebManifest();
-
-        using var provider = services.BuildServiceProvider();
-        using var scope = provider.CreateScope();
+        this.WriteManifest(json);
 
         this.board.BoardSettings.Name = "My Forum";
 
-        var result = (ContentResult)this.CreateController()
-            .WebManifest(scope.ServiceProvider.GetRequiredService<WebManifest>());
+        var result = (ContentResult)this.CreateController().WebManifest();
 
         using var expected = JsonDocument.Parse(json);
         using var actual = JsonDocument.Parse(result.Content);
@@ -181,18 +164,106 @@ public class PwaControllerTests
     }
 
     [Test]
-    [Description("Without a web manifest there is none")]
-    public void No_Web_Manifest_Test()
+    [Description("An application without a manifest.json gets the manifest of the forum")]
+    public void Default_Web_Manifest_Test()
     {
-        this.CreateController().WebManifest(null).Should().BeOfType<NotFoundResult>();
+        var result = (ContentResult)this.CreateController().WebManifest();
+
+        using var json = JsonDocument.Parse(result.Content);
+        json.RootElement.GetProperty("short_name").GetString().Should().Be("YAF.NET");
+        json.RootElement.GetProperty("icons").GetArrayLength().Should().Be(4);
     }
 
-    private PwaController CreateController()
+    [Test]
+    [Description("The board name of one request does not change the manifest that is kept in memory")]
+    public void Web_Manifest_Is_Not_Changed_Test()
+    {
+        var provider = new WebManifestProvider(this.CreateEnvironment());
+
+        provider.GetManifest()["name"] = "changed";
+
+        ((string)provider.GetManifest()["name"]).Should().Be("YetAnotherForum.NET");
+    }
+
+    [Test]
+    [Description("Without the script there is no service worker")]
+    public async Task No_Service_Worker_Test()
+    {
+        File.Delete(Path.Combine(this.webRoot, "js", "serviceWorker.min.js"));
+
+        (await this.CreateController().ServiceWorkerAsync()).Should().BeOfType<NotFoundResult>();
+    }
+
+    [Test]
+    [Description("The head links the manifest, the icons and the start screens, the body registers the service worker")]
+    public void Page_Tags_Test()
+    {
+        this.WriteManifest("{ \"theme_color\": \"\\\"><b>\" }");
+
+        var head = this.Render("head", false);
+
+        head.Should().Contain("<link rel=\"manifest\" href=\"/manifest.webmanifest\" />");
+        head.Should().Contain("content=\"&quot;&gt;&lt;b&gt;\"").And.NotContain("<b>");
+        head.Split("apple-touch-startup-image").Should().HaveCount(41);
+        head.Should().Contain(
+            "href=\"/assets/apple-splash-2556-1179.webp?v=1\" media=\"(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)\"");
+
+        head.Should().Contain("href=\"/assets/favicon.ico?v=1\"", "a new board logo creates new icons");
+        head.Should().Contain("href=\"/assets/apple-icon-180.webp?v=1\"");
+
+        this.Render("body", false).Should().Contain("navigator.serviceWorker.register('/serviceworker')");
+        this.Render("div", false).Should().BeEmpty();
+    }
+
+    [TestCase("head")]
+    [TestCase("body")]
+    [Description("A host application that manages the accounts gets no tags")]
+    public void No_Page_Tags_For_Host_Test(string tag)
+    {
+        this.Render(tag, true).Should().BeEmpty();
+    }
+
+    private string Render(string tag, bool hostManagesAccounts)
+    {
+        var versions = Substitute.For<IFileVersionProvider>();
+        versions.AddFileVersionToPath(Arg.Any<PathString>(), Arg.Any<string>()).Returns(c => $"{c.Arg<string>()}?v=1");
+
+        var component = new PwaTagHelperComponent(
+            Options.Create(new BoardConfiguration { HostManagesAccounts = hostManagesAccounts }),
+            new WebManifestProvider(this.CreateEnvironment()),
+            versions);
+
+        var output = new TagHelperOutput(
+            tag,
+            [],
+            (_, _) => Task.FromResult<TagHelperContent>(new DefaultTagHelperContent()));
+
+        component.Process(new TagHelperContext(tag, [], new Dictionary<object, object>(), "id"), output);
+
+        using var writer = new StringWriter();
+        ((IHtmlContent)output.PostContent).WriteTo(writer, System.Text.Encodings.Web.HtmlEncoder.Default);
+
+        return writer.ToString();
+    }
+
+    private void WriteManifest(string json)
+    {
+        File.WriteAllText(Path.Combine(this.webRoot, "manifest.json"), json);
+    }
+
+    private IWebHostEnvironment CreateEnvironment()
     {
         var environment = Substitute.For<IWebHostEnvironment>();
         environment.WebRootFileProvider.Returns(new PhysicalFileProvider(this.webRoot));
 
-        return new PwaController(this.options, new RetrieveCustomServiceworker(environment))
+        return environment;
+    }
+
+    private PwaController CreateController()
+    {
+        var environment = this.CreateEnvironment();
+
+        return new PwaController(this.options, new WebManifestProvider(environment), environment)
         {
             ControllerContext = new ControllerContext { HttpContext = this.board.HttpContext }
         };

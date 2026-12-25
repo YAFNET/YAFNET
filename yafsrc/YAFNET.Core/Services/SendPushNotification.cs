@@ -21,11 +21,8 @@
 
 using Microsoft.Extensions.Logging;
 
-
-using WebEssentials.AspNetCore.Pwa.WebPush;
-using WebEssentials.AspNetCore.Pwa.WebPush.Model;
-
 using YAF.Core.Model;
+using YAF.Core.WebPush;
 using YAF.Types.Objects;
 
 namespace YAF.Core.Services;
@@ -54,6 +51,7 @@ using YAF.Types.Models;
 /// <param name="logger">The logger.</param>
 /// <param name="deviceSubscriptionRepository">The device subscription repository.</param>
 /// <param name="activityRepository">The activity repository.</param>
+/// <param name="timeProvider">The clock.</param>
 public class SendPushNotification(
     Func<BoardContext> boardContext,
     Func<ILocalization> localization,
@@ -64,7 +62,8 @@ public class SendPushNotification(
     IHttpClientFactory httpClientFactory,
     ILogger<SendPushNotification> logger,
     IRepository<DeviceSubscription> deviceSubscriptionRepository,
-    IRepository<Activity> activityRepository) : ISendPushNotification
+    IRepository<Activity> activityRepository,
+    TimeProvider timeProvider) : ISendPushNotification
 {
     /// <summary>
     /// The options of the notification payload (as before with Newtonsoft.Json: indented, texts not escaped,
@@ -169,10 +168,6 @@ public class SendPushNotification(
     /// <param name="notification">The notification.</param>
     private async Task SendPushNotificationAsync(DeviceSubscription deviceSubscription, PushNotification notification)
     {
-        var subject = $"mailto:{boardSettings().ForumEmail}";
-        var publicKey = vapidConfiguration.PublicKey;
-        var privateKey = vapidConfiguration.PrivateKey;
-
         // subscriptions stored before the endpoint was checked, the forum must not send requests to any address
         if (!PushEndpointHelper.IsAllowedEndpoint(deviceSubscription.EndPoint))
         {
@@ -180,28 +175,39 @@ public class SendPushNotification(
             return;
         }
 
-        var vapidDetails = new VapidDetails(subject, publicKey, privateKey);
-
-        // the client of the factory, it is not disposed by the web push client
-        using var webPushClient = new WebPushClient(httpClientFactory.CreateClient());
-
-        var subscription = new PushSubscription(
-            deviceSubscription.EndPoint,
-            deviceSubscription.P256dh,
-            deviceSubscription.Auth);
-
         var payload = JsonSerializer.Serialize(notification, PayloadJsonOptions);
 
         try
         {
-            await webPushClient.SendNotificationAsync(subscription, payload, vapidDetails);
+            using var request = WebPushRequest.Create(
+                deviceSubscription,
+                payload,
+                vapidConfiguration,
+                $"mailto:{boardSettings().ForumEmail}",
+                timeProvider.GetUtcNow());
+
+            using var client = httpClientFactory.CreateClient();
+            using var response = await client.SendAsync(request);
+
+            if (response.StatusCode is HttpStatusCode.Gone or HttpStatusCode.NotFound)
+            {
+                // the subscription expired or the user revoked it in the browser
+                await this.DeleteSubscriptionAsync(deviceSubscription);
+                return;
+            }
+
+            if (!response.IsSuccessStatusCode)
+            {
+                // the push services explain the error in the response (e.g. wrong VAPID keys)
+                var reason = await response.Content.ReadAsStringAsync();
+
+                throw new HttpRequestException(
+                    $"The push service {request.RequestUri?.Host} refused the notification: {(int)response.StatusCode} {response.ReasonPhrase} {reason.Truncate(500)}",
+                    null,
+                    response.StatusCode);
+            }
         }
-        catch (WebPushException x) when (x.StatusCode is HttpStatusCode.Gone or HttpStatusCode.NotFound)
-        {
-            // the subscription expired or the user revoked it in the browser
-            await this.DeleteSubscriptionAsync(deviceSubscription);
-        }
-        catch (InvalidEncryptionDetailsException)
+        catch (InvalidPushSubscriptionException)
         {
             // the keys of the browser are no valid keys, no notification can ever be encrypted for this subscription
             await this.DeleteSubscriptionAsync(deviceSubscription);

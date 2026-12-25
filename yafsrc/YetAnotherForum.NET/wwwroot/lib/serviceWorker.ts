@@ -15,7 +15,7 @@ const offlineCache = 'yaf-offline-topics';
 const offlineIndexUrl = '/offline/index.json';
 
 // Offline page when the pre-cached offline page is missing, styled like the YAF theme
-// (keep in sync with WebEssentials.PWA/ServiceWorker/Files/offline.html)
+// (keep in sync with YAFNET.Core/Pwa/offline.html)
 const offlineHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>

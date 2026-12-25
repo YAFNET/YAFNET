@@ -1,106 +1,118 @@
-﻿using System;
-using System.IO;
-using System.Text.Json;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
-
-using Microsoft.Net.Http.Headers;
-
-using WebEssentials.AspNetCore.Pwa;
-
-using Constants = WebEssentials.AspNetCore.Pwa.Constants;
+﻿/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * See the NOTICE file distributed with this work for additional
+ * information regarding copyright ownership.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 namespace YAF.Core.Controllers;
+
+using System;
+using System.IO;
+using System.Text.Json;
+using System.Threading.Tasks;
+
+using Microsoft.AspNetCore.Hosting;
+
+using YAF.Core.Pwa;
 
 /// <summary>
 /// Serves the files of the progressive web app: the web manifest (with the name and description of the board),
 /// the service worker script and the offline page.
 /// </summary>
+/// <param name="options">The options of the progressive web app.</param>
+/// <param name="manifestProvider">Reads the web manifest.</param>
+/// <param name="environment">The environment.</param>
 [Route("/")]
-public class PwaController : Controller
+public class PwaController(PwaOptions options, WebManifestProvider manifestProvider, IWebHostEnvironment environment)
+    : Controller
 {
-    private readonly PwaOptions _options;
-    private readonly RetrieveCustomServiceworker _customServiceworker;
-    private readonly JsonSerializerOptions _jsonOptions;
+    /// <summary>
+    /// The script of the service worker (wwwroot/lib/serviceWorker.ts).
+    /// </summary>
+    private const string ServiceWorkerFile = "js/serviceWorker.min.js";
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="PwaController"/> class.
+    /// The browsers keep the service worker and the web manifest for 30 days.
     /// </summary>
-    /// <param name="options">The options of the progressive web app.</param>
-    /// <param name="customServiceworker">Reads the script of the service worker.</param>
-    public PwaController(PwaOptions options, RetrieveCustomServiceworker customServiceworker)
-    {
-        this._options = options;
-        this._customServiceworker = customServiceworker;
-        this._jsonOptions = new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
-    }
+    private const string CacheControl = "max-age=2592000";
 
     /// <summary>
-    /// Serves the service worker script; the version, the routes to pre-cache and to ignore and the offline route
-    /// of the options are inserted into the script.
+    /// Serves the service worker script; the version, the routes to pre-cache and the offline route are inserted
+    /// into the script.
     /// </summary>
-    /// <returns>The JavaScript of the service worker.</returns>
-    [Route(Constants.ServiceworkerRoute)]
+    /// <returns>The JavaScript of the service worker, or not found when the script is missing.</returns>
+    [Route(PwaOptions.ServiceWorkerRoute)]
     [HttpGet]
-    public Task<IActionResult> ServiceWorkerAsync()
+    public async Task<IActionResult> ServiceWorkerAsync()
     {
-        this.Response.ContentType = "application/javascript; charset=utf-8";
-        this.Response.Headers[HeaderNames.CacheControl] = $"max-age={this._options.ServiceWorkerCacheControlMaxAge}";
+        var file = environment.WebRootFileProvider.GetFileInfo(ServiceWorkerFile);
 
-        var js = this._customServiceworker.GetCustomServiceworker(this._options.CustomServiceWorkerStrategyFileName);
-        return Task.FromResult<IActionResult>(this.Content(this.InsertStrategyOptions(js)));
-    }
+        if (!file.Exists)
+        {
+            return this.NotFound();
+        }
 
-    private string InsertStrategyOptions(string javascriptString)
-    {
-        return javascriptString
-            .Replace("{version}", $"{this._options.CacheId}::{this._options.Strategy}")
-            .Replace("{routes}", string.Join(",", this._options.RoutesToPreCache.Split([','], StringSplitOptions.RemoveEmptyEntries).Select(r =>
-                $"'{r.Trim()}'")))
-            .Replace("{offlineRoute}", this._options.BaseRoute + this._options.OfflineRoute)
-            .Replace("{offlineHtml}", this._options.BaseRoute + this._options.OfflineRoute)
-            .Replace("{ignoreRoutes}", string.Join(",", this._options.RoutesToIgnore.Split([','], StringSplitOptions.RemoveEmptyEntries).Select(r =>
-                $"'{r.Trim()}'")));
+        using var reader = new StreamReader(file.CreateReadStream());
+
+        var script = await reader.ReadToEndAsync();
+
+        var routes = options.RoutesToPreCache
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(route => JsonSerializer.Serialize(route));
+
+        this.Response.Headers.CacheControl = CacheControl;
+
+        return this.Content(
+            script.Replace("{version}", options.CacheId)
+                .Replace("{routes}", string.Join(",", routes))
+                .Replace("{offlineRoute}", $"/{PwaOptions.OfflineRoute}"),
+            "application/javascript; charset=utf-8");
     }
 
     /// <summary>
     /// Serves the offline page (<c>offline.html</c>) that the service worker shows when there is no connection.
     /// </summary>
     /// <returns>The HTML of the offline page.</returns>
-    [Route(Constants.Offlineroute)]
+    [Route(PwaOptions.OfflineRoute)]
     [HttpGet]
     public async Task<IActionResult> OfflineAsync()
     {
-        this.Response.ContentType = "text/html";
+        await using var stream = typeof(PwaController).Assembly.GetManifestResourceStream("YAF.Core.Pwa.offline.html");
+        using var reader = new StreamReader(stream);
 
-        var assembly = typeof(PwaOptions).Assembly;
-        var resourceStream = assembly.GetManifestResourceStream("WebEssentials.AspNetCore.Pwa.ServiceWorker.Files.offline.html");
-
-        using var reader = new StreamReader(resourceStream);
-        return this.Content(await reader.ReadToEndAsync());
+        return this.Content(await reader.ReadToEndAsync(), "text/html; charset=utf-8");
     }
 
     /// <summary>
     /// Serves the web manifest with the name and the description of the current board.
     /// </summary>
-    /// <param name="wm">The web manifest of the application.</param>
-    /// <returns>The web manifest as JSON, or not found when there is no web manifest.</returns>
-    [Route(Constants.WebManifestRoute)]
+    /// <returns>The web manifest as JSON.</returns>
+    [Route(PwaOptions.WebManifestRoute)]
     [HttpGet]
-    public IActionResult WebManifest([FromServices] WebManifest wm)
+    public IActionResult WebManifest()
     {
-        if (wm == null)
-        {
-            return this.NotFound();
-        }
+        var manifest = manifestProvider.GetManifest();
 
-        this.Response.ContentType = "application/manifest+json; charset=utf-8";
+        manifest["name"] = BoardContext.Current.BoardSettings.Name;
+        manifest["description"] = BoardContext.Current.BoardSettings.Description ?? string.Empty;
 
-        this.Response.Headers[HeaderNames.CacheControl] = $"max-age={this._options.WebManifestCacheControlMaxAge}";
+        this.Response.Headers.CacheControl = CacheControl;
 
-        wm.Name = BoardContext.Current.BoardSettings.Name;
-        wm.Description = BoardContext.Current.BoardSettings.Description;
-
-        return this.Content(JsonSerializer.Serialize(wm, this._jsonOptions));
+        return this.Content(manifest.ToJsonString(), "application/manifest+json; charset=utf-8");
     }
 }

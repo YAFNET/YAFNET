@@ -37,7 +37,15 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\WebEssentials.PWA\WebEssentials.AspNetCore.Pwa.csproj" />
+    <None Remove="Pwa\offline.html" />
+    <EmbeddedResource Include="Pwa\offline.html" LogicalName="YAF.Core.Pwa.offline.html" />
+    <!-- the web manifest of an application without its own manifest.json -->
+    <EmbeddedResource Include="..\YetAnotherForum.NET\wwwroot\manifest.json" Link="Pwa\manifest.json" LogicalName="YAF.Core.Pwa.manifest.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="YAF.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\YAFNET.Configuration\YAFNET.Configuration.csproj" />
     <ProjectReference Include="..\YAFNET.Types\YAFNET.Types.csproj" />
   </ItemGroup>

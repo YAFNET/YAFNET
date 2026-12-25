@@ -27,12 +27,10 @@ using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 
-using WebEssentials.AspNetCore.Pwa.WebPush;
-using WebEssentials.AspNetCore.Pwa.WebPush.Model;
-using WebEssentials.AspNetCore.Pwa.WebPush.Util;
+using YAF.Core.WebPush;
+using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The encrypted payload and the VAPID signature of the web push requests, checked with the
@@ -41,6 +39,10 @@ using WebEssentials.AspNetCore.Pwa.WebPush.Util;
 [TestFixture]
 public class WebPushEncryptionTests
 {
+    private const string Subject = "mailto:forum@example.com";
+
+    private readonly static DateTimeOffset Now = new(2026, 12, 25, 12, 0, 0, TimeSpan.Zero);
+
     private const string Payload = "{\"title\":\"Bob replied in Push topic\",\"body\":\"ä ö ü\"}";
 
     private ECDiffieHellman browserKey;
@@ -49,9 +51,9 @@ public class WebPushEncryptionTests
 
     private byte[] browserAuth;
 
-    private PushSubscription subscription;
+    private DeviceSubscription subscription;
 
-    private VapidDetails vapid;
+    private VapidConfiguration vapid;
 
     [SetUp]
     public void SetUp()
@@ -60,13 +62,9 @@ public class WebPushEncryptionTests
         this.browserPublicKey = ToUncompressed(this.browserKey.ExportParameters(false).Q);
         this.browserAuth = RandomNumberGenerator.GetBytes(16);
 
-        this.subscription = new PushSubscription(
-            "https://fcm.googleapis.com/fcm/send/device-1",
-            Base64Url(this.browserPublicKey),
-            Base64Url(this.browserAuth));
+        this.subscription = this.Subscription("https://fcm.googleapis.com/fcm/send/device-1", Base64Url(this.browserPublicKey));
 
         this.vapid = VapidHelper.GenerateVapidKeys();
-        this.vapid.Subject = "mailto:forum@example.com";
     }
 
     [TearDown]
@@ -79,11 +77,9 @@ public class WebPushEncryptionTests
     [Description("The browser decrypts every notification, also when the shared ECDH secret starts with zero bytes (1 of 256)")]
     public void Every_Payload_Can_Be_Decrypted_Test()
     {
-        using var client = new WebPushClient();
-
         for (var i = 0; i < 3000; i++)
         {
-            using var request = client.GenerateRequestDetails(this.subscription, Payload);
+            using var request = this.Request(this.subscription);
 
             this.Decrypt(request).Should().Be(Payload, $"request {i} must be readable by the browser");
         }
@@ -93,17 +89,25 @@ public class WebPushEncryptionTests
     [Description("The encryption gives the result of the example of RFC 8291 (appendix A) with its keys and salt")]
     public void Rfc8291_Example_Test()
     {
-        var result = Encryptor.Encrypt(
+        using var messageKey = ECDiffieHellman.Create(
+            new ECParameters
+            {
+                Curve = ECCurve.NamedCurves.nistP256,
+                Q = FromUncompressed(FromBase64Url("BP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A8")),
+                D = FromBase64Url("yfWPiYE-n46HLnH0KqZOF1fJJU3MYrct3AELtAQ-oRw")
+            });
+
+        var result = WebPushEncryption.Encrypt(
             FromBase64Url("BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXvTBHm4bjyPjs7Vd8pZGH6SRpkNtoIAiw4"),
             FromBase64Url("BTBZMqHH6r4Tts7J_aSIgg"),
             Encoding.UTF8.GetBytes("When I grow up, I want to be a watermelon"),
-            ECKeyHelper.GetPrivateKey(FromBase64Url("yfWPiYE-n46HLnH0KqZOF1fJJU3MYrct3AELtAQ-oRw")),
+            messageKey,
             FromBase64Url("DGv6ra1nlYgDCS1FRnbzlw"));
 
         // the header and the encrypted record of the RFC, sent one after the other
-        Base64Url(result.Payload[..86]).Should().Be(
+        Base64Url(result[..86]).Should().Be(
             "DGv6ra1nlYgDCS1FRnbzlwAAEABBBP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A8");
-        Base64Url(result.Payload[86..]).Should().Be(
+        Base64Url(result[86..]).Should().Be(
             "8pfeW0KbunFT06SuDKoJH9Ql87S1QUrdirN6GcG7sFz1y1sqLgVi1VhjVkHsUoEsbI_0LpXMuGvnzQ");
     }
 
@@ -111,15 +115,11 @@ public class WebPushEncryptionTests
     [Description("A request has the content coding aes128gcm and the RFC 8292 Authorization header, without the Encryption and Crypto-Key headers of the old aesgcm draft")]
     public void Request_Headers_Test()
     {
-        using var client = new WebPushClient();
-
-        using var request = client.GenerateRequestDetails(
-            this.subscription,
-            Payload,
-            new Dictionary<string, object> { ["vapidDetails"] = this.vapid });
+        using var request = this.Request(this.subscription);
 
         request.Content!.Headers.ContentEncoding.Should().Equal("aes128gcm");
         request.Content.Headers.ContentType!.MediaType.Should().Be("application/octet-stream");
+        request.Headers.GetValues("TTL").Should().Equal("2419200");
         request.Headers.Contains("Encryption").Should().BeFalse();
         request.Headers.Contains("Crypto-Key").Should().BeFalse();
         this.Token(request.Headers.GetValues("Authorization").Single()).Should().HaveCount(3);
@@ -138,13 +138,8 @@ public class WebPushEncryptionTests
 
         for (var i = 0; i < 300; i++)
         {
-            var headers = VapidHelper.GetVapidHeaders(
-                "https://fcm.googleapis.com",
-                this.vapid.Subject,
-                this.vapid.PublicKey,
-                this.vapid.PrivateKey);
-
-            var token = this.Token(headers["Authorization"]);
+            var token = this.Token(
+                VapidHelper.CreateAuthorization(this.vapid, new Uri(this.subscription.EndPoint), Subject, Now).ToString());
             var signature = FromBase64Url(token[2]);
 
             signature.Should().HaveCount(64);
@@ -160,71 +155,82 @@ public class WebPushEncryptionTests
     [Description("The audience of the VAPID token is the origin of the push service, with its port when it is not the default port")]
     public void Vapid_Audience_Is_The_Origin_Test()
     {
-        using var client = new WebPushClient();
-
-        this.Audience(client, "https://push.example.com/send/1").Should().Be("https://push.example.com");
-        this.Audience(client, "https://push.example.com:443/send/1").Should().Be("https://push.example.com");
-        this.Audience(client, "https://push.example.com:8443/send/1").Should().Be("https://push.example.com:8443");
+        this.Audience("https://push.example.com/send/1").Should().Be("https://push.example.com");
+        this.Audience("https://push.example.com:443/send/1").Should().Be("https://push.example.com");
+        this.Audience("https://push.example.com:8443/send/1").Should().Be("https://push.example.com:8443");
     }
 
     [Test]
-    [Description("An unknown option is named in the error")]
-    public void Unknown_Option_Is_Named_Test()
+    [Description("The VAPID token has the contact of the forum and ends after 12 hours (a push service refuses more than 24)")]
+    public void Vapid_Claims_Test()
     {
-        using var client = new WebPushClient();
+        using var claims = this.Claims("https://push.example.com/send/1");
 
-        FluentActions.Invoking(
-                () => client.GenerateRequestDetails(
-                    this.subscription,
-                    Payload,
-                    new Dictionary<string, object> { ["TTL"] = 60, ["urgency"] = "high" }))
-            .Should().Throw<ArgumentException>().WithMessage("urgency is an invalid option*");
+        claims.RootElement.GetProperty("sub").GetString().Should().Be(Subject);
+        claims.RootElement.GetProperty("exp").GetInt64().Should().Be(Now.AddHours(12).ToUnixTimeSeconds());
+    }
+
+    [Test]
+    [Description("The longest payload gives a body of 4096 bytes, the limit of the push services; a longer one is refused")]
+    public void Longest_Payload_Test()
+    {
+        var longest = new string('x', WebPushEncryption.MaxPayloadLength);
+
+        using var request = this.Request(this.subscription, longest);
+
+        request.Content!.Headers.ContentLength.Should().Be(4096);
+        this.Decrypt(request).Should().Be(longest);
+
+        FluentActions.Invoking(() => this.Request(this.subscription, longest + "x")).Should().Throw<ArgumentException>();
     }
 
     [Test]
     [Description("A subscription with a p256dh key that is no point of the curve can not be encrypted for")]
     public void Invalid_Browser_Key_Test()
     {
-        using var client = new WebPushClient();
-
         var key = (byte[])this.browserPublicKey.Clone();
         key[40] ^= 0xFF;
 
         foreach (var p256dh in new[] { Base64Url(key), Base64Url(new byte[65]), Base64Url([4, 1, 2, 3]), "not base64!" })
         {
-            var broken = new PushSubscription(this.subscription.Endpoint, p256dh, this.subscription.Auth);
+            var broken = this.Subscription(this.subscription.EndPoint, p256dh);
 
-            FluentActions.Invoking(() => client.GenerateRequestDetails(broken, Payload))
-                .Should().Throw<InvalidEncryptionDetailsException>(p256dh);
+            FluentActions.Invoking(() => this.Request(broken)).Should().Throw<InvalidPushSubscriptionException>(p256dh);
+        }
+
+        foreach (var auth in new[] { null, "", "AAAA", "not base64!" })
+        {
+            var broken = this.Subscription(this.subscription.EndPoint, this.subscription.P256dh);
+            broken.Auth = auth;
+
+            FluentActions.Invoking(() => this.Request(broken)).Should().Throw<InvalidPushSubscriptionException>(auth);
         }
     }
 
-    [Test]
-    [Description("The response of the push service is disposed after a successful request")]
-    public async Task Response_Is_Disposed_Test()
+    private DeviceSubscription Subscription(string endpoint, string p256dh)
     {
-        var handler = new ResponseHandler();
-        using var client = new WebPushClient(new HttpClient(handler));
-
-        await client.SendNotificationAsync(this.subscription, Payload, this.vapid);
-
-        handler.Content.Disposed.Should().BeTrue();
+        return new DeviceSubscription { EndPoint = endpoint, P256dh = p256dh, Auth = Base64Url(this.browserAuth) };
     }
 
-    private string Audience(WebPushClient client, string endpoint)
+    private HttpRequestMessage Request(DeviceSubscription target, string payload = Payload)
     {
-        var target = new PushSubscription(endpoint, this.subscription.P256DH, this.subscription.Auth);
+        return WebPushRequest.Create(target, payload, this.vapid, Subject, Now);
+    }
 
-        using var request = client.GenerateRequestDetails(
-            target,
-            Payload,
-            new Dictionary<string, object> { ["vapidDetails"] = this.vapid });
+    private string Audience(string endpoint)
+    {
+        using var claims = this.Claims(endpoint);
+
+        return claims.RootElement.GetProperty("aud").GetString();
+    }
+
+    private JsonDocument Claims(string endpoint)
+    {
+        using var request = this.Request(this.Subscription(endpoint, this.subscription.P256dh));
 
         var jwt = this.Token(request.Headers.GetValues("Authorization").Single());
 
-        using var payload = JsonDocument.Parse(FromBase64Url(jwt[1]));
-
-        return payload.RootElement.GetProperty("aud").GetString();
+        return JsonDocument.Parse(FromBase64Url(jwt[1]));
     }
 
     /// <summary>
@@ -301,28 +307,5 @@ public class WebPushEncryptionTests
     {
         var base64 = text.Replace('-', '+').Replace('_', '/');
         return Convert.FromBase64String(base64.PadRight(base64.Length + ((4 - (base64.Length % 4)) % 4), '='));
-    }
-
-    private sealed class TrackedContent() : ByteArrayContent([])
-    {
-        public bool Disposed { get; private set; }
-
-        protected override void Dispose(bool disposing)
-        {
-            this.Disposed = true;
-            base.Dispose(disposing);
-        }
-    }
-
-    private sealed class ResponseHandler : HttpMessageHandler
-    {
-        public TrackedContent Content { get; } = new();
-
-        protected override Task<HttpResponseMessage> SendAsync(
-            HttpRequestMessage request,
-            CancellationToken cancellationToken)
-        {
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Created) { Content = this.Content });
-        }
     }
 }

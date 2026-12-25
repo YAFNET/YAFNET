@@ -29,6 +29,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Routing;
+using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Configuration;
@@ -41,10 +42,9 @@ using OEmbed.Core.Extensions;
 
 using UAParser.Extensions;
 
-using WebEssentials.AspNetCore.Pwa;
-
 using YAF.Core.Hubs;
 using YAF.Core.Plugins;
+using YAF.Core.Pwa;
 using YAF.Core.Tasks;
 using YAF.Types.Objects;
 
@@ -262,34 +262,10 @@ public static class ServiceCollectionExtensionsExtensions
 
             services.AddYafExtensions();
 
-            var pwaOptions = new PwaOptions
-            {
-                CacheId = "YAF.NET",
-                BaseRoute =  "/",
-                Strategy = ServiceWorkerStrategy.CustomStrategy,
-                RoutesToPreCache = routesToPreCache,
-                RegisterServiceWorker = true,
-                RegisterWebmanifest = true,
-                CustomServiceWorkerStrategyFileName = "/js/serviceWorker.min.js"
-            };
-
-            services.AddProgressiveWebApp(pwaOptions);
-
-            // inside of a host application that manages the accounts the forum is no app of its own: it does not
-            // register its service worker (its scope would be the whole site) and its web manifest. The service
-            // worker stays available for the push notifications. Read from the options, the host application can
-            // set HostManagesAccounts in code.
-            services.AddSingleton(
-                sp =>
-                {
-                    var hostManagesAccounts = sp.GetRequiredService<IOptions<BoardConfiguration>>().Value
-                        .HostManagesAccounts;
-
-                    pwaOptions.RegisterServiceWorker = !hostManagesAccounts;
-                    pwaOptions.RegisterWebmanifest = !hostManagesAccounts;
-
-                    return pwaOptions;
-                });
+            // the progressive web app: the web manifest, the service worker and the tags of the pages
+            services.AddSingleton(new PwaOptions { RoutesToPreCache = routesToPreCache ?? string.Empty });
+            services.AddSingleton<WebManifestProvider>();
+            services.AddTransient<ITagHelperComponent, PwaTagHelperComponent>();
 
             // the host application sets up the identity options and the authentication cookie
             if (useHostIdentity)

@@ -32,10 +32,9 @@ using Microsoft.Extensions.Logging;
 
 using NSubstitute;
 
-using WebEssentials.AspNetCore.Pwa.WebPush;
-
 using YAF.Core.Extensions;
 using YAF.Core.Services;
+using YAF.Core.WebPush;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
@@ -57,6 +56,8 @@ public class SendPushNotificationDeliveryTests
 
     private ILogger<SendPushNotification> logger;
 
+    private VapidConfiguration vapid;
+
     private int alice;
 
     private int topic;
@@ -72,7 +73,7 @@ public class SendPushNotificationDeliveryTests
         var clients = Substitute.For<IHttpClientFactory>();
         clients.CreateClient(Arg.Any<string>()).Returns(_ => new HttpClient(this.pushService, false));
 
-        var vapid = VapidHelper.GenerateVapidKeys();
+        this.vapid = VapidHelper.GenerateVapidKeys();
 
         var displayName = Substitute.For<IUserDisplayName>();
         displayName.GetNameById(Arg.Any<int>()).Returns("Bob");
@@ -84,7 +85,7 @@ public class SendPushNotificationDeliveryTests
             b =>
             {
                 b.RegisterInstance(clients).As<IHttpClientFactory>();
-                b.RegisterInstance(new VapidConfiguration { PublicKey = vapid.PublicKey, PrivateKey = vapid.PrivateKey });
+                b.RegisterInstance(this.vapid);
                 b.RegisterInstance(this.logger).As<ILogger<SendPushNotification>>();
                 b.RegisterInstance(displayName).As<IUserDisplayName>();
                 b.RegisterInstance(badWords).As<IBadWordReplace>();
@@ -197,6 +198,20 @@ public class SendPushNotificationDeliveryTests
 
         await this.SendAsync();
 
+        this.Subscriptions().Should().Be(1);
+        this.logger.ReceivedCalls().Should().NotBeEmpty();
+    }
+
+    [Test]
+    [Description("Wrong VAPID keys of the forum are an error of the configuration: it is logged, the subscriptions are kept")]
+    public async Task Invalid_Vapid_Keys_Test()
+    {
+        this.AddSubscription(this.alice, "Chrome", Endpoint);
+        this.vapid.PrivateKey = "AAAA";
+
+        await this.SendAsync();
+
+        this.pushService.Requests.Should().BeEmpty();
         this.Subscriptions().Should().Be(1);
         this.logger.ReceivedCalls().Should().NotBeEmpty();
     }

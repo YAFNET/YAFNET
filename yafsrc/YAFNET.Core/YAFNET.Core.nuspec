@@ -22,7 +22,6 @@
 			<dependency id="YAFNET.Types" version="4.2.2" exclude="Build,Analyzers" />
 			<dependency id="Autofac" version="9.3.5" exclude="Build,Analyzers" />
 			<dependency id="Autofac.Extensions.DependencyInjection" version="11.0.3" exclude="Build,Analyzers" />
-			<dependency id="BouncyCastle.Cryptography" version="2.7.0" exclude="Build,Analyzers" />
 			<dependency id="FarsiLibrary.Core" version="2.8.2" exclude="Build,Analyzers" />
 			<dependency id="GoogleAuthenticator" version="3.2.0" exclude="Build,Analyzers" />
 			<dependency id="HtmlProperties" version="1.0.2" exclude="Build,Analyzers" />
@@ -49,7 +48,6 @@
     </frameworkReferences>
   </metadata>
   <files>
-	<file src="bin\Release\net10.0\WebEssentials.AspNetCore.Pwa.dll" target="lib\net10.0\"/>
     <file src="bin\Release\net10.0\YAF.Core.dll" target="lib\net10.0\"/>
 	<file src="..\..\LICENSE.md" target=""/>
 	<file src="..\..\NOTICE" target="NOTICE"/>

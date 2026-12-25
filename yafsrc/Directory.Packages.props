@@ -11,7 +11,6 @@
     <PackageVersion Include="Autofac" Version="9.3.5" />
     <PackageVersion Include="Autofac.Extensions.DependencyInjection" Version="11.0.3" />
     <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
-    <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="FarsiLibrary.Core" Version="2.8.2" />
     <PackageVersion Include="GoogleAuthenticator" Version="3.2.0" />
