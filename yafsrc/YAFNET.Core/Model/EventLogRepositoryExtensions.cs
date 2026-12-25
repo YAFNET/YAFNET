@@ -70,6 +70,9 @@ public static class EventLogRepositoryExtensions
         /// <param name="boardId">
         /// The board id (default: the current board).
         /// </param>
+        /// <param name="guestUserId">
+        /// The guest user of the board, the entries without a user are listed with it.
+        /// </param>
         /// <param name="pageIndex">
         /// The zero based page index.
         /// </param>
@@ -100,6 +103,7 @@ public static class EventLogRepositoryExtensions
         /// The entries of the page; <c>TotalRows</c> holds the number of all listed entries.
         /// </returns>
         public List<PagedEventLog> ListPaged(int? boardId,
+            int guestUserId,
             int pageIndex,
             int pageSize,
             DateTime sinceDate,
@@ -113,8 +117,6 @@ public static class EventLogRepositoryExtensions
                 db =>
                 {
                     var expression = repository.DbAccess.From<EventLog>();
-
-                    var guestUserId = BoardContext.Current.GuestUserID;
 
                     expression.Join<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
 
@@ -183,6 +185,7 @@ public static class EventLogRepositoryExtensions
         /// Counts the log entries of a board in a period by their type (like they are listed in the event log).
         /// </summary>
         /// <param name="boardId">The board id.</param>
+        /// <param name="guestUserId">The guest user of the board, the entries without a user are counted with it.</param>
         /// <param name="sinceDate">The since date.</param>
         /// <param name="toDate">The to date.</param>
         /// <param name="traceId">
@@ -193,14 +196,12 @@ public static class EventLogRepositoryExtensions
         /// <see langword="null"/>: all entries.
         /// </param>
         /// <returns>The number of the entries of each type.</returns>
-        public Dictionary<int, int> CountByType(int boardId, DateTime sinceDate, DateTime toDate, string traceId = null, bool? audit = null)
+        public Dictionary<int, int> CountByType(int boardId, int guestUserId, DateTime sinceDate, DateTime toDate, string traceId = null, bool? audit = null)
         {
             return repository.DbAccess.Execute(
                 db =>
                 {
                     var expression = repository.DbAccess.From<EventLog>();
-
-                    var guestUserId = BoardContext.Current.GuestUserID;
 
                     expression.Join<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
 

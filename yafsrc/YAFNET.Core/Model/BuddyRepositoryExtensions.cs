@@ -161,14 +161,17 @@ public static class BuddyRepositoryExtensions
         }
 
         /// <summary>
-        /// Removes the friend request (or friendship entry) of the current user to the user.
+        /// Removes the friend request (or friendship entry) of a user to the other user.
         /// </summary>
+        /// <param name="fromUserId">
+        /// The user who sent the request.
+        /// </param>
         /// <param name="toUserId">
         /// The to User Id.
         /// </param>
-        public void RemoveRequest(int toUserId)
+        public void RemoveRequest(int fromUserId, int toUserId)
         {
-            repository.Delete(b => b.FromUserID == BoardContext.Current.PageUserID && b.ToUserID == toUserId);
+            repository.Delete(b => b.FromUserID == fromUserId && b.ToUserID == toUserId);
         }
 
         /// <summary>

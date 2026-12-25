@@ -35,15 +35,15 @@ public static class DeviceSubscriptionRepositoryExtensions
     extension(IRepository<DeviceSubscription> repository)
     {
         /// <summary>
-        /// Adds a new push subscription of the current user and the device, or updates the existing one
+        /// Adds a new push subscription of the user and the device, or updates the existing one
         /// (the browser renews the subscription with a new endpoint and keys).
         /// </summary>
+        /// <param name="userId">The user.</param>
         /// <param name="deviceSubscription">The device subscription.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public async Task AddSubscriptionAsync(DeviceSubscription deviceSubscription )
+        public async Task AddSubscriptionAsync(int userId, DeviceSubscription deviceSubscription)
         {
-            var userId = BoardContext.Current.PageUserID;
-            var boardId = BoardContext.Current.PageBoardID;
+            var boardId = repository.BoardID;
             var device = deviceSubscription.Device;
 
             if (await repository.ExistsAsync(x => x.UserID == userId && x.BoardID == boardId && x.Device == device))
@@ -68,20 +68,17 @@ public static class DeviceSubscriptionRepositoryExtensions
         }
 
         /// <summary>
-        /// Deletes the push subscription of the current user and the device, if it exists.
+        /// Deletes the push subscription of the user and the device on the current board, if it exists.
         /// </summary>
+        /// <param name="userId">The user.</param>
         /// <param name="userAgent">The device (the key derived from the user agent of the browser).</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public async Task DeleteSubscriptionAsync(string userAgent)
+        public async Task DeleteSubscriptionAsync(int userId, string userAgent)
         {
-            if (await repository.ExistsAsync(x =>
-                    x.UserID == BoardContext.Current.PageUserID && x.BoardID == BoardContext.Current.PageBoardID &&
-                    x.Device == userAgent))
-            {
-                await repository.DeleteAsync(x =>
-                    x.UserID == BoardContext.Current.PageUserID && x.BoardID == BoardContext.Current.PageBoardID &&
-                    x.Device == userAgent);
-            }
+            var boardId = repository.BoardID;
+
+            await repository.DeleteAsync(
+                x => x.UserID == userId && x.BoardID == boardId && x.Device == userAgent);
         }
 
         /// <summary>

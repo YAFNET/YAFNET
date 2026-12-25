@@ -153,7 +153,7 @@ public class FriendsModel : ForumPageRegistered
     /// <returns>IActionResult.</returns>
     public IActionResult OnPostRemoveRequest(int userId)
     {
-        this.GetRepository<Buddy>().RemoveRequest(userId);
+        this.GetRepository<Buddy>().RemoveRequest(this.PageBoardContext.PageUserID, userId);
 
         this.PageBoardContext.SessionNotify(this.GetText("NOTIFICATION_REQUESTREMOVED"), MessageTypes.success);
 

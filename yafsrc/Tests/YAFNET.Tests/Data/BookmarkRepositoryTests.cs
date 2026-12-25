@@ -185,7 +185,7 @@ public class BookmarkRepositoryTests
             u => u.Flags = (int)(UserFlags.Flags.IsGuest | UserFlags.Flags.IsApproved));
 
         var users = this.board.Current.GetRepository<User>();
-        await users.DeleteAsync(await users.GetByIdAsync(this.alice));
+        await users.DeleteAsync(await users.GetByIdAsync(this.alice), this.board.Current.GuestUserID);
 
         (await this.Repository.CountAsync(b => b.UserID == this.alice)).Should().Be(0);
         (await this.Repository.CountAsync(b => b.UserID == this.bob)).Should().Be(1);

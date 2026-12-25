@@ -179,7 +179,7 @@ public class DraftRepositoryTests
             u => u.Flags = (int)(UserFlags.Flags.IsGuest | UserFlags.Flags.IsApproved));
 
         var users = this.board.Current.GetRepository<User>();
-        await users.DeleteAsync(await users.GetByIdAsync(this.alice));
+        await users.DeleteAsync(await users.GetByIdAsync(this.alice), this.board.Current.GuestUserID);
 
         this.Repository.ListByUser(this.alice).Should().BeEmpty();
         this.Repository.ListByUser(this.bob).Should().ContainSingle();

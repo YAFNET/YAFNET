@@ -581,13 +581,14 @@ public static class UserRepositoryExtensions
         /// <param name="user">
         /// The user that will be deleted
         /// </param>
+        /// <param name="guestUserId">
+        /// The guest user of the board, it gets the posts and topics of the user.
+        /// </param>
         /// <returns>
         /// A <see cref="Task"/> representing the asynchronous operation.
         /// </returns>
-        public async Task DeleteAsync(User user)
+        public async Task DeleteAsync(User user, int guestUserId)
         {
-            var guestUserId = BoardContext.Current.GuestUserID;
-
             if (guestUserId == user.ID)
             {
                 return;

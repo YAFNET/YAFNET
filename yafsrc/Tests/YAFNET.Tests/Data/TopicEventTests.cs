@@ -180,7 +180,7 @@ public class TopicEventTests
 
         // a deleted member is removed from the list (Alice is the first user: the guest user of the test board)
         await this.Events.ToggleAttendeeAsync(topicEvent.ID, this.bob);
-        await this.board.Current.GetRepository<User>().DeleteAsync(await this.board.Current.GetRepository<User>().GetByIdAsync(this.bob));
+        await this.board.Current.GetRepository<User>().DeleteAsync(await this.board.Current.GetRepository<User>().GetByIdAsync(this.bob), this.board.Current.GuestUserID);
 
         (await this.board.Current.GetRepository<EventAttendee>().CountAsync(a => a.UserID == this.bob)).Should().Be(0);
     }

@@ -191,7 +191,7 @@ public class DbLoggerTests
         var repository = this.board.Current.GetRepository<EventLog>();
 
         List<string> Messages(string traceId) =>
-            repository.ListPaged(TestDatabase.BoardId, 0, 100, DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(1), null, traceId: traceId)
+            repository.ListPaged(TestDatabase.BoardId, this.board.Current.GuestUserID, 0, 100, DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(1), null, traceId: traceId)
                 .Select(e => JsonNode.Parse(e.Description)!["Message"]!.ToString()).ToList();
 
         Messages(null).Should().HaveCount(3, "all entries are listed");
@@ -200,7 +200,7 @@ public class DbLoggerTests
         Messages("req").Should().BeEmpty("only the whole trace id matches");
         Messages("x\" OR 1=1 --").Should().HaveCount(3, "a text that is no trace id does not filter");
 
-        repository.CountByType(TestDatabase.BoardId, DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(1), "req-2")
+        repository.CountByType(TestDatabase.BoardId, this.board.Current.GuestUserID, DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(1), "req-2")
             .Values.Sum().Should().Be(2);
 
         EventLogRepositoryExtensions.IsTraceId("0af7651916cd43dd8448eb211c80319c").Should().BeTrue();
@@ -444,6 +444,7 @@ public class DbLoggerTests
 
         var list = this.board.Current.GetRepository<EventLog>().ListPaged(
             TestDatabase.BoardId,
+            this.board.Current.GuestUserID,
             0,
             100,
             DateTime.UtcNow.AddDays(-1),

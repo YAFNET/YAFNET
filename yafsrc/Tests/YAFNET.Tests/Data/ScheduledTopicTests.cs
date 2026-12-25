@@ -193,7 +193,7 @@ public class ScheduledTopicTests
             u => u.Flags = (int)(UserFlags.Flags.IsGuest | UserFlags.Flags.IsApproved));
 
         var users = this.board.Current.GetRepository<User>();
-        await users.DeleteAsync(await users.GetByIdAsync(this.member));
+        await users.DeleteAsync(await users.GetByIdAsync(this.member), this.board.Current.GuestUserID);
 
         (await this.Repository.CountAsync(s => s.ID > 0)).Should().Be(1);
 

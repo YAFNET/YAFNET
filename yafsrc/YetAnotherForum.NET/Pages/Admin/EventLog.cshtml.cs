@@ -451,6 +451,7 @@ public class EventLogModel : AdminPage
         // the chips of the types count the entries of the period
         this.TypeCounts = this.GetRepository<EventLog>().CountByType(
             this.PageBoardContext.PageBoardID,
+            this.PageBoardContext.GuestUserID,
             sinceDate,
             toDate.AddDays(1).AddMinutes(-1),
             traceId,
@@ -460,6 +461,7 @@ public class EventLogModel : AdminPage
         this.List = this.GetRepository<EventLog>()
             .ListPaged(
                 this.PageBoardContext.PageBoardID,
+                this.PageBoardContext.GuestUserID,
                 currentPageIndex,
                 this.Size,
                 sinceDate,

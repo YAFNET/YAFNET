@@ -174,8 +174,8 @@ public class UserWarningRepositoryTests
             u => u.Flags = (int)(UserFlags.Flags.IsGuest | UserFlags.Flags.IsApproved));
 
         var users = this.board.Current.GetRepository<User>();
-        await users.DeleteAsync(await users.GetByIdAsync(this.bob));
-        await users.DeleteAsync(await users.GetByIdAsync(this.moderator));
+        await users.DeleteAsync(await users.GetByIdAsync(this.bob), this.board.Current.GuestUserID);
+        await users.DeleteAsync(await users.GetByIdAsync(this.moderator), this.board.Current.GuestUserID);
 
         (await this.Repository.CountAsync(w => w.UserID == this.bob)).Should().Be(0);
 

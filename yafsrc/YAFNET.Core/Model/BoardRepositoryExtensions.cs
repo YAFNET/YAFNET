@@ -543,8 +543,11 @@ public static class BoardRepositoryExtensions
         /// <param name="boardId">
         /// The board id.
         /// </param>
+        /// <param name="guestUserId">
+        /// The guest user of the current board, the remaining posts of the deleted users get it as author.
+        /// </param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public async Task DeleteBoardAsync(int boardId)
+        public async Task DeleteBoardAsync(int boardId, int guestUserId)
         {
             // --- Delete all forums of the board
             var forums = repository.GetRepository<Forum>().ListAll(boardId);
@@ -559,7 +562,7 @@ public static class BoardRepositoryExtensions
 
             foreach (var user in users)
             {
-                await repository.GetRepository<User>().DeleteAsync(user);
+                await repository.GetRepository<User>().DeleteAsync(user, guestUserId);
             }
 
             // --- Delete Group

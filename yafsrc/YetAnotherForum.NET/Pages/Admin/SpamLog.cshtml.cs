@@ -240,6 +240,7 @@ public class SpamLogModel : AdminPage
         this.List = this.GetRepository<EventLog>()
             .ListPaged(
                 this.PageBoardContext.PageBoardID,
+                this.PageBoardContext.GuestUserID,
                 currentPageIndex,
                 this.Size,
                 sinceDate,

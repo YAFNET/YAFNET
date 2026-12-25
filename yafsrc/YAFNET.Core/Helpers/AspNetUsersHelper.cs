@@ -377,7 +377,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
             await this.Get<AspNetUsersManager>().DeleteUserAsync(aspNetUser);
         }
 
-        await this.GetRepository<User>().DeleteAsync(user);
+        await this.GetRepository<User>().DeleteAsync(user, BoardContext.Current.GuestUserID);
 
         if (this.Get<BoardSettings>().LogUserDeleted)
         {
@@ -447,7 +447,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
         }
 
         await this.Get<AspNetUsersManager>().DeleteUserAsync(aspNetUser);
-        await this.GetRepository<User>().DeleteAsync(user);
+        await this.GetRepository<User>().DeleteAsync(user, BoardContext.Current.GuestUserID);
 
         // the spam check deleted the current user (e.g. after a post), the login ends now
         if (BoardContext.Current?.PageUserID == user.ID)

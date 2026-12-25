@@ -377,7 +377,7 @@ public static class ForumRepositoryExtensions
 
         /// <summary>
         /// Gets the forums the user can read whose name contains the search term, grouped by category and ordered
-        /// as a tree (for a forum select). The forum list is cached per page user for 5 minutes.
+        /// as a tree (for a forum select). The forum list is cached per user for 5 minutes.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -396,7 +396,7 @@ public static class ForumRepositoryExtensions
             string searchTerm)
         {
             var list = BoardContext.Current.Get<IDataCache>().GetOrSet(
-                string.Format(Constants.Cache.ForumJump, BoardContext.Current.PageUserID.ToString()),
+                string.Format(Constants.Cache.ForumJump, userId),
                 () => repository.ListAllWithAccess(boardId, userId),
                 TimeSpan.FromMinutes(5));
 
@@ -406,7 +406,7 @@ public static class ForumRepositoryExtensions
 
         /// <summary>
         /// Gets a forum the user can read as a select group of its category (for a forum select). The forum list is
-        /// cached per page user for 5 minutes.
+        /// cached per user for 5 minutes.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -425,7 +425,7 @@ public static class ForumRepositoryExtensions
             int forumId)
         {
             var list = BoardContext.Current.Get<IDataCache>().GetOrSet(
-                string.Format(Constants.Cache.ForumJump, BoardContext.Current.PageUserID.ToString()),
+                string.Format(Constants.Cache.ForumJump, userId),
                 () => repository.ListAllWithAccess(boardId, userId),
                 TimeSpan.FromMinutes(5));
 
@@ -434,7 +434,7 @@ public static class ForumRepositoryExtensions
 
         /// <summary>
         /// Gets one page of the forums the user can read, grouped by category and ordered as a tree (for a forum
-        /// select). The forum list is cached per page user for 5 minutes.
+        /// select). The forum list is cached per user for 5 minutes.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -463,7 +463,7 @@ public static class ForumRepositoryExtensions
             pager = new Paging { CurrentPageIndex = pageIndex, PageSize = pageSize };
 
             var forums = BoardContext.Current.Get<IDataCache>().GetOrSet(
-                string.Format(Constants.Cache.ForumJump, BoardContext.Current.PageUserID.ToString()),
+                string.Format(Constants.Cache.ForumJump, userId),
                 () => repository.ListAllWithAccess(boardId, userId),
                 TimeSpan.FromMinutes(5));
 

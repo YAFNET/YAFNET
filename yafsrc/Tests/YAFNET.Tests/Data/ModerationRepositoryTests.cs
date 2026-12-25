@@ -251,18 +251,18 @@ public class ModerationRepositoryTests
         this.AddEvent(now.AddMinutes(-1), EventLogTypes.Error, null);
         this.AddEvent(now.AddDays(-10), EventLogTypes.Error, this.alice);
 
-        var all = this.EventLog.ListPaged(TestDatabase.BoardId, 0, 10, now.AddDays(-2), now, null);
+        var all = this.EventLog.ListPaged(TestDatabase.BoardId, this.board.Current.GuestUserID, 0, 10, now.AddDays(-2), now, null);
         all.Select(e => e.Type).Should().Equal((int)EventLogTypes.Error, (int)EventLogTypes.Warning, (int)EventLogTypes.Error);
         all.Should().OnlyContain(e => e.TotalRows == 3);
         all[0].Name.Should().Be("Guest", "events without a user are shown as the guest user");
 
-        var errors = this.EventLog.ListPaged(TestDatabase.BoardId, 0, 10, now.AddDays(-2), now, (int)EventLogTypes.Error);
+        var errors = this.EventLog.ListPaged(TestDatabase.BoardId, this.board.Current.GuestUserID, 0, 10, now.AddDays(-2), now, (int)EventLogTypes.Error);
         errors.Should().HaveCount(2).And.OnlyContain(e => e.TotalRows == 2);
 
-        var page2 = this.EventLog.ListPaged(TestDatabase.BoardId, 1, 2, now.AddDays(-2), now, null);
+        var page2 = this.EventLog.ListPaged(TestDatabase.BoardId, this.board.Current.GuestUserID, 1, 2, now.AddDays(-2), now, null);
         page2.Should().ContainSingle().Which.Type.Should().Be((int)EventLogTypes.Error);
 
-        this.EventLog.ListPaged(TestDatabase.BoardId + 1, 0, 10, now.AddDays(-2), now, null)
+        this.EventLog.ListPaged(TestDatabase.BoardId + 1, this.board.Current.GuestUserID, 0, 10, now.AddDays(-2), now, null)
             .Should().BeEmpty("events of users on another board are not listed");
     }
 
@@ -276,7 +276,7 @@ public class ModerationRepositoryTests
         this.AddEvent(now.AddMinutes(-2), EventLogTypes.SpamBotDetected, this.alice);
         this.AddEvent(now.AddMinutes(-1), EventLogTypes.SpamMessageDetected, this.alice);
 
-        this.EventLog.ListPaged(TestDatabase.BoardId, 0, 10, now.AddDays(-1), now, null, spamOnly: true)
+        this.EventLog.ListPaged(TestDatabase.BoardId, this.board.Current.GuestUserID, 0, 10, now.AddDays(-1), now, null, spamOnly: true)
             .Select(e => e.Type)
             .Should().BeEquivalentTo([(int)EventLogTypes.SpamMessageDetected, (int)EventLogTypes.SpamBotDetected]);
     }
@@ -324,9 +324,9 @@ public class ModerationRepositoryTests
         this.AddEvent(now.AddMinutes(-2), EventLogTypes.Warning, null, otherBoard);
         this.AddEvent(now.AddMinutes(-1), EventLogTypes.Information, null);
 
-        this.EventLog.ListPaged(TestDatabase.BoardId, 0, 10, now.AddDays(-1), now, null)
+        this.EventLog.ListPaged(TestDatabase.BoardId, this.board.Current.GuestUserID, 0, 10, now.AddDays(-1), now, null)
             .Select(e => e.Type).Should().Equal((int)EventLogTypes.Information, (int)EventLogTypes.Error);
-        this.EventLog.CountByType(TestDatabase.BoardId, now.AddDays(-1), now).Keys
+        this.EventLog.CountByType(TestDatabase.BoardId, this.board.Current.GuestUserID, now.AddDays(-1), now).Keys
             .Should().BeEquivalentTo([(int)EventLogTypes.Information, (int)EventLogTypes.Error]);
 
         // a host admin of this board deletes its entries and the ones without a board, not the other board's
@@ -378,13 +378,13 @@ public class ModerationRepositoryTests
         this.AddEvent(now.AddMinutes(-1), EventLogTypes.SpamBotDetected, this.alice);
 
         List<int> Types(bool? audit) =>
-            [.. this.EventLog.ListPaged(TestDatabase.BoardId, 0, 10, now.AddDays(-1), now, null, audit: audit).Select(e => e.Type)];
+            [.. this.EventLog.ListPaged(TestDatabase.BoardId, this.board.Current.GuestUserID, 0, 10, now.AddDays(-1), now, null, audit: audit).Select(e => e.Type)];
 
         Types(true).Should().BeEquivalentTo([(int)EventLogTypes.LoginFailure, (int)EventLogTypes.RoleAssigned]);
         Types(false).Should().BeEquivalentTo([(int)EventLogTypes.SpamBotDetected, (int)EventLogTypes.Error]);
         Types(null).Should().HaveCount(4);
 
-        this.EventLog.CountByType(TestDatabase.BoardId, now.AddDays(-1), now, audit: true).Keys
+        this.EventLog.CountByType(TestDatabase.BoardId, this.board.Current.GuestUserID, now.AddDays(-1), now, audit: true).Keys
             .Should().BeEquivalentTo([(int)EventLogTypes.LoginFailure, (int)EventLogTypes.RoleAssigned]);
 
         (await this.EventLog.DeleteBoardEntriesAsync(TestDatabase.BoardId, audit: false)).Should().Be(2);

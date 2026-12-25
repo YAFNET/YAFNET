@@ -114,7 +114,7 @@ public class BoardsModel : AdminPage
                 ForumPages.Admin_Boards);
         }
 
-        await this.GetRepository<Board>().DeleteBoardAsync(id);
+        await this.GetRepository<Board>().DeleteBoardAsync(id, this.PageBoardContext.GuestUserID);
 
         return this.PageBoardContext.SessionNotify(
             // the notification shows the message as html

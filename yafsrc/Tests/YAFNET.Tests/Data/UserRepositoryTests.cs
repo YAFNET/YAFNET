@@ -373,7 +373,7 @@ public class UserRepositoryTests
                     Auth = "key"
                 });
 
-        await this.Users.DeleteAsync(await this.Users.GetByIdAsync(this.bob));
+        await this.Users.DeleteAsync(await this.Users.GetByIdAsync(this.bob), this.board.Current.GuestUserID);
 
         (await this.Repository<UserMedal>().CountAsync(m => m.UserID == this.bob)).Should().Be(0);
         (await this.Repository<DeviceSubscription>().CountAsync(d => d.UserID == this.bob)).Should().Be(0);
@@ -389,7 +389,7 @@ public class UserRepositoryTests
         (await this.Repository<IgnoreUser>().CountAsync(i => i.UserID == this.bob)).Should().Be(0);
         (await this.Repository<UserGroup>().CountAsync(g => g.UserID == this.bob)).Should().Be(0);
 
-        await this.Users.DeleteAsync(await this.Users.GetByIdAsync(this.guest));
+        await this.Users.DeleteAsync(await this.Users.GetByIdAsync(this.guest), this.board.Current.GuestUserID);
         (await this.Users.GetByIdAsync(this.guest)).Should().NotBeNull("the guest user can't be deleted");
     }
 
@@ -420,8 +420,8 @@ public class UserRepositoryTests
                     });
         }
 
-        await this.Users.DeleteAsync(bobUser);
-        await this.Users.DeleteAsync(aliceUser);
+        await this.Users.DeleteAsync(bobUser, this.board.Current.GuestUserID);
+        await this.Users.DeleteAsync(aliceUser, this.board.Current.GuestUserID);
 
         (await this.Repository<MailQueue>().GetAllAsync()).Select(m => (m.ToEmail, (MailQueueStatus)m.Status))
             .Should().BeEquivalentTo(

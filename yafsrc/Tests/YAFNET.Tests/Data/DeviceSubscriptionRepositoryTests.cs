@@ -55,8 +55,8 @@ public class DeviceSubscriptionRepositoryTests
     {
         var repository = this.board.Current.GetRepository<DeviceSubscription>();
 
-        await repository.AddSubscriptionAsync(Subscription("https://fcm.googleapis.com/fcm/send/old", "old"));
-        await repository.AddSubscriptionAsync(Subscription("https://fcm.googleapis.com/fcm/send/new", "new"));
+        await repository.AddSubscriptionAsync(this.board.PageUser.ID, Subscription("https://fcm.googleapis.com/fcm/send/old", "old"));
+        await repository.AddSubscriptionAsync(this.board.PageUser.ID, Subscription("https://fcm.googleapis.com/fcm/send/new", "new"));
 
         var subscriptions = await repository.GetSubscriptionsByUserAsync(this.board.PageUser.ID);
 
@@ -75,7 +75,7 @@ public class DeviceSubscriptionRepositoryTests
         subscription.UserID = 999;
         subscription.BoardID = 999;
 
-        await repository.AddSubscriptionAsync(subscription);
+        await repository.AddSubscriptionAsync(this.board.PageUser.ID, subscription);
 
         (await repository.GetSubscriptionsByUserAsync(this.board.PageUser.ID)).Should().ContainSingle();
         (await repository.GetSubscriptionsByUserAsync(999)).Should().BeEmpty();

@@ -75,7 +75,7 @@ public static class ActivityRepositoryExtensions
             if (notifications.Exists(n => n.Item1.ActivityFlags.UnlockedAchievement))
             {
                 var achievements = repository.GetRepository<Achievement>()
-                    .Get(a => a.BoardID == BoardContext.Current.PageBoardID).Select(a => a.ID).ToHashSet();
+                    .Get(a => a.BoardID == repository.BoardID).Select(a => a.ID).ToHashSet();
 
                 notifications.RemoveAll(
                     n => n.Item1.ActivityFlags.UnlockedAchievement

@@ -309,7 +309,7 @@ public class BoardRepositoryTests
             true);
         await this.Repository<ProfileCustom>().InsertAsync(new ProfileCustom { ProfileDefinitionID = definition, UserID = boardUser, Value = "v" });
 
-        await this.Repository<Board>().DeleteBoardAsync(boardId);
+        await this.Repository<Board>().DeleteBoardAsync(boardId, this.board.Current.GuestUserID);
 
         (await this.Repository<Tag>().CountAsync(t => t.BoardID == boardId)).Should().Be(0);
         (await this.Repository<BannedCountry>().CountAsync(b => b.BoardID == boardId)).Should().Be(0);
