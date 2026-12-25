@@ -24,7 +24,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
-    <PackageReference Include="YAFNET.Orm.MySql" Version="1.1.0" />
+    <PackageReference Include="YAFNET.Orm.MySql" Version="1.2.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\YAFNET.Configuration\YAFNET.Configuration.csproj" />
