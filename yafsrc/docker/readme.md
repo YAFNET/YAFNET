@@ -32,6 +32,7 @@ Everything the forum needs to keep is stored in named volumes, so it survives an
 | `yaf-uploads` | `/app/wwwroot/uploads` | the uploaded files (attachments) |
 | `yaf-images` | `/app/wwwroot/images` | avatars, logos, category, forum and medal images |
 | `yaf-backups` | `/app/App_Data/Backups` | the database backups (Admin > Database > Backup) |
+| `yaf-keys` | `/root/.aspnet/DataProtection-Keys` | the keys that protect the login cookies, without them every update logs out all users |
 
 A new, empty volume is filled with the files of the image (e.g. the default medals) when it is mounted the first time. After that the volume keeps its content: images that a newer version adds to `wwwroot/images` are not copied into an existing `yaf-images` volume.
 

@@ -24,6 +24,7 @@ services:
       - yaf-backups:/app/App_Data/Backups   # the database backups (Admin > Database > Backup)
       - yaf-uploads:/app/wwwroot/uploads    # the uploaded files (attachments)
       - yaf-images:/app/wwwroot/images      # the images (avatars, logos, category/forum images, medals)
+      - yaf-keys:/root/.aspnet/DataProtection-Keys   # the keys of the login cookies, without them an update logs out all users
     ports:
       - "8001:89"
     networks:
@@ -68,3 +69,4 @@ volumes:
   yaf-backups:
   yaf-uploads:
   yaf-images:
+  yaf-keys:
