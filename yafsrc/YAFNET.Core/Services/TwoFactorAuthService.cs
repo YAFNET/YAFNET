@@ -31,7 +31,6 @@ using YAF.Types.Models;
 /// The two factor authentication with an authenticator app (TOTP): the setup code, the secret key and the check
 /// of a PIN.
 /// </summary>
-/// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 /// <param name="boardContext">The board context (the current user).</param>
 /// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
 public class TwoFactorAuthService(

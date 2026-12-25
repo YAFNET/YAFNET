@@ -29,7 +29,6 @@ using YAF.Types.Models;
 /// <summary>
 /// Helpers of the polls: the remaining days, whether a poll is closed and the width of the bar of a choice.
 /// </summary>
-/// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 public class PollService
 {
     /// <summary>

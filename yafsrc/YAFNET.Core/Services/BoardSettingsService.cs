@@ -33,7 +33,6 @@ using YAF.Types.Models;
 /// <summary>
 /// Loads the board settings from the registry table and saves them.
 /// </summary>
-/// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 /// <param name="boardContext">Gets the current board context.</param>
 /// <param name="logger">The logger.</param>
 /// <param name="settingsHistory">Gets the settings history.</param>
