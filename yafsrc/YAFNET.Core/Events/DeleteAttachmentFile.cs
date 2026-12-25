@@ -32,15 +32,11 @@ using YAF.Types.Attributes;
 /// <summary>
 /// Deletes the file of a deleted attachment (when stored in the file system). An error is logged.
 /// </summary>
-/// <param name="serviceLocator">The service locator.</param>
+/// <param name="logger">The logger.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class DeleteAttachmentFile(IServiceLocator serviceLocator) : IHaveServiceLocator, IHandleEvent<AttachmentDeletedEvent>
+public class DeleteAttachmentFile(
+    ILogger<DeleteAttachmentFile> logger) : IHandleEvent<AttachmentDeletedEvent>
 {
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
-
     /// <summary>
     ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -60,7 +56,7 @@ public class DeleteAttachmentFile(IServiceLocator serviceLocator) : IHaveService
         }
         catch (Exception e)
         {
-            this.Get<ILogger<DeleteAttachmentFile>>().AttachmentDeleteFailed(e);
+            logger.AttachmentDeleteFailed(e);
         }
     }
 }

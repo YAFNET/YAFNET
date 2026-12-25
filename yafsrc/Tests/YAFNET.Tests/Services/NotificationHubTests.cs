@@ -213,7 +213,7 @@ public class NotificationHubTests
 
     private PostPublishedNotification Handler()
     {
-        return new PostPublishedNotification(this.board.Current.ServiceLocator);
+        return this.board.Create<PostPublishedNotification>();
     }
 
     private NotificationHub Hub(ClaimsPrincipal user)

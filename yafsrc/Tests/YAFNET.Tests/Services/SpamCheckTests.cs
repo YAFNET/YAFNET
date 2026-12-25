@@ -195,7 +195,7 @@ public class SpamCheckTests
     [Description("Auto-banning a bot only bans that exact name and e-mail, not every name containing it")]
     public async Task AutoBan_Is_Exact_Test()
     {
-        new BanUser(this.board.Resolve<IServiceLocator>()).Handle(
+        this.board.Create<BanUser>().Handle(
             new BanUserEvent(1, "ann", "a.b@spam.example", "203.0.113.10"));
 
         (await new InternalCheck().IsBotAsync("198.51.100.1", "x@example.com", "ann")).IsBot.Should().BeTrue();
@@ -211,7 +211,7 @@ public class SpamCheckTests
     [Description("The ip ban of the spam system has no user who reported it (not the bot, not the guest at the registration)")]
     public void AutoBan_Ip_Has_No_Reporter_Test()
     {
-        new BanUser(this.board.Resolve<IServiceLocator>()).Handle(
+        this.board.Create<BanUser>().Handle(
             new BanUserEvent(1, "ann", "a.b@spam.example", "203.0.113.10"));
 
         using var connection = this.board.Database.Open();
@@ -226,7 +226,7 @@ public class SpamCheckTests
     [Description("Auto-banning a bot with regex characters in its name still bans it")]
     public async Task AutoBan_Special_Characters_Test()
     {
-        new BanUser(this.board.Resolve<IServiceLocator>()).Handle(
+        this.board.Create<BanUser>().Handle(
             new BanUserEvent(1, "bot(1)+", "bot+1@spam.example", "203.0.113.10"));
 
         (await new InternalCheck().IsBotAsync("198.51.100.1", "x@example.com", "bot(1)+")).IsBot.Should().BeTrue();

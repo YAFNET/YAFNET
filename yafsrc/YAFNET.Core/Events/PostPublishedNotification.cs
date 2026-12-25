@@ -33,27 +33,17 @@ using YAF.Types.Objects;
 /// <summary>
 /// Sends the real-time update of a published post to the clients that can read the forum.
 /// </summary>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="notificationClient">The notification client.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class PostPublishedNotification : IHaveServiceLocator, IHandleEvent<PostPublishedEvent>
+public class PostPublishedNotification(
+    Func<BoardSettings> boardSettings,
+    IDataCache dataCache,
+    ILogger<PostPublishedNotification> logger,
+    NotificationClient notificationClient) : IHandleEvent<PostPublishedEvent>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="PostPublishedNotification"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public PostPublishedNotification(IServiceLocator serviceLocator)
-    {
-        ArgumentNullException.ThrowIfNull(serviceLocator);
-
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -68,20 +58,18 @@ public class PostPublishedNotification : IHaveServiceLocator, IHandleEvent<PostP
     /// </param>
     public void Handle(PostPublishedEvent @event)
     {
-        if (!this.Get<BoardSettings>().EnableLiveUpdates)
+        if (!boardSettings().EnableLiveUpdates)
         {
             return;
         }
 
         // the guests load the active discussions from the cache, it has to contain the new post
-        this.Get<IDataCache>().Remove(Constants.Cache.ActiveDiscussions);
-
-        var logger = this.Get<ILogger<PostPublishedNotification>>();
+        dataCache.Remove(Constants.Cache.ActiveDiscussions);
 
         try
         {
             // not awaited: the post is saved, a client that is not reachable must not delay (or fail) it
-            _ = this.Get<NotificationClient>().SendPostPublishedAsync(
+            _ = notificationClient.SendPostPublishedAsync(
                 new PostPublishedInfo
                 {
                     ForumId = @event.ForumId,

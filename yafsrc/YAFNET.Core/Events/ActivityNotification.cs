@@ -29,27 +29,11 @@ using YAF.Types.Attributes;
 /// <summary>
 /// Tells a user who is online about a new activity (the page shows the notification icon).
 /// </summary>
+/// <param name="notificationClient">The notification client.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class ActivityNotification : IHaveServiceLocator, IHandleEvent<ActivityNotificationEvent>
+public class ActivityNotification(
+    NotificationClient notificationClient) : IHandleEvent<ActivityNotificationEvent>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ActivityNotification"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public ActivityNotification(IServiceLocator serviceLocator)
-    {
-        ArgumentNullException.ThrowIfNull(serviceLocator);
-
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -64,6 +48,6 @@ public class ActivityNotification : IHaveServiceLocator, IHandleEvent<ActivityNo
     /// </param>
     public void Handle(ActivityNotificationEvent @event)
     {
-        this.Get<NotificationClient>().SendActivityAsync(@event.UserName, 1);
+        notificationClient.SendActivityAsync(@event.UserName, 1);
     }
 }

@@ -21,6 +21,7 @@
 
 namespace YAF.Core.Events;
 
+using System;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Logger;
@@ -31,15 +32,15 @@ using YAF.Types.Constants;
 /// Logs the erased posts and the deleted topics with the current user (not outside of a page, e.g. in a
 /// background task).
 /// </summary>
-/// <param name="serviceLocator">The service locator.</param>
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="logger">The logger.</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class LogDeletedPosts(IServiceLocator serviceLocator) : IHaveServiceLocator, IHandleEvent<MessageDeletedEvent>, IHandleEvent<TopicDeletedEvent>
+public class LogDeletedPosts(
+    BoardContext boardContext,
+    ILogger<LogDeletedPosts> logger,
+    Func<ILocalization> localization) : IHandleEvent<MessageDeletedEvent>, IHandleEvent<TopicDeletedEvent>
 {
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
-
     /// <summary>
     ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -77,15 +78,15 @@ public class LogDeletedPosts(IServiceLocator serviceLocator) : IHaveServiceLocat
     /// <param name="id">The id of the post or the topic.</param>
     private void Log(string tag, int id)
     {
-        if (BoardContext.Current.CurrentForumPage is null)
+        if (boardContext.CurrentForumPage is null)
         {
             return;
         }
 
-        this.Get<ILogger<LogDeletedPosts>>().Log(
-            BoardContext.Current.PageUserID,
+        logger.Log(
+            boardContext.PageUserID,
             "YAF",
-            this.Get<ILocalization>().GetTextFormatted(tag, id),
+            localization().GetTextFormatted(tag, id),
             EventLogTypes.Information);
     }
 }

@@ -32,15 +32,13 @@ using YAF.Types.Attributes;
 /// Keeps the search index up to date when posts and topics are saved or deleted. An error is logged, the post is
 /// saved anyway.
 /// </summary>
-/// <param name="serviceLocator">The service locator.</param>
+/// <param name="searchFactory">Gets the search (it opens the search index).</param>
+/// <param name="logger">The logger.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class UpdateSearchIndex(IServiceLocator serviceLocator) : IHaveServiceLocator, IHandleEvent<MessageSavedEvent>, IHandleEvent<MessageDeletedEvent>, IHandleEvent<TopicDeletedEvent>
+public class UpdateSearchIndex(
+    Func<ISearch> searchFactory,
+    ILogger<UpdateSearchIndex> logger) : IHandleEvent<MessageSavedEvent>, IHandleEvent<MessageDeletedEvent>, IHandleEvent<TopicDeletedEvent>
 {
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
-
     /// <summary>
     ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -98,11 +96,11 @@ public class UpdateSearchIndex(IServiceLocator serviceLocator) : IHaveServiceLoc
     {
         try
         {
-            action(this.Get<ISearch>());
+            action(searchFactory());
         }
         catch (Exception ex)
         {
-            this.Get<ILogger<UpdateSearchIndex>>().Failure(ex, ex.Message);
+            logger.Failure(ex, ex.Message);
         }
     }
 }

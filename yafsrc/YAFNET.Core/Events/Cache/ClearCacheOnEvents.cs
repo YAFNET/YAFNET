@@ -30,64 +30,44 @@ using YAF.Types.Models;
 /// <summary>
 /// Clears the cached data (and the active access tables) when the data they were built from changes.
 /// </summary>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="objectStore">The object store.</param>
+/// <param name="activeRepository">The active repository.</param>
+/// <param name="activeAccessRepository">The active access repository.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ClearCacheOnEvents : IHaveServiceLocator,
-                                  IHandleEvent<SuccessfulUserLoginEvent>,
-                                  IHandleEvent<UpdateUserEvent>,
-                                  IHandleEvent<UserLogoutEvent>,
-                                  IHandleEvent<ClearMedalsCacheEvent>,
-                                  IHandleEvent<MemberInitialsChangedEvent>,
-                                  IHandleEvent<RepositoryEvent<User>>,
-                                  IHandleEvent<RepositoryEvent<BannedIP>>,
-                                  IHandleEvent<RepositoryEvent<BannedUserAgent>>,
-                                  IHandleEvent<RepositoryEvent<BannedCountry>>,
-                                  IHandleEvent<RepositoryEvent<ReplaceWords>>,
-                                  IHandleEvent<RepositoryEvent<SpamWords>>,
-                                  IHandleEvent<RepositoryEvent<ProfileDefinition>>,
-                                  IHandleEvent<RepositoryEvent<AccessMask>>,
-                                  IHandleEvent<RepositoryEvent<BBCode>>,
-                                  IHandleEvent<RepositoryEvent<Group>>,
-                                  IHandleEvent<RepositoryEvent<Rank>>,
-                                  IHandleEvent<RepositoryEvent<UserForum>>,
-                                  IHandleEvent<RepositoryEvent<Category>>,
-                                  IHandleEvent<RepositoryEvent<Forum>>,
-                                  IHandleEvent<RepositoryEvent<Message>>,
-                                  IHandleEvent<RepositoryEvent<Topic>>,
-                                  IHandleEvent<RepositoryEvent<UserGroup>>,
-                                  IHandleEvent<RepositoryEvent<ForumAccess>>
+public class ClearCacheOnEvents(
+    IDataCache dataCache,
+    IObjectStore objectStore,
+    IRepository<Active> activeRepository,
+    IRepository<ActiveAccess> activeAccessRepository) :
+    IHandleEvent<SuccessfulUserLoginEvent>,
+    IHandleEvent<UpdateUserEvent>,
+    IHandleEvent<UserLogoutEvent>,
+    IHandleEvent<ClearMedalsCacheEvent>,
+    IHandleEvent<MemberInitialsChangedEvent>,
+    IHandleEvent<RepositoryEvent<User>>,
+    IHandleEvent<RepositoryEvent<BannedIP>>,
+    IHandleEvent<RepositoryEvent<BannedUserAgent>>,
+    IHandleEvent<RepositoryEvent<BannedCountry>>,
+    IHandleEvent<RepositoryEvent<ReplaceWords>>,
+    IHandleEvent<RepositoryEvent<SpamWords>>,
+    IHandleEvent<RepositoryEvent<ProfileDefinition>>,
+    IHandleEvent<RepositoryEvent<AccessMask>>,
+    IHandleEvent<RepositoryEvent<BBCode>>,
+    IHandleEvent<RepositoryEvent<Group>>,
+    IHandleEvent<RepositoryEvent<Rank>>,
+    IHandleEvent<RepositoryEvent<UserForum>>,
+    IHandleEvent<RepositoryEvent<Category>>,
+    IHandleEvent<RepositoryEvent<Forum>>,
+    IHandleEvent<RepositoryEvent<Message>>,
+    IHandleEvent<RepositoryEvent<Topic>>,
+    IHandleEvent<RepositoryEvent<UserGroup>>,
+    IHandleEvent<RepositoryEvent<ForumAccess>>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ClearCacheOnEvents"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    /// <param name="dataCache">
-    /// The data Cache.
-    /// </param>
-    public ClearCacheOnEvents(IServiceLocator serviceLocator, IDataCache dataCache)
-    {
-        ArgumentNullException.ThrowIfNull(serviceLocator);
-        ArgumentNullException.ThrowIfNull(dataCache);
-
-        this.ServiceLocator = serviceLocator;
-        this.DataCache = dataCache;
-    }
-
-    /// <summary>
-    /// Gets or sets the data cache.
-    /// </summary>
-    public IDataCache DataCache { get; set; }
-
     /// <summary>
     ///   Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 10000;
-
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
     /// Clears the cached online users, active discussions and user statistics, so the user is shown as online at once.
@@ -98,9 +78,9 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     void IHandleEvent<SuccessfulUserLoginEvent>.Handle(SuccessfulUserLoginEvent @event)
     {
         // to clear the cache to show user in the list at once
-        this.DataCache.Remove(Constants.Cache.UsersOnlineStatus);
-        this.DataCache.Remove(Constants.Cache.ActiveDiscussions);
-        this.DataCache.Remove(Constants.Cache.BoardUserStats);
+        dataCache.Remove(Constants.Cache.UsersOnlineStatus);
+        dataCache.Remove(Constants.Cache.ActiveDiscussions);
+        dataCache.Remove(Constants.Cache.BoardUserStats);
     }
 
     /// <summary>
@@ -119,10 +99,10 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
         this.ClearModeratorsCache();
 
         // Clearing cache with old Active User Lazy Data ...
-        this.DataCache.Remove(string.Format(Constants.Cache.ActiveUserLazyData, userId));
+        dataCache.Remove(string.Format(Constants.Cache.ActiveUserLazyData, userId));
 
         // the user may be approved or renamed: the letters of the members page
-        this.DataCache.Remove(Constants.Cache.MemberInitials);
+        dataCache.Remove(Constants.Cache.MemberInitials);
     }
 
     /// <summary>
@@ -134,8 +114,8 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     void IHandleEvent<UserLogoutEvent>.Handle(UserLogoutEvent @event)
     {
         // Clearing user cache with permissions data and active users cache
-        this.DataCache.Remove(string.Format(Constants.Cache.ActiveUserLazyData, @event.UserId));
-        this.DataCache.Remove(Constants.Cache.UsersOnlineStatus);
+        dataCache.Remove(string.Format(Constants.Cache.ActiveUserLazyData, @event.UserId));
+        dataCache.Remove(Constants.Cache.UsersOnlineStatus);
     }
 
     /// <summary>
@@ -157,7 +137,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </param>
     public void Handle(MemberInitialsChangedEvent @event)
     {
-        this.DataCache.Remove(Constants.Cache.MemberInitials);
+        dataCache.Remove(Constants.Cache.MemberInitials);
     }
 
     /// <summary>
@@ -174,7 +154,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
         }
 
         // clear the cache
-        this.DataCache.Clear();
+        dataCache.Clear();
     }
 
     /// <summary>
@@ -185,7 +165,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </param>
     public void Handle(RepositoryEvent<BannedIP> @event)
     {
-        this.DataCache.Remove(Constants.Cache.BannedIP);
+        dataCache.Remove(Constants.Cache.BannedIP);
     }
 
     /// <summary>
@@ -196,7 +176,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </param>
     public void Handle(RepositoryEvent<BannedUserAgent> @event)
     {
-        this.DataCache.Remove(Constants.Cache.BannedUserAgent);
+        dataCache.Remove(Constants.Cache.BannedUserAgent);
     }
 
     /// <summary>
@@ -207,7 +187,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </param>
     public void Handle(RepositoryEvent<BannedCountry> @event)
     {
-        this.DataCache.Remove(Constants.Cache.BannedCountry);
+        dataCache.Remove(Constants.Cache.BannedCountry);
     }
 
     /// <summary>
@@ -218,7 +198,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </param>
     public void Handle(RepositoryEvent<ReplaceWords> @event)
     {
-        this.DataCache.Remove(Constants.Cache.ReplaceWords);
+        dataCache.Remove(Constants.Cache.ReplaceWords);
     }
 
     /// <summary>
@@ -229,7 +209,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </param>
     public void Handle(RepositoryEvent<SpamWords> @event)
     {
-        this.DataCache.Remove(Constants.Cache.SpamWords);
+        dataCache.Remove(Constants.Cache.SpamWords);
     }
 
     /// <summary>
@@ -240,7 +220,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </param>
     public void Handle(RepositoryEvent<ProfileDefinition> @event)
     {
-        this.DataCache.Remove(
+        dataCache.Remove(
             k => k.StartsWith(string.Format(Constants.Cache.UserCustomProfileData, string.Empty)));
     }
 
@@ -264,11 +244,11 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </param>
     public void Handle(RepositoryEvent<BBCode> @event)
     {
-        this.DataCache.Remove(Constants.Cache.CustomBBCode);
-        this.Get<IObjectStore>().Remove(Constants.Cache.CustomBBCodeRegExDictionary);
+        dataCache.Remove(Constants.Cache.CustomBBCode);
+        objectStore.Remove(Constants.Cache.CustomBBCodeRegExDictionary);
 
         // the custom BBCodes without a module are compiled into the cached rule engines (one per flag combination)
-        this.Get<IObjectStore>().RemoveOf<object>(
+        objectStore.RemoveOf<object>(
             k => k.Key.StartsWith(string.Format(Constants.Cache.ReplaceRules, string.Empty)));
     }
 
@@ -287,7 +267,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
         this.ClearAccess();
 
         // Clearing cache with old permissions data...
-        this.DataCache.Remove(
+        dataCache.Remove(
             k => k.StartsWith(string.Format(Constants.Cache.ActiveUserLazyData, string.Empty)));
     }
 
@@ -300,7 +280,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     public void Handle(RepositoryEvent<Rank> @event)
     {
         // Clearing cache with old permissions data...
-        this.DataCache.RemoveOf<object>(
+        dataCache.RemoveOf<object>(
             k => k.Key.StartsWith(string.Format(Constants.Cache.ActiveUserLazyData, string.Empty)));
     }
 
@@ -334,7 +314,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
 #pragma warning restore S125
 
         // clear active discussions cache ..
-        this.DataCache.Remove(Constants.Cache.ActiveDiscussions);
+        dataCache.Remove(Constants.Cache.ActiveDiscussions);
 
         this.ClearModeratorsCache();
     }
@@ -348,9 +328,9 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     public void Handle(RepositoryEvent<Forum> @event)
     {
         // clear active discussions cache..
-        this.DataCache.Remove(Constants.Cache.ActiveDiscussions);
+        dataCache.Remove(Constants.Cache.ActiveDiscussions);
 
-        this.DataCache.Remove(
+        dataCache.Remove(
             k => k.StartsWith(string.Format(Constants.Cache.ForumJump, string.Empty)));
 
         this.ClearModeratorsCache();
@@ -365,9 +345,9 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </param>
     public void Handle(RepositoryEvent<Message> @event)
     {
-        this.Get<IDataCache>().Remove(Constants.Cache.BoardStats);
-        this.Get<IDataCache>().Remove(Constants.Cache.BoardUserStats);
-        this.Get<IDataCache>().Remove(Constants.Cache.MostActiveUsers);
+        dataCache.Remove(Constants.Cache.BoardStats);
+        dataCache.Remove(Constants.Cache.BoardUserStats);
+        dataCache.Remove(Constants.Cache.MostActiveUsers);
     }
 
     /// <summary>
@@ -378,8 +358,8 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </param>
     public void Handle(RepositoryEvent<Topic> @event)
     {
-        this.Get<IDataCache>().Remove(Constants.Cache.BoardStats);
-        this.Get<IDataCache>().Remove(Constants.Cache.BoardUserStats);
+        dataCache.Remove(Constants.Cache.BoardStats);
+        dataCache.Remove(Constants.Cache.BoardUserStats);
     }
 
     /// <summary>
@@ -413,7 +393,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </summary>
     private void ClearModeratorsCache()
     {
-        this.DataCache.Remove(Constants.Cache.ForumModerators);
+        dataCache.Remove(Constants.Cache.ForumModerators);
     }
 
     /// <summary>
@@ -421,7 +401,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </summary>
     private void ClearMedalsCache()
     {
-        this.DataCache.Remove(k => k.StartsWith(string.Format(Constants.Cache.UserMedals, string.Empty)));
+        dataCache.Remove(k => k.StartsWith(string.Format(Constants.Cache.UserMedals, string.Empty)));
     }
 
     /// <summary>
@@ -429,7 +409,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     /// </summary>
     private void ClearAccess()
     {
-        this.GetRepository<Active>().DeleteAll();
-        this.GetRepository<ActiveAccess>().DeleteAll();
+        activeRepository.DeleteAll();
+        activeAccessRepository.DeleteAll();
     }
 }

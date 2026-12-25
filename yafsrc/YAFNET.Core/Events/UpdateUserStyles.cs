@@ -30,25 +30,11 @@ using YAF.Types.Models;
 /// <summary>
 /// Updates the styles of the user names of all users of a board.
 /// </summary>
+/// <param name="userRepository">The user repository.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class UpdateUserStyles : IHaveServiceLocator, IHandleEventAsync<UpdateUserStylesEvent>
+public class UpdateUserStyles(
+    IRepository<User> userRepository) : IHandleEventAsync<UpdateUserStylesEvent>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="UpdateUserStyles"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public UpdateUserStyles(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -61,6 +47,6 @@ public class UpdateUserStyles : IHaveServiceLocator, IHandleEventAsync<UpdateUse
     /// <returns>A task that represents the update.</returns>
     public Task HandleAsync(UpdateUserStylesEvent @event)
     {
-        return this.GetRepository<User>().UpdateStylesAsync(@event.BoardId);
+        return userRepository.UpdateStylesAsync(@event.BoardId);
     }
 }

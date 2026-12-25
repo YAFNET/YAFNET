@@ -51,7 +51,7 @@ public class UpdateSearchIndexTests
 
         using var board = new TestBoardContext(b => b.RegisterInstance(search).As<ISearch>());
 
-        var handler = new UpdateSearchIndex(board.Resolve<IServiceLocator>());
+        var handler = board.Create<UpdateSearchIndex>();
 
         handler.Invoking(h => h.Handle(new MessageSavedEvent(new SearchMessage { MessageId = 1 }, false)))
             .Should().NotThrow();

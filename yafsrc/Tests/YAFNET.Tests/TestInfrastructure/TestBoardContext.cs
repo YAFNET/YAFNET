@@ -175,21 +175,23 @@ public sealed class TestBoardContext : IDisposable
     /// <param name="raised">The raised event.</param>
     private void RunHandlers(object raised)
     {
-        var locator = this.container.Resolve<IServiceLocator>();
+        var searchIndex = new UpdateSearchIndex(
+            this.container.Resolve<ISearch>,
+            this.container.Resolve<ILogger<UpdateSearchIndex>>());
 
         switch (raised)
         {
             case MessageSavedEvent saved:
-                new UpdateSearchIndex(locator).Handle(saved);
+                searchIndex.Handle(saved);
                 break;
             case MessageDeletedEvent deleted:
-                new UpdateSearchIndex(locator).Handle(deleted);
+                searchIndex.Handle(deleted);
                 break;
             case TopicDeletedEvent topicDeleted:
-                new UpdateSearchIndex(locator).Handle(topicDeleted);
+                searchIndex.Handle(topicDeleted);
                 break;
             case AttachmentDeletedEvent attachmentDeleted:
-                new DeleteAttachmentFile(locator).Handle(attachmentDeleted);
+                new DeleteAttachmentFile(this.container.Resolve<ILogger<DeleteAttachmentFile>>()).Handle(attachmentDeleted);
                 break;
         }
     }

@@ -390,7 +390,7 @@ public class ForumRepositoryTests
         var topic = this.db.AddTopic(child, this.bob);
         this.db.AddMessage(topic, this.bob);
 
-        new UpdateForumStats(this.board.Resolve<IServiceLocator>()).Handle(new UpdateForumStatsEvent(child));
+        this.board.Create<UpdateForumStats>().Handle(new UpdateForumStatsEvent(child));
 
         this.Forums.GetById(child).NumTopics.Should().Be(1);
 

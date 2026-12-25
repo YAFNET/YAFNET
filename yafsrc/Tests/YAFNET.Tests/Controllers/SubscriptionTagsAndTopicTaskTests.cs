@@ -131,7 +131,7 @@ public class SubscriptionTagsAndTopicTaskTests
 
         // Alice logs out on Chrome
         this.board.LoginAs(this.alice);
-        new RemoveDeviceSubscriptionOnLogout(this.board.Resolve<IServiceLocator>()).Handle(new UserLogoutEvent(this.alice));
+        this.board.Create<RemoveDeviceSubscriptionOnLogout>().Handle(new UserLogoutEvent(this.alice));
 
         (await this.Subscriptions.GetSubscriptionsByUserAsync(this.alice)).Select(s => s.UserAgent).Should()
             .Equal([Firefox], "only the subscription of the browser is removed");

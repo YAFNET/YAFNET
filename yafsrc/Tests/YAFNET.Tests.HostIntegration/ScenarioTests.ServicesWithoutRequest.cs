@@ -34,7 +34,7 @@ using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
 
 /// <summary>
-/// The services with constructor injection are created with the container of the application, also outside of a request
+/// The services and event handlers with constructor injection are created with the container of the application, also outside of a request
 /// (background tasks): everything they need is registered and nothing needs a request before it is used.
 /// </summary>
 public partial class ScenarioTests
@@ -46,18 +46,24 @@ public partial class ScenarioTests
 
         var container = ((AutoFacServiceLocatorProvider)context.ServiceLocator).Container;
 
-        // the session service and the ignored users need the session of a request
-        Type[] needRequest = [typeof(YAF.Core.Services.SessionService), typeof(YAF.Core.Services.UserIgnored)];
+        // they need the session of a request (the last visit is only read while a page is loaded)
+        Type[] needRequest =
+        [
+            typeof(YAF.Core.Services.SessionService),
+            typeof(YAF.Core.Services.UserIgnored),
+            typeof(YAF.Core.Events.LastVisitEventHandler)
+        ];
 
         var services = container.ComponentRegistry.Registrations
-            .Where(r => r.Activator.LimitType.Namespace?.StartsWith("YAF.Core.Services", StringComparison.Ordinal) == true
+            .Where(r => (r.Activator.LimitType.Namespace?.StartsWith("YAF.Core.Services", StringComparison.Ordinal) == true
+                         || r.Activator.LimitType.Namespace?.StartsWith("YAF.Core.Events", StringComparison.Ordinal) == true)
                         && !r.Activator.LimitType.IsGenericType
                         && !needRequest.Contains(r.Activator.LimitType))
             .Select(r => (Type: r.Activator.LimitType, Service: r.Services.OfType<TypedService>().FirstOrDefault()))
             .Where(x => x.Service is not null)
             .ToList();
 
-        services.Select(x => x.Type.Name).Should().Contain(["Friends", "Reactions", "MailService", "BoardSettingsService"]);
+        services.Select(x => x.Type.Name).Should().Contain(["Friends", "Reactions", "MailService", "BoardSettingsService", "UpdateSearchIndex"]);
 
         var errors = new List<string>();
 

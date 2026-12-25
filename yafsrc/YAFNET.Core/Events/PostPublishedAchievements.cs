@@ -32,25 +32,17 @@ using YAF.Types.Models;
 /// <summary>
 /// Checks the achievements of the author of a published post (the posts and topics are counted).
 /// </summary>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="achievementService">Gets the achievement service.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="messageRepository">The message repository.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class PostPublishedAchievements : IHaveServiceLocator, IHandleEvent<PostPublishedEvent>
+public class PostPublishedAchievements(
+    Func<BoardSettings> boardSettings,
+    Func<IAchievementService> achievementService,
+    ILogger<PostPublishedAchievements> logger,
+    IRepository<Message> messageRepository) : IHandleEvent<PostPublishedEvent>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="PostPublishedAchievements"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">The service locator.</param>
-    public PostPublishedAchievements(IServiceLocator serviceLocator)
-    {
-        ArgumentNullException.ThrowIfNull(serviceLocator);
-
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Gets the order (after the post is saved and counted).
     /// </summary>
@@ -62,26 +54,26 @@ public class PostPublishedAchievements : IHaveServiceLocator, IHandleEvent<PostP
     /// <param name="event">The event.</param>
     public void Handle(PostPublishedEvent @event)
     {
-        if (!this.Get<BoardSettings>().EnableAchievements)
+        if (!boardSettings().EnableAchievements)
         {
             return;
         }
 
         try
         {
-            var message = this.GetRepository<Message>().GetById(@event.MessageId);
+            var message = messageRepository.GetById(@event.MessageId);
 
             if (message is null)
             {
                 return;
             }
 
-            this.Get<IAchievementService>().CheckUserAsync(message.UserID).GetAwaiter().GetResult();
+            achievementService().CheckUserAsync(message.UserID).GetAwaiter().GetResult();
         }
         catch (Exception ex)
         {
             // the post is saved, the achievements are checked again on a later page load
-            this.Get<ILogger<PostPublishedAchievements>>().AchievementsCheckFailed(ex);
+            logger.AchievementsCheckFailed(ex);
         }
     }
 }

@@ -32,25 +32,13 @@ using YAF.Types.Attributes;
 /// <summary>
 /// Tells a user who is online about the new achievements (the page shows the dialog).
 /// </summary>
+/// <param name="logger">The logger.</param>
+/// <param name="notificationClient">The notification client.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class AchievementUnlockedNotification : IHaveServiceLocator, IHandleEvent<AchievementUnlockedEvent>
+public class AchievementUnlockedNotification(
+    ILogger<AchievementUnlockedNotification> logger,
+    NotificationClient notificationClient) : IHandleEvent<AchievementUnlockedEvent>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="AchievementUnlockedNotification"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">The service locator.</param>
-    public AchievementUnlockedNotification(IServiceLocator serviceLocator)
-    {
-        ArgumentNullException.ThrowIfNull(serviceLocator);
-
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -63,12 +51,10 @@ public class AchievementUnlockedNotification : IHaveServiceLocator, IHandleEvent
     /// <param name="event">The event with the name of the user.</param>
     public void Handle(AchievementUnlockedEvent @event)
     {
-        var logger = this.Get<ILogger<AchievementUnlockedNotification>>();
-
         try
         {
             // not awaited: a client that is not reachable must not delay the request
-            _ = this.Get<NotificationClient>().SendAchievementUnlockedAsync(@event.UserName).ContinueWith(
+            _ = notificationClient.SendAchievementUnlockedAsync(@event.UserName).ContinueWith(
                 t => logger.AchievementNotificationFailed(t.Exception),
                 System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
         }

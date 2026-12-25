@@ -33,27 +33,15 @@ using YAF.Types.Models;
 /// Removes the push subscription of the browser for the user who logs out, otherwise the browser
 /// gets the notifications of that user also when another user is logged in.
 /// </summary>
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="httpContextAccessor">The http context accessor.</param>
+/// <param name="deviceSubscriptionRepository">The device subscription repository.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class RemoveDeviceSubscriptionOnLogout : IHaveServiceLocator, IHandleEvent<UserLogoutEvent>
+public class RemoveDeviceSubscriptionOnLogout(
+    BoardContext boardContext,
+    IHttpContextAccessor httpContextAccessor,
+    IRepository<DeviceSubscription> deviceSubscriptionRepository) : IHandleEvent<UserLogoutEvent>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="RemoveDeviceSubscriptionOnLogout"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public RemoveDeviceSubscriptionOnLogout(IServiceLocator serviceLocator)
-    {
-        ArgumentNullException.ThrowIfNull(serviceLocator);
-
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -67,7 +55,7 @@ public class RemoveDeviceSubscriptionOnLogout : IHaveServiceLocator, IHandleEven
     /// </param>
     public void Handle(UserLogoutEvent @event)
     {
-        var request = this.Get<IHttpContextAccessor>().HttpContext?.Request;
+        var request = httpContextAccessor.HttpContext?.Request;
 
         if (request is null)
         {
@@ -76,9 +64,9 @@ public class RemoveDeviceSubscriptionOnLogout : IHaveServiceLocator, IHandleEven
 
         // the device is stored from the encoded user agent, see SubscriptionController
         var device = PushEndpointHelper.GetDevice(PushEndpointHelper.EncodeUserAgent(request.Headers.UserAgent.ToString()));
-        var boardId = BoardContext.Current.PageBoardID;
+        var boardId = boardContext.PageBoardID;
 
-        this.GetRepository<DeviceSubscription>().Delete(
+        deviceSubscriptionRepository.Delete(
             x => x.UserID == @event.UserId && x.BoardID == boardId && x.Device == device);
     }
 }

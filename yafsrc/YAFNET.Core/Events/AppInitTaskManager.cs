@@ -36,8 +36,12 @@ using YAF.Types.Attributes;
 /// The task manager of the application. The <see cref="BackgroundTaskService"/> starts the tasks of the forum with it
 /// and stops them when the application stops.
 /// </summary>
+/// <param name="logger">The logger.</param>
+/// <param name="injectServices">The inject services.</param>
 [ExportService(ServiceLifetimeScope.Singleton)]
-public class AppInitTaskManager : BaseTaskModuleManager, IHaveServiceLocator
+public class AppInitTaskManager(
+    ILogger<AppInitTaskManager> logger,
+    IInjectServices injectServices) : BaseTaskModuleManager
 {
     /// <summary>
     /// Only one task is started at a time, and none while the application stops.
@@ -50,29 +54,9 @@ public class AppInitTaskManager : BaseTaskModuleManager, IHaveServiceLocator
     private bool isStopping;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="AppInitTaskManager"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    /// <param name="logger">
-    /// The logger.
-    /// </param>
-    public AppInitTaskManager(IServiceLocator serviceLocator, ILogger<AppInitTaskManager> logger)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.Logger = logger;
-    }
-
-    /// <summary>
     /// Gets or sets the logger.
     /// </summary>
-    public ILogger Logger { get; set; }
-
-    /// <summary>
-    /// Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
+    public ILogger Logger { get; set; } = logger;
 
     /// <summary>
     /// Starts a task that is not running yet: creates it, injects its services and runs it.
@@ -101,7 +85,7 @@ public class AppInitTaskManager : BaseTaskModuleManager, IHaveServiceLocator
 
             var task = startTask();
 
-            this.Get<IInjectServices>().Inject(task);
+            injectServices.Inject(task);
 
             // added when it runs: the clean up task removes the tasks that are not running
             task.Run();

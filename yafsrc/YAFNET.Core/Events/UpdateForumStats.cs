@@ -30,27 +30,11 @@ using YAF.Types.Models;
 /// <summary>
 /// Updates the statistics (topic and post counts) and the last post of a forum, and the counts of its parent forum.
 /// </summary>
+/// <param name="forumRepository">The forum repository.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class UpdateForumStats : IHaveServiceLocator, IHandleEvent<UpdateForumStatsEvent>
+public class UpdateForumStats(
+    IRepository<Forum> forumRepository) : IHandleEvent<UpdateForumStatsEvent>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="UpdateForumStats"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public UpdateForumStats(IServiceLocator serviceLocator)
-    {
-        ArgumentNullException.ThrowIfNull(serviceLocator);
-
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -64,14 +48,14 @@ public class UpdateForumStats : IHaveServiceLocator, IHandleEvent<UpdateForumSta
     /// </param>
     public void Handle(UpdateForumStatsEvent @event)
     {
-        this.GetRepository<Forum>().UpdateStats(@event.ForumId);
-        this.GetRepository<Forum>().UpdateLastPost(@event.ForumId);
+        forumRepository.UpdateStats(@event.ForumId);
+        forumRepository.UpdateLastPost(@event.ForumId);
 
         // the counts of the parent forum include the topics of its sub forums (they were only updated with a
         // change in the parent forum itself)
-        if (this.GetRepository<Forum>().GetById(@event.ForumId)?.ParentID is { } parentId)
+        if (forumRepository.GetById(@event.ForumId)?.ParentID is { } parentId)
         {
-            this.GetRepository<Forum>().UpdateStats(parentId);
+            forumRepository.UpdateStats(parentId);
         }
     }
 }

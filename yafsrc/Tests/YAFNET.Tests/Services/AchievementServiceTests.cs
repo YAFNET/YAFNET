@@ -172,7 +172,7 @@ public class AchievementServiceTests
         var message = this.db.AddMessage(topic, this.alice);
         this.SetPosts(this.alice, 1);
 
-        new PostPublishedAchievements(this.board.Current.ServiceLocator).Handle(new PostPublishedEvent(1, topic, message, true));
+        this.board.Create<PostPublishedAchievements>().Handle(new PostPublishedEvent(1, topic, message, true));
 
         this.service.GetUserAchievements(this.alice).Select(u => u.AchievementID).Should().Equal(achievement);
     }
@@ -187,7 +187,7 @@ public class AchievementServiceTests
         var message = this.db.AddMessage(topic, this.alice);
         this.SetPosts(this.alice, 1);
 
-        var handler = new PostPublishedAchievements(this.board.Current.ServiceLocator);
+        var handler = this.board.Create<PostPublishedAchievements>();
 
         this.board.BoardSettings.EnableAchievements = false;
         handler.Handle(new PostPublishedEvent(1, topic, message, true));
@@ -209,7 +209,7 @@ public class AchievementServiceTests
         var otherMessage = other.Database.AddMessage(other.Database.AddTopic(other.Database.AddForum(), carol), carol);
 
         FluentActions.Invoking(
-                () => new PostPublishedAchievements(other.Current.ServiceLocator).Handle(new PostPublishedEvent(1, 1, otherMessage, true)))
+                () => other.Create<PostPublishedAchievements>().Handle(new PostPublishedEvent(1, 1, otherMessage, true)))
             .Should().NotThrow();
 
         failing.ReceivedWithAnyArgs(1).CheckUserAsync(default);

@@ -32,27 +32,21 @@ using YAF.Types.Models;
 /// <summary>
 /// Bans a spam bot that tried to register: adds its IP address, name and email address to the banned lists.
 /// </summary>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="logger">The logger.</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="bannedIPRepository">The banned ip repository.</param>
+/// <param name="bannedNameRepository">The banned name repository.</param>
+/// <param name="bannedEmailRepository">The banned email repository.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class BanUser : IHaveServiceLocator, IHandleEvent<BanUserEvent>
+public class BanUser(
+    Func<BoardSettings> boardSettings,
+    ILogger<BanUser> logger,
+    IDataCache dataCache,
+    IRepository<BannedIP> bannedIPRepository,
+    IRepository<BannedName> bannedNameRepository,
+    IRepository<BannedEmail> bannedEmailRepository) : IHandleEvent<BanUserEvent>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="BanUser"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public BanUser(IServiceLocator serviceLocator)
-    {
-        ArgumentNullException.ThrowIfNull(serviceLocator);
-
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -69,15 +63,15 @@ public class BanUser : IHaveServiceLocator, IHandleEvent<BanUserEvent>
     {
         // the ban is added by the spam system: there is no user who reported it (the user id of the event is the bot
         // or, at the registration, the guest)
-        this.GetRepository<BannedIP>().Save(
+        bannedIPRepository.Save(
             null,
             @event.IpAddress,
             $"A spam Bot who was trying to register was banned by IP {@event.IpAddress}",
             null);
 
-        if (this.Get<BoardSettings>().LogBannedIP)
+        if (boardSettings().LogBannedIP)
         {
-            this.Get<ILogger<BanUser>>().Log(
+            logger.Log(
                 @event.UserId,
                 "IP BAN of Bot",
                 $"A spam Bot who was banned by IP {@event.IpAddress}",
@@ -89,7 +83,7 @@ public class BanUser : IHaveServiceLocator, IHandleEvent<BanUserEvent>
 
         if (nameMask != null)
         {
-            this.GetRepository<BannedName>().Save(
+            bannedNameRepository.Save(
                 null,
                 nameMask,
                 "Name was reported by the automatic spam system.");
@@ -100,14 +94,14 @@ public class BanUser : IHaveServiceLocator, IHandleEvent<BanUserEvent>
 
         if (emailMask != null)
         {
-            this.GetRepository<BannedEmail>().Save(
+            bannedEmailRepository.Save(
                 null,
                 emailMask,
                 "Email was reported by the automatic spam system.");
         }
 
         // Clear Spam caches
-        this.Get<IDataCache>().Remove(Constants.Cache.BannedIP);
+        dataCache.Remove(Constants.Cache.BannedIP);
     }
 
 }

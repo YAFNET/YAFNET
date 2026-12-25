@@ -351,7 +351,7 @@ public class BackgroundTaskTests
 
     private AppInitTaskManager NewManager()
     {
-        return new AppInitTaskManager(this.board.Resolve<IServiceLocator>(), NullLogger<AppInitTaskManager>.Instance);
+        return new AppInitTaskManager(NullLogger<AppInitTaskManager>.Instance, this.board.Resolve<IInjectServices>());
     }
 
     [Test]

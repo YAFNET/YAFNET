@@ -31,27 +31,11 @@ using YAF.Types.Models;
 /// <summary>
 /// Updates the last post of a topic.
 /// </summary>
+/// <param name="topicRepository">The topic repository.</param>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class UpdateTopicLastPost : IHaveServiceLocator, IHandleEventAsync<UpdateTopicLastPostEvent>
+public class UpdateTopicLastPost(
+    IRepository<Topic> topicRepository) : IHandleEventAsync<UpdateTopicLastPostEvent>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="UpdateTopicLastPost"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public UpdateTopicLastPost(IServiceLocator serviceLocator)
-    {
-        ArgumentNullException.ThrowIfNull(serviceLocator);
-
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    ///   Gets or sets ServiceLocator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
@@ -66,6 +50,6 @@ public class UpdateTopicLastPost : IHaveServiceLocator, IHandleEventAsync<Update
     /// <returns>A task that represents the update.</returns>
     public Task HandleAsync(UpdateTopicLastPostEvent @event)
     {
-        return this.GetRepository<Topic>().UpdateLastPostAsync(@event.TopicId);
+        return topicRepository.UpdateLastPostAsync(@event.TopicId);
     }
 }
