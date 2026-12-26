@@ -156,6 +156,48 @@ public class ScheduledTopicTests
     }
 
     [Test]
+    [Description("The topic of a suspended user waits until the suspension is over (it was published), a disabled or deleted user publishes nothing")]
+    public async Task Publish_Suspended_User_Test()
+    {
+        var users = this.board.Current.GetRepository<User>();
+        var publisher = this.board.Resolve<IScheduledTopicPublisher>();
+
+        this.Schedule(this.member, DateTime.UtcNow.AddMinutes(-1), subject: "Suspended topic");
+
+        await users.SuspendAsync(this.member, DateTime.UtcNow.AddDays(2), "Spam");
+
+        (await publisher.PublishDueAsync(DateTime.UtcNow)).Should().Be(0);
+        (await this.Repository.CountAsync(s => s.ID > 0)).Should().Be(1, "the topic is still scheduled");
+
+        // the suspension is over
+        (await publisher.PublishDueAsync(DateTime.UtcNow.AddDays(3))).Should().Be(1);
+        (await this.board.Current.GetRepository<Topic>().ExistsAsync(t => t.TopicName == "Suspended topic")).Should().BeTrue();
+
+        var deleted = this.board.Database.AddUser(
+            "Deleted",
+            u => u.Flags = (int)(UserFlags.Flags.IsApproved | UserFlags.Flags.IsDeleted));
+
+        this.board.GrantAccess(deleted, this.forum);
+        this.Schedule(deleted, DateTime.UtcNow.AddMinutes(-1), subject: "Deleted topic");
+
+        (await publisher.PublishDueAsync(DateTime.UtcNow)).Should().Be(0);
+        (await this.Repository.CountAsync(s => s.ID > 0)).Should().Be(0, "the topic is removed");
+    }
+
+    [Test]
+    [Description("The version of the software is saved with the topic")]
+    public async Task Publish_Version_Test()
+    {
+        var id = this.Schedule(this.moderator, DateTime.UtcNow.AddMinutes(-1));
+
+        await this.Repository.UpdateOnlyAsync(() => new ScheduledTopic { Version = "4.2" }, s => s.ID == id);
+
+        (await this.board.Resolve<IScheduledTopicPublisher>().PublishDueAsync(DateTime.UtcNow)).Should().Be(1);
+
+        (await this.board.Current.GetRepository<Topic>().GetSingleAsync(t => t.TopicName == "Scheduled")).Version.Should().Be("4.2");
+    }
+
+    [Test]
     [Description("The priority of topics whose priority end has passed ends, the other topics keep theirs")]
     public async Task End_Priorities_Test()
     {

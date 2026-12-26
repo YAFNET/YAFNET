@@ -75,6 +75,14 @@ public class ScheduledTopicPublisher(
 
         foreach (var scheduled in due.OrderBy(s => s.PublishAt))
         {
+            // the topic of a suspended user waits until the suspension is over
+            var user = await userRepository.GetByIdAsync(scheduled.UserID);
+
+            if (user?.Suspended > now)
+            {
+                continue;
+            }
+
             var published = await this.PublishAsync(scheduled);
 
             count += published is null ? 0 : 1;
@@ -101,7 +109,7 @@ public class ScheduledTopicPublisher(
         var user = await userRepository.GetByIdAsync(scheduled.UserID);
         var forum = await forumRepository.GetByIdAsync(scheduled.ForumID);
 
-        var access = user is null || forum is null
+        var access = user is null || user.UserFlags.IsDeleted || forum is null
                          ? null
                          : (await vAccessRepository.GetUserAccessAsync(user.ID)).Find(
                                 v => v.ForumID == forum.ID);
