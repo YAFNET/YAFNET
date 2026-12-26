@@ -112,7 +112,6 @@ if (ReleaseNotes.Length > 30000)
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
-    <None Include="tsconfig.json" />
   </ItemGroup>
 
   <ItemGroup>
