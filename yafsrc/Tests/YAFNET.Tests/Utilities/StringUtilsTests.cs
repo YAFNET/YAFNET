@@ -127,6 +127,15 @@ public class StringUtilsTests
         JsMinify.Minify("var r = /a b\\/c/g;").Should().Contain("var r=/a b\\/c/g;");
     }
 
+    [TestCase("var a = 'never closed")]
+    [TestCase("var a = \"never closed\nvar b = 1;")]
+    [Description("JsMinify rejects unterminated strings")]
+    public void JsMinify_Unterminated_String_Throws_Test(string script)
+    {
+        FluentActions.Invoking(() => JsMinify.Minify(script))
+            .Should().Throw<FormatException>().WithMessage("*unterminated string literal*");
+    }
+
     [Test]
     [Description("JsMinify rejects unterminated comments")]
     public void JsMinify_Unterminated_Comment_Throws_Test()

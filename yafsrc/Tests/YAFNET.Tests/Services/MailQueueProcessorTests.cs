@@ -454,6 +454,18 @@ public class MailQueueProcessorTests
         return this.board.Current.GetRepository<MailQueue>();
     }
 
+    [Test]
+    public void A_Mail_Without_An_Id_Gets_One()
+    {
+        var message = Message("someone@example.com");
+
+        message.Headers.Remove(MimeKit.HeaderId.MessageId);
+
+        MailQueueMessage.ToQueue(message, this.clock.UtcNow.UtcDateTime, this.clock.UtcNow.UtcDateTime);
+
+        message.MessageId.Should().NotBeNullOrEmpty("a mail that is sent again has the same id");
+    }
+
     private int Queue(
         string to,
         DateTimeOffset? created = null,

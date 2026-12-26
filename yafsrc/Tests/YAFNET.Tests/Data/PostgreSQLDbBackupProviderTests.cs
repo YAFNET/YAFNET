@@ -90,6 +90,25 @@ public class PostgreSQLDbBackupProviderTests
             .WithMessage("pg_dump failed (3): no permission for table");
     }
 
+    [TestCase("Disable", "disable")]
+    [TestCase("Allow", "allow")]
+    [TestCase("Prefer", "prefer")]
+    [TestCase("Require", "require")]
+    [TestCase("VerifyCA", "verify-ca")]
+    [TestCase("VerifyFull", "verify-full")]
+    public async Task Program_Gets_The_Ssl_Mode_Of_The_Connection_Test(string mode, string expected)
+    {
+        // the program answers with the mode as its error
+        var program = this.Script("echo \"mode $PGSSLMODE\" >&2; exit 3", "echo mode %PGSSLMODE%>&2\r\nexit /b 3");
+        var access = Database(180001);
+
+        access.Information.ConnectionString.Returns(() => $"Host=localhost;Database=yafnet;Username=yaf;SSL Mode={mode}");
+
+        await Provider(program).Awaiting(p => p.CreateBackupAsync(access, Path.Combine(this.folder, "backup.sql")))
+            .Should().ThrowAsync<InvalidOperationException>()
+            .WithMessage($"pg_dump failed (3): mode {expected}");
+    }
+
     [Test]
     public async Task Program_That_Hangs_Is_Stopped_Test()
     {

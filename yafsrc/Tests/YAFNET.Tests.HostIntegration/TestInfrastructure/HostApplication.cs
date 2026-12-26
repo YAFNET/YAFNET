@@ -414,6 +414,18 @@ public sealed class HostApplication : IAsyncDisposable
 
         app.RegisterAutofac();
 
+        // the push service of a browser, it does not know any device (before the middlewares of the forum, they refuse
+        // the encrypted content)
+        app.MapWhen(
+            context => context.Request.Path.StartsWithSegments("/fcm/send"),
+            push => push.Run(
+                context =>
+                {
+                    context.Response.StatusCode = StatusCodes.Status410Gone;
+
+                    return Task.CompletedTask;
+                }));
+
         if (areaScoped)
         {
             // the pipeline of the host, the forum middlewares only for the forum requests and the test endpoints

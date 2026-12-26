@@ -214,6 +214,7 @@ public class PostRulesStatsRobotsTests
         deletedByModerator.CanUnDeletePost.Should().BeTrue();
 
         new PostDataHelperWrapper().MessageId.Should().Be(0);
+        new PostDataHelperWrapper(null).PostDeleted.Should().BeFalse("no post is not a deleted post");
     }
 
     [Test]

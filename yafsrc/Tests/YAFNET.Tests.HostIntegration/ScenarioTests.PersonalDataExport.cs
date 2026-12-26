@@ -107,6 +107,18 @@ public partial class ScenarioTests
                 .Single(a => a.GetProperty("fileName").GetString() == "missing.txt");
 
             missing.TryGetProperty("file", out _).Should().BeFalse("the missing file has no path");
+
+            // the avatars of the other types, an old avatar without a type
+            foreach (var (type, extension) in new[] { ("'image/png'", "png"), ("'image/gif'", "gif"), ("null", "jpg") })
+            {
+                this.Scalar($"update yaf_User set AvatarImageType = {type} where UserID = {userId}; select 1");
+
+                using var again = new FormUrlEncodedContent(await AntiforgeryAsync(member, "/Profile/EditSettings"));
+                using var export = await member.PostAsync("/Profile/EditSettings/ExportData", again);
+                using var archive = new ZipArchive(await export.Content.ReadAsStreamAsync(), ZipArchiveMode.Read);
+
+                archive.GetEntry($"files/avatar.{extension}").Should().NotBeNull(type);
+            }
         }
         finally
         {
