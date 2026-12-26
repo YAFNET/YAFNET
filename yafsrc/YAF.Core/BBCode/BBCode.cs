@@ -49,6 +49,12 @@ public class BBCode : IBBCode, IHaveServiceLocator
     private const string PostedImageAlt = "yaf-posted-image";
 
     /// <summary>
+    ///   The placeholder of the gallery (lightbox) of the images of a post: the rules are cached for all posts,
+    ///   <see cref="SetImageGallery"/> replaces it with the gallery of the post.
+    /// </summary>
+    private const string ImageGallery = "data-gallery=\"yaf-gallery\"";
+
+    /// <summary>
     ///   An image of a post whose alternative text is its address (<c>[img=url]url[/img]</c>).
     /// </summary>
     private static readonly Regex ImageAddressAsAltRegex = new(
@@ -525,7 +531,8 @@ public class BBCode : IBBCode, IHaveServiceLocator
     /// Creates the rules that convert <see cref="BBCode"/> to HTML
     /// </summary>
     /// <param name="messageId">
-    /// The message Id.
+    /// The message Id: the images of a post (greater than 0) are links to its gallery (lightbox). The rules are
+    /// cached for all posts, the id itself is set by <see cref="SetImageGallery"/>.
     /// </param>
     /// <param name="ruleEngine">
     /// The rule Engine.
@@ -822,9 +829,9 @@ public class BBCode : IBBCode, IHaveServiceLocator
             if (messageId > 0)
             {
                 imageHtml =
-                    $"<a href=\"${{http}}${{inner}}\" data-toggle=\"lightbox\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"{PostedImageAlt}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
+                    $"<a href=\"${{http}}${{inner}}\" data-toggle=\"lightbox\" {ImageGallery}><img src=\"${{http}}${{inner}}\" alt=\"{PostedImageAlt}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
                 imageHtmlWithDesc =
-                    $"<a href=\"${{http}}${{inner}}\" title=\"${{description}}\" data-toggle=\"lightbox\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"${{description}}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
+                    $"<a href=\"${{http}}${{inner}}\" title=\"${{description}}\" data-toggle=\"lightbox\" {ImageGallery}><img src=\"${{http}}${{inner}}\" alt=\"${{description}}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
             }
             else
             {
@@ -997,6 +1004,23 @@ public class BBCode : IBBCode, IHaveServiceLocator
         var text = System.Net.WebUtility.HtmlEncode(this.Get<ILocalization>().GetText("COMMON", "POSTED_IMAGE"));
 
         return html.Replace(Placeholder, $"alt=\"{text}\"");
+    }
+
+    /// <summary>
+    /// Sets the gallery of the images of a post (the replace rules are cached for all posts).
+    /// </summary>
+    /// <param name="html">
+    /// The html of the message.
+    /// </param>
+    /// <param name="messageId">
+    /// The message id.
+    /// </param>
+    /// <returns>
+    /// The html with the gallery of the post.
+    /// </returns>
+    public string SetImageGallery(string html, int messageId)
+    {
+        return html.IsNotSet() ? html : html.Replace(ImageGallery, $"data-gallery=\"gallery-{messageId}\"");
     }
 
     /// <summary>

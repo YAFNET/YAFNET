@@ -192,9 +192,9 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
         // do html damage control
         message = this.RepairHtml(message, messageFlags.IsHtml);
 
-        // get the rules engine from the creator...
+        // get the rules engine from the creator, it is cached for all posts (the fourth flag is the editor, see BBCode)...
         var ruleEngine = this.ProcessReplaceRuleFactory(
-            [true /*messageFlags.IsBBCode*/, targetBlankOverride, useNoFollow]);
+            [true /*messageFlags.IsBBCode*/, targetBlankOverride, useNoFollow, false, messageId > 0]);
 
         // see if the rules are already populated...
         if (!ruleEngine.HasRules)
@@ -215,6 +215,8 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
         ruleEngine.Process(ref message);
 
         message = this.Get<IBBCode>().LocalizePostedImageAlt(message);
+
+        message = this.Get<IBBCode>().SetImageGallery(message, messageId);
 
         // Format Emoticons
         message = EmojiOne.ShortNameToUnicode(message, true);
