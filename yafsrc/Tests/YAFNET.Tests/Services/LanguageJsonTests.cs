@@ -206,6 +206,12 @@ public class LanguageJsonTests
 
                 LanguageJson.LoadHeader(file).Should().Be((cases[i].Language, cases[i].Code), cases[i].Json[..Math.Min(80, cases[i].Json.Length)]);
             }
+
+            // a damaged file is an error, not a language without a name
+            var damaged = Path.Combine(folder, "damaged.json");
+            File.WriteAllText(damaged, "{ \"Resources\": { \"page\" ] }");
+
+            FluentActions.Invoking(() => LanguageJson.LoadHeader(damaged)).Should().Throw<JsonException>();
         }
         finally
         {

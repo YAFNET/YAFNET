@@ -226,6 +226,7 @@ public class DbAccessExtensionsTests
 
         result.ResultSets[0].Rows.Should().HaveCount(RunSqlResult.MaxRows);
         result.ResultSets[0].Truncated.Should().BeTrue();
+        result.ToString().Should().Contain($"(only the first {RunSqlResult.MaxRows} rows are shown)");
     }
 
     [Test]

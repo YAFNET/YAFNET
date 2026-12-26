@@ -133,7 +133,7 @@ public class EventLogCleanUpTaskTests
 
         using (var connection = this.board.Database.Open())
         {
-            connection.InsertAll(entries);
+            await connection.InsertAllAsync(entries);
         }
 
         this.board.Current.GetRepository<EventLog>()

@@ -77,6 +77,14 @@ public class SettingsHistoryTests
     }
 
     [Test]
+    [Description("A board that does not exist has no settings")]
+    public void Unknown_Board_Test()
+    {
+        this.service.Invoking(s => s.LoadBoardSettings(9999, null))
+            .Should().Throw<YAF.Types.Exceptions.EmptyBoardSettingException>().WithMessage("*9999*");
+    }
+
+    [Test]
     [Description("A save of a settings page keeps the changed values (a value that was never saved had its default), not the unchanged values, the statistics and the saves of the forum itself")]
     public void SaveRegistry_Records_The_Changed_Values_Test()
     {

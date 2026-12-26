@@ -81,6 +81,20 @@ public class PushPayloadTests
     }
 
     [Test]
+    [Description("The encoder encodes a text without the serializer, also into a buffer that is too small")]
+    public void Minimal_Encoder_Without_Serializer_Test()
+    {
+        MinimalJsonEncoder.Instance.Encode("a \"b\" ü 😀\n").Should().Be("a \\\"b\\\" ü 😀\\n");
+
+        var small = new char[3];
+
+        MinimalJsonEncoder.Instance.Encode("ab\n", small, out var read, out var written)
+            .Should().Be(System.Buffers.OperationStatus.DestinationTooSmall);
+        read.Should().Be(2);
+        new string(small, 0, written).Should().Be("ab");
+    }
+
+    [Test]
     [Description("A long text with characters to escape at the end of the buffers is encoded completely")]
     public void Minimal_Encoder_Long_Text_Test()
     {

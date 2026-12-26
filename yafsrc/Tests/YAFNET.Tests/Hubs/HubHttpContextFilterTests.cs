@@ -250,6 +250,25 @@ public class HubHttpContextFilterTests
         seen!.Session.Id.Should().Be("connection-5");
     }
 
+    [TestCase("Alice")]
+    [TestCase(null)]
+    [Description("The connections of a user are found by the name of the identity, a guest has none")]
+    public void NameUserIdProvider_Test(string name)
+    {
+        var identity = name is null
+                           ? new System.Security.Claims.ClaimsIdentity()
+                           : new System.Security.Claims.ClaimsIdentity(
+                               [new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.Name, name)],
+                               "Test");
+
+        var connection = new HubConnectionContext(
+            new Microsoft.AspNetCore.Connections.DefaultConnectionContext { User = new System.Security.Claims.ClaimsPrincipal(identity) },
+            new HubConnectionContextOptions { KeepAliveInterval = TimeSpan.FromSeconds(15) },
+            Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory.Instance);
+
+        new NameUserIdProvider().GetUserId(connection).Should().Be(name);
+    }
+
     /// <summary>
     /// The invocation of a hub method.
     /// </summary>

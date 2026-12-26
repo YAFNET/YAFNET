@@ -89,6 +89,29 @@ public class EventsAndCacheClearingTests
     }
 
     [Test]
+    [Description("FireEvent passes the event of the forum on to a .NET event, without a subscriber nothing happens")]
+    public async Task FireEvent_Test()
+    {
+        var received = new List<object>();
+        var raised = new TestEvent();
+        var raisedAsync = new TestAsyncEvent();
+
+        var fire = new FireEvent<TestEvent>();
+        var fireAsync = new FireEventAsync<TestAsyncEvent>();
+
+        fire.Handle(raised);
+        await fireAsync.HandleAsync(raisedAsync);
+
+        fire.HandleEvent += (_, e) => received.Add(e.EventData);
+        fireAsync.HandleEvent += (_, e) => received.Add(e.EventData);
+
+        fire.Handle(raised);
+        await fireAsync.HandleAsync(raisedAsync);
+
+        received.Should().Equal(raised, raisedAsync);
+    }
+
+    [Test]
     [Description("RaiseIsolated calls every handler once, a failing handler is logged and does not stop the others")]
     public void RaiseIsolated_Test()
     {

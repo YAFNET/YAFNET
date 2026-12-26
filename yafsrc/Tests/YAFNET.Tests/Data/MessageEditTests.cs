@@ -494,6 +494,19 @@ public class MessageEditTests
     }
 
     [Test]
+    [Description("Nothing happens without posts to split or for a topic that was deleted in the meantime")]
+    public async Task Split_And_Index_Without_Data_Test()
+    {
+        var other = this.db.AddTopic(this.forum, this.alice);
+
+        (await this.Messages.SplitAsync(this.Repository<Topic>().GetById(this.topic), [], other)).Should().Be(0);
+
+        await this.Messages.UpdateSearchIndexOfTopicAsync(9999);
+
+        this.board.Search.Indexed.Should().BeEmpty();
+    }
+
+    [Test]
     [Description("The search index source contains the visible posts of a forum")]
     public void GetAllSearchMessagesByForum_Test()
     {
@@ -504,6 +517,14 @@ public class MessageEditTests
         this.db.AddMessage(link, this.alice, "link post");
 
         var items = this.Messages.GetAllSearchMessagesByForum(this.forum, []).ToList();
+
+        items.Single().TopicTags.Should().BeNull();
+
+        // the tags of the topics (the id is the id of the topic)
+        this.Messages.GetAllSearchMessagesByForum(
+                this.forum,
+                [new Tag { ID = this.topic + 1, TagName = "other" }, new Tag { ID = this.topic, TagName = "sun,moon" }])
+            .Single().TopicTags.Should().Be("sun,moon");
 
         items.Select(i => i.MessageId).Should().Equal(visible);
         items.Single().Topic.Should().Be("Original subject");

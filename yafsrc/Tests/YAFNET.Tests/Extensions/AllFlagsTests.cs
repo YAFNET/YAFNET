@@ -44,6 +44,39 @@ public class AllFlagsTests
             ["AccessFlags", "GroupFlags", "UserBlockFlags", "MedalFlags", "TopicFlags", "UserFlags", "ForumFlags"]);
     }
 
+    private static IEnumerable<Type> ModelTypes() =>
+        typeof(FlagsBase).Assembly.GetTypes()
+            .Where(t => t.Namespace == "YAF.Types.Models" && FlagsProperty(t) != null)
+            .OrderBy(t => t.Name);
+
+    private static PropertyInfo FlagsProperty(Type modelType) =>
+        modelType.GetProperties().FirstOrDefault(p => p.PropertyType.IsSubclassOf(typeof(FlagsBase)) && p.CanWrite);
+
+    [TestCaseSource(nameof(ModelTypes))]
+    [Description("The flags object of a model (e.g. Forum.ForumFlags) reads and writes its Flags column")]
+    public void Model_Flags_Read_And_Write_The_Column_Test(Type modelType)
+    {
+        var model = Activator.CreateInstance(modelType);
+        var column = modelType.GetProperty("Flags")!;
+        var property = FlagsProperty(modelType);
+
+        property.SetValue(model, Create(property.PropertyType, 5));
+        Convert.ToInt32(column.GetValue(model)).Should().Be(5);
+
+        column.SetValue(model, 2);
+        ((FlagsBase)property.GetValue(model)!).BitValue.Should().Be(2);
+    }
+
+    [TestCaseSource(nameof(FlagTypes))]
+    [Description("New flags have no bit set, only a new message is formatted (html, BB code and smilies)")]
+    public void New_Flags_Test(Type flagType)
+    {
+        if (flagType.GetConstructor([]) is { } constructor)
+        {
+            ((FlagsBase)constructor.Invoke([])).BitValue.Should().Be(flagType == typeof(MessageFlags) ? 7 : 0);
+        }
+    }
+
     [TestCaseSource(nameof(FlagTypes))]
     [Description("Each enum bit sets exactly the property with the same name and vice versa")]
     public void Properties_Match_Enum_Bits_Test(Type flagType)
