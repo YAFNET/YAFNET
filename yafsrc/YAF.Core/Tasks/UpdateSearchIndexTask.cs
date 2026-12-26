@@ -22,6 +22,7 @@
 namespace YAF.Core.Tasks;
 
 using System;
+using System.Collections.Concurrent;
 using System.Threading;
 
 using YAF.Core.Model;
@@ -33,6 +34,16 @@ using YAF.Types.Models;
 /// </summary>
 public class UpdateSearchIndexTask : LongBackgroundTask
 {
+    /// <summary>
+    /// How long the task waits after an update that failed (e.g. the folder is not writable), before it is done again.
+    /// </summary>
+    private static readonly TimeSpan RetryDelay = TimeSpan.FromMinutes(10);
+
+    /// <summary>
+    /// The time (utc) of the next update of a board after one that failed (every run is a new instance of the task).
+    /// </summary>
+    private static readonly ConcurrentDictionary<int, DateTime> Retries = new();
+
     /// <summary>
     ///   Initializes a new instance of the <see cref = "UpdateSearchIndexTask" /> class.
     /// </summary>
@@ -52,16 +63,28 @@ public class UpdateSearchIndexTask : LongBackgroundTask
     /// </summary>
     public override void RunOnce()
     {
+        // restores the state before the update if it fails
+        Action failed = null;
+
         try
         {
             Thread.BeginCriticalRegion();
 
-            if (BoardContext.Current == null)
+            // during the installation the board settings are of no board
+            if (BoardContext.Current == null || BoardContext.Current.BoardSettings.BoardId == 0)
             {
                 return;
             }
 
-            var forceUpdate = BoardContext.Current.BoardSettings.ForceUpdateSearchIndex;
+            var boardSettings = BoardContext.Current.BoardSettings;
+
+            if (Retries.TryGetValue(boardSettings.BoardId, out var retryAt) && DateTime.UtcNow < retryAt)
+            {
+                return;
+            }
+
+            var forceUpdate = boardSettings.ForceUpdateSearchIndex;
+            var lastUpdate = boardSettings.LastSearchIndexUpdated;
 
             var lastSend = GetLastSend();
 
@@ -70,12 +93,22 @@ public class UpdateSearchIndexTask : LongBackgroundTask
                 return;
             }
 
+            // the start of the update saved it as done
+            failed = () =>
+                {
+                    Retries[boardSettings.BoardId] = DateTime.UtcNow.Add(RetryDelay);
+
+                    boardSettings.LastSearchIndexUpdated = lastUpdate;
+                    boardSettings.ForceUpdateSearchIndex = forceUpdate;
+
+                    this.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+                };
+
             // reload all
             if (forceUpdate)
             {
                 lastSend = DateTime.MinValue;
             }
-
 
             var forums = this.GetRepository<Forum>().ListAll(BoardContext.Current.PageBoardID);
             var topicTags = this.GetRepository<TopicTag>().ListAll();
@@ -100,10 +133,29 @@ public class UpdateSearchIndexTask : LongBackgroundTask
         catch (Exception x)
         {
             this.Logger.Error(x, $"Error In {TaskName} Task");
+
+            this.RestoreState(failed);
         }
         finally
         {
             Thread.EndCriticalRegion();
+        }
+    }
+
+    /// <summary>
+    /// Restores the state before an update that failed with an error (e.g. of the database, saving the state can fail
+    /// as well).
+    /// </summary>
+    /// <param name="failed">Restores the state, null if the update was not started.</param>
+    private void RestoreState(Action failed)
+    {
+        try
+        {
+            failed?.Invoke();
+        }
+        catch (Exception x)
+        {
+            this.Logger.Error(x, $"Error In {TaskName} Task");
         }
     }
 

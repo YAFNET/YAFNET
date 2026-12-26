@@ -12,6 +12,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Error page: if the database could not be opened, "Try Again" failed with an error 500; the connection is checked again now
 * [FIXED] Search: while another request or the search index task wrote the index, a post was not added to the search, and editing or deleting it failed with the error "write.lock is being used by another process"; the change waits (at most 10 seconds) until the other one is done now
 * [FIXED] Search: if the search index could not be written (e.g. the folder is not writable), editing and deleting a post and deleting a topic showed an error although it was saved, and the last post of the topic and the forum was not updated; the error is in the event log now
+* [FIXED] Search: an update of the search index that failed (e.g. the disk was full, the folder was not writable or the database was not available) was saved as done, the posts were missing in the search; it is done again after 10 minutes now, and a full disk is an error in the event log
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

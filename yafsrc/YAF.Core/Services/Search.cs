@@ -158,8 +158,11 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             writer.Commit();
             this.Dispose();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            // e.g. the disk is full
+            this.Get<ILoggerService>().Log(null, this, ex);
+
             this.Dispose();
         }
     }
@@ -230,10 +233,13 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         try
         {
             messageList.ForEach(message => this.UpdateSearchIndexItemAsync(message).ConfigureAwait(true));
+
+            // an error (e.g. the disk is full) is thrown: the search index task does the update again
+            this.indexWriter?.Commit();
         }
         finally
         {
-            this.Optimize();
+            this.Dispose();
         }
 
         return Task.CompletedTask;
