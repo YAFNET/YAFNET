@@ -542,6 +542,40 @@ public class LuceneSearchTests
     }
 
     [Test]
+    [Description("The index is written when another writer (e.g. the search index task) is done, its lock is no error and is not removed")]
+    public void Write_Waits_For_Another_Writer_Test()
+    {
+        this.Index(1, 10, this.forumA, "first", "the first fox");
+        this.Index(2, 11, this.forumA, "second", "the second fox");
+
+        var directory = Lucene.Net.Store.FSDirectory.Open(indexFolder);
+        var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
+        var other = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer));
+
+        // the other writer is closed a moment later
+        var release = System.Threading.Tasks.Task.Run(
+            () =>
+            {
+                Thread.Sleep(2500);
+                other.Dispose();
+                analyzer.Dispose();
+                directory.Dispose();
+            });
+
+        try
+        {
+            this.NewSearch().Invoking(s => s.DeleteSearchIndexRecordByMessageId(1)).Should().NotThrow();
+        }
+        finally
+        {
+            release.Wait();
+        }
+
+        this.NewSearch().CountHits("fox").Should().Be(1);
+        this.board.Logger.ReceivedCalls().Should().BeEmpty("the lock of the other writer is no error");
+    }
+
+    [Test]
     [Description("A write lock left by a crashed process is removed, the index can be written again")]
     public void Stale_Write_Lock_Test()
     {

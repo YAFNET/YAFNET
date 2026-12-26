@@ -50,9 +50,9 @@ using YAF.Types.Objects;
 public class Search : ISearch, IHaveServiceLocator, IDisposable
 {
     /// <summary>
-    /// The write lock file.
+    /// How long a writer waits for the lock of the index that another writer holds (milliseconds).
     /// </summary>
-    private const string WriteLockFile = "write.lock";
+    private const long WriteLockTimeout = 10000;
 
     /// <summary>
     /// the Search Version
@@ -120,42 +120,24 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
                 return this.indexWriter;
             }
 
-            var lockFile = Path.Combine(SearchIndexFolder, WriteLockFile);
-
-            if (File.Exists(lockFile))
-            {
-                try
-                {
-                    File.Delete(lockFile);
-                }
-                catch (Exception ex)
-                {
-                    this.Get<ILoggerService>().Log(null, this, ex);
-                }
-            }
-
-            IndexWriter writer;
-
-            try
-            {
-                var indexConfig = new IndexWriterConfig(MatchVersion, this.standardAnalyzer);
-                writer = new IndexWriter(FSDirectory.Open(SearchIndexFolder), indexConfig);
-            }
-            catch (LockObtainFailedException)
-            {
-                var directoryInfo = new DirectoryInfo(SearchIndexFolder);
-                var directory = FSDirectory.Open(directoryInfo, new SimpleFSLockFactory(directoryInfo));
-                IndexWriter.Unlock(directory);
-
-                var indexConfig = new IndexWriterConfig(MatchVersion, this.standardAnalyzer);
-                writer = new IndexWriter(FSDirectory.Open(SearchIndexFolder), indexConfig);
-            }
+            // the lock file is never deleted: it is the lock of a writer that is still open (another request or the search
+            // index task), the native lock of a writer that was not closed ends with its process
+            var writer = new IndexWriter(FSDirectory.Open(SearchIndexFolder), this.CreateWriterConfig());
 
             Thread.MemoryBarrier();
             this.indexWriter = writer;
 
             return this.indexWriter;
         }
+    }
+
+    /// <summary>
+    /// The configuration of a writer: it waits for the lock of another writer.
+    /// </summary>
+    /// <returns>The configuration.</returns>
+    private IndexWriterConfig CreateWriterConfig()
+    {
+        return new IndexWriterConfig(MatchVersion, this.standardAnalyzer) { WriteLockTimeout = WriteLockTimeout };
     }
 
     /// <summary>
