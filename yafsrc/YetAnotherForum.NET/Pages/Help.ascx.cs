@@ -175,13 +175,15 @@ public partial class Help : ForumPage
             return;
         }
 
-        var highlightWords = new List<string> { this.search.Text };
+        // the help is html: only its text is searched, not the tags (e.g. "strong"), and the marked word is encoded
+        var highlightWords = new List<string> { this.HtmlEncode(this.search.Text) };
 
         var searchList =
             this.helpContents.FindAll(
                 check =>
-                    check.Content.ToLower().Contains(this.search.Text.ToLower()) ||
-                    check.Title.ToLower().Contains(this.search.Text.ToLower()));
+                    HttpUtility.HtmlDecode(HtmlTagHelper.StripHtml(check.Content))
+                        .IndexOf(this.search.Text, StringComparison.CurrentCultureIgnoreCase) >= 0 ||
+                    check.Title.IndexOf(this.search.Text, StringComparison.CurrentCultureIgnoreCase) >= 0);
 
         searchList.ForEach(
             item =>
