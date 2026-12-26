@@ -104,21 +104,6 @@ public static class IObjectStoreExtensions
         }
 
         /// <summary>
-        /// Count of the objects of the type <typeparamref name="T"/> in the cache.
-        /// </summary>
-        /// <typeparam name="T">
-        /// The type of the objects.
-        /// </typeparam>
-        /// <returns>
-        /// The number of objects.
-        /// </returns>
-        public int CountOf<T>()
-        {
-            // remove all objects in the cache...
-            return objectStore.GetAll<T>().Count();
-        }
-
-        /// <summary>
         /// Removes the values whose key matches the filter.
         /// </summary>
         /// <param name="whereFunc">

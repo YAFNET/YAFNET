@@ -80,9 +80,4 @@ public class UsersInfoInputModel
     /// Gets or sets the last visit of the user (invariant culture date string).
     /// </summary>
     public string LastVisit { get; set; }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether the user is enabled. Not used by the page.
-    /// </summary>
-    public bool UnDisableUser { get; set; } = true;
 }

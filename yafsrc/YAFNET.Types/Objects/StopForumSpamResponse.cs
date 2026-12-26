@@ -39,18 +39,13 @@ public class StopForumSpamResponse
     public int SuccessString { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the request succeeded.
+    /// Gets a value indicating whether the request succeeded.
     /// </summary>
     /// <value>
     ///   <c>true</c> if the request succeeded; otherwise, <c>false</c>.
     /// </value>
     [JsonIgnore]
-    public bool Success
-    {
-        get => this.SuccessString == 1;
-
-        set => this.SuccessString = value ? 1 : 0;
-    }
+    public bool Success => this.SuccessString == 1;
 
     /// <summary>
     /// Gets or sets the result for the user name.
@@ -105,18 +100,13 @@ public class UserName
     public int AppearsString { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the value is listed in the StopForumSpam.com database.
+    /// Gets a value indicating whether the value is listed in the StopForumSpam.com database.
     /// </summary>
     /// <value>
     ///   <c>true</c> if the value is listed; otherwise, <c>false</c>.
     /// </value>
     [JsonIgnore]
-    public bool Appears
-    {
-        get => this.AppearsString == 1;
-
-        set => this.AppearsString = value ? 1 : 0;
-    }
+    public bool Appears => this.AppearsString == 1;
 }
 
 /// <summary>
@@ -144,18 +134,13 @@ public class Email
     public int AppearsString { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the value is listed in the StopForumSpam.com database.
+    /// Gets a value indicating whether the value is listed in the StopForumSpam.com database.
     /// </summary>
     /// <value>
     ///   <c>true</c> if the value is listed; otherwise, <c>false</c>.
     /// </value>
     [JsonIgnore]
-    public bool Appears
-    {
-        get => this.AppearsString == 1;
-
-        set => this.AppearsString = value ? 1 : 0;
-    }
+    public bool Appears => this.AppearsString == 1;
 }
 
 /// <summary>
@@ -183,16 +168,11 @@ public class Ip
     public int AppearsString { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the value is listed in the StopForumSpam.com database.
+    /// Gets a value indicating whether the value is listed in the StopForumSpam.com database.
     /// </summary>
     /// <value>
     ///   <c>true</c> if the value is listed; otherwise, <c>false</c>.
     /// </value>
     [JsonIgnore]
-    public bool Appears
-    {
-        get => this.AppearsString == 1;
-
-        set => this.AppearsString = value ? 1 : 0;
-    }
+    public bool Appears => this.AppearsString == 1;
 }

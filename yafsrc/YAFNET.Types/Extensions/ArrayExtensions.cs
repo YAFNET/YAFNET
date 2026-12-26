@@ -36,18 +36,13 @@ public static class BitBoolExtensions
     /// Integer value.
     /// </param>
     /// <param name="bitShift">
-    /// Zero-based position of bit to get.
+    /// Zero-based position (0 to 31) of bit to get.
     /// </param>
     /// <returns>
     /// Returns boolean indicating whether bit at bitShift position is set or not.
     /// </returns>
     public static bool GetBitAsBool(int bitValue, int bitShift)
     {
-        if (bitShift > 63)
-        {
-            bitShift %= 63;
-        }
-
         return ((bitValue >> bitShift) & 0x00000001) == 1;
     }
 
@@ -58,7 +53,7 @@ public static class BitBoolExtensions
     /// Integer value.
     /// </param>
     /// <param name="bitShift">
-    /// Zero-based position of bit to set.
+    /// Zero-based position (0 to 31) of bit to set.
     /// </param>
     /// <param name="value">
     /// New boolean value of bit.
@@ -68,11 +63,6 @@ public static class BitBoolExtensions
     /// </returns>
     public static int SetBitFromBool(int bitValue, int bitShift, bool value)
     {
-        if (bitShift > 63)
-        {
-            bitShift %= 63;
-        }
-
         if (GetBitAsBool(bitValue, bitShift) == value)
         {
             return bitValue;

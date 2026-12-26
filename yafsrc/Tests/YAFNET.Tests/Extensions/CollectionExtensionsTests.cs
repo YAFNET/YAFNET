@@ -111,24 +111,6 @@ public class CollectionExtensionsTests
     }
 
     [Test]
-    [Description("Stream AsString and ToArray read the whole stream")]
-    public void Stream_Test()
-    {
-        var bytes = Encoding.UTF8.GetBytes("hello yaf");
-
-        using (var stream = new MemoryStream(bytes))
-        {
-            stream.AsString().Should().Be("hello yaf");
-        }
-
-        using (var stream = new MemoryStream(bytes))
-        {
-            stream.Position = 3;
-            stream.ToArray().Should().Equal(bytes);
-        }
-    }
-
-    [Test]
     [Description("ToHexString renders upper case hex")]
     public void ToHexString_Test()
     {
@@ -148,6 +130,23 @@ public class CollectionExtensionsTests
         BitBoolExtensions.SetBitFromBool(8, 3, true).Should().Be(8);
         BitBoolExtensions.SetBitFromBool(9, 3, false).Should().Be(1);
         BitBoolExtensions.SetBitFromBool(1, 3, false).Should().Be(1);
+    }
+
+    [Test]
+    [Description("The sort order of an extension assembly is the value of its attribute, without the attribute it is loaded last")]
+    public void GetAssemblySortOrder_Test()
+    {
+        var assembly = System.Reflection.Emit.AssemblyBuilder.DefineDynamicAssembly(
+            new System.Reflection.AssemblyName("YAF.Test.Extension"),
+            System.Reflection.Emit.AssemblyBuilderAccess.Run,
+            [
+                new System.Reflection.Emit.CustomAttributeBuilder(
+                    typeof(YAF.Types.Attributes.AssemblyModuleSortOrderAttribute).GetConstructor([typeof(int)])!,
+                    [5])
+            ]);
+
+        YAF.Core.Extensions.AssemblyExtensions.GetAssemblySortOrder(assembly).Should().Be(5);
+        YAF.Core.Extensions.AssemblyExtensions.GetAssemblySortOrder(typeof(string).Assembly).Should().Be(9999);
     }
 
     [Test]

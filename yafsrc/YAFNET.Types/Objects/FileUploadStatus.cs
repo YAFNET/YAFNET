@@ -27,11 +27,6 @@ namespace YAF.Types.Objects;
 public class FilesUploadStatus
 {
     /// <summary>
-    /// The path of the upload handler.
-    /// </summary>
-    public const string HandlerPath = "/";
-
-    /// <summary>
     /// Initializes a new instance of the <see cref="FilesUploadStatus"/> class.
     /// </summary>
     public FilesUploadStatus()

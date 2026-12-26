@@ -98,12 +98,7 @@ public abstract class FlagsBase
     /// </returns>
     public static bool GetBitAsBool(int bitValue, int bitShift)
     {
-        if (bitShift > 63)
-        {
-            bitShift %= 63;
-        }
-
-        return ((bitValue >> bitShift) & 0x00000001) == 1;
+        return Extensions.BitBoolExtensions.GetBitAsBool(bitValue, bitShift);
     }
 
     /// <summary>
@@ -123,21 +118,7 @@ public abstract class FlagsBase
     /// </returns>
     public static int SetBitFromBool(int bitValue, int bitShift, bool value)
     {
-        if (bitShift > 63)
-        {
-            bitShift %= 63;
-        }
-
-        if (GetBitAsBool(bitValue, bitShift) == value)
-        {
-            return bitValue;
-        }
-
-        // toggle that value using XOR
-        var tV = 0x00000001 << bitShift;
-        bitValue ^= tV;
-
-        return bitValue;
+        return Extensions.BitBoolExtensions.SetBitFromBool(bitValue, bitShift, value);
     }
 
     /// <summary>

@@ -64,10 +64,7 @@ public class SearchMessage
         this.ForumName = tupleSearchItem.Item1.Name;
         this.Description = tupleSearchItem.Item2.Description;
 
-        if (topicTags.Exists(x => x.ID == tupleSearchItem.Item2.ID))
-        {
-            this.TopicTags = topicTags.First(x => x.ID == tupleSearchItem.Item2.ID).TagName;
-        }
+        this.TopicTags = topicTags.Find(x => x.ID == tupleSearchItem.Item2.ID)?.TagName;
     }
 
     /// <summary>

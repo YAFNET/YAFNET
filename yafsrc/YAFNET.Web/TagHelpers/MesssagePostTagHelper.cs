@@ -60,11 +60,6 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     public bool ShowEditMessage { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to show the attachments (not used by the tag helper).
-    /// </summary>
-    public bool ShowAttachments { get; set; } = true;
-
-    /// <summary>
     /// Gets or sets a value indicating whether to show the link to the answer of the topic below the first post.
     /// </summary>
     public bool ShowAnswerMessageLink { get; set; } = true;

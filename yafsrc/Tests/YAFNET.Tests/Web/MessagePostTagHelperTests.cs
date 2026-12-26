@@ -150,7 +150,7 @@ public class MessagePostTagHelperTests
         this.board.Localization.Add("POSTS", "EDITED_BY_NAME", "by {0}");
         this.names.GetNameById(7).Returns("Bob");
 
-        Message Edited(bool wiki, int editor) =>
+        static Message Edited(bool wiki, int editor) =>
             Message(
                 new MessageFlags { IsBBCode = true, IsWiki = wiki },
                 m =>
@@ -194,7 +194,6 @@ public class MessagePostTagHelperTests
         var helper = new MessagePostTagHelper
                      {
                          CurrentMessage = message,
-                         ShowAttachments = false,
                          ShowSignature = false,
                          ShowEditMessage = true,
                          ShowAnswerMessageLink = showAnswerLink

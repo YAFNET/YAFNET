@@ -22,17 +22,12 @@
 namespace YAF.Types;
 
 /// <summary>
-/// The service locator access -- kind of a hack. Will not be needed in the future.
+/// The service locator of the forum for static code.
 /// </summary>
-public class ServiceLocatorAccess : IHaveServiceLocator
+public static class ServiceLocatorAccess
 {
     /// <summary>
     /// Gets or sets the service locator of the forum (set when the forum starts).
     /// </summary>
     public static IServiceLocator CurrentServiceProvider { get; set; }
-
-    /// <summary>
-    ///   Gets the service locator of the forum (<see cref="CurrentServiceProvider"/>).
-    /// </summary>
-    public IServiceLocator ServiceLocator => CurrentServiceProvider;
 }
