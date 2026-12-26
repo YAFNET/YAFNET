@@ -286,7 +286,10 @@ public static class IDbAccessExtensions
                             $"Not Supported by {dbAccess.Dialect.ServerName} Server");
                     }
 
-                    return db.Scalar<string>(sql);
+                    // SQL Server returns a row for each file, it starts with the id of the database (no message)
+                    db.Execute(sql);
+
+                    return null;
                 });
     }
 

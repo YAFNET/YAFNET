@@ -21,8 +21,6 @@
 
 namespace YAF.Pages.Admin;
 
-using System.Text;
-
 using YAF.Types.Extensions.Data;
 using YAF.Types.Interfaces.Data;
 
@@ -162,21 +160,24 @@ public partial class ReIndex : AdminPage
     {
         try
         {
-            var result = new StringBuilder();
-
-            result.Append(this.Get<IDbAccess>().ShrinkDatabase(Config.DatabaseObjectQualifier));
-
-            result.Append("&nbsp;");
-
-            result.AppendLine(this.GetTextFormatted(
-                "INDEX_SHRINK",
-                this.Get<IDbAccess>().GetDatabaseSize()));
-
-            result.Append("&nbsp;");
+            // MySQL: the number of tables or their errors
+            var tables = this.Get<IDbAccess>().ShrinkDatabase(Config.DatabaseObjectQualifier);
 
             this.txtIndexStatistics.Text = string.Empty;
 
-            this.PageBoardContext.Notify(result.ToString(), MessageTypes.success);
+            string result;
+
+            try
+            {
+                result = this.GetTextFormatted("INDEX_SHRINK", this.Get<IDbAccess>().GetDatabaseSize());
+            }
+            catch (Exception)
+            {
+                // the database is shrunk, only its size is not known (e.g. the database user can't read it)
+                result = "Done";
+            }
+
+            this.PageBoardContext.Notify(tables.IsSet() ? $"{tables}. {result}" : result, MessageTypes.success);
         }
         catch (NotSupportedException error)
         {

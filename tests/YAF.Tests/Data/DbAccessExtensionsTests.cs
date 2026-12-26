@@ -24,6 +24,8 @@ namespace YAF.Tests.Data;
 using System.Data;
 using System.Dynamic;
 
+using NSubstitute;
+
 using YAF.Orm;
 
 using YAF.Core.Data;
@@ -151,6 +153,31 @@ public class DbAccessExtensionsTests
 
         statements.Should().Contain(s => s.Contains("REINDEX")).And.Contain(s => s.Contains("VACUUM"));
         statements.Should().NotContain(s => s.Contains("auto_vacuum"));
+    }
+
+    [Test]
+    [Description("The result of the shrink statement is no message (SQL Server returns the id of the database: \"5 Shrink operation was Successful\")")]
+    public void Shrink_Returns_No_Database_Id_Test()
+    {
+        var access = this.WithStatement(i => i.GetShrinkDatabaseSql(Arg.Any<string>()), "select 5");
+
+        access.ShrinkDatabase("yaf_").Should().BeNull();
+    }
+
+    /// <summary>
+    /// The database of the test with another statement of the data provider.
+    /// </summary>
+    private IDbAccess WithStatement(Func<IDbInformation, string> statement, string sql)
+    {
+        var access = Substitute.For<IDbAccess>();
+
+        access.Dialect.Returns(this.db.Dialect);
+        statement(access.Information).Returns(sql);
+
+        access.Execute(Arg.Any<Func<IDbConnection, string>>())
+            .Returns(call => this.db.Execute(call.Arg<Func<IDbConnection, string>>()));
+
+        return access;
     }
 
     [Test]
