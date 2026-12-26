@@ -56,13 +56,15 @@ public class AlbumController : ApiController, IHaveServiceLocator
         }
 
         var imageId = form["id"].ToType<int>();
-        // stored html encoded, it has to fit into the column
-        var newCaption = (form["value"] ?? string.Empty).Trim().EncodeToLength(HttpUtility.HtmlEncode, 255);
+        var newTitle = form["value"].Trim();
 
-        if (newCaption.Equals(this.Get<ILocalization>().GetText("ALBUM_CHANGE_TITLE")))
+        if (newTitle.Equals(this.Get<ILocalization>().GetText("ALBUM_CHANGE_TITLE")))
         {
             return this.Ok();
         }
+
+        // stored html encoded, it has to fit into the column
+        var newCaption = newTitle.EncodeToLength(HttpUtility.HtmlEncode, 255);
 
         this.Get<IAlbum>().ChangeAlbumTitle(imageId, newCaption);
 
@@ -85,14 +87,16 @@ public class AlbumController : ApiController, IHaveServiceLocator
         }
 
         var imageId = form["id"].ToType<int>();
-        // stored html encoded, it has to fit into the column
-        var newCaption = (form["value"] ?? string.Empty).Trim().EncodeToLength(HttpUtility.HtmlEncode, 255);
+        var newText = form["value"].Trim();
 
-        if (newCaption.Equals(this.Get<ILocalization>().GetText("ALBUM_IMAGE_CHANGE_CAPTION"))
-            || newCaption.Equals(this.Get<ILocalization>().GetText("ALBUM_IMAGE_CHANGE_CAPTION2")))
+        if (newText.Equals(this.Get<ILocalization>().GetText("ALBUM_IMAGE_CHANGE_CAPTION"))
+            || newText.Equals(this.Get<ILocalization>().GetText("ALBUM_IMAGE_CHANGE_CAPTION2")))
         {
             return this.Ok();
         }
+
+        // stored html encoded, it has to fit into the column
+        var newCaption = newText.EncodeToLength(HttpUtility.HtmlEncode, 255);
 
         this.Get<IAlbum>().ChangeImageCaption(imageId, newCaption);
 
