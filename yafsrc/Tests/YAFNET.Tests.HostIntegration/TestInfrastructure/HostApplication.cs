@@ -223,6 +223,11 @@ public sealed class HostApplication : IAsyncDisposable
     public const string RefusedStopForumSpamKey = "refused-key";
 
     /// <summary>
+    /// The API key with which the connection to the StopForumSpam service of the host (/add.php) breaks off.
+    /// </summary>
+    public const string BrokenStopForumSpamKey = "broken-key";
+
+    /// <summary>
     /// The API key that the AbuseIPDB blacklist of the host (/api/v2/blacklist) refuses; it answers every other key.
     /// </summary>
     public const string RefusedAbuseIpDbKey = "refused-abuse-key";
@@ -595,7 +600,15 @@ public sealed class HostApplication : IAsyncDisposable
         // the report of a spammer to StopForumSpam.com (it answers with a text that contains "success")
         app.MapGet(
             "/add.php",
-            (string api_key) => Results.Text(api_key == RefusedStopForumSpamKey ? "error: invalid api key" : "success"));
+            (string api_key, HttpContext context) =>
+            {
+                if (api_key == BrokenStopForumSpamKey)
+                {
+                    context.Abort();
+                }
+
+                return Results.Text(api_key == RefusedStopForumSpamKey ? "error: invalid api key" : "success");
+            });
 
         // the blacklist of AbuseIPDB.com: a new address, an address that is no address, a refused key
         app.MapGet(

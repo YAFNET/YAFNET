@@ -25,7 +25,7 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 /// <summary>
 /// Admin > Edit User > Kill: the own account, the guest and an admin are not killed; a spammer is reported to
 /// StopForumSpam (the service of the host), the addresses of the posts are banned and the account is suspended or
-/// deleted; a report with a key the service refuses is logged.
+/// deleted, also if the report fails (the key is refused or the service can't be reached); the admin is told then.
 /// </summary>
 public partial class ScenarioTests
 {
@@ -113,17 +113,35 @@ public partial class ScenarioTests
             OkPage(response, body);
 
             response.RequestMessage!.RequestUri!.AbsolutePath.Should().StartWith("/Admin/Users");
-            body.Should().Contain("User DeletedSpammer Killed!");
+            body.Should().Contain("User DeletedSpammer Killed!").And.Contain("User Reporting was not successful", "the admin is told that the key is refused");
 
             this.Scalar($"select count(*) from yaf_User where UserID = {deletedId}").Should().Be(0, "the account is deleted");
             this.Scalar(Reported).Should().Be(1, "the refused report is not counted");
             this.Scalar("select count(*) from yaf_EventLog where Description like '%invalid api key%'").Should().Be(1, "the refusal is logged");
+
+            // the service can't be reached: the posts are deleted, so the account must not stay active
+            await this.HostSettingsAsync(host, new Dictionary<string, string> { ["Input.StopForumSpamApiKey"] = HostApplication.BrokenStopForumSpamKey });
+
+            var unreportedId = await this.RegisterAsync("UnreportedSpammer");
+
+            // without posts the last address of the user is reported
+            this.Scalar($"update yaf_User set IP = '192.0.2.68' where UserID = {unreportedId}; select 1");
+
+            (response, body) = await KillAsync(
+                unreportedId,
+                new Dictionary<string, string> { ["Input.ReportUser"] = "true", ["Input.SuspendOrDelete"] = "delete" });
+
+            OkPage(response, body);
+
+            body.Should().Contain("User UnreportedSpammer Killed!").And.Contain("User Reporting was not successful");
+            this.Scalar($"select count(*) from yaf_User where UserID = {unreportedId}").Should().Be(0, "the account is deleted");
+            this.Scalar(Reported).Should().Be(1, "the failed report is not counted");
         }
         finally
         {
             await this.HostSettingsAsync(host, new Dictionary<string, string> { ["Input.StopForumSpamApiKey"] = string.Empty });
 
-            this.Scalar("delete from yaf_EventLog where Description like '%invalid api key%'; delete from yaf_BannedIP where Mask = '192.0.2.66'; select 1");
+            this.Scalar("delete from yaf_EventLog where Description like '%invalid api key%' or Source like '%UnreportedSpammer%'; delete from yaf_BannedIP where Mask = '192.0.2.66'; select 1");
         }
     }
 }

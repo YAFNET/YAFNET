@@ -20,6 +20,7 @@ YetAnotherForum.NET Changelog
 * Search: a damaged search index (e.g. after a crash of the server or a full disk) was an error on every search and every topic page with similar topics, and "Re-Index" could not repair it; nothing is found until the search index task creates it again from all posts (within a minute)
 * Messages: if an action left more than one message for the next page (e.g. an error and the result), only the first one was shown and the others were lost, now all of them are shown
 * Admin > Edit User > Kill User: if a post of the user had no IP address (e.g. an imported post), an empty address was reported to StopForumSpam.com instead of the address of the other posts
+* Admin > Edit User > Kill User: if StopForumSpam.com could not be reached, the posts were deleted but the user was not suspended or deleted; and if it refused the report (e.g. a wrong API key) the admin was not told. The user is suspended or deleted now in both cases, and the admin gets a message that the report failed
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

@@ -184,36 +184,7 @@ public class UsersKillModel : AdminPage
         if (this.Input.ReportUser && this.PageBoardContext.BoardSettings.StopForumSpamApiKey.IsSet() &&
             this.IpAddresses.Count != 0)
         {
-            try
-            {
-                var stopForumSpam = new StopForumSpam();
-
-                if (await stopForumSpam.ReportUserAsBotAsync(this.IpAddresses.FirstOrDefault(), user.Item1.Email, user.Item1.Name).ConfigureAwait(false))
-                {
-                    this.GetRepository<Registry>().IncrementReportedSpammers(this.PageBoardContext.BoardSettings);
-
-                    this.Get<ILogger<UsersKillModel>>().Log(
-                        this.PageBoardContext.PageUserID,
-                        "User Reported to StopForumSpam.com",
-                        $"User (Name:{user.Item1.Name}/ID:{user.Item1.ID}/IP:{this.IpAddresses.FirstOrDefault()}/Email:{user.Item1.Email}) Reported to StopForumSpam.com by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
-                        EventLogTypes.SpamBotReported);
-                }
-            }
-            catch (Exception exception)
-            {
-                this.Get<ILogger<UsersKillModel>>().Log(
-                    this.PageBoardContext.PageUserID,
-                    $"User (Name{user.Item1.Name}/ID:{user.Item1.ID}) Report to StopForumSpam.com Failed",
-                    exception);
-
-                this.PageBoardContext.SessionNotify(
-                    this.GetText("ADMIN_EDITUSER", "BOT_REPORTED_FAILED"),
-                    MessageTypes.danger);
-
-                return this.Get<ILinkBuilder>().Redirect(
-                    ForumPages.Admin_EditUser,
-                    new { u = this.Input.UserId, tab = "View9" });
-            }
+            await this.ReportUserAsync(user.Item1);
         }
 
         switch (this.Input.SuspendOrDelete)
@@ -276,6 +247,44 @@ public class UsersKillModel : AdminPage
         ];
 
         return this.Page();
+    }
+
+    /// <summary>
+    /// Reports the user to StopForumSpam.com. If the report fails (the API key is refused or the service can't be
+    /// reached) the admin is told; the user is suspended or deleted anyway, the posts are already deleted.
+    /// </summary>
+    /// <param name="user">The user.</param>
+    private async Task ReportUserAsync(User user)
+    {
+        var ipAddress = this.IpAddresses.FirstOrDefault();
+
+        try
+        {
+            // the reason why the report is refused is logged by the service
+            if (await new StopForumSpam().ReportUserAsBotAsync(ipAddress, user.Email, user.Name))
+            {
+                this.GetRepository<Registry>().IncrementReportedSpammers(this.PageBoardContext.BoardSettings);
+
+                this.Get<ILogger<UsersKillModel>>().Log(
+                    this.PageBoardContext.PageUserID,
+                    "User Reported to StopForumSpam.com",
+                    $"User (Name:{user.Name}/ID:{user.ID}/IP:{ipAddress}/Email:{user.Email}) Reported to StopForumSpam.com by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+                    EventLogTypes.SpamBotReported);
+
+                return;
+            }
+        }
+        catch (Exception exception)
+        {
+            this.Get<ILogger<UsersKillModel>>().Log(
+                this.PageBoardContext.PageUserID,
+                $"User (Name:{user.Name}/ID:{user.ID}) Report to StopForumSpam.com Failed",
+                exception);
+        }
+
+        this.PageBoardContext.SessionNotify(
+            this.GetText("ADMIN_EDITUSER", "BOT_REPORTED_FAILED"),
+            MessageTypes.danger);
     }
 
     /// <summary>
