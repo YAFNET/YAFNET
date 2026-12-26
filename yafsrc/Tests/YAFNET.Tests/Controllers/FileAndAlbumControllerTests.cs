@@ -454,6 +454,29 @@ public class FileAndAlbumControllerTests
     }
 
     [Test]
+    [Description("The editor of an album without title contains the placeholder (add title), it is not saved when it is not changed")]
+    public void Album_Placeholder_Is_Not_Saved_Test()
+    {
+        var album = this.AddAlbum(this.alice);
+        var image = this.AddAlbumImage(album, "a.png", "image/png");
+
+        // the texts of the German language file
+        this.board.Localization
+            .Add("DEFAULT", "ALBUM_CHANGE_TITLE", "Titel hinzufügen")
+            .Add("DEFAULT", "ALBUM_IMAGE_CHANGE_CAPTION", "Bildunterschrift hinzufügen")
+            .Add("DEFAULT", "ALBUM_IMAGE_CHANGE_CAPTION2", "Bildunterschrift ändern");
+
+        var controller = this.board.CreateController<AlbumController>();
+
+        controller.ChangeAlbumTitle(album, "Titel hinzufügen").Should().BeOfType<OkResult>();
+        controller.ChangeImageCaption(image, " Bildunterschrift hinzufügen ").Should().BeOfType<OkResult>();
+        controller.ChangeImageCaption(image, "Bildunterschrift ändern").Should().BeOfType<OkResult>();
+
+        this.Repository<UserAlbum>().GetById(album).Title.Should().Be("Album");
+        this.Repository<UserAlbumImage>().GetById(image).Caption.Should().BeNull();
+    }
+
+    [Test]
     [Description("The topic lookup only lists topics of forums the user is admin or moderator of")]
     public void GetTopics_Moderator_Only_Test()
     {
