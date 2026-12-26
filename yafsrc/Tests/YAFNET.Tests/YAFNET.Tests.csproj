@@ -32,6 +32,7 @@
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" Condition="'$(SqliteProvider)' != 'Microsoft.Data.Sqlite'" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite.Data\YAFNET.Data.Sqlite.Data.csproj" Condition="'$(SqliteProvider)' == 'Microsoft.Data.Sqlite'" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.SqlServer\YAFNET.Data.SqlServer.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.PostgreSQL\YAFNET.Data.PostgreSQL.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Acornima" />
