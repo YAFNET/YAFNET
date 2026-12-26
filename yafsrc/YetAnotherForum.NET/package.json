@@ -2,7 +2,7 @@
 	"name": "yetanotherforum-net",
 	"author": "Ingo Herbote",
 	"homepage": "https://www.yetanotherforum.net/",
-	"version": "4.2.2",
+	"version": "4.2.3",
 	"private": true,
 	"license": "Apache-2.0",
 	"devDependencies": {

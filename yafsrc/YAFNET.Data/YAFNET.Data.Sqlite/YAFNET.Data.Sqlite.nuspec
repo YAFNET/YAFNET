@@ -4,7 +4,7 @@
     <id>YAFNET.Data.Sqlite</id>
 	<title>YAFNET Data SQLite</title>
 	<copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-    <version>4.2.2</version>
+    <version>4.2.3</version>
     <authors>Ingo Herbote</authors>
     <owners>Ingo Herbote, YAFNET</owners>
 	<readme>README.md</readme>
@@ -17,10 +17,10 @@
     <repository type="git" url="https://github.com/YAFNET/YAFNET" />
     <dependencies>
 		<group targetFramework="net10.0">
-			<dependency id="YAFNET.Configuration" version="4.2.2" exclude="Build,Analyzers" />
-			<dependency id="YAFNET.Core" version="4.2.2" exclude="Build,Analyzers" />
+			<dependency id="YAFNET.Configuration" version="4.2.3" exclude="Build,Analyzers" />
+			<dependency id="YAFNET.Core" version="4.2.3" exclude="Build,Analyzers" />
 			<dependency id="YAFNET.Orm.Sqlite" version="1.2.0" exclude="Build,Analyzers" />
-			<dependency id="YAFNET.Types" version="4.2.2" exclude="Build,Analyzers" />
+			<dependency id="YAFNET.Types" version="4.2.3" exclude="Build,Analyzers" />
 			<dependency id="Autofac" version="9.3.5" exclude="Build,Analyzers" />
 			<dependency id="SourceGear.sqlite3" version="3.55.0" exclude="Build,Analyzers" />
 			<dependency id="System.Data.SQLite" version="2.0.5" exclude="Build,Analyzers" />

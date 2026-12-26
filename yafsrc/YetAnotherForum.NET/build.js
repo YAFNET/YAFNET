@@ -29,6 +29,11 @@ const themesFolder = 'wwwroot/lib/themes';
  */
 const themeKitFolder = '../YAFNET.ThemeKit';
 
+/**
+ * The chat package YAFNET.UI.Chat, it has its own package.json and scripts.
+ */
+const chatFolder = '../YAFNET.UI/YAFNET.UI.Chat';
+
 const themes = fs.readdirSync(themesFolder, { withFileTypes: true })
 	.filter(entry => entry.isDirectory())
 	.map(entry => entry.name);
@@ -81,7 +86,7 @@ const versionReplacements = [
 			'../Directory.Build.props',
 			'../Tests/Directory.Build.props',
 			'../YAFNET.UI/YAFNET.RazorPages/YAFNET.RazorPages.csproj',
-			'../YAFNET.UI/YAFNET.UI.Chat/YAFNET.UI.Chat.csproj'
+			`${chatFolder}/YAFNET.UI.Chat.csproj`
 		],
 		patterns: [
 			[/Version>([\d.]+)<\//, `Version>${pkg.version}</`],
@@ -100,9 +105,19 @@ const versionReplacements = [
 		]
 	},
 	{
-		files: [`${themeKitFolder}/package.json`],
+		files: [
+			`${themeKitFolder}/package.json`,
+			`${chatFolder}/package.json`
+		],
 		patterns: [
 			[/"version": "([\d.]+)"/, `"version": "${pkg.version}"`]
+		]
+	},
+	{
+		// the lock file has the version twice, both after the name of the package (g flag)
+		files: [`${chatFolder}/package-lock.json`],
+		patterns: [
+			[/"name": "yafnet-chat",(\s+)"version": "([\d.]+)"/g, `"name": "yafnet-chat",$1"version": "${pkg.version}"`]
 		]
 	},
 	{
@@ -179,6 +194,11 @@ async function buildStylesheet([source, destination], prefixer) {
 
 function runWebpack() {
 	execFileSync(process.execPath, [require.resolve('webpack-cli/bin/cli.js')], { stdio: 'inherit' });
+}
+
+// the chat has its own webpack config and node_modules (npm install in its folder)
+function runChatWebpack() {
+	execFileSync(process.execPath, ['node_modules/webpack-cli/bin/cli.js'], { cwd: chatFolder, stdio: 'inherit' });
 }
 
 // writes the Font Awesome icons used by the forum to wwwroot/lib/_fontawesome-icons.scss
@@ -439,7 +459,7 @@ const tasks = {
 		}
 	},
 
-	updateVersionNumber() {
+	async updateVersionNumber() {
 		for (const { files, patterns, optional } of versionReplacements) {
 			for (const file of files) {
 				if (optional && !fs.existsSync(file)) {
@@ -454,6 +474,10 @@ const tasks = {
 		}
 
 		console.log(`version set to ${pkg.version}`);
+
+		// the header of the built scripts contains the version
+		await runStep('webpack', runWebpack);
+		runChatWebpack();
 	}
 };
 

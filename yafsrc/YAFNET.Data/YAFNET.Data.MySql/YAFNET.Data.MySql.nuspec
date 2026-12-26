@@ -4,7 +4,7 @@
     <id>YAFNET.Data.MySql</id>
 	<title>YAFNET MySql Data </title>
 	<copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-    <version>4.2.2</version>
+    <version>4.2.3</version>
     <authors>Ingo Herbote</authors>
     <owners>Ingo Herbote, YAFNET</owners>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
@@ -17,10 +17,10 @@
     <repository type="git" url="https://github.com/YAFNET/YAFNET" />
     <dependencies>
 		<group targetFramework="net10.0">
-			<dependency id="YAFNET.Configuration" version="4.2.2" exclude="Build,Analyzers" />
-			<dependency id="YAFNET.Core" version="4.2.2" exclude="Build,Analyzers" />
+			<dependency id="YAFNET.Configuration" version="4.2.3" exclude="Build,Analyzers" />
+			<dependency id="YAFNET.Core" version="4.2.3" exclude="Build,Analyzers" />
 			<dependency id="YAFNET.Orm.MySql" version="1.2.0" exclude="Build,Analyzers" />
-			<dependency id="YAFNET.Types" version="4.2.2" exclude="Build,Analyzers" />
+			<dependency id="YAFNET.Types" version="4.2.3" exclude="Build,Analyzers" />
 			<dependency id="Autofac" version="9.3.5" exclude="Build,Analyzers" />
 			<dependency id="MySqlBackup.NET.MySqlConnector" version="2.7.1" exclude="Build,Analyzers" />
 			<dependency id="MySqlConnector" version="3.0.0" exclude="Build,Analyzers" />
