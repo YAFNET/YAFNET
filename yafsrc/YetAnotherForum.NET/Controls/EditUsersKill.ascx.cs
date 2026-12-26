@@ -46,16 +46,16 @@ public partial class EditUsersKill : BaseUserControl
         field ??= this.GetRepository<Message>().GetAllUserMessages(this.User.Item1.ID);
 
     /// <summary>
-    ///   Gets IPAddresses.
+    /// Gets the IP addresses of the posts of the user, without posts with an address the last address of the user.
     /// </summary>
-    
     public List<string> IPAddresses
     {
         get
         {
-            var list = this.AllPostsByUser.Select(m => m.IP).OrderBy(x => x).Distinct().ToList();
+            // a post can have no address (e.g. an imported post)
+            var list = this.AllPostsByUser.Select(m => m.IP).Where(ip => ip.IsSet()).OrderBy(x => x).Distinct().ToList();
 
-            if (list.Count.Equals(0))
+            if (list.Count.Equals(0) && this.User.Item1.IP.IsSet())
             {
                 list.Add(this.User.Item1.IP);
             }
@@ -280,7 +280,9 @@ public partial class EditUsersKill : BaseUserControl
 
         this.ReportUserRow.Visible = this.PageBoardContext.BoardSettings.StopForumSpamApiKey.IsSet();
 
-        // load ip address history for user...
+        // load ip address history for user (the view state has the list of the page before)...
+        this.IpAddresses.Text = string.Empty;
+
         this.IPAddresses.Take(5).ForEach(
             ipAddress => this.IpAddresses.Text +=
                              $@"<a href=""{string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, ipAddress)}""
