@@ -69,9 +69,9 @@ public static class UserRepositoryExtensions
             // -- does user have rank from his board?
             if (rankInfo.Item2.BoardID != rankInfo.Item1.BoardID)
             {
-                // -- get the highest rank user can get
+                // -- get the highest rank of the board of the user
                 var result = await repository.GetRepository<Rank>().GetAsync(x =>
-                    x.BoardID == rankInfo.Item2.BoardID && (x.Flags & 2) == 2 &&
+                    x.BoardID == rankInfo.Item1.BoardID && (x.Flags & 2) == 2 &&
                     x.MinPosts <= rankInfo.Item1.NumPosts);
 
                 newRank = result.MaxBy(x => x.MinPosts);

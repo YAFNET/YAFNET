@@ -147,6 +147,26 @@ public class UserRepositoryTests
     }
 
     [Test]
+    [Description("A user with a rank of another board gets the highest ladder rank of the own board")]
+    public async Task PromoteAsync_Rank_Of_Another_Board_Test()
+    {
+        this.db.AddRank("Newbie", 0, isLadder: true);
+        var regular = this.db.AddRank("Regular", 10, isLadder: true);
+        var foreign = this.db.AddRank("Foreign", 0, isLadder: true, configure: r => r.BoardID = 2);
+        this.db.AddRank("Foreign regular", 10, isLadder: true, configure: r => r.BoardID = 2);
+
+        var user = this.db.AddUser("Moved", u =>
+        {
+            u.RankID = foreign;
+            u.NumPosts = 12;
+        });
+
+        await this.Users.PromoteAsync(user);
+
+        (await this.Users.GetByIdAsync(user)).RankID.Should().Be(regular);
+    }
+
+    [Test]
     [Description("Users on a rank ladder get promoted to the highest rank their post count allows")]
     public async Task PromoteAsync_Ladder_Test()
     {

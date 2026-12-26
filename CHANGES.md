@@ -1,6 +1,10 @@
 YetAnotherForum.NET Changelog
 ====================
 
+# YetAnotherForum.NET v4.2.4
+## 🐞 Bug fixes
+* Ranks: a user whose rank belongs to another board was promoted to a ladder rank of that other board, now to the highest ladder rank of the own board the number of posts allows
+
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features
 * Topics: the title and the options of a topic (description, tags, priority and its end, style, version, event, persistent) can be edited in a dialog on the topic page (the pen next to the title, or Manage Topic > Edit Topic), without editing the first post; for moderators and the topic starter (as long as the first post can be edited). The moderation log lists the topics of other members a moderator edited
