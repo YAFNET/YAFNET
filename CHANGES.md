@@ -4,6 +4,7 @@ YetAnotherForum.NET Changelog
 # YetAnotherForum.NET v4.2.4
 ## 🛠️ Improvements
 * For developers: members nothing in the forum used were removed: IDbAccess.GetCommand (with DbAccessBase.MapParameters and DbCommand.ReplaceCommandText), IDbAccess.CreateConnection (CreateConnectionOpen stays), IRepository.DeleteByIdsAsync, and Delete(userId) of the read tracking repositories (TopicReadTracking, ForumReadTracking)
+* For developers: the example module ExampleBBCodeModule was removed, the new wiki page "BB code extensions" explains how to write a BB code with and without a module (also as a plugin)
 
 ## 🐞 Bug fixes
 * Ranks: a user whose rank belongs to another board was promoted to a ladder rank of that other board, now to the highest ladder rank of the own board the number of posts allows
