@@ -95,13 +95,16 @@ public class ForumsModel : AdminPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        if (!await this.GetRepository<Category>().DeleteByIdAsync(id))
+        // e.g. another admin added a forum while the list was open
+        if (await this.GetRepository<Forum>().ExistsAsync(x => x.CategoryID == id))
         {
             return this.PageBoardContext.SessionNotify(
                 this.GetText("ADMIN_FORUMS", "MSG_NOT_DELETE"),
                 MessageTypes.warning,
                 ForumPages.Admin_Forums);
         }
+
+        await this.GetRepository<Category>().DeleteByIdAsync(id);
 
         // the notification shows the message as html
         return this.PageBoardContext.SessionNotify(
