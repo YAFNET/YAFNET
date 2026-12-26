@@ -141,7 +141,7 @@ public class ProfileDefinitionAndSimpleRuleTests
     {
         var rule = new SimpleReplaceRule(":-)", "<img alt=\":-)\">");
         rule.RuleRank.Should().Be(100);
-        rule.RuleDescription.Should().Be("Find = \":-)\"");
+        rule.Invoking(r => r.CompareTo("no rule")).Should().Throw<ArgumentException>();
 
         var engine = new ProcessReplaceRules();
         engine.AddRule(rule);

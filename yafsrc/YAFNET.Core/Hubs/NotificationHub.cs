@@ -60,18 +60,6 @@ public class NotificationHub(
     public static string ForumGroup(int forumId) => $"forum-{forumId}";
 
     /// <summary>
-    /// Sends the new activity notification back to the calling connection.
-    /// </summary>
-    /// <param name="alerts">The number of new alerts.</param>
-    /// <returns>A task that represents the send.</returns>
-    public Task SendNewActivityAsync(int alerts)
-    {
-        return this.Clients
-            .Client(this.Context.ConnectionId)
-            .NewActivityAsync(alerts);
-    }
-
-    /// <summary>
     /// Subscribes the connection to the real-time updates (new topics and posts) of all forums the user can read.
     /// Nothing is done if live updates are disabled.
     /// </summary>

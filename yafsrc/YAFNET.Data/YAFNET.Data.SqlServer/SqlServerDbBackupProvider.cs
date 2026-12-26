@@ -107,13 +107,6 @@ public class SqlServerDbBackupProvider : IDbBackupProvider
     {
         var sqlServerFolder = this.SqlServerBackupFolder;
 
-        if (sqlServerFolder.IsNotSet())
-        {
-            return DbBackupSupport.NotSupported(
-                "SQL Server writes the backup on its own disk: the backup needs a folder that SQL Server and the application share, "
-                + "configured as BoardConfiguration:SqlServerBackupFolder (the folder as SQL Server sees it) and BoardConfiguration:BackupFolder (as the application sees it).");
-        }
-
         var edition = await ScalarAsync<int>(dbAccess, "SELECT CAST(SERVERPROPERTY('EngineEdition') AS int)");
 
         if (CloudEditions.Contains(edition))

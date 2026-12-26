@@ -38,11 +38,6 @@ using YAF.Types.Objects.Model;
 /// </summary>
 public interface IAspNetUsersHelper
 {
-    /// <summary>
-    /// Gets the identity users as a query.
-    /// </summary>
-    IQueryable<AspNetUsers> Users { get; }
-
     /// <summary>Gets the password hasher that hashes and verifies the passwords.</summary>
     IPasswordHasher<AspNetUsers> PasswordHasher { get; }
 

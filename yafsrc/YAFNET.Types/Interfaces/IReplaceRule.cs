@@ -29,11 +29,6 @@ using System.Threading.Tasks;
 public interface IReplaceRule
 {
     /// <summary>
-    ///   Gets the description of the rule (e.g. its regular expression).
-    /// </summary>
-    string RuleDescription { get; }
-
-    /// <summary>
     /// Applies the rule to the text.
     /// </summary>
     /// <param name="text">

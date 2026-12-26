@@ -84,11 +84,6 @@ public class FontSizeRegexReplaceRule : VariableRegexReplaceRule
                 break;
         }
 
-        if (size > sizes.Length)
-        {
-            size = 5;
-        }
-
         return $"{sizes[size - 1]}%";
     }
 }

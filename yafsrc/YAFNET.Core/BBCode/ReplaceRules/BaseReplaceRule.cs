@@ -39,11 +39,6 @@ public abstract class BaseReplaceRule : IComparable, IReplaceRule
     public int RuleRank { get; set; } = 50;
 
     /// <summary>
-    ///   Gets a description of the rule (e.g. its search expression, for debugging).
-    /// </summary>
-    public virtual string RuleDescription => string.Empty;
-
-    /// <summary>
     /// Applies the rule to the text.
     /// </summary>
     /// <param name="text">

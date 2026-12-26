@@ -31,7 +31,6 @@ using YAF.Core.Context;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Identity;
 using YAF.Types.Modals;
 
@@ -42,13 +41,6 @@ using YAF.Types.Modals;
 /// <seealso cref="YAF.Core.BasePages.InstallPage" />
 public class InstallModel : InstallPage
 {
-    /// <summary>
-    /// Gets the database access.
-    /// </summary>
-    /// <value>
-    /// The database access.
-    /// </value>
-    public IDbAccess DbAccess => this.Get<IDbAccess>();
 
     /// <summary>
     /// Called when [get].

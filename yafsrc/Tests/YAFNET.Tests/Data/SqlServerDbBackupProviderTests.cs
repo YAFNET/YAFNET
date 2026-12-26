@@ -21,7 +21,9 @@
 
 namespace YAF.Tests.Data;
 
+using System.Data;
 using System.IO;
+using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Hosting;
 
@@ -29,6 +31,7 @@ using NSubstitute;
 
 using YAF.Data.SqlServer;
 using YAF.Types.Interfaces;
+using YAF.Types.Interfaces.Data;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -53,6 +56,31 @@ public class SqlServerDbBackupProviderTests
 
         Path.IsPathRooted(path).Should().BeTrue();
         path.Should().Be(Path.Combine(expectedFolder, "yaf-backup-20261114-010000.bak"));
+    }
+
+    [Test]
+    [Description("Azure SQL has no backup to a disk")]
+    public async Task Azure_Is_Not_Supported_Test()
+    {
+        var access = Substitute.For<IDbAccess>();
+
+        // the engine edition of Azure SQL
+        access.ExecuteAsync(Arg.Any<Func<IDbConnection, Task<int>>>()).ReturnsForAnyArgs(Task.FromResult(5));
+
+        var support = await CreateProvider("App_Data/Backups", Path.GetTempPath()).CheckSupportAsync(access, Path.GetTempPath());
+
+        support.IsSupported.Should().BeFalse();
+        support.Reason.Should().Be("Azure SQL doesn't support backups to a disk.");
+    }
+
+    [Test]
+    [Description("Without a configured folder it is the default backup folder of the application")]
+    public void Default_Folder_Test()
+    {
+        var contentRoot = Path.Combine(Path.GetTempPath(), "yaf-content-root");
+
+        CreateProvider(null, contentRoot).SqlServerBackupFolder
+            .Should().Be(Path.GetFullPath(Path.Combine(contentRoot, "App_Data", "Backups")));
     }
 
     /// <summary>

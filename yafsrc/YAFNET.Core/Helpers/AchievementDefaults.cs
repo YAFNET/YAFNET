@@ -65,11 +65,6 @@ public static class AchievementDefaults
     ];
 
     /// <summary>
-    /// Gets the text keys of the default achievements.
-    /// </summary>
-    public static IEnumerable<string> Keys => Defaults.Select(d => d.Key);
-
-    /// <summary>
     /// Creates the default achievements of a board.
     /// </summary>
     /// <param name="boardId">The board id.</param>

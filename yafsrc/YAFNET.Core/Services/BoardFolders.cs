@@ -59,11 +59,6 @@ public class BoardFolders
     public string Uploads => $"{this.BoardFolder}uploads";
 
     /// <summary>
-    /// Gets the images folder.
-    /// </summary>
-    public string Images => $"{this.BoardFolder}images";
-
-    /// <summary>
     /// Gets the folder of the avatar images.
     /// </summary>
     public string Avatars => $"{this.BoardFolder}images/Avatars";

@@ -61,11 +61,6 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     /// </summary>
     public IServiceLocator ServiceLocator { get; protected set; }
 
-    /// <summary>
-    /// Gets the identity users.
-    /// </summary>
-    public IQueryable<AspNetUsers> Users => this.Get<AspNetUsersManager>().AspNetUsers;
-
     /// <summary>Gets the password hasher, used to hash/verify passwords.</summary>
     public IPasswordHasher<AspNetUsers> PasswordHasher => this.Get<AspNetUsersManager>().PasswordHasher;
 

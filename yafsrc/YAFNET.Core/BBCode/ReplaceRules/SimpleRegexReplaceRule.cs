@@ -83,11 +83,6 @@ public class SimpleRegexReplaceRule : BaseReplaceRule
     protected ReplaceTemplate Template => this.template ??= new ReplaceTemplate(this.RegExReplace);
 
     /// <summary>
-    ///   Gets the description of the rule (the search expression).
-    /// </summary>
-    public override string RuleDescription => $"RegExSearch = \"{this.RegExSearch}\"";
-
-    /// <summary>
     /// Replaces every match with the replace text; the HTML of the result is kept out of the other rules.
     /// </summary>
     /// <param name="text">

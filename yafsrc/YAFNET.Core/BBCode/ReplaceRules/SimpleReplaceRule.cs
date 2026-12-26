@@ -55,11 +55,6 @@ public class SimpleReplaceRule : BaseReplaceRule
     }
 
     /// <summary>
-    ///   Gets the description of the rule (the text to find).
-    /// </summary>
-    public override string RuleDescription => $"Find = \"{this.find}\"";
-
-    /// <summary>
     /// Replaces every occurrence of the text with a placeholder of the replace text.
     /// </summary>
     /// <param name="text">

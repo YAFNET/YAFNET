@@ -285,15 +285,6 @@ public class SyndicationFeeds(
     /// </returns>
     private static string FormatUrlForFeed(string inputUrl)
     {
-        var formattedUrl = inputUrl;
-
-        formattedUrl = formattedUrl.Replace(".", "-").Replace("/", "-");
-
-        if (formattedUrl.EndsWith('/'))
-        {
-            formattedUrl = formattedUrl[..^1];
-        }
-
-        return formattedUrl;
+        return inputUrl.Replace(".", "-").Replace("/", "-");
     }
 }
