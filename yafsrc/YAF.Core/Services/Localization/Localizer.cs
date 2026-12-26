@@ -25,7 +25,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-using YAF.Core.Services.Startup;
 using YAF.Types.Objects.Language;
 
 /// <summary>
@@ -33,6 +32,11 @@ using YAF.Types.Objects.Language;
 /// </summary>
 public class Localizer
 {
+    /// <summary>
+    ///   Whether the culture of the user or the board is used.
+    /// </summary>
+    private readonly bool initCulture;
+
     /// <summary>
     ///   The current page.
     /// </summary>
@@ -61,22 +65,48 @@ public class Localizer
     /// <param name="fileName">
     /// The file name.
     /// </param>
-    /// <param name="initCulture"></param>
+    /// <param name="initCulture">
+    /// Whether <see cref="GetCulture"/> uses the culture of the user or the board.
+    /// </param>
     public Localizer(string fileName, bool initCulture)
     {
         this.fileName = fileName.Replace(".xml", ".json");
+        this.initCulture = initCulture;
         this.LoadFile();
-
-        if (initCulture)
-        {
-            this.InitCulture();
-        }
     }
 
     /// <summary>
-    ///   Gets LanguageCode.
+    ///   Gets the culture of the language file. The localizer is cached for all readers of the language, the culture of
+    ///   the current reader is <see cref="GetCulture"/>.
     /// </summary>
     public CultureInfo CurrentCulture { get; private set; }
+
+    /// <summary>
+    /// Gets the culture of the current reader: the culture of the user or of the board if it has the language of the
+    /// file (e.g. en-GB for the english texts), otherwise the culture of the language file.
+    /// </summary>
+    /// <returns>
+    /// The culture.
+    /// </returns>
+    public CultureInfo GetCulture()
+    {
+        // no reader in a background task (e.g. the digest), and no page if the database is not available
+        if (!this.initCulture || HttpContext.Current is null || BoardContext.Current.PageIsNull())
+        {
+            return this.CurrentCulture;
+        }
+
+        // Culture code is missing for a user until he saved his profile, then it is the culture of the board
+        var cultureUser = BoardContext.Current.PageUser.Culture?.Trim();
+
+        if (cultureUser is { Length: > 5 })
+        {
+            cultureUser = cultureUser.Substring(0, 2);
+        }
+
+        return this.GetCultureOfLanguage(cultureUser)
+               ?? this.GetCultureOfLanguage(BoardContext.Current.BoardSettings.Culture) ?? this.CurrentCulture;
+    }
 
     /// <summary>
     /// The get nodes using query.
@@ -215,53 +245,32 @@ public class Localizer
     }
 
     /// <summary>
-    /// Initializes the culture.
+    /// Gets a culture of the user or the board, if it has the language of the language file.
     /// </summary>
-    private void InitCulture()
+    /// <param name="name">
+    /// The name of the culture.
+    /// </param>
+    /// <returns>
+    /// The culture, or null if it has another language, is missing or unknown.
+    /// </returns>
+    private CultureInfo GetCultureOfLanguage(string name)
     {
-        if (!BoardContext.Current.Get<StartupInitializeDb>().Initialized)
-        {
-            return;
-        }
-
-        var langCode = this.CurrentCulture.TwoLetterISOLanguageName;
-
-        // vzrus: Culture code is missing for a user until he saved his profile.
-        // First set it to board culture
-        try
-        {
-            if (langCode.Equals(BoardContext.Current.BoardSettings.Culture.Substring(0, 2)))
-            {
-                this.CurrentCulture = new CultureInfo(BoardContext.Current.BoardSettings.Culture);
-            }
-        }
-        catch (Exception)
-        {
-            this.CurrentCulture = new CultureInfo(BoardContext.Current.BoardSettings.Culture);
-        }
-
-        var cultureUser = BoardContext.Current.PageUser.Culture;
+        name = name?.Trim();
 
         // a culture without language code (saved by older versions without check) is ignored (Substring failed)
-        if (!cultureUser.IsSet() || cultureUser.Trim().Length < 2)
+        if (name is not { Length: >= 2 }
+            || !name.Substring(0, 2).Equals(this.CurrentCulture.TwoLetterISOLanguageName))
         {
-            return;
-        }
-
-        if (!cultureUser.Trim().Substring(0, 2).Equals(langCode))
-        {
-            return;
+            return null;
         }
 
         try
         {
-            this.CurrentCulture =
-                new CultureInfo(
-                    cultureUser.Trim().Length > 5 ? cultureUser.Trim().Substring(0, 2) : cultureUser.Trim());
+            return new CultureInfo(name);
         }
-        catch (Exception)
+        catch (CultureNotFoundException)
         {
-            this.CurrentCulture = new CultureInfo(BoardContext.Current.BoardSettings.Culture);
+            return null;
         }
     }
 

@@ -429,7 +429,7 @@ public class Localization : ILocalization
     {
         if (this.localizer != null)
         {
-            return this.localizer.CurrentCulture;
+            return this.culture ?? this.localizer.CurrentCulture;
         }
 
         var isInstallPage = this.TransPage.IsSet() && this.TransPage.Equals("INSTALL");
@@ -488,8 +488,8 @@ public class Localization : ILocalization
 
         try
         {
-            // try to load culture info defined in localization file
-            this.culture = this.localizer.CurrentCulture;
+            // the culture of the reader (the localizer is cached for all readers of the language)
+            this.culture = this.localizer.GetCulture();
         }
         catch
         {
@@ -512,7 +512,7 @@ public class Localization : ILocalization
     {
         if (this.localizer != null)
         {
-            return this.localizer.CurrentCulture;
+            return this.culture ?? this.localizer.CurrentCulture;
         }
 
         string fileName;

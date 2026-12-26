@@ -22,6 +22,7 @@
 namespace YAF.Tests.Services;
 
 using System.IO;
+using System.Web;
 
 using YAF.Core.Services.Localization;
 using YAF.Tests.TestInfrastructure;
@@ -143,6 +144,54 @@ public class LocalizerTests
         var localizer = this.CreateLocalizer(GermanJson.Replace("\"@code\": \"de\"", $"\"@code\": \"{code}\""));
 
         localizer.CurrentCulture.Name.Should().Be(expected);
+    }
+
+    [Test]
+    [Description("The localizer is cached for all readers of a language: everybody gets the own culture and not the one of the first reader")]
+    public void Culture_Of_The_Reader_Test()
+    {
+        File.WriteAllText(Path.Combine(this.folder, "german.json"), GermanJson);
+
+        this.board.BoardSettings.Culture = "en-US";
+        this.board.PageUser.Culture = "de-AT";
+
+        var localizer = new Localizer(Path.Combine(this.folder, "german.json"), true);
+
+        localizer.GetCulture().Name.Should().Be("de-AT");
+
+        this.board.PageUser.Culture = "de-CH";
+        localizer.GetCulture().Name.Should().Be("de-CH");
+
+        // another language, no culture or an unknown one: the culture of the language file
+        foreach (var culture in new[] { "fr-FR", null, "x", "de-!!" })
+        {
+            this.board.PageUser.Culture = culture;
+            localizer.GetCulture().Name.Should().Be("de");
+        }
+
+        // the culture of the board, if it has the language
+        this.board.BoardSettings.Culture = "de-DE";
+        this.board.PageUser.Culture = null;
+        localizer.GetCulture().Name.Should().Be("de-DE");
+
+        // a long culture is the language for a user, and stays as it is for the board
+        this.board.PageUser.Culture = "de-DE-1996";
+        localizer.GetCulture().Name.Should().Be("de");
+
+        localizer.CurrentCulture.Name.Should().Be("de", "the shared localizer is not changed");
+
+        // a background task has no reader
+        var context = HttpContext.Current;
+        HttpContext.Current = null;
+
+        try
+        {
+            localizer.GetCulture().Name.Should().Be("de");
+        }
+        finally
+        {
+            HttpContext.Current = context;
+        }
     }
 
     [Test]
