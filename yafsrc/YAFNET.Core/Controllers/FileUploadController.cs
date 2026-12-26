@@ -109,23 +109,10 @@ public class FileUpload : ForumBaseController
                 return await Task.FromResult<ActionResult<List<FilesUploadStatus>>>(statuses);
             }
 
-            if (fileName.IsSet())
+            // Check for Illegal Chars (a file without a name has no allowed extension)
+            if (!FileHelper.ValidateFileName(fileName))
             {
-                // Check for Illegal Chars
-                if (!FileHelper.ValidateFileName(fileName))
-                {
-                    fileName = FileHelper.CleanFileName(fileName);
-                }
-            }
-            else
-            {
-                statuses.Add(
-                    new FilesUploadStatus
-                    {
-                        error = "File does not have a name"
-                    });
-
-                return await Task.FromResult<ActionResult<List<FilesUploadStatus>>>(statuses);
+                fileName = FileHelper.CleanFileName(fileName);
             }
 
             if (fileName.Length > 220)

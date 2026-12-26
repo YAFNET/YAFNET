@@ -618,13 +618,6 @@ public static class UserRepositoryExtensions
             await repository.GetRepository<PrivateMessage>().DeleteAsync(x => x.FromUserId == user.ID);
             await repository.GetRepository<PrivateMessage>().DeleteAsync(x => x.ToUserId == user.ID);
 
-            // legacy private messages
-            if (await repository.GetRepository<UserPMessage>().TableExistsAsync())
-            {
-                await repository.GetRepository<UserPMessage>().DeleteAsync(x => x.UserID == user.ID);
-                await repository.GetRepository<PMessage>().DeleteAsync(x => x.FromUserID == user.ID);
-            }
-
             await repository.GetRepository<Thanks>()
                 .DeleteAsync(x => x.ThanksFromUserID == user.ID || x.ThanksToUserID == user.ID);
             await repository.GetRepository<Buddy>().DeleteAsync(x => x.FromUserID == user.ID);

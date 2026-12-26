@@ -254,17 +254,6 @@ public class UserProfileModel : ForumPage
     }
 
     /// <summary>
-    /// Gets the suspend units.
-    /// </summary>
-    /// <value>The suspend units.</value>
-    public List<SelectListItem> SuspendUnits =>
-    [
-        new(this.GetText("PROFILE", "DAYS"), "1"),
-        new(this.GetText("PROFILE", "HOURS"), "2"),
-        new(this.GetText("PROFILE", "MINUTES"), "3")
-    ];
-
-    /// <summary>
     /// add page links.
     /// </summary>
     /// <param name="userDisplayName">

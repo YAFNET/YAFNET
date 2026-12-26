@@ -339,16 +339,10 @@ public class SettingsModel : AdminPage
 
         this.Input.Theme = boardSettings.Theme.Contains(".xml") ? "yaf" : boardSettings.Theme;
 
-        var langFileCulture = StaticDataHelper.CultureDefaultFromFile(boardSettings.Language) ?? "en-US";
-
-        this.Input.Culture = boardSettings.Culture;
-
-        if (this.Input.Culture.IsNotSet())
-        {
-            // If 2-letter language code is the same we return Culture, else we return  a default full culture from language file
-            this.Input.Culture =
-                langFileCulture[..2] == boardSettings.Culture ? boardSettings.Culture : langFileCulture;
-        }
+        // without a culture the one of the language file
+        this.Input.Culture = boardSettings.Culture.IsSet()
+                                 ? boardSettings.Culture
+                                 : StaticDataHelper.CultureDefaultFromFile(boardSettings.Language) ?? "en-US";
 
         this.Input.ShowTopic = boardSettings.ShowTopicsDefault;
 
