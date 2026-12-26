@@ -810,6 +810,39 @@ public class LuceneSearchTests
     }
 
     [Test]
+    [Description("The lock of another writer that is still open (e.g. of another process) is never removed: two writers damage the index")]
+    public void Lock_Of_Another_Writer_Is_Not_Removed_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the first fox");
+
+        var folder = Path.Combine(this.webRoot, "App_Data", "Search_Data");
+
+        using var directory = Lucene.Net.Store.FSDirectory.Open(folder);
+        using var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
+
+        using (var other = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer)))
+        {
+            this.NewSearch().ClearSearchIndex().Should().BeFalse("the other writer holds the lock");
+
+            other.AddDocument([new TextField("Message", "the fox of the other writer", Field.Store.YES)]);
+            other.Commit();
+        }
+
+        this.LoggedErrors().Should().ContainSingle().Which.Should().BeOfType<Lucene.Net.Store.LockObtainFailedException>();
+        this.NewSearch().CountHits("fox").Should().Be(2);
+    }
+
+    private List<Exception> LoggedErrors()
+    {
+        return
+        [
+            .. this.searchLogger.ReceivedCalls()
+                .Where(call => call.GetMethodInfo().Name == nameof(Microsoft.Extensions.Logging.ILogger.Log))
+                .Select(call => call.GetArguments()[3]).OfType<Exception>()
+        ];
+    }
+
+    [Test]
     [Description("When the search index folder can't be created the posts are not indexed, the cause is logged instead of a lock error and nothing throws")]
     public async Task Search_Index_Folder_Not_Writable_Test()
     {

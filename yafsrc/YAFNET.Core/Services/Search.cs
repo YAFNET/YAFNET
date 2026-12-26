@@ -202,7 +202,7 @@ public class Search(
     }
 
     /// <summary>
-    /// Opens a writer of the index (a stale write lock is removed if the lock can't be obtained).
+    /// Opens a writer of the index.
     /// </summary>
     /// <param name="folder">The search index folder.</param>
     /// <returns>The writer.</returns>
@@ -212,22 +212,11 @@ public class Search(
         // without write access Lucene only reports a "Lock obtain timed out" error
         EnsureSearchIndexFolderIsWritable(folder);
 
-        // the lock file is not deleted: it is the lock of a writer that is still open (the worker of another process,
-        // e.g. while the application pool is recycled), the native lock of a writer that was not closed ends with
-        // its process
+        // the lock file is never deleted: it is the lock of a writer that is still open (the worker of another process,
+        // e.g. while the application pool is recycled), two writers damage the index. The native lock of a writer that
+        // was not closed ends with its process
 
-        try
-        {
-            return new IndexWriter(FSDirectory.Open(folder), CreateWriterConfig());
-        }
-        catch (LockObtainFailedException)
-        {
-            var directoryInfo = new DirectoryInfo(folder);
-            var directory = FSDirectory.Open(directoryInfo, new SimpleFSLockFactory(directoryInfo));
-            IndexWriter.Unlock(directory);
-
-            return new IndexWriter(FSDirectory.Open(folder), CreateWriterConfig());
-        }
+        return new IndexWriter(FSDirectory.Open(folder), CreateWriterConfig());
     }
 
     /// <summary>
