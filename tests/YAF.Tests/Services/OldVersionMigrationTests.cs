@@ -23,6 +23,7 @@ namespace YAF.Tests.Services;
 
 using YAF.Core.Migrations;
 using YAF.Orm;
+using YAF.Orm.Migrations;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Interfaces.Data;
 using YAF.Types.Models;
@@ -76,5 +77,20 @@ public class OldVersionMigrationTests
         new Migration86().MigrateDatabase(board.Resolve<IDbAccess>());
 
         db.Scalar<string>($"SELECT Description FROM {table}").Should().Be("old text");
+    }
+
+    [Test]
+    [Description("The old column is removed, also without a default constraint (only SQL Server has one)")]
+    public void Migration92_Removes_Dark_Mode_Test()
+    {
+        using var board = new TestBoardContext(useDatabase: true);
+
+        using var db = board.Database.Open();
+
+        db.Execute($"ALTER TABLE {db.GetDialect().QuoteTable<User>()} ADD DarkMode INTEGER NOT NULL DEFAULT 0");
+
+        new Migrator(board.Resolve<IDbAccess>().Database, typeof(Migration92)).Run(throwIfError: true);
+
+        db.ColumnExists<User>("DarkMode").Should().BeFalse();
     }
 }

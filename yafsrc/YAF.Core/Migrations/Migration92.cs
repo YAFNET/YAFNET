@@ -46,12 +46,12 @@ public class Migration92 : MigrationBase
 
         var constraintName = this.Db.GetConstraint<User>(columnName, ConstraintKind.Default)?.Name;
 
-        if (!constraintName.IsSet())
+        // only SQL Server has the default as an object of its own
+        if (constraintName.IsSet())
         {
-            return;
+            this.Db.DropConstraint<User>(constraintName);
         }
 
-        this.Db.DropConstraint<User>(constraintName);
         this.Db.DropColumn<User>(columnName);
     }
 }
