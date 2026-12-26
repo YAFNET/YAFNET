@@ -357,8 +357,10 @@ public static class IDbAccessExtensions
                             $"Not Supported by {dbAccess.Dialect.ServerName} Server");
                     }
 
-                    // null for a statement without a result (e.g. ALTER DATABASE)
-                    return await db.ScalarAsync<string>(sql);
+                    // SQL Server returns a row for each file, it starts with the id of the database (no message)
+                    await db.ExecuteAsync(sql);
+
+                    return null;
                 });
         }
 

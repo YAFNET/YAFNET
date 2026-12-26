@@ -24,10 +24,14 @@ using System.IO.Compression;
 
 using Microsoft.Extensions.DependencyInjection;
 
+using YAF.Data.SqlServer;
+using YAF.Tests.HostIntegration.TestInfrastructure;
 using YAF.Tests.UpgradeTests.Infrastructure;
 using YAF.Types.Extensions.Data;
+using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Services;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The database backup (Admin > Backup) of the upgraded forum.
@@ -88,22 +92,126 @@ public partial class UpgradeTests
     }
 
     /// <summary>
-    /// The maintenance of the database (Admin > Reindex): the statistics of the indexes (SQL Server) and the optimize
-    /// of the tables (MySQL).
+    /// SQL Server writes the backup on its own disk (here in the container): the file can be restored.
     /// </summary>
-    private async static Task MaintenanceAsync(UpgradeHost host, DatabaseType databaseType)
+    [Test]
+    public async Task SqlServerBackupCanBeRestoredAsync()
     {
-        var access = host.App.Services.GetRequiredService<IDbAccess>();
+        const string Folder = "/var/opt/mssql/data";
 
-        switch (databaseType)
+        await using var database = await TestDatabase.RestoreAsync(ForumRelease.Get("3.2.19"), DatabaseType.SqlServer);
+        await using var host = await UpgradeHost.StartAsync(database);
+
+        var provider = new SqlServerDbBackupProvider(
+            host.App.Services.GetRequiredService<IServiceLocator>(),
+            new BoardConfiguration { SqlServerBackupFolder = Folder, SqlCommandTimeout = 600 });
+
+        var name = $"yaf-backup-{Guid.NewGuid():N}.bak";
+        var restored = $"{database.Name}_restored";
+        var hostFile = Path.Combine(Path.GetTempPath(), name);
+
+        try
         {
-            case DatabaseType.SqlServer:
-                (await access.GetDatabaseFragmentationInfoAsync()).Should().NotStartWith("Not Supported").And.Contain(" : ");
-                break;
-            case DatabaseType.MySql:
-                (await access.ReIndexDatabaseAsync("yaf_")).Should().MatchRegex(@"^\d+ tables optimized$");
-                (await access.ShrinkDatabaseAsync("nosuchtable_")).Should().Be("No tables found");
-                break;
+            // only the name of the file is used, the folder is the one of SQL Server
+            await provider.CreateBackupAsync(
+                host.App.Services.GetRequiredService<IDbAccess>(),
+                Path.Combine(Path.GetTempPath(), name));
+
+            Convert.ToBoolean(
+                    await SqlServerContainer.ScalarAsync(
+                        "msdb",
+                        $"""
+                         select top 1 is_copy_only from dbo.backupset s
+                         join dbo.backupmediafamily f on f.media_set_id = s.media_set_id
+                         where f.physical_device_name = '{Folder}/{name}'
+                         """))
+                .Should().BeTrue("the other backups of the server are not changed");
+
+            await Docker.RunAsync($"cp {SqlServerContainer.ContainerName}:{Folder}/{name} \"{hostFile}\"");
+            await SqlServerContainer.RestoreAsync(hostFile, restored);
+
+            const string Count = "select count(*) from yaf_User";
+
+            (await SqlServerContainer.ScalarAsync(restored, Count)).Should().Be(
+                await SqlServerContainer.ScalarAsync(database.Name, Count));
         }
+        finally
+        {
+            await Docker.RunAsync($"exec {SqlServerContainer.ContainerName} rm -f {Folder}/{name}", throwOnError: false);
+            await SqlServerContainer.DropDatabaseAsync(restored);
+
+            File.Delete(hostFile);
+        }
+    }
+
+    /// <summary>
+    /// The maintenance of the database: the admin clicks every button of Admin &gt; Reindex.
+    /// </summary>
+    private async static Task MaintenanceAsync(UpgradeHost host, TestDatabase database, ForumSeed seed)
+    {
+        const string Page = "/Admin/ReIndex";
+
+        using var admin = await SignInAdminAsync(host, seed);
+
+        async Task<string> ClickAsync(string handler, string mode = "FULL")
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                Page,
+                handler,
+                new Dictionary<string, string> { ["RecoveryMode"] = mode });
+
+            OkPage(response, body);
+
+            return handler == "GetStats" ? body : HtmlForms.PageMessages(body);
+        }
+
+        (await ClickAsync("GetStats")).Should().Contain(
+            database.Type switch
+            {
+                DatabaseType.SqlServer => "IndexName : ",
+                DatabaseType.Sqlite => "Not Supported by SQLite",
+                _ => "table_name : yaf_User"
+            });
+
+        (await ClickAsync("ReIndex")).Should().MatchRegex(database.Type == DatabaseType.MySql ? @"\] \d+ tables optimized$" : @"\] Done$");
+
+        (await ClickAsync("Shrink")).Should().MatchRegex(
+            database.Type == DatabaseType.MySql
+                ? @"\] \d+ tables optimized\. Shrink operation was Successful\. Your database size is now: \d+MB$"
+                : @"\] Shrink operation was Successful\. Your database size is now: \d+MB$");
+
+        if (database.Type == DatabaseType.SqlServer)
+        {
+            foreach (var mode in new[] { "SIMPLE", "FULL" })
+            {
+                (await ClickAsync("RecoveryMode", mode)).Should().EndWith("] Done");
+
+                (await database.ScalarAsync("select recovery_model_desc from sys.databases where name = db_name()"))
+                    .Should().Be(mode);
+            }
+        }
+
+        if (database.Type == DatabaseType.MySql)
+        {
+            (await host.App.Services.GetRequiredService<IDbAccess>().ShrinkDatabaseAsync("nosuchtable_"))
+                .Should().Be("No tables found");
+        }
+    }
+
+    private async static Task<HttpClient> SignInAdminAsync(UpgradeHost host, ForumSeed seed)
+    {
+        var admin = host.CreateBrowser();
+
+        await HtmlForms.SubmitAsync(
+            admin,
+            "/Account/Login",
+            values: new Dictionary<string, string>
+            {
+                ["Input.UserName"] = seed.AdminName,
+                ["Input.Password"] = seed.Password
+            });
+
+        return admin;
     }
 }

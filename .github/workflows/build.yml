@@ -75,7 +75,7 @@ jobs:
         working-directory: ./
         run: >-
           dotnet test ./yafsrc/Tests/YAFNET.Tests.UpgradeTests/YAFNET.Tests.UpgradeTests.csproj
-          --filter "Name~UpgradeAsync|Name~UpgradeFrom|Name=ColumnsOfVersionsBetweenReleasesAsync|Name~FlagsAndProfilesOfTheFirstVersionsAsync"
+          --filter "Name~UpgradeAsync|Name~UpgradeFrom|Name=ColumnsOfVersionsBetweenReleasesAsync|Name~FlagsAndProfilesOfTheFirstVersionsAsync|Name=SqlServerBackupCanBeRestoredAsync"
           --collect:"XPlat Code Coverage" --results-directory TestResults
       - name: Upload coverage
         if: always()

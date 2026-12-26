@@ -24,7 +24,6 @@ using System.Threading.Tasks;
 namespace YAF.Pages.Admin;
 
 using System.Collections.Generic;
-using System.Text;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -201,22 +200,22 @@ public class ReIndexModel : AdminPage
 
         try
         {
-            var result = new StringBuilder();
-
-            result.Append(await this.Get<IDbAccess>().ShrinkDatabaseAsync(this.Get<BoardConfiguration>().DatabaseObjectQualifier));
-
-            result.Append("&nbsp;");
-
-            result.AppendLine(this.GetTextFormatted("INDEX_SHRINK", await this.Get<IDbAccess>().GetDatabaseSizeAsync()));
-
-            result.Append("&nbsp;");
+            // MySQL: the number of tables or their errors
+            var tables = await this.Get<IDbAccess>().ShrinkDatabaseAsync(this.Get<BoardConfiguration>().DatabaseObjectQualifier);
 
             this.IndexStatistics = string.Empty;
 
             // the size after the shrink
             await this.BindDataAsync();
 
-            return this.PageBoardContext.Notify(result.ToString(), MessageTypes.success);
+            // no size: the database user can't read it
+            var result = this.DatabaseSize.HasValue
+                             ? this.GetTextFormatted("INDEX_SHRINK", this.DatabaseSize.Value)
+                             : "Done";
+
+            return this.PageBoardContext.Notify(
+                tables.IsSet() ? $"{tables}. {result}" : result,
+                MessageTypes.success);
         }
         catch (NotSupportedException error)
         {

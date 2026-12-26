@@ -11,6 +11,7 @@ YetAnotherForum.NET Changelog
 * Upgrade from old versions: the column DarkMode of the users (of versions before database version 92) was only removed on SQL Server, now on all databases
 * Upgrade from YAF.NET 0.9.9 - 1.0.2 (SQL Server): the upgrade stopped with "Invalid column name 'Points'"; these versions can be upgraded directly now. From 0.9.9 also the approved users and host admins, the administrator group and the locked topics are kept (they were columns of their own), the posts are no longer marked as deleted and reported, and a setting can be longer than 400 characters
 * Upgrade from YAF.NET 3.0.0 - 3.1.2 (all databases): the upgrade stopped with "Invalid column name 'Description'" of the board table; the missing roles of the users, and the old role "Registered" when "Registered Users" exists too, are repaired after the tables have all their columns now
+* Admin > Database Maintenance: "Shrink" showed the id of the database in front of the message on SQL Server (e.g. "5 Shrink operation was Successful"), and an error after a successful shrink when the database user is not allowed to read the size of the database
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

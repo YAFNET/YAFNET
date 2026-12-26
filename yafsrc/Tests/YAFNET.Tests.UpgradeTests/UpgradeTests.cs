@@ -183,7 +183,7 @@ public partial class UpgradeTests
         await UserRepliesToOldTopicAsync(host, database, seed);
         await GuestRegistersAsync(host);
         await BackupAsync(host, database);
-        await MaintenanceAsync(host, databaseType);
+        await MaintenanceAsync(host, database, seed);
 
         (await host.GetStateAsync(eventLogBefore)).Errors.Should().BeEmpty("the pages write no errors into the event log");
 
