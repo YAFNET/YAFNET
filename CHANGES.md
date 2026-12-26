@@ -23,6 +23,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] A form failed with "Validation of Anti -XSRF token failed" and the text was lost, if any user saved the profile (or an admin a user, or reset the cache) after the form was opened, also after a restart of the application; the token was kept in the cache of the board, it is part of the form now
 * [FIXED] Dates and numbers: the culture of a user (e.g. English (United Kingdom)) was ignored, or the culture of the first visitor after a restart was used for all users with the same language; every user gets the own culture now, or the culture of the board
 * [FIXED] Posts: the images of all posts were one gallery in the lightbox (the id of the first shown post was kept for all posts), and no image opened in the lightbox if a text without a post (e.g. a preview or a signature) was shown first after a restart
+* [FIXED] Admin > Host Settings: the maximum height of the images in posts, "Open links in a new window" and the enter mode of the editor were only used after a restart of the application
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

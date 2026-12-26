@@ -277,6 +277,9 @@ public partial class HostSettings : AdminPage
         // the cached user data only contains the counts of the enabled features (private messages, friends, albums)
         this.Get<IDataCache>().Remove(k => k.StartsWith(string.Format(Constants.Cache.ActiveUserLazyData, string.Empty)));
 
+        // the cached rules of the bb codes contain settings (e.g. the height of the images, links in a new window)
+        this.Get<IObjectStore>().Remove(k => k.StartsWith(string.Format(Constants.Cache.ReplaceRules, string.Empty)));
+
         this.Get<LinkBuilder>().Redirect(ForumPages.Admin_Admin);
     }
 
