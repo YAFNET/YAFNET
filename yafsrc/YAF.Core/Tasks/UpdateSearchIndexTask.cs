@@ -83,6 +83,12 @@ public class UpdateSearchIndexTask : LongBackgroundTask
                 return;
             }
 
+            // all posts are indexed again when the index is gone or damaged
+            if (!this.Get<ISearch>().IndexExists)
+            {
+                boardSettings.ForceUpdateSearchIndex = true;
+            }
+
             var forceUpdate = boardSettings.ForceUpdateSearchIndex;
             var lastUpdate = boardSettings.LastSearchIndexUpdated;
 
@@ -108,6 +114,13 @@ public class UpdateSearchIndexTask : LongBackgroundTask
             if (forceUpdate)
             {
                 lastSend = DateTime.MinValue;
+
+                // a damaged index can't be written, it is created again (the error is logged by the search)
+                if (!this.Get<ISearch>().IndexExists && !this.Get<ISearch>().ClearSearchIndex())
+                {
+                    failed();
+                    return;
+                }
             }
 
             var forums = this.GetRepository<Forum>().ListAll(BoardContext.Current.PageBoardID);

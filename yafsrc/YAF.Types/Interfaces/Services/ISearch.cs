@@ -30,12 +30,18 @@ using System.Threading.Tasks;
 public interface ISearch
 {
     /// <summary>
+    /// Gets a value indicating whether the search index exists and can be opened (it is created again from all posts if
+    /// not).
+    /// </summary>
+    bool IndexExists { get; }
+
+    /// <summary>
     /// Optimizes the Search Index
     /// </summary>
     void Optimize();
 
     /// <summary>
-    /// Clears the search Index.
+    /// Clears the search Index (a damaged index is created again).
     /// </summary>
     /// <returns>Returns if clearing was successful</returns>
     bool ClearSearchIndex();

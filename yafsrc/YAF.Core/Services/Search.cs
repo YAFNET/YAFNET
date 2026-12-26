@@ -132,6 +132,28 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
+    /// Gets a value indicating whether the search index exists and can be opened (a damaged index has to be created
+    /// again like a missing one).
+    /// </summary>
+    public bool IndexExists
+    {
+        get
+        {
+            try
+            {
+                using var directory = FSDirectory.Open(SearchIndexFolder);
+                using var reader = DirectoryReader.Open(directory);
+
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+    }
+
+    /// <summary>
     /// The configuration of a writer: it waits for the lock of another writer.
     /// </summary>
     /// <returns>The configuration.</returns>
@@ -168,7 +190,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Clears the search Index.
+    /// Clears the search Index. A damaged index is created again.
     /// </summary>
     /// <returns>
     /// Returns if clearing was successful
@@ -177,14 +199,53 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     {
         try
         {
+            if (!this.IndexExists)
+            {
+                this.CreateIndex();
+            }
+
             this.Writer.DeleteAll();
+            this.Writer.Commit();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            this.Get<ILoggerService>().Log(null, this, ex);
+
             return false;
+        }
+        finally
+        {
+            this.Dispose();
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Creates an empty index. The files with the list of the segments of a damaged index are deleted before: a new
+    /// index can't be created if one of them can't be read (the other files are deleted with the new index).
+    /// </summary>
+    private void CreateIndex()
+    {
+        using var directory = FSDirectory.Open(SearchIndexFolder);
+
+        using (var writeLock = directory.MakeLock(IndexWriter.WRITE_LOCK_NAME))
+        {
+            if (!writeLock.Obtain(WriteLockTimeout))
+            {
+                throw new LockObtainFailedException($"Index locked for write: {writeLock}");
+            }
+
+            directory.ListAll().Where(file => file.StartsWith("segments", StringComparison.Ordinal))
+                .ForEach(file => directory.DeleteFile(file));
+        }
+
+        var config = this.CreateWriterConfig();
+        config.OpenMode = OpenMode.CREATE;
+
+        using var writer = new IndexWriter(directory, config);
+
+        writer.Commit();
     }
 
     /// <summary>
@@ -606,10 +667,22 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         // the manager of the previous search (its searcher was released), it keeps the index files open
         this.searcherManager?.Dispose();
 
-        // the writer is disposed after the index was optimized (e.g. a search after a new post with the same instance)
-        this.searcherManager = this.indexWriter is { IsClosed: false }
-                                   ? new SearcherManager(this.indexWriter, false, null)
-                                   : new SearcherManager(FSDirectory.Open(SearchIndexFolder), null);
+        this.searcherManager = null;
+
+        try
+        {
+            // the writer is disposed after the index was optimized (e.g. a search after a new post with the same instance)
+            this.searcherManager = this.indexWriter is { IsClosed: false }
+                                       ? new SearcherManager(this.indexWriter, false, null)
+                                       : new SearcherManager(FSDirectory.Open(SearchIndexFolder), null);
+        }
+        catch (IOException ex)
+        {
+            // the index is damaged: nothing is found until the search index task creates it again
+            this.Get<ILoggerService>().Log(null, this, ex);
+
+            return null;
+        }
 
         this.searcherManager.MaybeRefreshBlocking();
 

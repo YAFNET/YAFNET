@@ -575,6 +575,44 @@ public class LuceneSearchTests
         this.board.Logger.ReceivedCalls().Should().BeEmpty("the lock of the other writer is no error");
     }
 
+    [TestCase("segments_*", 0, TestName = "Damaged_Index_Empty_Segments_Test")]
+    [TestCase("segments_*", 20, TestName = "Damaged_Index_Cut_Segments_Test")]
+    [TestCase("_*.cfs", -1, TestName = "Damaged_Index_Missing_File_Test")]
+    [TestCase("_*.cfs", 0, TestName = "Damaged_Index_Empty_File_Test")]
+    [Description("A damaged index (e.g. the disk was full or the server crashed) finds nothing, and can be created again")]
+    public void Damaged_Index_Test(string pattern, int length)
+    {
+        this.Index(1, 10, this.forumA, "first fox", "the first fox");
+        this.Index(2, 11, this.forumA, "second fox", "the second fox");
+
+        foreach (var file in Directory.GetFiles(indexFolder, pattern))
+        {
+            if (length < 0)
+            {
+                File.Delete(file);
+            }
+            else
+            {
+                using var stream = new FileStream(file, FileMode.Open);
+                stream.SetLength(length);
+            }
+        }
+
+        var search = this.NewSearch();
+
+        search.IndexExists.Should().BeFalse("the index task creates an index again that does not exist");
+        search.CountHits("fox").Should().Be(0);
+        search.SearchSimilar("10", "fox", "Topic").Should().BeEmpty();
+        search.SearchPaged(out var total, 0, "fox", 0, 10).Should().BeEmpty();
+        total.Should().Be(0);
+
+        this.NewSearch().ClearSearchIndex().Should().BeTrue();
+        this.NewSearch().IndexExists.Should().BeTrue();
+
+        this.Index(1, 10, this.forumA, "first fox", "the first fox");
+        this.NewSearch().CountHits("fox").Should().Be(1);
+    }
+
     [Test]
     [Description("A write lock left by a crashed process is removed, the index can be written again")]
     public void Stale_Write_Lock_Test()

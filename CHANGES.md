@@ -13,6 +13,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Search: while another request or the search index task wrote the index, a post was not added to the search, and editing or deleting it failed with the error "write.lock is being used by another process"; the change waits (at most 10 seconds) until the other one is done now
 * [FIXED] Search: if the search index could not be written (e.g. the folder is not writable), editing and deleting a post and deleting a topic showed an error although it was saved, and the last post of the topic and the forum was not updated; the error is in the event log now
 * [FIXED] Search: an update of the search index that failed (e.g. the disk was full, the folder was not writable or the database was not available) was saved as done, the posts were missing in the search; it is done again after 10 minutes now, and a full disk is an error in the event log
+* [FIXED] Search: a missing or damaged search index (e.g. after a crash of the server or a full disk) stayed that way, the search found nothing and the forced update in Admin > Host Settings could not repair a damaged index; the index is created again from all posts now
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

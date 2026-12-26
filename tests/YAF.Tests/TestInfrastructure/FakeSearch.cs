@@ -60,9 +60,21 @@ public class FakeSearch : ISearch
     {
     }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether there is a search index.
+    /// </summary>
+    public bool IndexExists { get; set; } = true;
+
     public bool ClearSearchIndex()
     {
+        if (this.Error != null)
+        {
+            return false;
+        }
+
         this.Indexed.Clear();
+        this.IndexExists = true;
+
         return true;
     }
 

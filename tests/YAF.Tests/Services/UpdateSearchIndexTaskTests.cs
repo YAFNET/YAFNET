@@ -22,6 +22,7 @@
 namespace YAF.Tests.Services;
 
 using System.Collections;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 
@@ -121,6 +122,22 @@ public class UpdateSearchIndexTaskTests
 
         this.board.Search.Indexed.Keys.Should().Equal(this.message);
         this.board.BoardSettings.ForceUpdateSearchIndex.Should().BeFalse();
+    }
+
+    [Test]
+    [Description("If the search index is missing or damaged all posts are indexed again, once")]
+    public void Missing_Index_Test()
+    {
+        this.board.BoardSettings.ForceUpdateSearchIndex = false;
+        this.board.BoardSettings.LastSearchIndexUpdated = DateTime.UtcNow.ToString(CultureInfo.InvariantCulture);
+        this.board.Search.IndexExists = false;
+
+        this.RunTask();
+        this.board.Search.Indexed.Keys.Should().Equal(this.message);
+
+        this.board.Search.Indexed.Clear();
+        this.RunTask();
+        this.board.Search.Indexed.Should().BeEmpty();
     }
 
     [Test]
