@@ -61,6 +61,17 @@ public record ForumRelease(string Version, string Tag, IReadOnlyDictionary<Datab
     /// </summary>
     public static IReadOnlyList<ForumRelease> All { get; } =
     [
+        // made with the install scripts of the tags release_0_9_9b and release_1_0_2 (there are no packages): 0.9.9
+        // is the first version with a version of the database, its flags are columns of their own (IsAdmin, Approved ...)
+        new("0.9.9", "release_0_9_9b", new Dictionary<DatabaseType, string>())
+        {
+            Databases = [DatabaseType.SqlServer],
+            HasEventLog = false
+        },
+        new("1.0.2", "release_1_0_2", new Dictionary<DatabaseType, string>())
+        {
+            Databases = [DatabaseType.SqlServer]
+        },
         // not on GitHub: the package has to be in the releases folder of the work folder (see the README),
         // users of the YAF tables only (no membership provider), ASP.NET 2.0
         new("1.9.1", null, new Dictionary<DatabaseType, string>
@@ -123,6 +134,11 @@ public record ForumRelease(string Version, string Tag, IReadOnlyDictionary<Datab
         get => field ?? [.. this.Assets.Keys];
         init;
     }
+
+    /// <summary>
+    /// Whether the database of the release has an event log.
+    /// </summary>
+    public bool HasEventLog { get; init; } = true;
 
     /// <summary>
     /// The .NET runtime of the old forum in IIS Express (ASP.NET 2.0 for 1.x).

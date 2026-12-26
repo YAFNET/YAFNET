@@ -286,6 +286,36 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     {
         ArgumentNullException.ThrowIfNull(repository);
 
+        if (!db.ColumnExists<User>(x => x.Flags))
+        {
+            db.AddColumn<User>(x => x.Flags);
+        }
+
+        if (db.ColumnExists<User>("IsHostAdmin"))
+        {
+            var expression = db.From<User>();
+
+            db.Execute(
+                $" update {expression.Table<User>()} set Flags = Flags | 1 where IsHostAdmin<>0");
+
+            db.DropColumn<User>("IsHostAdmin");
+        }
+
+        if (db.ColumnExists<User>("Approved"))
+        {
+            var expression = db.From<User>();
+
+            db.Execute(
+                $" update {expression.Table<User>()} set Flags = Flags | 2 where Approved<>0");
+
+            db.DropColumn<User>("Approved");
+        }
+
+        if (!db.ColumnExists<User>(x => x.Points))
+        {
+            db.AddColumn<User>(x => x.Points);
+        }
+
         if (!db.ColumnExists<User>(x => x.NotificationType))
         {
             db.AddColumn<User>(x => x.NotificationType);
@@ -373,11 +403,6 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
             db.AddColumn<User>(x => x.PageSize);
         }
 
-        if (!db.ColumnExists<User>(x => x.PageSize))
-        {
-            db.AddColumn<User>(x => x.PageSize);
-        }
-
         if (!db.ColumnExists<User>(x => x.DisplayName))
         {
             var expression = db.From<User>();
@@ -403,6 +428,26 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     private static void UpgradeTable(IRepository<Topic> repository, IDbConnection db)
     {
         ArgumentNullException.ThrowIfNull(repository);
+
+        if (!db.ColumnExists<Topic>(x => x.Flags))
+        {
+            // the column has no default in the model, the topics need a value
+            db.Execute(
+                $"ALTER TABLE {db.From<Topic>().Table<Topic>()} ADD Flags int NOT NULL CONSTRAINT DF_{db.GetTableName<Topic>()}_Flags DEFAULT (0)");
+
+            // all flags of the messages were set (0x7FFFFFFF) before 1.0, only the format flags were used
+            db.Execute($" update {db.From<Message>().Table<Message>()} set Flags = Flags & 7");
+        }
+
+        if (db.ColumnExists<Topic>("IsLocked"))
+        {
+            var expression = db.From<Topic>();
+
+            db.Execute(
+                $" update {expression.Table<Topic>()} set Flags = Flags | 1 where IsLocked<>0");
+
+            db.DropColumn<Topic>("IsLocked");
+        }
 
         if (!db.ColumnExists<Topic>(x => x.AnswerMessageId))
         {
@@ -682,7 +727,9 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
             db.AddColumn<Registry>(x => x.BoardID);
         }
 
-        if (db.ColumnDataType<Registry>(x => x.Value) == "ntext")
+        // NVARCHAR(400) before 1.9
+        if (db.ColumnDataType<Registry>(x => x.Value) == "ntext"
+            || db.ColumnMaxLength<Registry>(x => x.Value) is > 0 and <= 4000)
         {
             db.AlterColumn<Registry>(x => x.Value);
         }
@@ -717,11 +764,6 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
         if (db.ColumnMaxLength<CheckEmail>(x => x.Email) < 255)
         {
             db.AlterColumn<CheckEmail>(x => x.Email);
-        }
-
-        if (db.ColumnMaxLength<CheckEmail>(x => x.Email) == 64)
-        {
-            db.AlterColumn<CheckEmail>(x => x.Hash);
         }
 
         if (db.ColumnMaxLength<CheckEmail>(x => x.Hash) < 255)
@@ -875,7 +917,7 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
             db.AddColumn<Group>(x => x.Flags);
         }
 
-        if (db.ColumnExists<Group>("IsAmin"))
+        if (db.ColumnExists<Group>("IsAdmin"))
         {
             var expression = db.From<Group>();
 
@@ -1016,15 +1058,6 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     private static void UpgradeTable(IRepository<Message> repository, IDbConnection db)
     {
         ArgumentNullException.ThrowIfNull(repository);
-
-        if (!db.ColumnExists<Message>(x => x.Flags))
-        {
-            var expression = db.From<Message>();
-
-            db.AddColumn<Message>(x => x.Flags);
-
-            db.Execute($" update {expression.Table<Message>()} set Flags = Flags & 7");
-        }
 
         if (db.ColumnDataType<Message>(x => x.MessageText) == "ntext")
         {

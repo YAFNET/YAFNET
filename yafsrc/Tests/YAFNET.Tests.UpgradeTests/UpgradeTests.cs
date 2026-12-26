@@ -70,7 +70,9 @@ public partial class UpgradeTests
     private async static Task RunUpgradeAsync(
         string version,
         DatabaseType databaseType,
-        Func<TestDatabase, Task> prepare = null)
+        Func<TestDatabase, Task> prepare = null,
+        string schemaBaseline = null,
+        Func<TestDatabase, Task> check = null)
     {
         var release = ForumRelease.Get(version);
         var seed = release.Seed;
@@ -84,8 +86,10 @@ public partial class UpgradeTests
             await prepare(database);
         }
 
-        var eventLogBefore = Convert.ToInt32(
-            await database.ScalarAsync("select coalesce(max([EventLogID]), 0) from [yaf_EventLog]"));
+        var eventLogBefore = release.HasEventLog
+                                 ? Convert.ToInt32(
+                                     await database.ScalarAsync("select coalesce(max([EventLogID]), 0) from [yaf_EventLog]"))
+                                 : 0;
 
         // the files of the attachments of 1.x and 2.x (not in the database) were in the upload folder of the old forum
         var attachments = await database.QueryAsync(
@@ -135,6 +139,11 @@ public partial class UpgradeTests
         state.Topics.Should().Contain(seed.TopicSubject);
         state.Messages.Should().Contain(seed.TopicMessages);
 
+        if (check != null)
+        {
+            await check(database);
+        }
+
         if (databaseType == DatabaseType.MySql)
         {
             // NVARCHAR is utf8mb3 in MySQL: a text with an emoji could not be saved
@@ -178,7 +187,7 @@ public partial class UpgradeTests
 
         (await host.GetStateAsync(eventLogBefore)).Errors.Should().BeEmpty("the pages write no errors into the event log");
 
-        await CompareSchemaAsync(release, databaseType, state, newInstall);
+        await CompareSchemaAsync(schemaBaseline ?? release.SnapshotName(databaseType), state, newInstall);
     }
 
     /// <summary>
@@ -325,8 +334,7 @@ public partial class UpgradeTests
     /// Set UPDATE_SCHEMA_BASELINE=1 to write the list again.
     /// </summary>
     private async static Task CompareSchemaAsync(
-        ForumRelease release,
-        DatabaseType databaseType,
+        string baselineName,
         ForumState upgraded,
         ForumState newInstall)
     {
@@ -338,7 +346,7 @@ public partial class UpgradeTests
 
         var actual = string.Join(Environment.NewLine, lines) + Environment.NewLine;
 
-        var baseline = Path.Combine(SnapshotStore.Folder, $"{release.SnapshotName(databaseType)}.schema.txt");
+        var baseline = Path.Combine(SnapshotStore.Folder, $"{baselineName}.schema.txt");
         var received = Path.ChangeExtension(baseline, ".received.txt");
 
         TestContext.Out.WriteLine(actual);

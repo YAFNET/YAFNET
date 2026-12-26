@@ -9,6 +9,7 @@ YetAnotherForum.NET Changelog
 * Ranks: a user whose rank belongs to another board was promoted to a ladder rank of that other board, now to the highest ladder rank of the own board the number of posts allows
 * Upgrade from YAF.NET 3.0.0 - 3.1.2 (SQLite): the upgrade stopped with "index idx_topictag_topicid already exists" (migration 84) or "SQLite can't change a column of an existing table" (migration 86); the table of the topic tags is created again with its rows, a tag that is there twice for a topic is kept once, and the text columns stay as they are (SQLite does not limit their length)
 * Upgrade from old versions: the column DarkMode of the users (of versions before database version 92) was only removed on SQL Server, now on all databases
+* Upgrade from YAF.NET 0.9.9 - 1.0.2 (SQL Server): the upgrade stopped with "Invalid column name 'Points'"; these versions can be upgraded directly now. From 0.9.9 also the approved users and host admins, the administrator group and the locked topics are kept (they were columns of their own), the posts are no longer marked as deleted and reported, and a setting can be longer than 400 characters
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features
