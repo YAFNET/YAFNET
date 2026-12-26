@@ -268,6 +268,49 @@ public class ChatHubTests
         (await this.Messages.GetSingleAsync(m => m.FromUserId == this.alice)).Should().NotBeNull("Alice still has the message");
     }
 
+    [Test]
+    [Description("A page without an open conversation is connected but gets no messages, a guest is not connected")]
+    public async Task Connect_Without_Conversation_Test()
+    {
+        await this.ConnectAsync("bob-tab", this.bob, 0);
+
+        this.clients["bob-tab"].ReceivedCalls().Should().BeEmpty();
+
+        await this.ConnectAsync("alice-tab", this.alice, this.bob);
+        await this.Hub("alice-tab").SendPrivateMessageAsync(this.bob, "Hello Bob");
+
+        await this.clients["bob-tab"].Received(1).SendCoreAsync("newPrivateMessage", Arg.Any<object[]>(), Arg.Any<CancellationToken>());
+
+        // a guest
+        this.board.LoginAs(this.carol);
+        this.board.User.IsGuest = true;
+        this.connections.Add("guest-tab");
+
+        await this.Hub("guest-tab").ConnectAsync("/my-avatar.png", this.bob);
+        await this.Hub("guest-tab").SendPrivateMessageAsync(this.bob, "from a guest");
+
+        (await this.Messages.CountAsync(_ => true)).Should().Be(1);
+    }
+
+    [Test]
+    [Description("A message without a text is not sent, a new member can't send messages when the forum says so")]
+    public async Task Empty_Message_And_New_Member_Test()
+    {
+        await this.ConnectAsync("alice-tab", this.alice, this.bob);
+
+        await this.Hub("alice-tab").SendPrivateMessageAsync(this.bob, "<b></b>");
+
+        (await this.Messages.CountAsync(_ => true)).Should().Be(0);
+
+        this.board.BoardSettings.NewMemberPosts = 5;
+        this.board.BoardSettings.NewMemberNoPrivateMessages = true;
+
+        await this.Hub("alice-tab").SendPrivateMessageAsync(this.bob, "I am new");
+
+        (await this.Messages.CountAsync(_ => true)).Should().Be(0);
+        await this.clients["alice-tab"].Received(1).SendCoreAsync("privateMessageNotSent", Arg.Any<object[]>(), Arg.Any<CancellationToken>());
+    }
+
     private IRepository<PrivateMessage> Messages => this.board.Current.GetRepository<PrivateMessage>();
 
     private async Task ConnectAsync(string connectionId, int userId, int toUserId, string avatar = "/my-avatar.png")
