@@ -101,17 +101,15 @@ public class AntiXsrfModule : SimpleBaseForumModule
     /// </exception>
     private void Page_OnPreLoad(object sender, EventArgs e)
     {
-        var cacheKey = $"{this.Get<HttpSessionStateBase>().SessionID}{AntiXsrfTokenKey}";
-
         if (!this.ForumControl.Page.IsPostBack)
         {
-            // Set Anti-XSRF token
-            this.Get<IDataCache>().Set(cacheKey, this.ForumControl.Page.ViewStateUserKey);
+            // Set Anti-XSRF token, it is part of the form (the cache is cleared while users fill out their forms)
+            this.ForumControl.AntiXsrfToken = this.ForumControl.Page.ViewStateUserKey;
         }
         else
         {
             // Validate the Anti-XSRF token
-            if ((string)this.Get<IDataCache>().Get(cacheKey) != this.antiXsrfTokenValue)
+            if (this.ForumControl.AntiXsrfToken != this.antiXsrfTokenValue)
             {
                throw new InvalidOperationException("Validation of Anti -XSRF token failed.");
             }

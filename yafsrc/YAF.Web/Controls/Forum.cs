@@ -106,6 +106,11 @@ public class Forum : UserControl, IHaveServiceLocator
     public Control Header { get; set; }
 
     /// <summary>
+    ///   Gets or sets the Anti-XSRF token of the shown page, it is sent back with the form (control state).
+    /// </summary>
+    public string AntiXsrfToken { get; set; }
+
+    /// <summary>
     ///   Gets ServiceLocator.
     /// </summary>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
@@ -122,6 +127,36 @@ public class Forum : UserControl, IHaveServiceLocator
     public void FirePageTitleSet(object sender, ForumPageTitleArgs e)
     {
         this.PageTitleSet?.Invoke(this, e);
+    }
+
+    /// <summary>
+    /// Restores the control state of the posted form.
+    /// </summary>
+    /// <param name="savedState">
+    /// The saved state.
+    /// </param>
+    protected override void LoadControlState(object savedState)
+    {
+        if (savedState is not Pair state)
+        {
+            base.LoadControlState(savedState);
+            return;
+        }
+
+        base.LoadControlState(state.First);
+
+        this.AntiXsrfToken = state.Second as string;
+    }
+
+    /// <summary>
+    /// Saves the control state in the form.
+    /// </summary>
+    /// <returns>
+    /// The state.
+    /// </returns>
+    protected override object SaveControlState()
+    {
+        return new Pair(base.SaveControlState(), this.AntiXsrfToken);
     }
 
     /// <summary>
@@ -189,6 +224,8 @@ public class Forum : UserControl, IHaveServiceLocator
                                };
 
         this.Controls.Add(yafScriptManager);
+
+        this.Page.RegisterRequiresControlState(this);
 
         this.InitForumPage?.Invoke(this, new InitForumPage());
 
