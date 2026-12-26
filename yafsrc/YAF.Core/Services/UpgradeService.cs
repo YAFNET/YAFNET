@@ -156,6 +156,9 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         if (prevVersion < 30)
         {
+            // the new users need the application id, the cached settings are the ones from before the upgrade
+            this.Get<CurrentBoardSettings>().Reset();
+
             this.Get<Migration30>().MigrateDatabase(this.DbAccess);
         }
 

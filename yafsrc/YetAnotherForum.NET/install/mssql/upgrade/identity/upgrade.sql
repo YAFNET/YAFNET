@@ -62,93 +62,93 @@ CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetUsers](
 end
 GO
 
-/* Create missing profile columns first if not exist */
+/* Create missing profile columns first if not exist (the first versions have no YAF membership provider) */
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Interests')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Interests')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Interests nvarchar(255)  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Blog')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Blog')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Blog nvarchar(255)  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Occupation')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Occupation')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Occupation nvarchar(255)  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='RealName')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='RealName')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add RealName nvarchar(255)  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Location')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Location')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add [Location] nvarchar(255)  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Homepage')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Homepage')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Homepage nvarchar(255)  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Gender')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Gender')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Gender int  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Birthday')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Birthday')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Birthday datetime  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='GoogleId')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='GoogleId')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add GoogleId nvarchar(255)  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Facebook')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Facebook')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Facebook nvarchar(255)  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='FacebookId')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='FacebookId')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add FacebookId nvarchar(255)  Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Country')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Country')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Country nvarchar(255) Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Region')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Region')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Region nvarchar(255) Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='City')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='City')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add City nvarchar(255) Null
 end
 GO
 
-if not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='XMPP')
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Profile]') and type in (N'U')) and not exists (select top 1 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='XMPP')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add XMPP nvarchar(255) Null
 end
@@ -228,6 +228,8 @@ GO
 
 
  /* Migrate users yaf.net provider */
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Membership]') and type in (N'U'))
+begin
   INSERT INTO [{databaseOwner}].[{objectQualifier}AspNetUsers] (
        ApplicationId,
        Id,
@@ -320,7 +322,8 @@ GO
       LEFT OUTER JOIN [{databaseOwner}].[{objectQualifier}AspNetUsers] ON [{databaseOwner}].[{objectQualifier}prov_Membership].UserId = [{databaseOwner}].[{objectQualifier}AspNetUsers].Id
       LEFT OUTER JOIN [{databaseOwner}].[{objectQualifier}prov_Profile] p ON (p.UserID = [{databaseOwner}].[{objectQualifier}prov_Membership].UserId)
   WHERE [{databaseOwner}].[{objectQualifier}AspNetUsers].Id IS NULL
-
+end
+GO
 
 /*******/
 
@@ -424,10 +427,13 @@ WHERE not exists (select 1 from [{databaseOwner}].[{objectQualifier}AspNetRoles]
 end
 GO
 
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_Role]') and type in (N'U'))
+begin
 INSERT INTO [{databaseOwner}].[{objectQualifier}AspNetRoles](Id,Name)
 SELECT r.RoleId,r.RoleName
 FROM [{databaseOwner}].[{objectQualifier}prov_Role] r
 WHERE not exists (select 1 from [{databaseOwner}].[{objectQualifier}AspNetRoles] n where n.Id = CAST(r.RoleId as nvarchar(128)))
+end
 GO
 
 /* Create AspNetUserRoles Table */
@@ -456,17 +462,24 @@ begin
 end
 GO
 
+if exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}prov_RoleMembership]') and type in (N'U'))
+begin
 INSERT INTO [{databaseOwner}].[{objectQualifier}AspNetUserRoles](UserId,RoleId)
 SELECT m.UserId,m.RoleId
 FROM [{databaseOwner}].[{objectQualifier}prov_RoleMembership] m
 WHERE not exists (select 1 from [{databaseOwner}].[{objectQualifier}AspNetUserRoles] n where n.UserId = CAST(m.UserId as nvarchar(128)) and n.RoleId = CAST(m.RoleId as nvarchar(128)))
+end
 GO
 
 
 declare @ApplicationID uniqueidentifier;
 
 
-set @ApplicationID = (select top 1 ApplicationId from [{databaseOwner}].[{objectQualifier}AspNetUsers])
+-- a forum of the first versions has no users of a membership provider
+set @ApplicationID = ISNULL((select top 1 ApplicationId from [{databaseOwner}].[{objectQualifier}AspNetUsers]), NEWID())
+
+-- empty after an upgrade that stopped with an error
+delete from [{databaseOwner}].[{objectQualifier}Registry] where Name = 'applicationid' and Value is null
 
 -- Import Application Id
 if not exists (select top 1 1 from [{databaseOwner}].[{objectQualifier}Registry] where Name = 'applicationid')
