@@ -116,32 +116,7 @@ public partial class EditUsersKill : BaseUserControl
         if (this.ReportUser.Checked && this.PageBoardContext.BoardSettings.StopForumSpamApiKey.IsSet() &&
             this.IPAddresses.Any())
         {
-            try
-            {
-                var stopForumSpam = new StopForumSpam();
-
-                if (stopForumSpam.ReportUserAsBot(this.IPAddresses.FirstOrDefault(), this.User.Item1.Email, this.User.Item1.Name))
-                {
-                    this.GetRepository<Registry>().IncrementReportedSpammers();
-
-                    this.Logger.Log(
-                        this.PageBoardContext.PageUserID,
-                        "User Reported to StopForumSpam.com",
-                        $"User (Name:{this.User.Item1.Name}/ID:{this.User.Item1.ID}/IP:{this.IPAddresses.FirstOrDefault()}/Email:{this.User.Item1.Email}) Reported to StopForumSpam.com by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
-                        EventLogTypes.SpamBotReported);
-                }
-            }
-            catch (Exception exception)
-            {
-                this.PageBoardContext.Notify(
-                    this.GetText("ADMIN_EDITUSER", "BOT_REPORTED_FAILED"),
-                    MessageTypes.danger);
-
-                this.Logger.Log(
-                    this.PageBoardContext.PageUserID,
-                    $"User (Name{this.User.Item1.Name}/ID:{this.User.Item1.ID}) Report to StopForumSpam.com Failed",
-                    exception);
-            }
+            this.ReportUserAsBot();
         }
 
         switch (this.SuspendOrDelete.SelectedValue)
@@ -231,6 +206,52 @@ public partial class EditUsersKill : BaseUserControl
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Reports the user to StopForumSpam.com. If the report fails (the API key is refused or the service can't be
+    /// reached) the admin is told.
+    /// </summary>
+    private void ReportUserAsBot()
+    {
+        var user = this.User.Item1;
+        var ipAddress = this.IPAddresses.FirstOrDefault();
+
+        try
+        {
+            // the reason why the report is refused is logged by the service
+            if (new StopForumSpam().ReportUserAsBot(ipAddress, user.Email, user.Name))
+            {
+                this.GetRepository<Registry>().IncrementReportedSpammers();
+
+                this.Logger.Log(
+                    this.PageBoardContext.PageUserID,
+                    "User Reported to StopForumSpam.com",
+                    $"User (Name:{user.Name}/ID:{user.ID}/IP:{ipAddress}/Email:{user.Email}) Reported to StopForumSpam.com by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+                    EventLogTypes.SpamBotReported);
+
+                return;
+            }
+        }
+        catch (Exception exception)
+        {
+            this.Logger.Log(
+                this.PageBoardContext.PageUserID,
+                $"User (Name:{user.Name}/ID:{user.ID}) Report to StopForumSpam.com Failed",
+                exception);
+        }
+
+        var message = this.GetText("ADMIN_EDITUSER", "BOT_REPORTED_FAILED");
+
+        if (this.SuspendOrDelete.SelectedValue == "delete")
+        {
+            // the page is left after the user is deleted
+            this.PageBoardContext.LoadMessage.AddSession(message, MessageTypes.danger);
+        }
+        else
+        {
+            this.PageBoardContext.Notify(message, MessageTypes.danger);
+        }
     }
 
     /// <summary>

@@ -17,6 +17,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Security: the message for the next page (e.g. "Your password was changed" or "User ... Killed!") was kept in one list for the whole board, it was shown to whoever opened a page first (also a guest) and not to the user it was for; it is kept in the session of the user now
 * [FIXED] If there was more than one message for a page (e.g. an error and the result of an action), only the first one was shown, now all of them are shown
 * [FIXED] Admin > Edit User > Kill User: if a post of the user had no IP address (e.g. an imported post), an empty address was reported to StopForumSpam.com instead of the address of the other posts, and the list of the addresses had an empty link; the addresses were listed twice after the user was suspended
+* [FIXED] Admin > Edit User > Kill User: if StopForumSpam.com refused the report (e.g. a wrong API key), or could not be reached while the user was deleted, the admin was not told that the report failed
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages
