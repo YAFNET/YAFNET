@@ -27,6 +27,7 @@ YetAnotherForum.NET Changelog
 * Admin > Host Settings: the maximum height of the images in posts, "Open links in a new window" and the enter mode of the editor were only used after a restart of the application (or after the cache was cleared), also after a rollback in the settings history
 * Admin > BBCode Extensions: a code with a module that has "inner" (or the same name twice) in "Replace Variables" was an error on every page with a post that uses it; these names are allowed now
 * Scheduled topics: the topic of a member who was suspended (or whose account was deleted) in the meantime was published; it waits until the suspension is over now, the topic of a deleted account is not published
+* Warnings: a warning that reached the limit of the warning points replaced a longer suspension of the member (e.g. a year, by an admin) with the shorter one of the warnings, the longer one stays now
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

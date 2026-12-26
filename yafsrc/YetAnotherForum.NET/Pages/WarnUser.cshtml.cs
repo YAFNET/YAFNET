@@ -273,6 +273,13 @@ public class WarnUserModel : ForumPageRegistered
     private async Task<DateTime> SuspendAsync(int activePoints)
     {
         var until = DateTime.UtcNow.AddDays(Math.Clamp(this.PageBoardContext.BoardSettings.WarningSuspendDays, 1, 3650));
+
+        // a longer suspension (e.g. by an admin) stays as it is
+        if (this.Author.Suspended > until)
+        {
+            return this.Author.Suspended.Value;
+        }
+
         var reason = this.GetTextFormatted("SUSPEND_REASON", activePoints);
 
         await this.GetRepository<User>().SuspendAsync(this.Author.ID, until, reason, this.PageBoardContext.PageUserID);

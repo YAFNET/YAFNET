@@ -22,6 +22,8 @@ namespace YAF.Tests.HostIntegration;
 
 using System.Collections.Generic;
 
+using YAF.Core.Context;
+using YAF.Core.Extensions;
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
@@ -74,18 +76,56 @@ public partial class ScenarioTests
         }
 
         // the warning that reaches the limit suspends the author
-        (response, body) = await HtmlForms.SubmitAsync(
-            admin,
-            $"/WarnUser/{messageId}",
-            "Warn",
-            new Dictionary<string, string> { ["Input.Reason"] = "Again", ["Input.Points"] = "6", ["Input.SendMessage"] = "false" });
+        BoardContext.Current.BoardSettings.LogUserSuspendedUnsuspended = true;
+
+        try
+        {
+            (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                $"/WarnUser/{messageId}",
+                "Warn",
+                new Dictionary<string, string> { ["Input.Reason"] = "Again", ["Input.Points"] = "6", ["Input.SendMessage"] = "false" });
+        }
+        finally
+        {
+            BoardContext.Current.BoardSettings.LogUserSuspendedUnsuspended = false;
+        }
 
         OkPage(response, body);
+
+        this.Host.App.Services.FlushEventLog(TimeSpan.FromSeconds(10));
+        this.Scalar("select count(*) from yaf_EventLog where Description like '%WarnedAuthor%was suspended until%'").Should().Be(1);
         body.Should().Contain("reached 10 warning points");
 
         this.Scalar($"select count(*) from yaf_User where UserID = {userId} and Suspended is not null").Should().Be(1);
         this.Scalar($"select count(*) from yaf_PrivateMessage where ToUserID = {userId}").Should().Be(1, "no message this time");
         this.Scalar($"select count(*) from yaf_UserWarning where UserID = {userId}").Should().Be(2);
+    }
+
+    [Test]
+    public async Task Warning_Does_Not_Shorten_A_Longer_Suspension()
+    {
+        var userId = await this.RegisterAsync("WarnSuspended");
+        var messageId = await this.PostTopicAsync("WarnSuspended", "A topic of a suspended member", "The text");
+
+        // an admin suspended the member for a year
+        this.Scalar(
+            $"update yaf_User set Suspended = '{DateTime.UtcNow.AddDays(365):yyyy-MM-dd HH:mm:ss}', SuspendedReason = 'Spam' where UserID = {userId}; select 1");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            $"/WarnUser/{messageId}",
+            "Warn",
+            new Dictionary<string, string> { ["Input.Reason"] = "Old post", ["Input.Points"] = "10", ["Input.SendMessage"] = "false" });
+
+        OkPage(response, body);
+
+        this.Scalar($"select count(*) from yaf_UserWarning where UserID = {userId}").Should().Be(1);
+        this.Scalar(
+                $"select count(*) from yaf_User where UserID = {userId} and SuspendedReason = 'Spam' and Suspended > '{DateTime.UtcNow.AddDays(300):yyyy-MM-dd}'")
+            .Should().Be(1, "the longer suspension stays");
     }
 
     [Test]
