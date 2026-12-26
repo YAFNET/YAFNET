@@ -14,6 +14,7 @@ YetAnotherForum.NET Changelog
 * Admin > Database Maintenance: "Shrink" showed the id of the database in front of the message on SQL Server (e.g. "5 Shrink operation was Successful"), and an error after a successful shrink when the database user is not allowed to read the size of the database
 * Admin > Database Maintenance: the index statistics showed "Not Supported by Microsoft SQL Server Server" when the query failed (e.g. the database user is not allowed to read them), now the error of the database
 * Forum in an area (BoardConfiguration:Area, the package YAFNET.RazorPages): the redirects to the error page (the database can't be opened), to the login (an action after the login has expired) and to the new forum at the end of the install went to pages without the area that do not exist, and an unknown page was empty instead of showing the error page
+* Install: without a connection string the forum showed an error (500, "Object reference not set to an instance of an object") instead of the install wizard, which shows now what is missing; a wrong connection string (e.g. a typing error) shows the error page with the reason instead of an error on every page
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

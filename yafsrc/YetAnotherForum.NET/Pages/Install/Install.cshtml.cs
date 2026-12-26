@@ -56,13 +56,6 @@ public class InstallModel : InstallPage
     /// <returns>IActionResult.</returns>
     public IActionResult OnGet()
     {
-        var cachePage = this.Get<IDataCache>().Get("Install");
-
-        if (this.IsForumInstalled && cachePage is null)
-        {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
-        }
-
         this.Get<ILocalization>().TransPage = "INSTALL";
 
         // fake the board settings

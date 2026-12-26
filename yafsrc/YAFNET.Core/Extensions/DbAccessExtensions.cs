@@ -21,6 +21,8 @@
 
 namespace YAF.Core.Extensions;
 
+using System;
+
 /// <summary>
 /// Extensions for the database access and its commands.
 /// </summary>
@@ -33,7 +35,8 @@ public static class DbAccessV2Extensions
     /// The db Access.
     /// </param>
     /// <param name="exceptionMessage">
-    /// The message of the database exception when the connection failed, otherwise an empty string.
+    /// The message of the exception when the connection failed (also for a connection string that is wrong or not
+    /// set), otherwise an empty string.
     /// </param>
     /// <returns>
     /// <see langword="true"/> if the connection could be opened.
@@ -54,9 +57,9 @@ public static class DbAccessV2Extensions
             // success
             success = true;
         }
-        catch (DbException x)
+        catch (Exception x) when (x is DbException or ArgumentException or InvalidOperationException)
         {
-            // unable to connect...
+            // unable to connect, or a wrong or missing connection string...
             exceptionMessage = x.Message;
         }
 

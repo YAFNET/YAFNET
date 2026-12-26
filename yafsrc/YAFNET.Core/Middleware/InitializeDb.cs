@@ -122,7 +122,7 @@ public class InitializeDb(
                 return;
             }
 
-            if (appConfiguration.GetConnectionString("DefaultConnection") == null)
+            if (appConfiguration.GetConnectionString("DefaultConnection").IsNotSet())
             {
                 // attempt to create a connection string...
                 response.Redirect(this.PagePath("/Install/Install"));
@@ -242,7 +242,7 @@ public class InitializeDb(
         }
 
         // without a database the request shows the error (the next request tries again)
-        if (appConfiguration.GetConnectionString("DefaultConnection") == null
+        if (appConfiguration.GetConnectionString("DefaultConnection").IsNotSet()
             || !dbAccess().TestConnection(out _))
         {
             return false;

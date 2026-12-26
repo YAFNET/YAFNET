@@ -218,6 +218,48 @@ public class ConfigurationInstallTests
     }
 
     /// <summary>
+    /// A connection string that is none.
+    /// </summary>
+    [Test]
+    public async Task A_Wrong_Connection_String_Shows_The_Error_Page()
+    {
+        HostDatabase.RequiresSqlite("the messages of the driver");
+
+        await this.StartAsync(new Dictionary<string, string> { ["ConnectionStrings:DefaultConnection"] = "yafnet.db" });
+
+        using var browser = this.host.CreateBrowser();
+
+        using var response = await browser.GetAsync("/");
+
+        response.StatusCode.Should().Be(HttpStatusCode.Redirect);
+
+        using var error = await browser.GetAsync(response.Headers.Location);
+
+        var body = await error.Content.ReadAsStringAsync();
+
+        error.StatusCode.Should().Be(HttpStatusCode.OK, body);
+        body.Should().Contain("Format of the initialization string", "the reason is shown");
+    }
+
+    [TestCase(null, null)]
+    [TestCase("", null)]
+    [TestCase(null, "Forums")]
+    public async Task Without_A_Connection_String_The_Wizard_Is_Shown(string connectionString, string area)
+    {
+        await this.StartAsync(
+            new Dictionary<string, string> { ["ConnectionStrings:DefaultConnection"] = connectionString },
+            area);
+
+        using var browser = this.host.CreateBrowser();
+
+        var wizard = await this.ShouldShowWizardAsync(browser, area);
+
+        // the next step shows what is missing
+        (await WizardStepAsync(browser, area, wizard, "InstallTestSettings"))
+            .Should().Contain("fa-circle-xmark").And.Contain("DefaultConnection");
+    }
+
+    /// <summary>
     /// The install stopped after the database was created (the browser was closed or the application restarted):
     /// there are tables, but no board. The next visitor continues with the wizard.
     /// </summary>

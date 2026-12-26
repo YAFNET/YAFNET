@@ -107,6 +107,11 @@ public abstract class DbAccessBase : IDbAccess
             var connectionString = this.Information.ConnectionString();
             var current = this.database;
 
+            if (string.IsNullOrEmpty(connectionString))
+            {
+                throw new InvalidOperationException("The connection string \"DefaultConnection\" is not set (appsettings.json).");
+            }
+
             if (current?.ConnectionString != connectionString || current.CommandTimeout != Config.SqlCommandTimeout)
             {
                 current = new Database(this.Dialect, connectionString)
