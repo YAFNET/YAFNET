@@ -36,12 +36,14 @@ public class LoadMessage
     /// </summary>
     public LoadMessage()
     {
-        if (!this.SessionLoadString.NullOrEmpty())
-        {
-            this.LoadStringList.AddRange(this.SessionLoadString);
+        var pending = this.SessionLoadString;
 
-            // session load string no longer needed
-            this.SessionLoadString.Clear();
+        if (!pending.NullOrEmpty())
+        {
+            this.LoadStringList.AddRange(pending);
+
+            // the messages are shown on this page, they are no longer needed
+            Session.Remove(SessionKey);
         }
 
         BoardContext.Current.Unload += this.CurrentUnload;
@@ -54,25 +56,22 @@ public class LoadMessage
     public List<MessageNotification> LoadStringList { get; } = [];
 
     /// <summary>
-    /// Gets the session load string.
+    /// The session key of the messages for the next page of this user.
+    /// </summary>
+    private const string SessionKey = "LoadStringList";
+
+    /// <summary>
+    /// Gets the session of the current user (the messages are per user, they were in the cache of the board before and
+    /// were shown to the next visitor of any page), or <c>null</c> without a session.
+    /// </summary>
+    private static HttpSessionStateBase Session => BoardContext.Current.Get<HttpContextBase>().Session;
+
+    /// <summary>
+    /// Gets the messages for the next page of this user (<c>null</c> if there are none).
     /// </summary>
 #pragma warning disable S2325 // protected API of a public service class
-    protected List<MessageNotification> SessionLoadString
+    protected List<MessageNotification> SessionLoadString => Session?[SessionKey] as List<MessageNotification>;
 #pragma warning restore S2325
-    {
-        get
-        {
-            if (BoardContext.Current.Get<IDataCache>().Get("LoadStringList") == null)
-            {
-                BoardContext.Current.Get<IDataCache>().Set(
-                    "LoadStringList",
-                    new List<MessageNotification>(),
-                    TimeSpan.FromMinutes(30));
-            }
-
-            return BoardContext.Current.Get<IDataCache>().Get("LoadStringList") as List<MessageNotification>;
-        }
-    }
 
     /// <summary>
     /// Creates a message that will be returned on the next page load.
@@ -85,14 +84,24 @@ public class LoadMessage
     }
 
     /// <summary>
-    /// AddLoadMessageSession creates a message that will be returned on the next page.
+    /// Creates a message that is shown on the next page of this user (nothing happens without a session).
     /// </summary>
     /// <param name="message">The message you wish to display.</param>
     /// <param name="messageType">Type of the message.</param>
     public void AddSession(string message, MessageTypes messageType)
     {
-        // add it too the session list...
-        this.SessionLoadString.Add(new MessageNotification(message, messageType));
+        var session = Session;
+
+        if (session == null)
+        {
+            return;
+        }
+
+        var pending = this.SessionLoadString ?? [];
+
+        pending.Add(new MessageNotification(message, messageType));
+
+        session[SessionKey] = pending;
     }
 
     /// <summary>
