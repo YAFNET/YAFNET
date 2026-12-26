@@ -21,7 +21,6 @@
 
 using System.Threading.Tasks;
 
-#pragma warning disable S1125
 namespace YAF.Core.Model;
 
 using System;
@@ -999,7 +998,7 @@ public static class UserRepositoryExtensions
                     // -- count Buddies
                     var countBuddiesExpression = repository.DbAccess.From<Buddy>();
 
-                    countBuddiesExpression.Where(x => x.ToUserID == userId && x.Approved == false);
+                    countBuddiesExpression.Where(x => x.ToUserID == userId && !x.Approved);
 
                     countBuddiesSql = countBuddiesExpression.SelectCount()
                         .ToInlineSql();
@@ -1008,7 +1007,7 @@ public static class UserRepositoryExtensions
                     var lastBuddyExpression = repository.DbAccess.From<Buddy>()
                         .OrderByDescending<Buddy>(x => x.Requested).Limit(1);
 
-                    lastBuddyExpression.Where(x => x.ToUserID == userId && x.Approved == false);
+                    lastBuddyExpression.Where(x => x.ToUserID == userId && !x.Approved);
 
                     lastBuddySql = lastBuddyExpression
                         .Select(lastBuddyExpression.Column<Buddy>(x => x.Requested))
@@ -1443,7 +1442,7 @@ public static class UserRepositoryExtensions
                         usr.Email,
                         ModeratorBlockFlags = usr.BlockFlags,
                         usr.Avatar,
-                        HasAvatarImage = usr.AvatarImage != null ? true : false,
+                        HasAvatarImage = usr.AvatarImage != null,
                         usr.DisplayName,
                         Style = usr.UserStyle,
                         usr.Suspended

@@ -148,10 +148,8 @@ public class Avatars(
                 var expression = db.From<User>();
 
                 // the conditional becomes a CASE, a bare comparison is no column for every database (like the message list)
-#pragma warning disable S1125
                 expression.Where(u => Sql.In(u.ID, ids)).Select(
-                    u => new { u.ID, u.Avatar, HasAvatarImage = u.AvatarImage != null ? true : false });
-#pragma warning restore S1125
+                    u => new { u.ID, u.Avatar, HasAvatarImage = u.AvatarImage != null });
 
                 return db.Select<UserAvatar>(expression);
             });

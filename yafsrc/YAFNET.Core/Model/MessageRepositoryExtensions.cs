@@ -351,8 +351,6 @@ public static class MessageRepositoryExtensions
                     var thanksCountSql = thanksCountExpression
                         .SelectCount(thanksCountExpression.Column<Thanks>(x => x.ID)).ToInlineSql();
 
-#pragma warning disable IDE0075
-#pragma warning disable S1125 // Boolean literals should not be redundant
                     expression.Select<Message, User, Topic, Forum, Category, Rank>(
                         (m, b, d, g, h, c) => new
                                                   {
@@ -404,14 +402,12 @@ public static class MessageRepositoryExtensions
                                                       RankStyle = c.Style,
                                                       Style = b.UserStyle,
                                                       Edited = m.Edited ?? m.Posted,
-                                                      HasAvatarImage = b.AvatarImage != null ? true : false,
+                                                      HasAvatarImage = b.AvatarImage != null,
                                                       IsThankedByUser = Sql.Raw<bool>($"({isThankByUserSql})"),
                                                       ThanksNumber = Sql.Raw<int>($"({thanksCountSql})"),
                                                       PageIndex = pageIndex,
                                                       TotalRows = totalRows
                                                   });
-#pragma warning restore S1125 // Boolean literals should not be redundant
-#pragma warning restore IDE0075
 
                     return db.Select<PagedMessage>(expression);
                 });

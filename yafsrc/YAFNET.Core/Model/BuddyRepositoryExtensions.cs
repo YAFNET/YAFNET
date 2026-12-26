@@ -29,8 +29,6 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
-#pragma warning disable S1125
-
 /// <summary>
 /// The Buddy repository extensions.
 /// </summary>
@@ -196,7 +194,7 @@ public static class BuddyRepositoryExtensions
 
             // Get from user friends
             expression.Join<User>((b, u) => u.ID == b.ToUserID && (u.Flags & 2) == 2 && (u.Flags & 32) != 32)
-                .Where<Buddy>(b => b.FromUserID == userId && b.Approved == true)
+                .Where<Buddy>(b => b.FromUserID == userId && b.Approved)
                 .Select<Buddy, User>((b, u) => new
                 {
                     UserID = u.ID,
@@ -232,7 +230,7 @@ public static class BuddyRepositoryExtensions
             var expression = repository.DbAccess.From<Buddy>();
 
             expression.Join<User>((b, u) => u.ID == b.FromUserID && (u.Flags & 2) == 2 && (u.Flags & 32) != 32)
-                .Where<Buddy>(b => b.ToUserID == userId && b.Approved == false)
+                .Where<Buddy>(b => b.ToUserID == userId && !b.Approved)
                 .Select<Buddy, User>((b, u) => new
                 {
                     UserID = u.ID,
@@ -268,7 +266,7 @@ public static class BuddyRepositoryExtensions
             var expression = repository.DbAccess.From<Buddy>();
 
             expression.Join<User>((b, u) => u.ID == b.ToUserID && (u.Flags & 2) == 2 && (u.Flags & 32) != 32)
-                .Where<Buddy>(b => b.FromUserID == userId && b.Approved == false)
+                .Where<Buddy>(b => b.FromUserID == userId && !b.Approved)
                 .Select<Buddy, User>((b, u) => new
                 {
                     UserID = u.ID,

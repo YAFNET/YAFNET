@@ -26,9 +26,6 @@ using System.Collections.Generic;
 
 using YAF.Types.Models;
 
-#pragma warning disable IDE0075
-#pragma warning disable S1125
-
 /// <summary>
 ///     The medal repository extensions.
 /// </summary>
@@ -65,8 +62,7 @@ public static class MedalRepositoryExtensions
                         Message = b.Message ?? a.Message,
                         a.MedalURL,
                         b.SortOrder,
-                        // ReSharper disable once SimplifyConditionalTernaryExpression
-                        Hide = (a.Flags & 4) == 0 ? false : b.Hide,
+                        Hide = (a.Flags & 4) != 0 && b.Hide,
                         a.Flags,
                         b.DateAwarded
                     });
@@ -88,8 +84,7 @@ public static class MedalRepositoryExtensions
                         Message = b.Message ?? a.Message,
                         a.MedalURL,
                         b.SortOrder,
-                        // ReSharper disable once SimplifyConditionalTernaryExpression
-                        Hide = (a.Flags & 4) == 0 ? false : b.Hide,
+                        Hide = (a.Flags & 4) != 0 && b.Hide,
                         a.Flags
                     });
 

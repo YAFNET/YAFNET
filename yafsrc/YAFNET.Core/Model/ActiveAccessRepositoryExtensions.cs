@@ -27,8 +27,6 @@ using System.Collections.Generic;
 
 using YAF.Types.Models;
 
-#pragma warning disable S1125
-
 /// <summary>
 /// The active access repository extensions.
 /// </summary>
@@ -131,7 +129,7 @@ public static class ActiveAccessRepositoryExtensions
                     var active = repository.DbAccess.From<Active>().Select(a => a.UserID);
 
                     return db.Delete<ActiveAccess>(
-                        x => Sql.Raw<int>(minutes) > activeTime && x.IsGuestX == false && !Sql.In(x.UserID, active));
+                        x => Sql.Raw<int>(minutes) > activeTime && !x.IsGuestX && !Sql.In(x.UserID, active));
                 });
         }
     }
