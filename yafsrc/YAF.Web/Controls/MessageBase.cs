@@ -20,32 +20,11 @@
  */
 namespace YAF.Web.Controls;
 
-using System.Text.RegularExpressions;
-
 /// <summary>
 /// The message base.
 /// </summary>
 public class MessageBase : BaseControl
 {
-    /// <summary>
-    ///   The _options.
-    /// </summary>
-    private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.Singleline | RegexOptions.Compiled;
-
-    /// <summary>
-    /// Gets CustomBBCode.
-    /// </summary>
-    protected IDictionary<Types.Models.BBCode, Regex> CustomBBCode =>
-        this.Get<IObjectStore>().GetOrSet(
-            "CustomBBCodeRegExDictionary",
-            () =>
-                {
-                    var bbcodeTable = this.Get<IBBCode>().GetCustomBBCode();
-                    return
-                        bbcodeTable.Where(b => (b.UseModule ?? false) && b.ModuleClass.IsSet() && b.SearchRegex.IsSet()).ToDictionary(
-                            codeRow => codeRow, codeRow => new Regex(codeRow.SearchRegex, Options, YAF.Types.Constants.Constants.Regex.Timeout));
-                });
-
     /// <summary>
     /// The render modules in bb code.
     /// </summary>
@@ -67,59 +46,7 @@ public class MessageBase : BaseControl
     protected virtual void RenderModulesInBBCode(
         HtmlTextWriter writer, string message, MessageFlags theseFlags, int? displayUserId, int? messageId)
     {
-        var workingMessage = message;
-
-        // handle custom bbcodes row by row...
-        this.CustomBBCode.ForEach(
-            keyPair =>
-                {
-                    var codeRow = keyPair.Key;
-
-                    Match match;
-
-                    do
-                    {
-                        match = keyPair.Value.Match(workingMessage);
-
-                        if (!match.Success)
-                        {
-                            continue;
-                        }
-
-                        var sb = new StringBuilder();
-
-                        var paramDic = new Dictionary<string, string> { { "inner", match.Groups["inner"].Value } };
-
-                        if (codeRow.Variables.IsSet() && codeRow.Variables.Split(';').Any())
-                        {
-                            var vars = codeRow.Variables.Split(';');
-
-                            vars.Where(v => match.Groups[v] != null).ForEach(
-                                v => paramDic.Add(v, match.Groups[v].Value));
-                        }
-
-                        sb.Append(workingMessage.Substring(0, match.Groups[0].Index));
-
-                        // create/render the control...
-                        var module = Type.GetType(codeRow.ModuleClass, true, false);
-                        var customModule = (BBCodeControl)Activator.CreateInstance(module);
-
-                        // assign parameters...
-                        customModule.CurrentMessageFlags = theseFlags;
-                        customModule.DisplayUserID = displayUserId;
-                        customModule.MessageID = messageId;
-                        customModule.Parameters = paramDic;
-
-                        // render this control...
-                        sb.Append(customModule.RenderToString());
-
-                        sb.Append(workingMessage.Substring(match.Groups[0].Index + match.Groups[0].Length));
-
-                        workingMessage = sb.ToString();
-                    }
-                    while (match.Success);
-                });
-
-        writer.Write(workingMessage);
+        writer.Write(
+            this.Get<IBBCode>().FormatMessageWithCustomBBCode(message, theseFlags, displayUserId, messageId));
     }
 }

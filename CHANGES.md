@@ -24,6 +24,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Dates and numbers: the culture of a user (e.g. English (United Kingdom)) was ignored, or the culture of the first visitor after a restart was used for all users with the same language; every user gets the own culture now, or the culture of the board
 * [FIXED] Posts: the images of all posts were one gallery in the lightbox (the id of the first shown post was kept for all posts), and no image opened in the lightbox if a text without a post (e.g. a preview or a signature) was shown first after a restart
 * [FIXED] Admin > Host Settings: the maximum height of the images in posts, "Open links in a new window" and the enter mode of the editor were only used after a restart of the application
+* [FIXED] BBCode Extensions: "inner" or a duplicate name in the variables of a module was an error on every page with the code; a module class that does not exist (e.g. of a removed extension) or an invalid search expression was still an error in the posts and signatures, the code is skipped now
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

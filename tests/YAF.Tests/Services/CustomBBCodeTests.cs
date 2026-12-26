@@ -80,6 +80,9 @@ public class CustomBBCodeTests
         this.AddCode("BROKEN", "([", typeof(ShoutModule));
         this.AddCode("SHOUT", @"\[shout\](?<inner>.*?)\[/shout\]", typeof(ShoutModule));
 
+        // first the control, the expressions are cached
+        RenderControl("text [shout]hi[/shout]", 1).Should().Be("text HI");
+
         var html = this.Format("text [shout]hi[/shout]", 1);
 
         html.Should().Contain("HI").And.StartWith("text ");
@@ -94,6 +97,41 @@ public class CustomBBCodeTests
         var html = this.Format("keep [gone]this[/gone]", 1);
 
         html.Should().Be("keep [gone]this[/gone]");
+    }
+
+    [TestCase("inner;level")]
+    [TestCase("level;level")]
+    [TestCase(" level ; ")]
+    [Description("The variables of a module can contain \"inner\", a duplicate name, spaces or an empty name (the page failed)")]
+    public void Module_Variables_With_Inner_Test(string variables)
+    {
+        this.AddCode("SHOUT", @"\[shout=(?<level>\d)\](?<inner>.*?)\[/shout\]", typeof(ShoutModule), variables);
+
+        this.Format("[shout=2]hi[/shout]", 5).Should().Be("<b data-level=\"2\" data-message=\"5\">HI</b>");
+        RenderControl("[shout=2]hi[/shout]", 5).Should().Be("<b data-level=\"2\" data-message=\"5\">HI</b>");
+    }
+
+    [Test]
+    [Description("A post with a BBCode whose module class does not exist (e.g. a removed extension) is still shown")]
+    public void Missing_Module_Class_In_A_Post_Test()
+    {
+        this.AddCode("GONE", @"\[gone\](?<inner>.*?)\[/gone\]", moduleClass: "YAF.Does.Not.Exist, YAF.Nowhere");
+        this.AddCode("SHOUT", @"\[shout\](?<inner>.*?)\[/shout\]", typeof(ShoutModule));
+
+        RenderControl("keep [gone]this[/gone] [shout]hi[/shout]", 1).Should().Be("keep [gone]this[/gone] HI");
+    }
+
+    /// <summary>
+    /// Renders the message like the controls of the posts and signatures.
+    /// </summary>
+    private static string RenderControl(string message, int messageId)
+    {
+        using var text = new System.IO.StringWriter();
+        using var writer = new HtmlTextWriter(text);
+
+        new TestMessage().Run(writer, message, messageId);
+
+        return text.ToString();
     }
 
     private string Format(string message, int messageId)
@@ -120,6 +158,17 @@ public class CustomBBCodeTests
                 Variables = variables,
                 ExecOrder = 1
             });
+    }
+
+    /// <summary>
+    /// A control that shows a message.
+    /// </summary>
+    private sealed class TestMessage : YAF.Web.Controls.MessageBase
+    {
+        public void Run(HtmlTextWriter writer, string message, int messageId)
+        {
+            this.RenderModulesInBBCode(writer, message, new MessageFlags { IsBBCode = true }, 7, messageId);
+        }
     }
 
     /// <summary>

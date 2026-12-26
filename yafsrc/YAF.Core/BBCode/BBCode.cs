@@ -179,14 +179,11 @@ public class BBCode : IBBCode, IHaveServiceLocator
 
                         var paramDic = new Dictionary<string, string> { { "inner", match.Groups["inner"].Value } };
 
-                        if (codeRow.Variables.IsSet() && codeRow.Variables.Split(';').Any())
+                        // "inner", a duplicate or an empty name in the list of the variables is no error
+                        foreach (var name in (codeRow.Variables ?? string.Empty).Split(';').Select(v => v.Trim())
+                                     .Where(v => v.IsSet()))
                         {
-                            var vars = codeRow.Variables.Split(';');
-
-                            var match1 = match;
-
-                            vars.Where(v => match1.Groups[v] != null).ForEach(
-                                v => paramDic.Add(v, match1.Groups[v].Value));
+                            paramDic[name] = match.Groups[name].Value;
                         }
 
                         sb.Append(workingMessage.Substring(0, match.Groups[0].Index));
