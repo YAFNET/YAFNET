@@ -1373,7 +1373,15 @@ public static class MessageRepositoryExtensions
                                         .ListAsDelimitedString(originalMessage.TopicID)
                                 };
 
-        BoardContext.Current.Get<ISearch>().UpdateSearchIndexItem(updateMessage, true);
+        try
+        {
+            BoardContext.Current.Get<ISearch>().UpdateSearchIndexItem(updateMessage, true);
+        }
+        catch (Exception ex)
+        {
+            // the change is saved, only the search is not up to date
+            BoardContext.Current.Get<ILoggerService>().Error(ex, ex.Message);
+        }
 
         if (forum.ForumFlags.IsModerated)
         {
@@ -1466,7 +1474,15 @@ public static class MessageRepositoryExtensions
             isTopicDeleteAction);
 
         // Delete Message from Search Index
-        BoardContext.Current.Get<ISearch>().DeleteSearchIndexRecordByMessageId(message.ID);
+        try
+        {
+            BoardContext.Current.Get<ISearch>().DeleteSearchIndexRecordByMessageId(message.ID);
+        }
+        catch (Exception ex)
+        {
+            // the change is saved, only the search is not up to date
+            BoardContext.Current.Get<ILoggerService>().Error(ex, ex.Message);
+        }
     }
 
     /// <summary>

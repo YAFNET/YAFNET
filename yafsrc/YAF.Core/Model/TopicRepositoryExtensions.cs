@@ -1418,7 +1418,15 @@ public static class TopicRepositoryExtensions
                     authorId => BoardContext.Current.GetRepository<Message>().UpdateUserPostCount(authorId));
         }
 
-        BoardContext.Current.Get<ISearch>().DeleteSearchIndexRecordByTopicId(topicId);
+        try
+        {
+            BoardContext.Current.Get<ISearch>().DeleteSearchIndexRecordByTopicId(topicId);
+        }
+        catch (Exception ex)
+        {
+            // the change is saved, only the search is not up to date
+            BoardContext.Current.Get<ILoggerService>().Error(ex, ex.Message);
+        }
 
         if (BoardContext.Current.CurrentForumPage != null)
         {

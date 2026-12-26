@@ -46,6 +46,16 @@ public class FakeSearch : ISearch
     /// </summary>
     public List<int> DeletedTopicIds { get; } = [];
 
+    /// <summary>
+    /// Gets or sets the error of every change of the index (e.g. the folder is not writable).
+    /// </summary>
+    public Exception Error { get; set; }
+
+    /// <summary>
+    /// Gets or sets the number of attempts to write the index.
+    /// </summary>
+    public int Writes { get; set; }
+
     public void Optimize()
     {
     }
@@ -58,12 +68,14 @@ public class FakeSearch : ISearch
 
     public void DeleteSearchIndexRecordByMessageId(int messageId)
     {
+        this.ThrowError();
         this.DeletedMessageIds.Add(messageId);
         this.Indexed.Remove(messageId);
     }
 
     public void DeleteSearchIndexRecordByTopicId(int topicId)
     {
+        this.ThrowError();
         this.DeletedTopicIds.Add(topicId);
 
         foreach (var id in this.Indexed.Where(i => i.Value.TopicId == topicId).Select(i => i.Key).ToList())
@@ -80,7 +92,18 @@ public class FakeSearch : ISearch
 
     public void AddSearchIndexItem(SearchMessage message)
     {
+        this.ThrowError();
         this.Indexed[message.MessageId ?? 0] = message;
+    }
+
+    private void ThrowError()
+    {
+        this.Writes++;
+
+        if (this.Error != null)
+        {
+            throw this.Error;
+        }
     }
 
     public void UpdateSearchIndexItem(SearchMessage message, bool dispose = false)

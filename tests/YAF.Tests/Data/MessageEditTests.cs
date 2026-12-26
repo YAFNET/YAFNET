@@ -129,6 +129,28 @@ public class MessageEditTests
     }
 
     [Test]
+    [Description("A post is edited and deleted, and a topic is deleted, also if the search index can't be written (it was an error 500, the counters were not updated)")]
+    public void Search_Index_Error_Is_Logged_Test()
+    {
+        var message = this.AddPost(this.alice, "text", 0);
+        var reply = this.AddPost(this.alice, "reply", 1);
+
+        this.board.Search.Error = new System.IO.IOException("The search index is damaged");
+
+        this.Edit(message, "new text", "reason");
+        this.Messages.GetById(message).MessageText.Should().Be("new text");
+
+        this.Messages.Delete(this.forum, this.topic, this.Messages.GetById(reply), false, "spam", false, false);
+        this.Messages.GetById(reply).MessageFlags.IsDeleted.Should().BeTrue();
+        this.board.Events.OfType<YAF.Types.EventProxies.UpdateForumStatsEvent>().Should().NotBeEmpty();
+
+        this.Repository<Topic>().Delete(this.forum, this.topic, false);
+        this.Repository<Topic>().GetById(this.topic).TopicFlags.IsDeleted.Should().BeTrue();
+
+        NSubstitute.SubstituteExtensions.ReceivedCalls(this.board.Logger).Count(call => call.GetArguments().Contains(this.board.Search.Error)).Should().Be(3);
+    }
+
+    [Test]
     [Description("Editing keeps the topic tags in the search index")]
     public void UpdateAsync_Search_Keeps_Tags_Test()
     {
