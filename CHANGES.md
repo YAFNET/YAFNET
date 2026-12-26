@@ -18,6 +18,7 @@ YetAnotherForum.NET Changelog
 * Search: if another process wrote the search index for more than 10 seconds (e.g. two instances of the forum with the same folder), its write lock was removed, on Linux two writers could then damage the index; the lock is never removed now
 * Search: an update of the search index that failed (e.g. the disk was full, the folder was not writable or the database was not available) was saved as done, the posts were missing in the search; it is done again after 10 minutes now
 * Search: a damaged search index (e.g. after a crash of the server or a full disk) was an error on every search and every topic page with similar topics, and "Re-Index" could not repair it; nothing is found until the search index task creates it again from all posts (within a minute)
+* Messages: if an action left more than one message for the next page (e.g. an error and the result), only the first one was shown and the others were lost, now all of them are shown
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

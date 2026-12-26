@@ -6,26 +6,22 @@
 @inject BoardContext Current
 
 @{
+    // all messages for this page (e.g. an error and the result of an action), they are only shown once
+    var messages = Current.SessionMessageService.LoadStringList.Where(m => m.Message.IsSet())
+        .Select(m => (Type: m.MessageType.ToString(), Body: m.Message)).ToList();
+
     var type = (string)TempData["_alert.type"];
     var body = (string)TempData["_alert.body"];
 
-    var message = Current.SessionMessageService.GetMessage();
-
-    if (message != null)
+    if (messages.Count == 0 && type.IsSet())
     {
-        if (message.Message.IsNotSet())
-        {
-            return;
-        }
-
-        type = message.MessageType.ToString();
-        body = message.Message;
+        messages.Add((type, body));
     }
 }
 
-@if (type.IsSet())
+@foreach (var message in messages)
 {
     <script>
-        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.NotifyJs(type, body)))
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.NotifyJs(message.Type, message.Body)))
     </script>
 }
