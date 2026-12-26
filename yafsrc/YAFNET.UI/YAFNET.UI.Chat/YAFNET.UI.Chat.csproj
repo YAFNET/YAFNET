@@ -28,9 +28,9 @@
 
 	<PropertyGroup>
 		<StaticWebAssetBasePath Condition="$(StaticWebAssetBasePath) == ''">/</StaticWebAssetBasePath>
-		<Title>YAF.NET Razor Pages UI</Title>
+		<Title>YAF.NET Chat</Title>
 		<Company>Ingo Herbote</Company>
-		<PackageIcon>yaf.png</PackageIcon>
+		<PackageIcon>yaf-chat.png</PackageIcon>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.md</PackageLicenseFile>
 		<Authors>Ingo Herbote</Authors>
@@ -56,7 +56,7 @@
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
-    <None Include="..\..\yaf.png">
+    <None Include="..\..\yaf-chat.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>

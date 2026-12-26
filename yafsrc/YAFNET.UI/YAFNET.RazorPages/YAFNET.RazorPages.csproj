@@ -55,7 +55,7 @@
 		<StaticWebAssetBasePath Condition="$(StaticWebAssetBasePath) == ''">/</StaticWebAssetBasePath>
 		<Title>YAF.NET Razor Pages UI</Title>
 		<Company>Ingo Herbote</Company>
-		<PackageIcon>yaf.png</PackageIcon>
+		<PackageIcon>yaf-razorpages.png</PackageIcon>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.md</PackageLicenseFile>
 		<Authors>Ingo Herbote</Authors>
@@ -108,7 +108,7 @@ if (ReleaseNotes.Length > 30000)
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
-    <None Include="..\..\yaf.png">
+    <None Include="..\..\yaf-razorpages.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>

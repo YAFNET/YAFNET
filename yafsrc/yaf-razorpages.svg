@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" role="img" aria-label="YAF.NET Razor Pages">
+  <rect width="960" height="960" rx="190" fill="#6B2FA0"/>
+  <g transform="translate(480 480) scale(.8) translate(-472 -478)">
+    <path fill="#A9BDF2" d="M317 185C317 105 355 53 420 55L700 75C755 78 796 120 794 175L780 370L614 349L609 280C603 215 545 165 478 168Z"/>
+    <path fill="#D9B8F0" d="M130 230L475 194C530 192 578 232 583 290L588 346L520 338C450 334 392 380 385 455L364 624L312 629L202 757C188 772 162 766 164 744L182 642C110 650 62 610 58 550L36 340C34 280 72 234 130 230Z"/>
+    <path fill="#FFFFFF" d="M522 364L815 400C875 408 912 450 908 505L884 700C876 755 835 790 783 790L801 878C803 899 779 907 765 893L642 773L475 752C420 745 384 700 387 645L410 455C416 400 465 358 522 364Z"/>
+    <g transform="translate(647 577) rotate(7)" fill="none" stroke="#6B2FA0" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"><circle r="54"/><path d="M54 -54V18A37 37 0 0 0 128 18V0A128 128 0 1 0 77 102"/></g>
+  </g>
+</svg>
