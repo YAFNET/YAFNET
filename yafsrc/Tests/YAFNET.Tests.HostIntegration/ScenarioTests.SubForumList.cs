@@ -118,5 +118,21 @@ public partial class ScenarioTests
         body.Should().Contain("Sub no access", "the forum without access is listed (not hidden)").And.Contain("No Access", "it says that the member has no access");
         body.Should().NotContain($"/forum/{noAccessForum}/", "the forum without access has no link");
         body.Should().Contain("fa-eye", "someone is viewing a sub forum");
+
+        // the board index links the sub forum to the other website too (not to the page that redirects to it)
+        this.Scalar("update yaf_Forum set SortOrder = 0 where Name = 'Sub link'; select 1");
+        await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.SubForumsInForumList"] = "20" });
+
+        try
+        {
+            (response, body) = await HtmlForms.GetAsync(member, "/");
+
+            OkPage(response, body);
+            body.Should().MatchRegex(@"href=""https://example\.com/sub-link""[^>]*>Sub link</a>");
+        }
+        finally
+        {
+            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.SubForumsInForumList"] = "5" });
+        }
     }
 }
