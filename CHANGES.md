@@ -15,6 +15,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Search: an update of the search index that failed (e.g. the disk was full, the folder was not writable or the database was not available) was saved as done, the posts were missing in the search; it is done again after 10 minutes now, and a full disk is an error in the event log
 * [FIXED] Search: a missing or damaged search index (e.g. after a crash of the server or a full disk) stayed that way, the search found nothing and the forced update in Admin > Host Settings could not repair a damaged index; the index is created again from all posts now
 * [FIXED] Security: the message for the next page (e.g. "Your password was changed" or "User ... Killed!") was kept in one list for the whole board, it was shown to whoever opened a page first (also a guest) and not to the user it was for; it is kept in the session of the user now
+* [FIXED] If there was more than one message for a page (e.g. an error and the result of an action), only the first one was shown, now all of them are shown
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

@@ -58,17 +58,15 @@ public class PagePopupForumModule : SimpleBaseForumModule
     /// </summary>
     protected void RegisterLoadString()
     {
-        var message = this.PageBoardContext.LoadMessage.GetMessage();
+        // all messages (e.g. an error and the result of an action)
+        var calls = this.PageBoardContext.LoadMessage.LoadStringList
+            .Select(message => (Text: message.Message.ToJsString(), message.MessageType, message.Script))
+            .Where(message => message.Text.IsSet()).Select(
+                message =>
+                    $"{this.errorPopup.ShowModalFunction}(\"{message.Text}\", \"{message.MessageType.ToString().ToLower()}\",\"{message.Script}\");")
+            .ToList();
 
-        if (message == null)
-        {
-            return;
-        }
-
-        // Get the clean JS string.
-        message.Message = message.Message.ToJsString();
-
-        if (message.Message.IsNotSet())
+        if (calls.Count == 0)
         {
             return;
         }
@@ -76,13 +74,7 @@ public class PagePopupForumModule : SimpleBaseForumModule
         this.PageBoardContext.PageElements.RegisterJsBlockStartup(
             this.ForumControl.Page,
             "modalNotification",
-            string
-                .Format(
-                    "var fpModal = function() {{ {2}(\"{0}\", \"{1}\",\"{3}\"); Sys.Application.remove_load(fpModal); }}; Sys.Application.add_load(fpModal);",
-                    message.Message,
-                    message.MessageType.ToString().ToLower(),
-                    this.errorPopup.ShowModalFunction,
-                    message.Script.IsSet() ? message.Script : string.Empty));
+            $"var fpModal = function() {{ {string.Join(" ", calls)} Sys.Application.remove_load(fpModal); }}; Sys.Application.add_load(fpModal);");
     }
 
     /// <summary>
