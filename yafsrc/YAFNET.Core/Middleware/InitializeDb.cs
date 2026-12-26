@@ -117,9 +117,7 @@ public class InitializeDb(
         {
             if (dataCache.Get("Install") != null)
             {
-                response.Redirect(boardConfiguration.Area.IsSet()
-                    ? $"/{boardConfiguration.Area}/Install/Install"
-                    : "/Install/Install");
+                response.Redirect(this.PagePath("/Install/Install"));
 
                 return;
             }
@@ -127,8 +125,7 @@ public class InitializeDb(
             if (appConfiguration.GetConnectionString("DefaultConnection") == null)
             {
                 // attempt to create a connection string...
-                response.Redirect(boardConfiguration.Area.IsSet() ? $"/{boardConfiguration.Area}/Install/Install"
-                    : "/Install/Install");
+                response.Redirect(this.PagePath("/Install/Install"));
 
                 return;
             }
@@ -139,7 +136,7 @@ public class InitializeDb(
                 // unable to connect to the DB...
                 context.Session.SetString("StartupException", errorString);
 
-                response.Redirect(ForumPages.Error.GetPageName());
+                response.Redirect(this.PagePath(ForumPages.Error.GetPageName()));
                 return;
             }
 
@@ -155,9 +152,7 @@ public class InitializeDb(
                 case DbVersionType.NewInstall:
                     // fake the board settings
                     boardContext().BoardSettings = new BoardSettings();
-                    response.Redirect(boardConfiguration.Area.IsSet()
-                        ? $"/{boardConfiguration.Area}/Install/Install"
-                        : "/Install/Install");
+                    response.Redirect(this.PagePath("/Install/Install"));
                     return;
                 case DbVersionType.Newer:
                     // the pages failed with sql errors of missing or changed columns, an upgrade can't be undone
@@ -165,7 +160,7 @@ public class InitializeDb(
                         "StartupException",
                         $"The database belongs to a newer version of YAF.NET (database version {registryRepository().GetCurrentVersion(dataCache)}, this YAF.NET {boardInfo.AppVersionName} needs version {boardInfo.AppVersion}). This version can't use it: run the forum with the version the database was upgraded to, or restore a backup of the database from before the upgrade.");
 
-                    response.Redirect(ForumPages.Error.GetPageName());
+                    response.Redirect(this.PagePath(ForumPages.Error.GetPageName()));
                     return;
             }
 
@@ -176,9 +171,7 @@ public class InitializeDb(
                 if (!installServiceFactory().IsForumInstalled)
                 {
                     boardContext().BoardSettings = new BoardSettings();
-                    response.Redirect(boardConfiguration.Area.IsSet()
-                        ? $"/{boardConfiguration.Area}/Install/Install"
-                        : "/Install/Install");
+                    response.Redirect(this.PagePath("/Install/Install"));
                     return;
                 }
 
@@ -187,6 +180,16 @@ public class InitializeDb(
         }
 
         await next(context);
+    }
+
+    /// <summary>
+    /// Gets the path of a forum page: below the area of the forum, if it has one.
+    /// </summary>
+    /// <param name="page">The page, e.g. <c>/Error</c>.</param>
+    /// <returns>The path of the page.</returns>
+    private string PagePath(string page)
+    {
+        return boardConfiguration.Area.IsSet() ? $"/{boardConfiguration.Area}{page}" : page;
     }
 
     /// <summary>

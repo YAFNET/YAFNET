@@ -22,6 +22,7 @@
 namespace YAF.Tests.HostIntegration;
 
 using System.IO;
+using System.Text.RegularExpressions;
 
 using Autofac;
 
@@ -186,12 +187,170 @@ public class ConfigurationInstallTests
         Directory.Exists(Path.GetDirectoryName(missing)).Should().BeFalse("no database is created");
     }
 
-    private async Task StartAsync(IDictionary<string, string> configuration)
+    /// <summary>
+    /// The error page in the area: there is no /Error.
+    /// </summary>
+    [Test]
+    public async Task A_Database_That_Cannot_Be_Opened_Shows_The_Error_Page_Of_The_Area()
+    {
+        HostDatabase.RequiresSqlite("a missing folder");
+
+        var missing = Path.Combine(Path.GetTempPath(), $"yaf-missing-{Guid.NewGuid():N}", "folder", "yafnet.db");
+
+        await this.StartAsync(
+            new Dictionary<string, string>
+            {
+                ["ConnectionStrings:DefaultConnection"] = SqliteHostProvider.ExistingFileConnectionString(missing)
+            },
+            "Forums");
+
+        using var browser = this.host.CreateBrowser();
+
+        using var response = await browser.GetAsync("/Forums");
+
+        response.StatusCode.Should().Be(HttpStatusCode.Redirect);
+        response.Headers.Location!.ToString().Should().Be("/Forums/Error");
+
+        using var error = await browser.GetAsync(response.Headers.Location);
+
+        error.StatusCode.Should().Be(HttpStatusCode.OK);
+        (await error.Content.ReadAsStringAsync()).Should().Contain("unable to open database file");
+    }
+
+    /// <summary>
+    /// The install stopped after the database was created (the browser was closed or the application restarted):
+    /// there are tables, but no board. The next visitor continues with the wizard.
+    /// </summary>
+    [TestCase(null)]
+    [TestCase("Forums")]
+    public async Task An_Install_That_Stopped_Is_Continued(string area)
+    {
+        await this.StartAsync(new Dictionary<string, string>(), area);
+
+        using var browser = this.host.CreateBrowser();
+
+        var wizard = await this.ShouldShowWizardAsync(browser, area);
+
+        (await WizardStepAsync(browser, area, wizard, "InstallCreateForum"))
+            .Should().Contain("name=\"forumName\"", "the database is created, the forum values are asked");
+
+        this.host.QueryValue("select count(*) from yaf_Board").Should().Be(0L);
+
+        // the wizard is open: the visitors are sent to it
+        await this.ShouldShowWizardAsync(browser, area);
+
+        // the application was restarted
+        this.host.App.Services.GetRequiredService<IDataCache>().Remove("Install");
+
+        wizard = await this.ShouldShowWizardAsync(browser, area);
+
+        await WizardStepAsync(browser, area, wizard, "InstallCreateForum");
+
+        var finished = await WizardStepAsync(
+            browser,
+            area,
+            wizard,
+            "InstallFinished",
+            new Dictionary<string, string>
+            {
+                ["forumName"] = "Continued Forum",
+                ["forumDescription"] = "Continued",
+                ["cultures"] = "en-US",
+                ["forumEmailAddress"] = "forum@example.com",
+                ["forumBaseUrlMask"] = "https://localhost/",
+                ["userName"] = "Installer",
+                ["adminEmail"] = "installer@example.com",
+                ["password1"] = HostApplication.Password,
+                ["password2"] = HostApplication.Password
+            });
+
+        finished.Should().Contain("Complete");
+
+        // the last button opens the new forum
+        using var complete = await PostWizardAsync(browser, area, wizard, "Complete");
+
+        complete.StatusCode.Should().Be(HttpStatusCode.Redirect);
+
+        using var forum = await browser.GetAsync(complete.Headers.Location);
+
+        forum.StatusCode.Should().Be(HttpStatusCode.OK, complete.Headers.Location!.ToString());
+        (await forum.Content.ReadAsStringAsync()).Should().Contain("Continued Forum");
+    }
+
+    [Test]
+    public async Task Http_Is_Redirected_To_Https()
+    {
+        await this.StartAsync(
+            new Dictionary<string, string>
+            {
+                ["BoardConfiguration:UseHttpsRedirection"] = "true",
+                ["https_port"] = "443"
+            });
+
+        using var browser = this.host.CreateBrowser();
+
+        using var response = await browser.GetAsync("http://localhost/Members?x=1");
+
+        response.StatusCode.Should().Be(HttpStatusCode.TemporaryRedirect);
+        response.Headers.Location.Should().Be("https://localhost/Members?x=1");
+    }
+
+    private async Task<string> ShouldShowWizardAsync(HttpClient browser, string area)
+    {
+        using var response = await browser.GetAsync($"{Prefix(area)}/");
+
+        response.StatusCode.Should().Be(HttpStatusCode.Redirect);
+        response.Headers.Location!.ToString().Should().Be($"{Prefix(area)}{Wizard}");
+
+        using var wizard = await browser.GetAsync(response.Headers.Location);
+
+        var body = await wizard.Content.ReadAsStringAsync();
+
+        wizard.StatusCode.Should().Be(HttpStatusCode.OK, body);
+        body.Should().Contain("InstallTestSettings", "the wizard starts with the welcome step");
+
+        return body;
+    }
+
+    private static async Task<string> WizardStepAsync(
+        HttpClient browser,
+        string area,
+        string wizard,
+        string handler,
+        Dictionary<string, string> values = null)
+    {
+        using var response = await PostWizardAsync(browser, area, wizard, handler, values);
+
+        var body = await response.Content.ReadAsStringAsync();
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+
+        return body;
+    }
+
+    private static Task<HttpResponseMessage> PostWizardAsync(
+        HttpClient browser,
+        string area,
+        string wizard,
+        string handler,
+        Dictionary<string, string> values = null)
+    {
+        var token = Regex.Match(wizard, "name=\"__RequestVerificationToken\" type=\"hidden\" value=\"(?<t>[^\"]+)\"").Groups["t"].Value;
+
+        return browser.PostAsync(
+            $"{Prefix(area)}{Wizard}?handler={handler}",
+            new FormUrlEncodedContent(new Dictionary<string, string>(values ?? []) { ["__RequestVerificationToken"] = token }));
+    }
+
+    private static string Prefix(string area) => area is null ? string.Empty : $"/{area}";
+
+    private async Task StartAsync(IDictionary<string, string> configuration, string area = null)
     {
         this.host = await HostApplication.StartAsync(
             HostIdentityMode.Forum,
             configureContainer: builder => builder.RegisterInstance(this.mails).As<IMailService>(),
-            configuration: configuration);
+            configuration: configuration,
+            area: area);
     }
 
     private static Dictionary<string, string> Install(string adminName, string password)

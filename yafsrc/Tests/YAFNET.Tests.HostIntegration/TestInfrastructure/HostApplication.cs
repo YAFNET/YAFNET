@@ -31,6 +31,8 @@ using Autofac.Extensions.DependencyInjection;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.ApplicationModels;
+using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -264,12 +266,16 @@ public sealed class HostApplication : IAsyncDisposable
     /// True for the error handling of the published forum (the error page of the forum, like Program.cs outside of
     /// development), false for the developer exception page with the details of an error.
     /// </param>
+    /// <param name="area">
+    /// The area of the forum pages, like in the package YAFNET.RazorPages (/Forums/...), null for a forum in the root.
+    /// </param>
     public async static Task<HostApplication> StartAsync(
         HostIdentityMode mode,
         bool areaScoped = false,
         Action<ContainerBuilder> configureContainer = null,
         IDictionary<string, string> configuration = null,
-        bool productionErrors = false)
+        bool productionErrors = false,
+        string area = null)
     {
         DeleteOldContentRoots();
 
@@ -308,7 +314,8 @@ public sealed class HostApplication : IAsyncDisposable
                 ["BoardConfiguration:UseRateLimiter"] = "true",
                 // all requests of the tests come from the same address
                 ["BoardConfiguration:RateLimiterPermitLimit"] = "1000",
-                ["BoardConfiguration:HostManagesAccounts"] = (mode != HostIdentityMode.Forum).ToString()
+                ["BoardConfiguration:HostManagesAccounts"] = (mode != HostIdentityMode.Forum).ToString(),
+                ["BoardConfiguration:Area"] = area
             });
 
         if (configuration != null)
@@ -362,7 +369,16 @@ public sealed class HostApplication : IAsyncDisposable
 
         builder.Services.AddRazorPages(options => options.Conventions.AddPageRoute("/SiteMap", "Sitemap.xml"));
 
-        builder.Services.AddYafCore(builder.Configuration, "/", useHostIdentity: mode != HostIdentityMode.Forum);
+        if (area != null)
+        {
+            builder.Services.AddSingleton<IPageRouteModelProvider>(new AreaPageRouteModelProvider(area));
+
+            // the partial views and dialogs are next to the pages, in the package they are in the area too
+            builder.Services.Configure<RazorViewEngineOptions>(
+                options => options.AreaPageViewLocationFormats.Add("/Pages/{1}/{0}.cshtml"));
+        }
+
+        builder.Services.AddYafCore(builder.Configuration, $"/{area}", useHostIdentity: mode != HostIdentityMode.Forum);
 
         WebApplication app = null;
 

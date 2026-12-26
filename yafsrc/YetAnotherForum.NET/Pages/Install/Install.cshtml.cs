@@ -284,7 +284,7 @@ public class InstallModel : InstallPage
     {
         this.Get<IDataCache>().Remove("Install");
 
-        return this.Redirect(ForumPages.Index.GetPageName());
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
     }
 
     /// <summary>

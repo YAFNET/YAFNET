@@ -94,13 +94,7 @@ var app = builder.Build();
 
 app.RegisterAutofac();
 
-app.UseAntiXssMiddleware();
-
-app.UseStaticFiles();
-
-app.UseSession();
-
-app.UseYafCore(BoardContext.Current.ServiceLocator, app.Environment);
+app.UseYafCore(BoardContext.Current.ServiceLocator);
 
 app.UseRobotsTxt(app.Environment);
 
@@ -113,8 +107,7 @@ app.MapAreaControllerRoute(
 
 app.MapControllers();
 
-app.MapHub<NotificationHub>("/NotificationHub");
-app.MapHub<ChatHub>("/ChatHub");
+app.MapYafHubs();
 
 await app.RunAsync();
 ```

@@ -13,6 +13,7 @@ YetAnotherForum.NET Changelog
 * Upgrade from YAF.NET 3.0.0 - 3.1.2 (all databases): the upgrade stopped with "Invalid column name 'Description'" of the board table; the missing roles of the users, and the old role "Registered" when "Registered Users" exists too, are repaired after the tables have all their columns now
 * Admin > Database Maintenance: "Shrink" showed the id of the database in front of the message on SQL Server (e.g. "5 Shrink operation was Successful"), and an error after a successful shrink when the database user is not allowed to read the size of the database
 * Admin > Database Maintenance: the index statistics showed "Not Supported by Microsoft SQL Server Server" when the query failed (e.g. the database user is not allowed to read them), now the error of the database
+* Forum in an area (BoardConfiguration:Area, the package YAFNET.RazorPages): the redirects to the error page (the database can't be opened), to the login (an action after the login has expired) and to the new forum at the end of the install went to pages without the area that do not exist, and an unknown page was empty instead of showing the error page
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

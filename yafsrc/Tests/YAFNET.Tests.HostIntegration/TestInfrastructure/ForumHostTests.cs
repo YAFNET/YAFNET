@@ -57,6 +57,11 @@ public abstract class ForumHostTests
     /// </summary>
     protected virtual bool ProductionErrors => false;
 
+    /// <summary>
+    /// Gets the area of the forum pages, null for a forum in the root.
+    /// </summary>
+    protected virtual string Area => null;
+
     [OneTimeSetUp]
     public async Task StartForumHost()
     {
@@ -68,7 +73,8 @@ public abstract class ForumHostTests
                     builder.RegisterInstance(this.OEmbed).As<OEmbed.Core.Interfaces.IOEmbed>();
                     builder.RegisterInstance(this.PluginMenuItems).As<YAF.Core.Plugins.IForumMenuItemProvider>();
                 },
-            productionErrors: this.ProductionErrors);
+            productionErrors: this.ProductionErrors,
+            area: this.Area);
 
         using var browser = this.Host.CreateBrowser();
 

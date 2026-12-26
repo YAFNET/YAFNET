@@ -24,6 +24,7 @@ using System.IO.Compression;
 using System.Threading.RateLimiting;
 
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.ApplicationParts;
@@ -140,15 +141,13 @@ public static class ServiceCollectionExtensionsExtensions
                 .AddSignInManager()
                 .AddUserManager<AspNetUserManager<AspNetUsers>>().AddRoles<AspNetRoles>().AddDefaultTokenProviders();
 
+            services.AddYafLoginPaths(IdentityConstants.ApplicationScheme);
+
             // the login cookie of a database that is gone (e.g. a new install on the same host) is not valid:
             // the check of the user failed with "no such table" and every page (also the install) showed an error
             services.ConfigureApplicationCookie(
                 options =>
                 {
-                    options.LoginPath = "/Account/Login";
-                    options.LogoutPath = "/Account/Logout";
-                    options.AccessDeniedPath = "/Info";
-
                     options.Events.OnValidatePrincipal = async context =>
                     {
                         try
@@ -368,13 +367,31 @@ public static class ServiceCollectionExtensionsExtensions
                 {
                     options.Cookie.Expiration = TimeSpan.FromDays(7);
                     options.ExpireTimeSpan = TimeSpan.FromDays(7);
-                    options.LoginPath = "/Account/Login";
-                    options.LogoutPath = "/Account/Logout";
-                    options.AccessDeniedPath = "/Info";
                     options.SlidingExpiration = true;
                 });
 
+            services.AddYafLoginPaths(CookieAuthenticationDefaults.AuthenticationScheme);
+
             return services;
+        }
+
+        /// <summary>
+        /// Sets the login, logout and access denied pages of a login cookie: the pages of the forum, below its area
+        /// if it has one (<see cref="BoardConfiguration.Area"/>).
+        /// </summary>
+        /// <param name="scheme">The authentication scheme of the cookie.</param>
+        private void AddYafLoginPaths(string scheme)
+        {
+            services.AddOptions<CookieAuthenticationOptions>(scheme).Configure<IOptions<BoardConfiguration>>(
+                (options, boardConfiguration) =>
+                {
+                    var area = boardConfiguration.Value.Area;
+                    var root = area.IsSet() ? $"/{area}" : string.Empty;
+
+                    options.LoginPath = $"{root}/Account/Login";
+                    options.LogoutPath = $"{root}/Account/Logout";
+                    options.AccessDeniedPath = $"{root}/Info";
+                });
         }
 
         /// <summary>
