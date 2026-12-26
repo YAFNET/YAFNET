@@ -69,8 +69,8 @@ public class BoardInfo(
         {
             Major = 4,
             Minor = 2,
-            Build = 3,
-            ReleaseType = ReleaseType.Regular,
+            Build = 4,
+            ReleaseType = ReleaseType.BETA,
             ReleaseNumber = 0
         };
 

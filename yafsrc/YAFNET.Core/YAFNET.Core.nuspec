@@ -33,6 +33,11 @@
 			<dependency id="Microsoft.Bcl.AsyncInterfaces" version="11.0.1" exclude="Build,Analyzers" />
 			<dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="10.0.16" exclude="Build,Analyzers" />
 			<dependency id="OEmbed.Core" version="2.1.0" exclude="Build,Analyzers" />
+			<dependency id="OpenTelemetry.Exporter.OpenTelemetryProtocol" version="1.22.0" exclude="Build,Analyzers" />
+			<dependency id="OpenTelemetry.Extensions.Hosting" version="1.22.0" exclude="Build,Analyzers" />
+			<dependency id="OpenTelemetry.Instrumentation.AspNetCore" version="1.22.0" exclude="Build,Analyzers" />
+			<dependency id="OpenTelemetry.Instrumentation.Http" version="1.22.0" exclude="Build,Analyzers" />
+			<dependency id="OpenTelemetry.Instrumentation.Runtime" version="1.22.0" exclude="Build,Analyzers" />
 			<dependency id="SimdLinq" version="1.3.2" exclude="Build,Analyzers" />
 			<dependency id="SkiaSharp" version="4.159.0" exclude="Build,Analyzers" />
 			<dependency id="SkiaSharp.NativeAssets.Linux.NoDependencies" version="4.159.0" exclude="Build,Analyzers" />

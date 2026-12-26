@@ -77,6 +77,11 @@ const nuspecsWithDependencies = [
 const sampleAppProject = '../../../YAF.SampleApp/YAF.SampleApp/YAF.SampleApp.csproj';
 
 /**
+ * The Umbraco package YAFNET.Umbraco.Forums, in the repository YAF.Umbraco.Plugins.Forums next to the YAF.NET repository.
+ */
+const umbracoFolder = '../../../YAF.Umbraco.Plugins.Forums';
+
+/**
  * The patterns have no g flag on purpose: only the first match of each pattern is a YAF.NET version,
  * e.g. the first dependency with exclude in a nuspec is a YAF.NET package, the others are third party packages.
  */
@@ -137,6 +142,24 @@ const versionReplacements = [
 		patterns: [
 			[/Version>([\d.]+)<\//, `Version>${pkg.version}</`],
 			[/Include="(YAFNET\.[\w.]+)" Version="([\d.]+)"/g, `Include="$1" Version="${pkg.version}"`]
+		]
+	},
+	{
+		// the Umbraco package has the version of YAF.NET: its own version, the YAFNET packages it builds against and the readme files
+		files: [
+			`${umbracoFolder}/Directory.Build.props`,
+			`${umbracoFolder}/Directory.Packages.props`,
+			`${umbracoFolder}/README.md`,
+			`${umbracoFolder}/umbraco-marketplace-readme.md`
+		],
+		optional: true,
+		patterns: [
+			[/<Version>([\d.]+)<\//, `<Version>${pkg.version}</`],
+			[/<YafVersion>([\d.]+)<\//, `<YafVersion>${pkg.version}</`],
+			[/\[YAF\.NET ([\d.]+)\]/, `[YAF.NET ${pkg.version}]`],
+			[/badge\/YAF\.NET-([\d.]+)-/, `badge/YAF.NET-${pkg.version}-`],
+			[/\| YAF\.NET \| ([\d.]+)/, `| YAF.NET | ${pkg.version}`],
+			[/Workarounds for YAF ([\d.]+)/, `Workarounds for YAF ${pkg.version}`]
 		]
 	}
 ];
