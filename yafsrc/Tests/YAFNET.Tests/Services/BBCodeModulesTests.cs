@@ -161,6 +161,28 @@ public class BBCodeModulesTests
     }
 
     [Test]
+    [Description("Hide shows the content to the author and to a member who thanked the post, not to the others")]
+    public async Task Hide_Until_Thanked_Test()
+    {
+        this.AddCode("HIDE", @"\[hide\](?<inner>(.|\n)*?)\[\/hide\]", typeof(HideBBCodeModule));
+
+        var topic = this.db.AddTopic(this.db.AddForum(), this.author);
+        var post = this.db.AddMessage(topic, this.author);
+        var otherPost = this.db.AddMessage(topic, this.author);
+
+        (await this.FormatAsync("[hide]secret[/hide]", post)).Should().NotContain("secret");
+
+        this.board.Current.GetRepository<YAF.Types.Models.Thanks>().AddMessageThanks(this.reader, this.author, post);
+
+        (await this.FormatAsync("[hide]secret[/hide]", post)).Should().Be("secret");
+        (await this.FormatAsync("[hide]secret[/hide]", otherPost)).Should().NotContain("secret", "only this post was thanked");
+
+        this.board.LoginAs(this.author);
+
+        (await this.FormatAsync("[hide]secret[/hide]", otherPost)).Should().Be("secret");
+    }
+
+    [Test]
     [Description("Hide-reply shows the content to a member who replied in the topic of the message, also outside the topic (e.g. in the search results)")]
     public async Task Hide_Reply_Uses_The_Topic_Of_The_Message_Test()
     {

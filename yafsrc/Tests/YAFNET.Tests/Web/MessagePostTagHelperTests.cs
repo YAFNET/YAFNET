@@ -51,6 +51,8 @@ public class MessagePostTagHelperTests
 {
     private const int AuthorId = 2;
 
+    private readonly IUserDisplayName names = Substitute.For<IUserDisplayName>();
+
     private TestBoardContext board;
 
     [SetUp]
@@ -68,6 +70,7 @@ public class MessagePostTagHelperTests
                 b.RegisterType<FormatMessage>().As<IFormatMessage>();
                 b.RegisterType<BadWordReplace>().As<IBadWordReplace>();
                 b.RegisterInstance(users).As<IAspNetUsersHelper>();
+                b.RegisterInstance(this.names).As<IUserDisplayName>();
                 b.RegisterInstance(Substitute.For<IHtmlHelper>()).As<IHtmlHelper>();
                 b.RegisterType<DateTimeService>().As<IDateTimeService>();
             },
@@ -139,6 +142,26 @@ public class MessagePostTagHelperTests
         // an edit within the edit time out is no edit
         (await RenderAsync(Message(new MessageFlags { IsBBCode = true }, m => m.Edited = m.Posted.AddSeconds(1))))
             .Should().NotContain("post-edited");
+    }
+
+    [Test]
+    public async Task A_Wiki_Post_Shows_The_Name_Of_The_Member_Who_Edited_It()
+    {
+        this.board.Localization.Add("POSTS", "EDITED_BY_NAME", "by {0}");
+        this.names.GetNameById(7).Returns("Bob");
+
+        Message Edited(bool wiki, int editor) =>
+            Message(
+                new MessageFlags { IsBBCode = true, IsWiki = wiki },
+                m =>
+                {
+                    m.Edited = m.Posted.AddHours(1);
+                    m.EditedBy = editor;
+                });
+
+        (await RenderAsync(Edited(true, 7))).Should().Contain("by Bob").And.NotContain("EDITED_BY_USER");
+        (await RenderAsync(Edited(true, AuthorId))).Should().Contain("[POSTS.EDITED_BY_USER]");
+        (await RenderAsync(Edited(false, 7))).Should().Contain("[POSTS.EDITED_BY_USER]");
     }
 
     private static Message Message(MessageFlags flags, Action<Message> change)

@@ -309,7 +309,15 @@ public class BoardRepositoryTests
             true);
         await this.Repository<ProfileCustom>().InsertAsync(new ProfileCustom { ProfileDefinitionID = definition, UserID = boardUser, Value = "v" });
 
+        var version = await this.Repository<SettingsVersion>().InsertAsync(
+            new SettingsVersion { BoardID = boardId, Created = DateTime.UtcNow },
+            true);
+        await this.Repository<SettingsChange>().InsertAsync(new SettingsChange { SettingsVersionID = version, Name = "theme", IsBoard = true });
+
         await this.Repository<Board>().DeleteBoardAsync(boardId, this.board.Current.GuestUserID);
+
+        (await this.Repository<SettingsVersion>().CountAsync(v => v.BoardID == boardId)).Should().Be(0);
+        (await this.Repository<SettingsChange>().CountAsync(c => c.SettingsVersionID == version)).Should().Be(0);
 
         (await this.Repository<Tag>().CountAsync(t => t.BoardID == boardId)).Should().Be(0);
         (await this.Repository<BannedCountry>().CountAsync(b => b.BoardID == boardId)).Should().Be(0);

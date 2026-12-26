@@ -125,6 +125,17 @@ public class ReadTrackingTests
     }
 
     [Test]
+    [Description("LastRead of a member who only read topics is the topic read")]
+    public void Database_LastRead_Topic_Only_Test()
+    {
+        var topicRead = DateTime.UtcNow.AddDays(-1);
+
+        this.Insert(new TopicReadTracking { UserID = this.alice, TopicID = 7, LastAccessDate = topicRead });
+
+        this.readTrack.LastRead.Should().BeCloseTo(topicRead, TimeSpan.FromSeconds(1));
+    }
+
+    [Test]
     [Description("Guests: read times are kept in the session")]
     public void Session_Forum_Topic_Read_Test()
     {

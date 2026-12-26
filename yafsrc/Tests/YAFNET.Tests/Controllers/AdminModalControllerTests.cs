@@ -205,6 +205,44 @@ public class AdminModalControllerTests
     }
 
     [Test]
+    [Description("A ban is changed, but not to the mask of another ban; the ban of another board is not changed")]
+    public void Banned_Email_Name_Change_Test()
+    {
+        var emails = this.board.CreateController<BannedEmailController>();
+        var names = this.board.CreateController<BannedNameController>();
+
+        // the dialog sends the id 0 for a new entry
+        emails.Edit(new BannedEmailEditModal { Id = 0, Mask = "first" }).Should().BeOfType<OkResult>();
+        emails.Edit(new BannedEmailEditModal { Id = 0, Mask = "second" }).Should().BeOfType<OkResult>();
+        names.Edit(new BannedEmailEditModal { Id = 0, Mask = "first" }).Should().BeOfType<OkResult>();
+        names.Edit(new BannedEmailEditModal { Id = 0, Mask = "second" }).Should().BeOfType<OkResult>();
+
+        var email = this.Repository<BannedEmail>().GetSingle(b => b.Mask == "first").ID;
+        var name = this.Repository<BannedName>().GetSingle(b => b.Mask == "first").ID;
+
+        emails.Edit(new BannedEmailEditModal { Id = email, Mask = "second" }).Should().BeOfType<OkObjectResult>("another ban has the mask");
+        names.Edit(new BannedEmailEditModal { Id = name, Mask = "second" }).Should().BeOfType<OkObjectResult>("another ban has the mask");
+
+        emails.Edit(new BannedEmailEditModal { Id = email, Mask = "changed", BanReason = "bot" }).Should().BeOfType<OkResult>();
+        names.Edit(new BannedEmailEditModal { Id = name, Mask = "changed", BanReason = "bot" }).Should().BeOfType<OkResult>();
+
+        this.Repository<BannedEmail>().Get(_ => true).Select(b => (b.Mask, b.Reason)).Should().BeEquivalentTo([("changed", "bot"), ("second", null)]);
+        this.Repository<BannedName>().Get(_ => true).Select(b => (b.Mask, b.Reason)).Should().BeEquivalentTo([("changed", "bot"), ("second", null)]);
+
+        using (var connection = this.db.Open())
+        {
+            connection.UpdateOnly(() => new BannedEmail { BoardID = 77 }, b => b.ID == email);
+            connection.UpdateOnly(() => new BannedName { BoardID = 77 }, b => b.ID == name);
+        }
+
+        emails.Edit(new BannedEmailEditModal { Id = email, Mask = "other board" });
+        names.Edit(new BannedEmailEditModal { Id = name, Mask = "other board" });
+
+        this.Repository<BannedEmail>().GetSingle(b => b.ID == email).Mask.Should().Be("changed");
+        this.Repository<BannedName>().GetSingle(b => b.ID == name).Mask.Should().Be("changed");
+    }
+
+    [Test]
     [Description("Banned e-mails and names are regular expressions, invalid ones are rejected")]
     public void Banned_Invalid_Regex_Test()
     {

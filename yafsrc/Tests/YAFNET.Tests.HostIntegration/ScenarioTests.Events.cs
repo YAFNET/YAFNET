@@ -79,6 +79,26 @@ public partial class ScenarioTests
 
         this.Scalar($"select count(*) from yaf_TopicEvent where TopicID = {topicId}").Should().Be(1);
 
+        var eventMessageId = this.Scalar($"select min(MessageID) from yaf_Message where TopicID = {topicId}");
+
+        // the member edits the topic: the end before the start is refused, the event is not changed
+        using (var host = await this.SignInAsync("EventHost"))
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(
+                host,
+                $"/EditMessage/{eventMessageId}",
+                "PostReply",
+                new Dictionary<string, string>
+                {
+                    ["Input.Editor"] = "Let us meet earlier",
+                    ["Input.Event.End"] = day.AddHours(18).ToString("yyyy-MM-ddTHH:mm")
+                });
+
+            OkPage(response, body);
+            body.Should().Contain("The end of the event is before its start.");
+            this.Scalar($"select count(*) from yaf_Message where MessageID = {eventMessageId} and Message like '%earlier%'").Should().Be(0);
+        }
+
         // the other member goes
         using (var guest = await this.SignInAsync("EventGuest"))
         {

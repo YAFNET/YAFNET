@@ -109,6 +109,39 @@ public partial class ScenarioTests
         }
     }
 
+    [Test]
+    public async Task Event_Log_Digest_Shows_The_Most_Frequent_Entries_And_The_Number_Of_The_Others()
+    {
+        var settings = BoardContext.Current.BoardSettings;
+        var time = DateTime.UtcNow.AddHours(-1).ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
+
+        for (var i = 1; i <= EventLogDigestTask.MaxEntries + 3; i++)
+        {
+            this.Scalar(
+                $"insert into yaf_EventLog (EventTime, BoardID, Source, Description, Type, Occurrences) values ('{time}', 1, 'Digest test', 'Digest warning {i:00}.', 1, {1000 + i}); select 1");
+        }
+
+        try
+        {
+            settings.LastEventLogDigestSend = null;
+            settings.EventLogDigest = true;
+
+            await new EventLogDigestTask { ServiceLocator = BoardContext.Current.ServiceLocator }.RunOnceAsync();
+
+            var mail = this.Mails.Sent.Last(m => m.Subject.Contains("errors and warnings in the event log", StringComparison.Ordinal));
+
+            mail.TextBody.Should().Contain("Digest warning 13.").And.Contain("Digest warning 04.").And.NotContain("Digest warning 03.");
+            mail.TextBody.Should().MatchRegex(@"and \d+ more", "3 of this test, and the entries of other tests");
+        }
+        finally
+        {
+            settings.EventLogDigest = false;
+            settings.LastEventLogDigestSend = null;
+
+            this.Scalar("delete from yaf_EventLog where Source = 'Digest test'; select 1");
+        }
+    }
+
     /// <summary>
     /// The last error of the task in the event log (written in the background), or an empty text.
     /// </summary>
