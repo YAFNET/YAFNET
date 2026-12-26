@@ -91,6 +91,33 @@ public partial class ScenarioTests
         (await this.WhoAmIAsync(browser)).Should().BeNull();
     }
 
+    [Test]
+    public async Task A_Deleted_Member_Gets_The_Message_Of_A_Failed_Login()
+    {
+        const string Name = "LoginDeleted";
+
+        var userId = await this.RegisterAsync(Name);
+
+        // the state of a deleted account (Profile > Delete Account)
+        this.Scalar(
+            $"""
+             update yaf_AspNetUsers set IsApproved = 0 where UserName = '{Name}';
+             update yaf_User set Flags = 32 where UserID = {userId};
+             select 1
+             """);
+
+        using var browser = this.Host.CreateBrowser();
+
+        var body = await this.LoginBodyAsync(browser, Name, HostApplication.Password);
+        var wrong = await this.LoginBodyAsync(browser, Name, "wrong password");
+
+        const string Message = "The user name or password entered is incorrect.";
+
+        wrong.Contains(Message).Should().BeTrue();
+        body.Contains(Message).Should().BeTrue("the login failed without a message");
+        body.Should().NotContain("id=\"NotApproved\"");
+    }
+
     /// <summary>
     /// Submits the login form and returns the page.
     /// </summary>

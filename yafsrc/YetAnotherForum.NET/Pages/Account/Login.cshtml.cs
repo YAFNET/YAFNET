@@ -138,7 +138,7 @@ public class LoginModel : AccountPage
             // Ignore Deleted User
             if (yafUser is null || yafUser.UserFlags.IsDeleted)
             {
-                return this.Page();
+                return this.PageBoardContext.Notify(this.GetText("PASSWORD_ERROR"), MessageTypes.danger);
             }
 
             this.Email = user.Email;

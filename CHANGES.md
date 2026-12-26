@@ -29,6 +29,7 @@ YetAnotherForum.NET Changelog
 * Scheduled topics: the topic of a member who was suspended (or whose account was deleted) in the meantime was published; it waits until the suspension is over now, the topic of a deleted account is not published
 * Warnings: a warning that reached the limit of the warning points replaced a longer suspension of the member (e.g. a year, by an admin) with the shorter one of the warnings, the longer one stays now
 * Admin > Forums: if a forum was added to an empty category while the list was open, "Delete" deleted the category and the forum was lost in the lists (SQLite) or showed an error (the other databases), now the message that the category still has a forum
+* Login: the login with a deleted account only showed the login page again without a message, now the message of a failed login
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features
