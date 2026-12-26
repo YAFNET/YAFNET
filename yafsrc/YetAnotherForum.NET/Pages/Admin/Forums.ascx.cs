@@ -88,15 +88,22 @@ public partial class Forums : AdminPage
                 this.Get<LinkBuilder>().Redirect(ForumPages.Admin_EditCategory, new { c = e.CommandArgument });
                 break;
             case "delete":
-                if (this.GetRepository<Category>().DeleteById(e.CommandArgument.ToType<int>()))
                 {
+                    var categoryId = e.CommandArgument.ToType<int>();
+
+                    // e.g. another admin added a forum while the list was open
+                    if (this.GetRepository<Forum>().Exists(f => f.CategoryID == categoryId))
+                    {
+                        this.PageBoardContext.Notify(
+                            this.GetText("ADMIN_FORUMS", "MSG_NOT_DELETE"),
+                            MessageTypes.warning);
+                    }
+                    else
+                    {
+                        this.GetRepository<Category>().DeleteById(categoryId);
+                    }
+
                     this.BindData();
-                }
-                else
-                {
-                    this.PageBoardContext.Notify(
-                        this.GetText("ADMIN_FORUMS", "MSG_NOT_DELETE"),
-                        MessageTypes.warning);
                 }
 
                 break;
