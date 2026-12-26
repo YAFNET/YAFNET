@@ -157,22 +157,6 @@ public static class IRepositoryExtensions
 
             return success;
         }
-
-        /// <summary>
-        /// Deletes the entities with the ids.
-        /// </summary>
-        /// <param name="ids">The ids.</param>
-        /// <param name="token">the cancellation token.</param>
-        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public async Task DeleteByIdsAsync(IEnumerable<int> ids,
-            CancellationToken token = default)
-        {
-            var enumerable = ids.ToList();
-
-            await repository.DbAccess.ExecuteAsync(db => db.DeleteByIdsAsync<T>(enumerable, token: token));
-
-            repository.FireDeleted();
-        }
     }
 
     /// <param name="repository">

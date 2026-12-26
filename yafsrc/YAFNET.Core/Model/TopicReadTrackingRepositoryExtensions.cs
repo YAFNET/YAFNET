@@ -108,23 +108,6 @@ public static class TopicReadTrackingRepositoryExtensions
         }
 
         /// <summary>
-        /// Deletes the read times of all topics for a user.
-        /// </summary>
-        /// <param name="userId">
-        /// The user id.
-        /// </param>
-        /// <returns>
-        /// <c>true</c> if exactly one read time was deleted (a user with read times of several topics gets
-        /// <c>false</c>).
-        /// </returns>
-        public bool Delete(int userId)
-        {
-            var success = repository.Delete(x => x.UserID == userId) == 1;
-
-            return success;
-        }
-
-        /// <summary>
         /// Gets the time the user last read a topic.
         /// </summary>
         /// <param name="userId">

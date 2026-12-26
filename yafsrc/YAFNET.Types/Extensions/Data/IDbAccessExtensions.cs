@@ -43,20 +43,6 @@ public static class IDbAccessExtensions
     extension(IDbAccess dbAccess)
     {
         /// <summary>
-        /// Creates a connection (not opened) of the provider factory with the connection string of the forum.
-        /// </summary>
-        /// <returns>
-        /// The new, closed <see cref="DbConnection" />.
-        /// </returns>
-        public DbConnection CreateConnection()
-        {
-            var connection = dbAccess.DbProviderFactory.CreateConnection();
-            connection.ConnectionString = dbAccess.Information.ConnectionString();
-
-            return connection;
-        }
-
-        /// <summary>
         /// Starts a query of the table.
         /// </summary>
         /// <typeparam name="T">The entity type.</typeparam>

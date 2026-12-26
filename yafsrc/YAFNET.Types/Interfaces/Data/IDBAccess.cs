@@ -98,24 +98,4 @@ public interface IDbAccess
     /// The result of <paramref name="execFunc"/>.
     /// </returns>
     Task<T> ExecuteAsync<T>(Func<IDbConnection, Task<T>> execFunc);
-
-    /// <summary>
-    /// Creates a command (without connection) with the command timeout of the configuration and the parameters.
-    /// </summary>
-    /// <param name="sql">
-    /// The SQL Command.
-    /// </param>
-    /// <param name="commandType">
-    /// The command type.
-    /// </param>
-    /// <param name="parameters">
-    /// The parameters (name and value), or <c>null</c>.
-    /// </param>
-    /// <returns>
-    /// The new command.
-    /// </returns>
-    IDbCommand GetCommand(
-        string sql,
-        CommandType commandType,
-        IEnumerable<KeyValuePair<string, object>> parameters = null);
 }

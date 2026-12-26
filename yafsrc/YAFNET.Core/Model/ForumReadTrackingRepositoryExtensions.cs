@@ -83,22 +83,6 @@ public static class ForumReadTrackingRepositoryExtensions
         }
 
         /// <summary>
-        /// Deletes the read times of all forums for a user.
-        /// </summary>
-        /// <param name="userId">
-        /// The user id.
-        /// </param>
-        /// <returns>
-        /// <see langword="true"/> if exactly one read time was deleted.
-        /// </returns>
-        public bool Delete(int userId)
-        {
-            var success = repository.Delete(x => x.UserID == userId) == 1;
-
-            return success;
-        }
-
-        /// <summary>
         /// Gets the time the user last read the forum.
         /// </summary>
         /// <param name="userId">

@@ -27,28 +27,6 @@ namespace YAF.Core.Extensions;
 public static class DbAccessV2Extensions
 {
     /// <summary>
-    /// Replaces <c>{databaseOwner}</c> and <c>{objectQualifier}</c> in the command text with the configured database
-    /// owner and object qualifier.
-    /// </summary>
-    /// <param name="dbCommand">
-    /// The db command.
-    /// </param>
-    /// <returns>
-    /// The same command.
-    /// </returns>
-    public static DbCommand ReplaceCommandText(this DbCommand dbCommand)
-    {
-        var commandText = dbCommand.CommandText;
-
-        commandText = commandText.Replace("{databaseOwner}", Config.DatabaseOwner);
-        commandText = commandText.Replace("{objectQualifier}", Config.DatabaseObjectQualifier);
-
-        dbCommand.CommandText = commandText;
-
-        return dbCommand;
-    }
-
-    /// <summary>
     /// Tests the database connection by opening a connection.
     /// </summary>
     /// <param name="dbAccess">
