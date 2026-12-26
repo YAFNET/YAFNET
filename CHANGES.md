@@ -17,6 +17,7 @@ YetAnotherForum.NET Changelog
 * Install: without a connection string the forum showed an error (500, "Object reference not set to an instance of an object") instead of the install wizard, which shows now what is missing; a wrong connection string (e.g. a typing error) shows the error page with the reason instead of an error on every page
 * Search: if another process wrote the search index for more than 10 seconds (e.g. two instances of the forum with the same folder), its write lock was removed, on Linux two writers could then damage the index; the lock is never removed now
 * Search: an update of the search index that failed (e.g. the disk was full, the folder was not writable or the database was not available) was saved as done, the posts were missing in the search; it is done again after 10 minutes now
+* Search: a damaged search index (e.g. after a crash of the server or a full disk) was an error on every search and every topic page with similar topics, and "Re-Index" could not repair it; nothing is found until the search index task creates it again from all posts (within a minute)
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

@@ -40,7 +40,7 @@ public interface ISearch
     void Optimize();
 
     /// <summary>
-    /// Clears the search Index.
+    /// Clears the search Index (a damaged index is created again).
     /// </summary>
     /// <returns><c>true</c> if the index was cleared, <c>false</c> if it could not be written.</returns>
     bool ClearSearchIndex();
@@ -205,7 +205,7 @@ public interface ISearch
     }
 
     /// <summary>
-    /// Gets a value indicating whether the search index exists (it is created again from all posts if not).
+    /// Gets a value indicating whether the search index exists and can be opened (it is created again from all posts if not).
     /// </summary>
     bool IndexExists => true;
 }

@@ -228,13 +228,14 @@ public class SearchTaskAndModelTests
         await this.NewTask().RunOnceAsync();
         this.board.Search.Indexed.Keys.Should().BeEquivalentTo([message]);
 
-        // still no index (e.g. the folder is not writable): it isn't tried again with every run
+        // the index exists now
         this.board.Search.Indexed.Clear();
         await this.NewTask().RunOnceAsync();
         this.board.Search.Indexed.Should().BeEmpty();
     }
 
     [TestCase(true, true)]
+    [TestCase(true, false)]
     [TestCase(false, true)]
     [Description("An update that could not be written (e.g. the disk is full or the folder is not writable) is done again later, not with every run (it was saved as done)")]
     public async Task Failed_Update_Is_Done_Again_Test(bool forced, bool indexExists)

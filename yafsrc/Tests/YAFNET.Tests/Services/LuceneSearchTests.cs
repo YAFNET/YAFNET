@@ -809,6 +809,49 @@ public class LuceneSearchTests
         (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(2);
     }
 
+    [TestCase("segments_*", 0, TestName = "Damaged_Index_Empty_Segments_Test")]
+    [TestCase("segments_*", 20, TestName = "Damaged_Index_Cut_Segments_Test")]
+    [TestCase("_*.cfs", -1, TestName = "Damaged_Index_Missing_File_Test")]
+    [TestCase("_*.cfs", 0, TestName = "Damaged_Index_Empty_File_Test")]
+    [Description("A damaged index (e.g. the disk was full or the server crashed) finds nothing instead of an error on the search and every topic page, and can be created again")]
+    public async Task Damaged_Index_Test(string pattern, int length)
+    {
+        this.Index(1, 10, this.forumA, "first fox", "the first fox");
+        this.Index(2, 11, this.forumA, "second fox", "the second fox");
+        Search.CloseSearchers();
+
+        foreach (var file in Directory.GetFiles(Path.Combine(this.webRoot, "App_Data", "Search_Data"), pattern))
+        {
+            if (length < 0)
+            {
+                File.Delete(file);
+            }
+            else
+            {
+                await using var stream = new FileStream(file, FileMode.Open);
+                stream.SetLength(length);
+            }
+        }
+
+        var search = this.NewSearch();
+
+        search.IndexExists.Should().BeFalse("the index task creates an index again that does not exist");
+        (await search.SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(0);
+        search.SearchSimilar("10", "fox", "Topic").Should().BeEmpty();
+        search.CountHits("fox").Should().Be(0);
+
+        // the posts are not written into a new index without the other posts
+        search.UpdateSearchIndexItem(this.Message(3, 12, this.forumA, "third fox", "the third fox"));
+        search.Optimize();
+        search.IndexExists.Should().BeFalse();
+
+        search.ClearSearchIndex().Should().BeTrue(string.Join("\n", this.LoggedErrors()));
+        search.IndexExists.Should().BeTrue();
+
+        this.Index(1, 10, this.forumA, "first fox", "the first fox");
+        (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(1);
+    }
+
     [Test]
     [Description("The lock of another writer that is still open (e.g. of another process) is never removed: two writers damage the index")]
     public void Lock_Of_Another_Writer_Is_Not_Removed_Test()

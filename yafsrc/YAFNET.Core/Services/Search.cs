@@ -131,6 +131,11 @@ public class Search(
     private readonly static ConcurrentDictionary<string, SearchIndexQueue> Queues = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
+    /// The index folders that are to be cleared: a damaged index is created again when its writer is opened.
+    /// </summary>
+    private readonly static ConcurrentDictionary<string, bool> ClearedFolders = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
     /// The searchers of the index folders, shared by all requests: a new reader of the index was opened for every
     /// search (e.g. the similar topics of every topic page).
     /// </summary>
@@ -163,15 +168,24 @@ public class Search(
     private static readonly HashSet<string> SimilarCheckFields = ["Topic", "ForumId", "Flags"];
 
     /// <summary>
-    /// Gets a value indicating whether the search index exists.
+    /// Gets a value indicating whether the search index exists and can be opened (a damaged index has to be created
+    /// again like a missing one).
     /// </summary>
     public bool IndexExists
     {
         get
         {
-            using var directory = FSDirectory.Open(this.searchIndexFolder);
+            try
+            {
+                using var directory = FSDirectory.Open(this.searchIndexFolder);
+                using var reader = DirectoryReader.Open(directory);
 
-            return DirectoryReader.IndexExists(directory);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
         }
     }
 
@@ -202,7 +216,7 @@ public class Search(
     }
 
     /// <summary>
-    /// Opens a writer of the index.
+    /// Opens a writer of the index. The index is created again if it is damaged and was to be cleared.
     /// </summary>
     /// <param name="folder">The search index folder.</param>
     /// <returns>The writer.</returns>
@@ -212,11 +226,47 @@ public class Search(
         // without write access Lucene only reports a "Lock obtain timed out" error
         EnsureSearchIndexFolderIsWritable(folder);
 
+        var clear = ClearedFolders.TryRemove(folder, out _);
+
         // the lock file is never deleted: it is the lock of a writer that is still open (the worker of another process,
         // e.g. while the application pool is recycled), two writers damage the index. The native lock of a writer that
         // was not closed ends with its process
 
-        return new IndexWriter(FSDirectory.Open(folder), CreateWriterConfig());
+        try
+        {
+            return new IndexWriter(FSDirectory.Open(folder), CreateWriterConfig());
+        }
+        catch (Exception ex) when (clear && ex is not LockObtainFailedException)
+        {
+            // the index is damaged and all documents are deleted anyway
+            DeleteSegmentsFiles(folder);
+
+            var config = CreateWriterConfig();
+            config.OpenMode = OpenMode.CREATE;
+
+            return new IndexWriter(FSDirectory.Open(folder), config);
+        }
+    }
+
+    /// <summary>
+    /// Deletes the files with the list of the segments of a damaged index: a new index can't be created if one of them
+    /// can't be read. The other files are deleted when the new index is created.
+    /// </summary>
+    /// <param name="folder">The search index folder.</param>
+    private static void DeleteSegmentsFiles(string folder)
+    {
+        using var directory = FSDirectory.Open(folder);
+        using var writeLock = directory.MakeLock(IndexWriter.WRITE_LOCK_NAME);
+
+        if (!writeLock.Obtain(WriteLockTimeoutMilliseconds))
+        {
+            throw new LockObtainFailedException($"Index locked for write: {writeLock}");
+        }
+
+        foreach (var file in directory.ListAll().Where(file => file.StartsWith("segments", StringComparison.Ordinal)))
+        {
+            directory.DeleteFile(file);
+        }
     }
 
     /// <summary>
@@ -248,13 +298,15 @@ public class Search(
     }
 
     /// <summary>
-    /// Deletes all documents of the search index, waits until it is done.
+    /// Deletes all documents of the search index, waits until it is done. A damaged index is created again.
     /// </summary>
     /// <returns>
     /// <see langword="true"/> if the index was cleared; <see langword="false"/> if it failed (e.g. the folder is not writable).
     /// </returns>
     public bool ClearSearchIndex()
     {
+        ClearedFolders[Path.GetFullPath(this.searchIndexFolder)] = true;
+
         return this.Enqueue(writer => writer.DeleteAll()).GetAwaiter().GetResult();
     }
 
@@ -808,7 +860,8 @@ public class Search(
     /// manager), after the changes of this instance are written.
     /// </summary>
     /// <returns>
-    /// The searcher, or <see langword="null"/> if there is no index.
+    /// The searcher, or <see langword="null"/> if there is no index or it is damaged (the search index task creates it
+    /// again).
     /// </returns>
     private IndexSearcher GetSearcher()
     {
@@ -827,11 +880,21 @@ public class Search(
                     return null;
                 }
 
-                lock (Searchers)
+                try
                 {
-                    shared = Searchers.GetOrAdd(
-                        this.searchIndexFolder,
-                        folder => new SharedSearcher(new SearcherManager(FSDirectory.Open(folder), null), commits));
+                    lock (Searchers)
+                    {
+                        shared = Searchers.GetOrAdd(
+                            this.searchIndexFolder,
+                            folder => new SharedSearcher(new SearcherManager(FSDirectory.Open(folder), null), commits));
+                    }
+                }
+                catch (IOException ex)
+                {
+                    // the index is damaged: nothing is found (the search and every topic page failed)
+                    logger.Log(null, this, ex);
+
+                    return null;
                 }
             }
 

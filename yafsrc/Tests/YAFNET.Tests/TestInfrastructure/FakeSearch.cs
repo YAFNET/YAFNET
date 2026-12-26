@@ -77,7 +77,14 @@ public class FakeSearch : ISearch
 
     public bool ClearSearchIndex()
     {
+        if (!this.IsWritable)
+        {
+            return false;
+        }
+
         this.Indexed.Clear();
+        this.IndexExists = true;
+
         return true;
     }
 
