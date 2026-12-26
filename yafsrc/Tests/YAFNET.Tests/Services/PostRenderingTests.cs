@@ -376,6 +376,45 @@ public class PostRenderingTests
             .Should().Be("Install the <mark>Forum</mark> and enjoy the <mark>forum</mark>");
     }
 
+    [TestCase("<a href=\"/Help/forum\">the forum</a>", "forum", "<a href=\"/Help/forum\">the <mark>forum</mark></a>")]
+    [TestCase("<strong>Strong</strong> text", "strong", "<strong><mark>Strong</mark></strong> text")]
+    [TestCase("Quotes &quot;quot&quot;", "quot", "<mark>Quot</mark>es &quot;<mark>quot</mark>&quot;")]
+    [TestCase("Terms &amp; rules", "terms &amp; rules", "<mark>Terms &amp; rules</mark>")]
+    [TestCase("a <b>private message</b>", "private message", "a <b><mark>private message</mark></b>")]
+    [Description("SurroundWordList only marks the text of the HTML, not the tags, attributes and entities (they were broken)")]
+    public void SurroundWordList_Html_Test(string html, string word, string expected)
+    {
+        this.Formatter.SurroundWordList(html, [word], "<mark>", "</mark>").Should().Be(expected);
+    }
+
+    [Test]
+    [Description("A second word does not mark the marks of the first one")]
+    public void SurroundWordList_Marks_Test()
+    {
+        this.Formatter.SurroundWordList("forum mark", ["forum", "mark"], "<mark>", "</mark>")
+            .Should().Be("<mark>forum</mark> <mark>mark</mark>");
+    }
+
+    [Test]
+    [Description("A text that takes the regular expressions too long: hidden content is never shown, everything else stays as it is")]
+    public void Regex_Timeout_Test()
+    {
+        static string Repeat(string text)
+        {
+            return string.Concat(Enumerable.Repeat(text, 100_000));
+        }
+
+        this.Formatter.RemoveHiddenBBCodeContent(Repeat("[hide]")).Should().BeEmpty();
+
+        var quotes = Repeat("[quote=");
+        var spoilers = Repeat("[spoiler]");
+        var tags = Repeat("<");
+
+        (this.Formatter.RemoveNestedQuotes(quotes) == quotes).Should().BeTrue();
+        (this.Formatter.RemoveCustomBBCodes(spoilers) == spoilers).Should().BeTrue();
+        (this.Formatter.SurroundWordList(tags, ["forum"], "<mark>", "</mark>") == tags).Should().BeTrue();
+    }
+
     [Test]
     [Description("BBCodeForbiddenDetector lists the tags that are not allowed")]
     public void BBCodeForbiddenDetector_Test()

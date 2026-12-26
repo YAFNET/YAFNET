@@ -182,8 +182,10 @@ public class HelpModel : ForumPage
         // the titles are text: they are encoded before the words are marked (the view showed the marks as text)
         var highlightWords = new List<string> { this.HtmlEncode(this.Input.Search) };
 
+        // the content is html: only its text is searched, not the tags (e.g. "strong")
         var searchList = this.helpContents.FindAll(
-            check => check.Content.Contains(this.Input.Search, StringComparison.CurrentCultureIgnoreCase) ||
+            check => System.Net.WebUtility.HtmlDecode(HtmlTagHelper.StripHtml(check.Content))
+                         .Contains(this.Input.Search, StringComparison.CurrentCultureIgnoreCase) ||
                      check.Title.Contains(this.Input.Search, StringComparison.CurrentCultureIgnoreCase));
 
         searchList.ForEach(

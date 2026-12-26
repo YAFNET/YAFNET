@@ -49,6 +49,15 @@ public partial class ScenarioTests
 
         bbc.Should().NotContain("Search Input is to short").And.NotContain("No Results found.");
         (await SearchAsync("profile")).Should().Contain("<mark>");
+
+        // only the text is searched and marked, not the tags, attributes and entities of the help
+        foreach (var word in new[] { "strong", "help", "quot" })
+        {
+            (await SearchAsync(word)).Should().NotMatchRegex(@"<[^<>]*<mark>", "the tags stay as they are")
+                .And.NotMatchRegex("&<mark>", "the entities stay as they are");
+        }
+
+        (await SearchAsync("href")).Should().Contain("No Results found.");
         (await SearchAsync("ab")).Should().Contain("Search Input is to short, must be at least 3 letters.");
         (await SearchAsync("zzqqxxyy")).Should().Contain("No Results found.");
 
