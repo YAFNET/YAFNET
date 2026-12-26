@@ -71,7 +71,7 @@ public static class BoardInfo
                               Major = 3,
                               Minor = 2,
                               Build = 22,
-                              ReleaseType = ReleaseType.BETA,
+                              ReleaseType = ReleaseType.Regular,
                               ReleaseNumber = 0
                           };
 

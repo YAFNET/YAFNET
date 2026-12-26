@@ -104,18 +104,6 @@ module.exports = function (grunt) {
 	            options: {
 		            patterns: [
 			            {
-				            match: /Version>([\d.]+)<\//,
-				            replacement: 'Version><%= pkg.version%></'
-			            },
-			            {
-				            match: /AssemblyVersion>([\d.]+)<\//,
-				            replacement: 'AssemblyVersion><%= pkg.version%></'
-			            },
-			            {
-				            match: /FileVersion>([\d.]+)<\//,
-				            replacement: 'FileVersion><%= pkg.version%></'
-			            },
-			            {
 				            match: /AssemblyInformationalVersion\("[\d.]+"\)/,
 				            replacement: 'AssemblyInformationalVersion("<%= pkg.version%>")'
 			            },
@@ -635,7 +623,7 @@ module.exports = function (grunt) {
     grunt.registerTask('updateDnnVersionNumber',
         'Updates the version numbers in the YAF.NET DNN module manifest',
         function () {
-            const manifest = '../../yaf_dnn/Installation/YAF.DotNetNuke.Module.dnn';
+            const manifest = '../../../../../../Documents/GitHub/YAFNET-DNN/yaf_dnn/Installation/YAF.DotNetNuke.Module.dnn';
 
             if (!grunt.file.exists(manifest)) {
                 grunt.log.writeln(`DNN module manifest not found (${manifest}), skipping.`);
