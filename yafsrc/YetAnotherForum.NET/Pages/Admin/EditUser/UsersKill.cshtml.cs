@@ -67,13 +67,14 @@ public class UsersKillModel : AdminPage
         field ??= this.GetRepository<Message>().GetAllUserMessages(this.EditUser.ID);
 
     /// <summary>
-    ///   Gets the IPAddresses.
+    /// Gets the IP addresses of the posts of the user, without posts with an address the last address of the user.
     /// </summary>
     public List<string> IpAddresses {
         get {
-            var list = this.AllPostsByUser.Select(m => m.IP).OrderBy(x => x).Distinct().ToList();
+            // a post can have no address (e.g. an imported post)
+            var list = this.AllPostsByUser.Select(m => m.IP).Where(ip => ip.IsSet()).OrderBy(x => x).Distinct().ToList();
 
-            if (list.Count.Equals(0))
+            if (list.Count.Equals(0) && this.EditUser.IP.IsSet())
             {
                 list.Add(this.EditUser.IP);
             }

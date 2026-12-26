@@ -73,7 +73,14 @@ public partial class ScenarioTests
 
             await this.PostTopicAsync("SuspendedSpammer", "Spam to suspend", "Spam");
 
-            this.Scalar($"update yaf_Message set IP = '192.0.2.66' where UserID = {suspendedId}; select 1");
+            // the second post has no address (e.g. of an import), the address of the other one is reported
+            this.Scalar(
+                $"""
+                 update yaf_Message set IP = '192.0.2.66' where UserID = {suspendedId};
+                 insert into yaf_Message (TopicID, Position, Indent, UserID, Posted, Message, IP, Flags, IsModeratorChanged)
+                 select TopicID, 1, 1, UserID, Posted, 'No address', '', Flags, IsModeratorChanged from yaf_Message where UserID = {suspendedId};
+                 select 1
+                 """);
 
             var (response, body) = await KillAsync(
                 suspendedId,
@@ -85,6 +92,7 @@ public partial class ScenarioTests
             OkPage(response, body);
 
             this.Scalar(Reported).Should().Be(1, $"the spammer is reported: {Shorten(body)}");
+            this.Scalar($"{Reported} and Description like '%IP:192.0.2.66/%'").Should().Be(1, "the address of the posts is reported");
             this.Scalar("select count(*) from yaf_BannedIP where Mask = '192.0.2.66'").Should().Be(1, "the address is banned");
             Convert.ToDateTime(this.Value($"select Suspended from yaf_User where UserID = {suspendedId}"))
                 .Should().BeAfter(DateTime.UtcNow.AddYears(4), "the account is suspended");
