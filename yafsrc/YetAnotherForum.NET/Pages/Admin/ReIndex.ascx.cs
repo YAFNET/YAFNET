@@ -82,7 +82,7 @@ public partial class ReIndex : AdminPage
         }
         catch (Exception ex)
         {
-            this.txtIndexStatistics.Text = $@"Failure: {ex}";
+            this.txtIndexStatistics.Text = $"Failure: {ex.Message}";
         }
     }
 

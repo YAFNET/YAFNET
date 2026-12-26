@@ -201,34 +201,28 @@ public static class IDbAccessExtensions
     /// </returns>
     public static string GetDatabaseFragmentationInfo(this IDbAccess dbAccess)
     {
-        var result = new StringBuilder();
+        var sql = dbAccess.Information.GetFragmentationInfoSql();
 
-        try
-        {
-            var sql = dbAccess.Information.GetFragmentationInfoSql();
-
-            if (sql is null)
-            {
-                return $"Not Supported by {dbAccess.Dialect.ServerName} Server";
-            }
-
-            var infos = dbAccess.Execute(db => db.Select<dynamic>(sql));
-
-            infos.ForEach(
-                info =>
-                    {
-                        IDictionary<string, object> propertyValues = info;
-
-                        propertyValues.Keys.ForEach(
-                            property => result.AppendFormat("{0} : {1} ", property, propertyValues[property]));
-
-                        result.Append("\r\n");
-                    });
-        }
-        catch (Exception)
+        if (sql is null)
         {
             return $"Not Supported by {dbAccess.Dialect.ServerName} Server";
         }
+
+        var result = new StringBuilder();
+
+        // an error (e.g. the database user is not allowed to read the statistics) is shown by the page
+        var infos = dbAccess.Execute(db => db.Select<dynamic>(sql));
+
+        infos.ForEach(
+            info =>
+                {
+                    IDictionary<string, object> propertyValues = info;
+
+                    propertyValues.Keys.ForEach(
+                        property => result.AppendFormat("{0} : {1} ", property, propertyValues[property]));
+
+                    result.Append("\r\n");
+                });
 
         return result.ToString();
     }

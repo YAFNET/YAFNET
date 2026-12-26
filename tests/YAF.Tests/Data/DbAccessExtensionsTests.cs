@@ -22,6 +22,7 @@
 namespace YAF.Tests.Data;
 
 using System.Data;
+using System.Data.Common;
 using System.Dynamic;
 
 using NSubstitute;
@@ -164,6 +165,15 @@ public class DbAccessExtensionsTests
         access.ShrinkDatabase("yaf_").Should().BeNull();
     }
 
+    [Test]
+    [Description("An error of the fragmentation statement (e.g. the user is not allowed to read it) is no \"Not Supported\"")]
+    public void Fragmentation_Error_Is_Thrown_Test()
+    {
+        var access = this.WithStatement(i => i.GetFragmentationInfoSql(), "select * from nosuchtable");
+
+        access.Invoking(a => a.GetDatabaseFragmentationInfo()).Should().Throw<DbException>().WithMessage("*nosuchtable*");
+    }
+
     /// <summary>
     /// The database of the test with another statement of the data provider.
     /// </summary>
@@ -176,6 +186,8 @@ public class DbAccessExtensionsTests
 
         access.Execute(Arg.Any<Func<IDbConnection, string>>())
             .Returns(call => this.db.Execute(call.Arg<Func<IDbConnection, string>>()));
+        access.Execute(Arg.Any<Func<IDbConnection, List<dynamic>>>())
+            .Returns(call => this.db.Execute(call.Arg<Func<IDbConnection, List<dynamic>>>()));
 
         return access;
     }
