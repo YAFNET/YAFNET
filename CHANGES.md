@@ -16,6 +16,7 @@ YetAnotherForum.NET Changelog
 * Forum in an area (BoardConfiguration:Area, the package YAFNET.RazorPages): the redirects to the error page (the database can't be opened), to the login (an action after the login has expired) and to the new forum at the end of the install went to pages without the area that do not exist, and an unknown page was empty instead of showing the error page
 * Install: without a connection string the forum showed an error (500, "Object reference not set to an instance of an object") instead of the install wizard, which shows now what is missing; a wrong connection string (e.g. a typing error) shows the error page with the reason instead of an error on every page
 * Search: if another process wrote the search index for more than 10 seconds (e.g. two instances of the forum with the same folder), its write lock was removed, on Linux two writers could then damage the index; the lock is never removed now
+* Search: an update of the search index that failed (e.g. the disk was full, the folder was not writable or the database was not available) was saved as done, the posts were missing in the search; it is done again after 10 minutes now
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

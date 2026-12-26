@@ -68,9 +68,10 @@ public interface ISearch
     ///     The message list.
     /// </param>
     /// <returns>
-    /// A task that completes when the messages are written and committed.
+    /// A task that completes when the messages are written and committed (<see langword="true"/>), or when it failed
+    /// (<see langword="false"/>, the error is logged).
     /// </returns>
-    Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList);
+    Task<bool> AddSearchIndexAsync(IEnumerable<SearchMessage> messageList);
 
     /// <summary>
     /// Adds a message to the search index (in the background).

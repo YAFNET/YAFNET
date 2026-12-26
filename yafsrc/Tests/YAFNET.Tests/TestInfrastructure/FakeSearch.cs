@@ -57,6 +57,16 @@ public class FakeSearch : ISearch
     public bool IndexExists { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the index can be written.
+    /// </summary>
+    public bool IsWritable { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the number of attempts to write the index.
+    /// </summary>
+    public int Writes { get; set; }
+
+    /// <summary>
     /// Gets the arguments of the last paged search.
     /// </summary>
     public (int ForumId, string Input, int PageIndex, int PageSize, bool GroupByTopic) LastSearch { get; private set; }
@@ -87,10 +97,16 @@ public class FakeSearch : ISearch
         }
     }
 
-    public Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
+    public Task<bool> AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
     {
-        messageList.ForEach(this.AddSearchIndexItem);
-        return Task.CompletedTask;
+        this.Writes++;
+
+        if (this.IsWritable)
+        {
+            messageList.ForEach(this.AddSearchIndexItem);
+        }
+
+        return Task.FromResult(this.IsWritable);
     }
 
     public void AddSearchIndexItem(SearchMessage message)

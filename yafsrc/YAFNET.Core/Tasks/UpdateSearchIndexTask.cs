@@ -44,6 +44,16 @@ public class UpdateSearchIndexTask : IntermittentBackgroundTask
     private readonly static ConcurrentDictionary<int, bool> RestoredBoards = new();
 
     /// <summary>
+    /// How long the task waits after an update that failed (e.g. the folder is not writable), before it is done again.
+    /// </summary>
+    private static readonly TimeSpan RetryDelay = TimeSpan.FromMinutes(10);
+
+    /// <summary>
+    /// The time (UTC) of the next update after one that failed.
+    /// </summary>
+    private DateTime retryAt = DateTime.MinValue;
+
+    /// <summary>
     ///   Initializes a new instance of the <see cref = "UpdateSearchIndexTask" /> class.
     /// </summary>
     public UpdateSearchIndexTask()
@@ -72,17 +82,26 @@ public class UpdateSearchIndexTask : IntermittentBackgroundTask
     public override string TaskDescription => "Updates the search index.";
 
     /// <summary>
-    /// Updates the search index if it is time; nothing is done during the installation. A failure is logged.
+    /// Updates the search index if it is time; nothing is done during the installation. A failure is logged, the update
+    /// is done again later.
     /// </summary>
     /// <returns>A task that represents the work.</returns>
     public async override Task RunOnceAsync()
     {
+        // restores the state before the update if it fails
+        Action failed = null;
+
         try
         {
             Thread.BeginCriticalRegion();
 
             // during the installation the board settings are of no board
             if (BoardContext.Current == null || BoardContext.Current.BoardSettings.BoardId == 0)
+            {
+                return;
+            }
+
+            if (this.TimeProvider.GetUtcNow().UtcDateTime < this.retryAt)
             {
                 return;
             }
@@ -98,6 +117,14 @@ public class UpdateSearchIndexTask : IntermittentBackgroundTask
             {
                 return;
             }
+
+            // the start of the update saved it as done
+            failed = () =>
+            {
+                this.retryAt = this.TimeProvider.GetUtcNow().UtcDateTime.Add(RetryDelay);
+
+                RequestUpdateAgain(lastUpdate, forceUpdate);
+            };
 
             // reload all
             if (forceUpdate)
@@ -124,7 +151,12 @@ public class UpdateSearchIndexTask : IntermittentBackgroundTask
                     return;
                 }
 
-                await this.Get<ISearch>().AddSearchIndexAsync(messages);
+                // the error is logged by the search
+                if (!await this.Get<ISearch>().AddSearchIndexAsync(messages))
+                {
+                    failed();
+                    return;
+                }
             }
 
             this.Get<ILogger<UpdateSearchIndexTask>>().SearchIndexUpdated();
@@ -132,10 +164,29 @@ public class UpdateSearchIndexTask : IntermittentBackgroundTask
         catch (Exception x)
         {
             this.Logger.TaskFailed(x, this.TaskName);
+
+            this.RestoreState(failed);
         }
         finally
         {
             Thread.EndCriticalRegion();
+        }
+    }
+
+    /// <summary>
+    /// Restores the state before an update that failed with an error (e.g. of the database, saving the state can fail
+    /// as well).
+    /// </summary>
+    /// <param name="failed">Restores the state, null if the update was not started.</param>
+    private void RestoreState(Action failed)
+    {
+        try
+        {
+            failed?.Invoke();
+        }
+        catch (Exception x)
+        {
+            this.Logger.TaskFailed(x, this.TaskName);
         }
     }
 

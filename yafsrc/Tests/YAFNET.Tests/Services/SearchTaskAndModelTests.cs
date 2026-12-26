@@ -234,6 +234,54 @@ public class SearchTaskAndModelTests
         this.board.Search.Indexed.Should().BeEmpty();
     }
 
+    [TestCase(true, true)]
+    [TestCase(false, true)]
+    [Description("An update that could not be written (e.g. the disk is full or the folder is not writable) is done again later, not with every run (it was saved as done)")]
+    public async Task Failed_Update_Is_Done_Again_Test(bool forced, bool indexExists)
+    {
+        var alice = this.db.AddUser("Alice");
+        var forum = this.db.AddForum();
+        var message = this.db.AddMessage(this.db.AddTopic(forum, alice, "Searchable"), alice, "a post");
+        await this.board.Current.GetRepository<Forum>().UpdateOnlyAsync(() => new Forum { LastPosted = DateTime.UtcNow }, f => f.ID == forum);
+
+        // at night
+        var clock = new ManualTimeProvider
+        {
+            UtcNow = new DateTimeOffset(new DateTime(2026, 11, 20, 2, 30, 0, DateTimeKind.Local)).ToUniversalTime()
+        };
+
+        const string LastUpdate = "01/02/2026 03:04:05";
+
+        this.board.BoardSettings.LastSearchIndexUpdated = LastUpdate;
+        this.board.BoardSettings.UpdateSearchIndexEveryXHours = 24;
+        this.board.BoardSettings.SearchIndexFormat = "1:en";
+        this.board.BoardSettings.ForceUpdateSearchIndex = forced;
+        this.board.Search.IsWritable = false;
+        this.board.Search.IndexExists = indexExists;
+
+        var task = this.NewTask();
+        task.TimeProvider = clock;
+
+        await task.RunOnceAsync();
+
+        this.board.BoardSettings.ForceUpdateSearchIndex.Should().Be(forced);
+        this.board.BoardSettings.LastSearchIndexUpdated.Should().Be(LastUpdate);
+
+        var writes = this.board.Search.Writes;
+
+        clock.UtcNow = clock.UtcNow.AddMinutes(9);
+        await task.RunOnceAsync();
+        this.board.Search.Writes.Should().Be(writes, "it is not tried again with every run");
+
+        this.board.Search.IsWritable = true;
+        clock.UtcNow = clock.UtcNow.AddMinutes(2);
+        await task.RunOnceAsync();
+
+        this.board.Search.Indexed.Keys.Should().BeEquivalentTo([message]);
+        this.board.BoardSettings.ForceUpdateSearchIndex.Should().BeFalse();
+        this.board.BoardSettings.LastSearchIndexUpdated.Should().NotBe(LastUpdate);
+    }
+
     [Test]
     [Description("During the installation (the board settings of no board, the task is started by the first page) nothing is done, the settings were saved for the board 0")]
     public async Task No_Board_Yet_Test()
