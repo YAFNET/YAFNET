@@ -265,38 +265,32 @@ public static class IDbAccessExtensions
         /// Gets the fragmentation info of the database (the statement of the data provider), one line per row with <c>column : value</c> pairs.
         /// </summary>
         /// <returns>
-        /// The fragmentation info; a <c>Not Supported by ... Server</c> text if the query failed.
+        /// The fragmentation info; a <c>Not Supported by ... Server</c> text if the data provider has no statement for it.
         /// </returns>
         public async Task<string> GetDatabaseFragmentationInfoAsync()
         {
-            var result = new StringBuilder();
+            var sql = dbAccess.Information.GetFragmentationInfoSql();
 
-            try
-            {
-                var sql = dbAccess.Information.GetFragmentationInfoSql();
-
-                if (sql is null)
-                {
-                    return $"Not Supported by {dbAccess.Dialect.ServerName} Server";
-                }
-
-                var infos = await dbAccess.ExecuteAsync(db => db.SelectAsync<dynamic>(sql));
-
-                infos.ForEach(
-                    info =>
-                    {
-                        IDictionary<string, object> propertyValues = info;
-
-                        propertyValues.Keys.ForEach(
-                            property => result.AppendFormat("{0} : {1} ", property, propertyValues[property]));
-
-                        result.Append("\r\n");
-                    });
-            }
-            catch (Exception)
+            if (sql is null)
             {
                 return $"Not Supported by {dbAccess.Dialect.ServerName} Server";
             }
+
+            var result = new StringBuilder();
+
+            // an error (e.g. the database user is not allowed to read the statistics) is shown by the page
+            var infos = await dbAccess.ExecuteAsync(db => db.SelectAsync<dynamic>(sql));
+
+            infos.ForEach(
+                info =>
+                {
+                    IDictionary<string, object> propertyValues = info;
+
+                    propertyValues.Keys.ForEach(
+                        property => result.AppendFormat("{0} : {1} ", property, propertyValues[property]));
+
+                    result.Append("\r\n");
+                });
 
             return result.ToString();
         }

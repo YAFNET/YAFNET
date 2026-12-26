@@ -22,6 +22,7 @@ namespace YAF.Tests.UpgradeTests;
 
 using System.IO.Compression;
 
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.DependencyInjection;
 
 using YAF.Data.SqlServer;
@@ -142,6 +143,71 @@ public partial class UpgradeTests
 
             File.Delete(hostFile);
         }
+    }
+
+    /// <summary>
+    /// The user of the database has not all rights (e.g. on a shared server): the pages show what is not possible.
+    /// </summary>
+    [Test]
+    public async Task DatabaseUserWithoutRightsAsync()
+    {
+        var release = ForumRelease.Get("3.2.19");
+
+        await using var database = await TestDatabase.RestoreAsync(release, DatabaseType.SqlServer);
+
+        await database.UseLoginWithOtherSchemaAsync();
+
+        await using var host = await UpgradeHost.StartAsync(database);
+
+        using (var browser = host.CreateBrowser())
+        {
+            using var response = await browser.GetAsync("/");
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
+        }
+
+        var backups = host.App.Services.GetRequiredService<IDatabaseBackupService>();
+
+        // the folder is not checked for this user: SQL Server writes the file, but not into the folder of the forum
+        host.App.Services.GetRequiredService<BoardConfiguration>().SqlServerBackupFolder = "/var/opt/mssql/data";
+
+        (await backups.GetSupportAsync(refresh: true)).IsSupported.Should().BeTrue();
+
+        await backups.Awaiting(b => b.CreateBackupAsync()).Should().ThrowAsync<InvalidOperationException>()
+            .WithMessage("The backup file was not created in the backup folder of the application*");
+
+        await Docker.RunAsync($"exec {SqlServerContainer.ContainerName} sh -c \"rm -f /var/opt/mssql/data/yaf-backup-*.bak\"");
+
+        backups.GetBackups().Should().BeEmpty();
+        (await backups.GetSupportAsync()).IsSupported.Should().BeFalse("the first backup has checked the folder");
+
+        var user = new SqlConnectionStringBuilder(database.ForumConnectionString).UserID;
+
+        await database.ScalarAsync($"DENY BACKUP DATABASE TO [{user}]; DENY VIEW DATABASE STATE TO [{user}]");
+
+        var support = await backups.GetSupportAsync(refresh: true);
+
+        support.IsSupported.Should().BeFalse();
+        support.Reason.Should().Contain("not allowed to back up");
+
+        const string Page = "/Admin/ReIndex";
+
+        using var admin = await SignInAdminAsync(host, release.Seed);
+
+        var (page, body) = await HtmlForms.GetAsync(admin, Page);
+
+        OkPage(page, body);
+        body.Should().NotContain("id=\"DatabaseSize\"", "the user can not read the size");
+
+        (page, body) = await HtmlForms.SubmitAsync(admin, Page, "GetStats");
+
+        OkPage(page, body);
+        body.Should().Contain("Failure: ").And.Contain("permission").And.NotContain("Not Supported by");
+
+        (page, body) = await HtmlForms.SubmitAsync(admin, Page, "Shrink");
+
+        OkPage(page, body);
+        HtmlForms.PageMessages(body).Should().EndWith("Done", "the database is shrunk, only the size is not known");
     }
 
     /// <summary>
