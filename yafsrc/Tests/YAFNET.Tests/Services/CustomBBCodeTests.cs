@@ -21,6 +21,9 @@
 
 namespace YAF.Tests.Services;
 
+using System.IO;
+using System.Reflection;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -29,6 +32,7 @@ using Autofac;
 using YAF.Orm;
 
 using YAF.Core.BBCode;
+using YAF.Core.Plugins;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Interfaces;
@@ -72,6 +76,47 @@ public class CustomBBCodeTests
         var html = await this.Service.FormatMessageWithCustomBBCodeAsync("a [shout=2]hi[/shout] b [shout=3]yo[/shout]", 5, 7);
 
         html.Should().Be("a <b data-level=\"2\" data-message=\"5\">HI</b> b <b data-level=\"3\" data-message=\"5\">YO</b>");
+    }
+
+    [Test]
+    [Description("The variables of a module may contain inner, a name twice or an empty name (every post with the code failed)")]
+    public async Task Module_Variables_With_Inner_Test()
+    {
+        this.AddCode("SHOUT", @"\[shout=(?<level>\d)\](?<inner>.*?)\[/shout\]", typeof(ShoutModule), "inner;level;level;;");
+
+        var html = await this.Service.FormatMessageWithCustomBBCodeAsync("a [shout=2]hi[/shout]", 5, 7);
+
+        html.Should().Be("a <b data-level=\"2\" data-message=\"5\">HI</b>");
+    }
+
+    [Test]
+    [Description("The module class of a BBCode can be in a plugin (class name, assembly name)")]
+    public async Task Module_Of_A_Plugin_Test()
+    {
+        var name = $"YafModulePlugin{Guid.NewGuid():N}";
+        var folder = Directory.CreateTempSubdirectory("yaf-plugins-").FullName;
+
+        try
+        {
+            SaveModulePlugin(Path.Combine(folder, $"{name}.dll"), name);
+            ForumPlugins.Load(folder);
+
+            this.AddCode("PLUGIN", @"\[plugin\](?<inner>.*?)\[/plugin\]", moduleClass: $"{name}.HelloModule, {name}");
+
+            (await this.Service.FormatMessageWithCustomBBCodeAsync("a [plugin]x[/plugin]", 1, 1)).Should().Be("a <b>hello</b>");
+        }
+        finally
+        {
+            // the loaded plugin assembly stays locked until the test run ends (Windows)
+            try
+            {
+                Directory.Delete(folder, true);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // left in the temp folder
+            }
+        }
     }
 
     [Test]
@@ -187,6 +232,36 @@ public class CustomBBCodeTests
         var fromSync = this.Service.GetCustomBBCodes();
 #pragma warning restore S6966
         (await this.Service.GetCustomBBCodesAsync()).Should().BeSameAs(fromSync);
+    }
+
+    /// <summary>
+    /// Saves an assembly with the class HelloModule, a module that renders a fixed text.
+    /// </summary>
+    private static void SaveModulePlugin(string path, string name)
+    {
+        var assembly = new PersistedAssemblyBuilder(new AssemblyName(name), typeof(object).Assembly);
+
+        var type = assembly.DefineDynamicModule(name)
+            .DefineType($"{name}.HelloModule", TypeAttributes.Public, typeof(BBCodeControl));
+
+        var render = type.DefineMethod(
+            nameof(BBCodeControl.RenderAsync),
+            MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.HideBySig,
+            typeof(Task),
+            [typeof(StringBuilder)]);
+
+        var code = render.GetILGenerator();
+
+        code.Emit(OpCodes.Ldarg_1);
+        code.Emit(OpCodes.Ldstr, "<b>hello</b>");
+        code.Emit(OpCodes.Callvirt, typeof(StringBuilder).GetMethod(nameof(StringBuilder.Append), [typeof(string)])!);
+        code.Emit(OpCodes.Pop);
+        code.Emit(OpCodes.Call, typeof(Task).GetProperty(nameof(Task.CompletedTask))!.GetMethod!);
+        code.Emit(OpCodes.Ret);
+
+        type.CreateType();
+
+        assembly.Save(path);
     }
 
     private IBBCodeService Service => this.board.Resolve<IBBCodeService>();

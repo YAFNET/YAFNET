@@ -24,6 +24,7 @@ YetAnotherForum.NET Changelog
 * Help: the search marked the word also inside of the HTML tags and entities of the help (e.g. "help" or "strong"), links and formats were broken, and it found topics that only have the word in a tag; only the text is searched and marked now
 * Posts: an image of a post ([img]) did not open in the lightbox but left the page, and the images of all posts had the gallery of the first shown post; the images open in the lightbox now, with the images of the same post as the gallery
 * Admin > Host Settings: the maximum height of the images in posts, "Open links in a new window" and the enter mode of the editor were only used after a restart of the application (or after the cache was cleared), also after a rollback in the settings history
+* Admin > BBCode Extensions: a code with a module that has "inner" (or the same name twice) in "Replace Variables" was an error on every page with a post that uses it; these names are allowed now
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

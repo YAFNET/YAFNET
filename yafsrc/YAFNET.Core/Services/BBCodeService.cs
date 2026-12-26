@@ -165,13 +165,13 @@ public partial class BBCodeService(
 
                 var paramDic = new Dictionary<string, string> { { "inner", match.Groups["inner"].Value } };
 
-                if (codeRow.Variables.IsSet() && codeRow.Variables.Split(';').Length != 0)
+                if (codeRow.Variables.IsSet())
                 {
-                    var vars = codeRow.Variables.Split(';');
-
-                    var match1 = match;
-
-                    vars.Where(_ => true).ForEach(v => paramDic.Add(v, match1.Groups[v].Value));
+                    // inner is always there, it (or a name that is entered twice) is no error
+                    foreach (var name in codeRow.Variables.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                    {
+                        paramDic[name] = match.Groups[name].Value;
+                    }
                 }
 
                 sb.Append(workingMessage[..match.Groups[0].Index]);
