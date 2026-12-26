@@ -190,6 +190,30 @@ public class SettingsHistoryTests
     }
 
     [Test]
+    [Description("The cached rules of the BB codes contain settings (e.g. the height of the images): they are created again after a save of a settings page and after a rollback, not for the saves of the forum itself")]
+    public void Cached_Replace_Rules_Test()
+    {
+        var key = string.Format(Constants.Cache.ReplaceRules, 1);
+
+        var settings = this.Load();
+
+        this.board.Cache.Set(key, "rules");
+        settings.ImageThumbnailMaxHeight = 321;
+        this.service.SaveRegistry(settings, "Admin_HostSettings");
+
+        this.board.Cache.Get(key).Should().BeNull("the settings were saved");
+
+        this.board.Cache.Set(key, "rules");
+        this.service.SaveRegistry(this.Load());
+
+        this.board.Cache.Get(key).Should().Be("rules", "a background task saved its state");
+
+        this.history.Revert(this.Versions().Single().ID, null, false, 5).Restored.Should().Equal("imagethumbnailmaxheight");
+
+        this.board.Cache.Get(key).Should().BeNull("the settings were rolled back");
+    }
+
+    [Test]
     [Description("Board admins see and roll back only the settings of the board; the history can be searched by the name of a setting")]
     public void Board_Only_And_Search_Test()
     {

@@ -220,6 +220,7 @@ public class SettingsHistory(
         {
             this.Record(boardSettings, ForumPages.Admin_SettingsHistory.ToString(), userId, version.ID);
             boardSettingsService.SaveRegistry(boardSettings);
+            boardSettingsService.ClearReplaceRules();
         }
 
         return (restored, skipped);

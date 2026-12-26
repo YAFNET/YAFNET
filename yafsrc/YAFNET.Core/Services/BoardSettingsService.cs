@@ -39,13 +39,15 @@ using YAF.Types.Models;
 /// <param name="currentBoardSettings">The current board settings.</param>
 /// <param name="boardRepository">The board repository.</param>
 /// <param name="registryRepository">The registry repository.</param>
+/// <param name="objectStore">The cache with the rules of the BB codes.</param>
 public class BoardSettingsService(
     Func<BoardContext> boardContext,
     ILogger<BoardSettingsService> logger,
     Func<SettingsHistory> settingsHistory,
     CurrentBoardSettings currentBoardSettings,
     IRepository<Board> boardRepository,
-    IRepository<Registry> registryRepository)
+    IRepository<Registry> registryRepository,
+    IObjectStore objectStore)
 {
     /// <summary>
     /// Gets or sets the logger.
@@ -125,5 +127,20 @@ public class BoardSettingsService(
 
         // Reset Board Settings
         currentBoardSettings.Reset();
+
+        if (source is not null)
+        {
+            this.ClearReplaceRules();
+        }
+    }
+
+    /// <summary>
+    /// Removes the cached rules of the BB codes after a change of the settings: they contain settings (e.g. the height
+    /// of the images, or if the links open in a new window).
+    /// </summary>
+    public void ClearReplaceRules()
+    {
+        objectStore.RemoveOf<object>(
+            k => k.Key.StartsWith(string.Format(Constants.Cache.ReplaceRules, string.Empty)));
     }
 }
