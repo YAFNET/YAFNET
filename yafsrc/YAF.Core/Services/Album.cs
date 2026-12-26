@@ -536,7 +536,8 @@ public class Album : IAlbum, IHaveServiceLocator
 
             // output stream...
             context.Response.OutputStream.Write(data.ToArray(), 0, data.Length.ToType<int>());
-            context.Response.Cache.SetCacheability(HttpCacheability.Public);
+            // the access was checked for this user: a proxy or a cdn must not send it to others
+            context.Response.Cache.SetCacheability(HttpCacheability.Private);
             context.Response.Cache.SetMaxAge(TimeSpan.FromHours(2));
             context.Response.Cache.SetLastModified(DateTime.UtcNow);
             context.Response.Cache.SetETag(etag);

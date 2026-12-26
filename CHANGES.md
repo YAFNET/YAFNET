@@ -19,6 +19,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Admin > Edit User > Kill User: if a post of the user had no IP address (e.g. an imported post), an empty address was reported to StopForumSpam.com instead of the address of the other posts, and the list of the addresses had an empty link; the addresses were listed twice after the user was suspended
 * [FIXED] Admin > Edit User > Kill User: if StopForumSpam.com refused the report (e.g. a wrong API key), or could not be reached while the user was deleted, the admin was not told that the report failed
 * [FIXED] Help: the search also found the topics that only have the word in an html tag (e.g. "strong" or "href"), only the text is searched now
+* [FIXED] Security: attachments, their previews and the feeds were sent with "Cache-Control: public" although the access of the user is checked; a proxy or CDN between the forum and the users could store them and send them to users without access. They are "private" now
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

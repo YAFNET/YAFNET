@@ -146,7 +146,9 @@ public class SyndicationFeeds : IHaveServiceLocator
             writer.Close();
 
             this.Get<HttpResponseBase>().ContentEncoding = Encoding.UTF8;
-            this.Get<HttpResponseBase>().Cache.SetCacheability(HttpCacheability.Public);
+
+            // the feed has the topics this user can read: a proxy or a cdn must not send it to others
+            this.Get<HttpResponseBase>().Cache.SetCacheability(HttpCacheability.Private);
 
             this.Get<HttpResponseBase>().End();
         }

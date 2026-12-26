@@ -241,7 +241,8 @@ public class Attachments : IAttachment, IHaveServiceLocator
                     $"attachment; filename={HttpUtility.UrlPathEncode(attachment.FileName).Replace("+", "_").Replace(",", "_")}");
             }
 
-            context.Response.Cache.SetCacheability(HttpCacheability.Public);
+            // the access was checked for this user: a proxy or a cdn must not send it to others
+            context.Response.Cache.SetCacheability(HttpCacheability.Private);
             context.Response.Cache.SetETag(etag);
             context.Response.OutputStream.Write(data, 0, data.Length);
         }
