@@ -236,31 +236,6 @@ public class Localization : ILocalization
 
         if (localizedText == null)
         {
-#if !DEBUG
-                string filename;
-
-                if (BoardContext.Current.PageIsNull() || BoardContext.Current.PageUser.LanguageFile.IsNotSet()
-                    || !BoardContext.Current.BoardSettings.AllowUserLanguage)
-                {
-                    filename = BoardContext.Current.IsGuest
-                                   ? UserHelper.GetGuestUserLanguageFile()
-                                   : BoardContext.Current.BoardSettings.Language;
-                }
-                else
-                {
-                    filename = BoardContext.Current.IsGuest
-                                   ? UserHelper.GetGuestUserLanguageFile()
-                                   : BoardContext.Current.PageUser.LanguageFile;
-
-                }
-
-                if (filename.IsNotSet())
-                {
-                    filename = "english.json";
-                }
-
-                BoardContext.Current.Get<IDataCache>().Remove($"Localizer.{filename}");
-#endif
             BoardContext.Current.Get<ILogger<Localization>>()
                 .Log(
                     BoardContext.Current.PageUserID,
@@ -319,38 +294,6 @@ public class Localization : ILocalization
 
         if (localizedText == null)
         {
-#if !DEBUG
-                string filename;
-
-                if (languageFile.IsSet())
-                {
-                    filename = languageFile;
-                }
-                else
-                {
-                    if (BoardContext.Current.PageIsNull() || BoardContext.Current.PageUser.LanguageFile.IsNotSet()
-                        || !BoardContext.Current.BoardSettings.AllowUserLanguage)
-                    {
-                        filename = BoardContext.Current.IsGuest
-                                       ? UserHelper.GetGuestUserLanguageFile()
-                                       : BoardContext.Current.BoardSettings.Language;
-                    }
-                    else
-                    {
-                        filename = BoardContext.Current.IsGuest
-                                       ? UserHelper.GetGuestUserLanguageFile()
-                                       : BoardContext.Current.PageUser.LanguageFile;
-                    }
-                }
-
-
-                if (filename == string.Empty)
-                {
-                    filename = "english.json";
-                }
-
-                BoardContext.Current.Get<IDataCache>().Remove($"Localizer.{filename}");
-#endif
             BoardContext.Current.Get<ILogger<Localization>>().Log(
                 BoardContext.Current.PageUserID,
                 $"{page.ToLower()}.ascx",
@@ -466,37 +409,17 @@ public class Localization : ILocalization
 
         var isInstallPage = this.TransPage.IsSet() && this.TransPage.Equals("INSTALL");
 
-#if !DEBUG
-        if (BoardContext.Current.Get<IDataCache>().Get($"Localizer.{fileName}") != null)
-        {
-            this.localizer = BoardContext.Current.Get<IDataCache>().Get($"Localizer.{fileName}") as Localizer;
-        }
-#endif
-
+        // the texts of the file are cached (see Localizer), the culture is the one of the reader
         this.localizer = new Localizer(
             Path.Combine(BoardContext.Current.Get<BoardInfo>().WebRootPath, BoardContext.Current.Get<BoardFolders>().Languages, fileName),
             !isInstallPage);
 
-#if !DEBUG
-        BoardContext.Current.Get<IDataCache>().Set($"Localizer.{fileName}", this.localizer);
-#endif
-
         // If not using default language load that too
         if (fileName.ToLower() != "english.json" && this.defaultLocale is null)
         {
-#if !DEBUG
-            if (BoardContext.Current.Get<IDataCache>().Get("DefaultLocale") != null)
-            {
-                this.defaultLocale = BoardContext.Current.Get<IDataCache>().Get("DefaultLocale") as Localizer;
-            }
-#endif
-
             this.defaultLocale = new Localizer(
                 Path.Combine(BoardContext.Current.Get<BoardInfo>().WebRootPath, BoardContext.Current.Get<BoardFolders>().Languages, "english.json"),
                 !isInstallPage);
-#if !DEBUG
-            BoardContext.Current.Get<IDataCache>().Set("DefaultLocale", this.defaultLocale);
-#endif
         }
 
         this.culture = this.localizer.CurrentCulture;
