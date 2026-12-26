@@ -101,7 +101,7 @@ public class PostRulesStatsRobotsTests
     }
 
     [Test]
-    [Description("Authors can edit, delete and attach to their own posts, not to the posts of others")]
+    [Description("Authors can edit and delete their own posts, not the posts of others")]
     public void Own_Post_Test()
     {
         var own = Post(Me);
@@ -109,30 +109,26 @@ public class PostRulesStatsRobotsTests
 
         own.CanEditPost.Should().BeTrue();
         own.CanDeletePost.Should().BeTrue();
-        own.CanAttach.Should().BeTrue();
         own.CanThankPost.Should().BeFalse("nobody thanks their own post");
 
         other.CanEditPost.Should().BeFalse();
         other.CanDeletePost.Should().BeFalse();
-        other.CanAttach.Should().BeFalse();
         other.CanThankPost.Should().BeTrue();
         other.CanReply.Should().BeTrue();
     }
 
     [Test]
-    [Description("Without edit / delete / upload / reply access nothing is allowed, also on own posts")]
+    [Description("Without edit / delete / reply access nothing is allowed, also on own posts")]
     public void No_Access_Test()
     {
         this.board.PageLoad.EditAccess = false;
         this.board.PageLoad.DeleteAccess = false;
-        this.board.PageLoad.UploadAccess = false;
         this.board.PageLoad.ReplyAccess = false;
 
         var own = Post(Me);
 
         own.CanEditPost.Should().BeFalse();
         own.CanDeletePost.Should().BeFalse();
-        own.CanAttach.Should().BeFalse();
         own.CanReply.Should().BeFalse();
     }
 

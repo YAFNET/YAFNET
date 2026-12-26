@@ -100,39 +100,6 @@ public class IPHelperTests
         FluentActions.Invoking(() => IPHelper.IsBanned("1.1.1.1", null)).Should().Throw<ArgumentNullException>();
     }
 
-    [TestCase("8.8.8.8", true)]
-    [TestCase("1.1.1.1", true)]
-    [TestCase("172.32.0.1", true)]
-    [TestCase("10.1.2.3", false)]
-    [TestCase("172.16.5.4", false)]
-    [TestCase("172.31.255.255", false)]
-    [TestCase("192.168.178.1", false)]
-    [TestCase("169.254.10.10", false)]
-    [TestCase("127.0.0.1", false)]
-    [TestCase("0.0.0.0", false)]
-    [TestCase("2001:4860:4860::8888", true)]
-    [TestCase("2a00:1450:4001:82a::200e", true)]
-    [TestCase("::1", false)]
-    [TestCase("::", false)]
-    [TestCase("fc00::1", false)]
-    [TestCase("fd12:3456::1", false)]
-    [TestCase("2001:db8::1", false)]
-    [TestCase("::ffff:8.8.8.8", false, Description = "an IPv4 address mapped to IPv6")]
-    [Description("IsRoutable rejects private, loopback, link-local and documentation ranges")]
-    public void IsRoutable_Test(string ip, bool expected)
-    {
-        IPAddress.Parse(ip).IsRoutable().Should().Be(expected);
-    }
-
-    [Test]
-    [Description("IsRoutable throws on null")]
-    public void IsRoutable_Null_Throws_Test()
-    {
-        IPAddress ip = null;
-
-        FluentActions.Invoking(() => ip.IsRoutable()).Should().Throw<ArgumentNullException>();
-    }
-
     [Test]
     [Description("GetUserRealIPAddress ignores X-Forwarded-For (the middleware uses it for trusted proxies only), a client could send any address")]
     public void GetUserRealIPAddress_Ignores_Forwarded_For_Test()

@@ -185,15 +185,6 @@ public class PostDataHelperWrapper
     public bool PostIsAnswer => this.messageFlags.IsAnswer;
 
     /// <summary>
-    /// Gets a value indicating whether the current user can attach files to the post: the author while the post,
-    /// topic and forum are not locked, or a moderator, with the upload access of the forum.
-    /// </summary>
-    public bool CanAttach =>
-        (!this.PostLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked &&
-         this.UserId == BoardContext.Current.PageUserID || BoardContext.Current.ForumModeratorAccess) &&
-        BoardContext.Current.UploadAccess;
-
-    /// <summary>
     /// Gets a value indicating whether the current user can delete the post: the author (a guest from the same IP
     /// address) while the post, topic and forum are not locked, or a moderator, with the delete access of the forum.
     /// </summary>

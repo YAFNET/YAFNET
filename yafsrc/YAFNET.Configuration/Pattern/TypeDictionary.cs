@@ -83,24 +83,6 @@ public class TypeDictionary : Dictionary<string, object>
     }
 
     /// <summary>
-    /// The as int.
-    /// </summary>
-    /// <param name="key">
-    /// The key.
-    /// </param>
-    /// <returns>
-    /// </returns>
-    public int? AsInt(string key)
-    {
-        if (!this.ContainsKey(key))
-        {
-            return null;
-        }
-
-        return this.AsType<int>(key);
-    }
-
-    /// <summary>
     /// The as string.
     /// </summary>
     /// <param name="key">

@@ -123,17 +123,6 @@ public class ForumRepositoryTests
     }
 
     [Test]
-    [Description("IsParentsChecker detects forums with sub forums")]
-    public void IsParentsChecker_Test()
-    {
-        var parent = this.db.AddForum("Parent", this.category);
-        this.db.AddForum("Child", this.category, f => f.ParentID = parent);
-
-        this.Forums.IsParentsChecker(parent).Should().BeTrue();
-        this.Forums.IsParentsChecker(this.db.AddForum("Leaf", this.category)).Should().BeFalse();
-    }
-
-    [Test]
     [Description("A forum can't be moved below itself or one of its sub forums, a forum with sub forums can have a parent")]
     public void IsOwnSubForum_Test()
     {

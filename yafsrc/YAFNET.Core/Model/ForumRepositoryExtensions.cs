@@ -195,20 +195,6 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Checks if the forum has sub forums.
-        /// </summary>
-        /// <param name="forumId">
-        /// The forum Id.
-        /// </param>
-        /// <returns>
-        /// <c>true</c> if the forum has at least one sub forum.
-        /// </returns>
-        public bool IsParentsChecker(int forumId)
-        {
-            return repository.Exists(f => f.ParentID == forumId);
-        }
-
-        /// <summary>
         /// Checks if a forum would be its own (indirect) parent: the new parent is the forum itself
         /// or one of its sub forums (the forums would be a loop).
         /// </summary>

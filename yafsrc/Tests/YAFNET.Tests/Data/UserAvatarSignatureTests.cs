@@ -186,7 +186,7 @@ public class UserAvatarSignatureTests
     }
 
     [Test]
-    [Description("The reporters of a post and the report of one user")]
+    [Description("The reporters of a post")]
     public async Task Message_Reporters_Test()
     {
         var bob = this.db.AddUser("Bob");
@@ -198,8 +198,6 @@ public class UserAvatarSignatureTests
         }
 
         (await this.Users.MessageReportersAsync(message)).Should().ContainSingle().Which.Item2.ID.Should().Be(bob);
-        (await this.Users.MessageReporterAsync(message, bob)).Should().ContainSingle().Which.Item2.ReportText.Should().Be("spam");
-        (await this.Users.MessageReporterAsync(message, this.alice)).Should().BeEmpty();
     }
 
     private IRepository<User> Users => this.board.Current.GetRepository<User>();

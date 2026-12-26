@@ -21,11 +21,10 @@
 
 namespace YAF.Core.Helpers;
 
-using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// Removes and checks HTML tags in texts.
+/// Removes HTML tags in texts.
 /// </summary>
 public static class HtmlTagHelper
 {
@@ -60,53 +59,5 @@ public static class HtmlTagHelper
         text = text.Replace("&nbsp;", " ");
 
         return text;
-    }
-
-    /// <summary>
-    /// Validates a html tag against the allowedTags. Also check that
-    /// it doesn't have any "extra" features such as javascript in it.
-    /// </summary>
-    /// <param name="tag">
-    /// The tag without the opening <c>&lt;</c> (e.g. <c>b class="x"</c> or <c>/b</c>).
-    /// </param>
-    /// <param name="allowedTags">
-    /// The names of the allowed tags.
-    /// </param>
-    /// <returns>
-    /// <see langword="true"/> if the tag name is allowed and the tag contains no <c>javascript</c>,
-    /// <c>vbscript</c> or <c>onclick</c>.
-    /// </returns>
-    public static bool IsValidTag(string tag, IEnumerable<string> allowedTags)
-    {
-        if (tag.Contains("javascript"))
-        {
-            return false;
-        }
-
-        if (tag.Contains("vbscript"))
-        {
-            return false;
-        }
-
-        if (tag.Contains("onclick"))
-        {
-            return false;
-        }
-
-        var endChars = new[] { ' ', '>', '/', '\t' };
-
-        var pos = tag.IndexOfAny(endChars, 1);
-        if (pos > 0)
-        {
-            tag = tag[..pos];
-        }
-
-        if (tag[0] == '/')
-        {
-            tag = tag[1..];
-        }
-
-        // check if it's a valid tag
-        return allowedTags.Any(allowedTag => tag == allowedTag);
     }
 }

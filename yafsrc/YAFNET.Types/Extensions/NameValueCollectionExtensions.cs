@@ -36,19 +36,6 @@ public static class NameValueCollectionExtensions
     /// </param>
     extension(NameValueCollection collection)
     {
-        /// <summary>
-        /// Gets the first value of <paramref name="paramName"/> in the collection (comma separated values are split) or default (Null).
-        /// </summary>
-        /// <param name="paramName">
-        /// The parameter Name.
-        /// </param>
-        /// <returns>
-        /// The first value, or <see langword="null"/> if the collection has no value for <paramref name="paramName"/>.
-        /// </returns>
-        public string GetFirstOrDefault(string paramName)
-        {
-            return collection.GetValueList(paramName).FirstOrDefault();
-        }
 
         /// <summary>
         /// Gets the value of <paramref name="paramName"/> as an <see cref="IEnumerable"/>, split at the commas.

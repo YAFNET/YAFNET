@@ -82,22 +82,6 @@ public class TextHelperTests
         HtmlTagHelper.CleanHtmlString("a<br />&quot;b&quot;&nbsp;c").Should().Be("a \"b\" c");
     }
 
-    [TestCase("b", true)]
-    [TestCase("/b", true)]
-    [TestCase("b class=\"x\"", true)]
-    [TestCase("br/", true)]
-    [TestCase("i>", true)]
-    [TestCase("script", false)]
-    [TestCase("bold", false)]
-    [TestCase("a href=\"javascript:alert(1)\"", false)]
-    [TestCase("a href=\"vbscript:x\"", false)]
-    [TestCase("b onclick=\"x\"", false)]
-    [Description("IsValidTag only allows whitelisted tags without script handlers")]
-    public void IsValidTag_Test(string tag, bool expected)
-    {
-        HtmlTagHelper.IsValidTag(tag, ["b", "i", "a", "br"]).Should().Be(expected);
-    }
-
     [TestCase("Hello World & Friends!", "hello-world-and-friends")]
     [TestCase("Über Café", "uber-cafe")]
     [TestCase("  trimmed  ", "trimmed")]

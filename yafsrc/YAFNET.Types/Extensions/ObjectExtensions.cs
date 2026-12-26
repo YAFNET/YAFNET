@@ -57,23 +57,6 @@ public static class ObjectExtensions
     }
 
     /// <summary>
-    /// Checks whether the instance implements (or is of) the type <typeparamref name="T"/>.
-    /// </summary>
-    /// <typeparam name="T">
-    /// The interface or type.
-    /// </typeparam>
-    /// <param name="instance">
-    /// The instance.
-    /// </param>
-    /// <returns>
-    /// <see langword="true"/> if <paramref name="instance"/> is a <typeparamref name="T"/>; <see langword="false"/> if not or if it is <see langword="null"/>.
-    /// </returns>
-    public static bool HasInterface<T>(this object instance)
-    {
-        return instance is T;
-    }
-
-    /// <summary>
     /// Checks if source is in the list provided.
     /// </summary>
     /// <typeparam name="T">

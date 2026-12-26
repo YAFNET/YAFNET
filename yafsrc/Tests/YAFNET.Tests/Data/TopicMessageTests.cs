@@ -557,7 +557,6 @@ public class TopicMessageTests
         this.Topics.CheckForDuplicate("something else").Should().BeFalse();
 
         (await this.Topics.GetTopicFromMessageAsync(message.ID)).ID.Should().Be(topic.ID);
-        this.Topics.GetTopic(topic.ID).TopicName.Should().Be("How do I install YAF?");
 
         var tuple = this.Messages.GetMessageAsTuple(message.ID);
         tuple.Item1.ID.Should().Be(topic.ID);

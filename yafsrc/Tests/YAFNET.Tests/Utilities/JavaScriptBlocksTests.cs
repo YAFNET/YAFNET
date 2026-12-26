@@ -99,7 +99,6 @@ public class JavaScriptBlocksTests
         yield return Case("ClickOnEnterJs", () => $"function onKeyDown(event) {{ {JavaScriptBlocks.ClickOnEnterJs("SearchButton")} }}");
         yield return Case("ModalNotifyJs", JavaScriptBlocks.ModalNotifyJs);
         yield return Case("DialogFunctionsJs", () => JavaScriptBlocks.DialogFunctionsJs(JavaScriptBlocks.ChoicesLoadJs));
-        yield return Case("SetGroupMaskJs", () => JavaScriptBlocks.SetGroupMaskJs);
         yield return Case("CookieConsentJs", () => JavaScriptBlocks.CookieConsentJs);
         yield return Case("ChoicesLoadJs", () => JavaScriptBlocks.ChoicesLoadJs);
         yield return Case("FormValidatorJs", () => JavaScriptBlocks.FormValidatorJs);
@@ -154,7 +153,6 @@ public class JavaScriptBlocksTests
     {
         AssertValidScript(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.NotifyJs("warning", Evil)));
         AssertValidScript(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.LogOutJs(Evil, Evil, Evil, Evil, "LogoutForm")));
-        AssertValidScript(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.SetGroupMaskJs));
     }
 
     [Test]

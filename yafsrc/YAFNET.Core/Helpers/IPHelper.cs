@@ -22,7 +22,6 @@
 namespace YAF.Core.Helpers;
 
 using System;
-using System.Collections.Generic;
 using System.Net.Sockets;
 
 using Microsoft.Extensions.Logging;
@@ -30,32 +29,10 @@ using Microsoft.Extensions.Logging;
 using YAF.Core.Logger;
 
 /// <summary>
-///     Gets the IP address of the client and checks IP addresses against bans and reserved networks.
+///     Gets the IP address of the client and checks IP addresses against bans.
 /// </summary>
 public static class IPHelper
 {
-    /// <summary>
-    /// The non routable IP v4 networks.
-    /// </summary>
-    private readonly static List<IPNetwork> NonRoutableIPv4Networks = [
-        IPNetwork.Parse("10.0.0.0/8"),
-        IPNetwork.Parse("172.16.0.0/12"),
-        IPNetwork.Parse("192.168.0.0/16"),
-        IPNetwork.Parse("169.254.0.0/16"),
-        IPNetwork.Parse("127.0.0.0/8"),
-        IPNetwork.Parse("0.0.0.0/8")
-    ];
-
-    /// <summary>
-    /// The non routable IP v6 networks.
-    /// </summary>
-    private readonly static List<IPNetwork> NonRoutableIPv6Networks = [
-        IPNetwork.Parse("::/128"),
-        IPNetwork.Parse("::1/128"),
-        IPNetwork.Parse("2001:db8::/32"),
-        IPNetwork.Parse("fc00::/7")
-    ];
-
     /// <summary>
     /// Resolves the address or host name (DNS) and prefers the IPv4 address - falls back to IPv6, then localhost.
     /// A ban mask with <c>*</c> is returned as it is.
@@ -272,33 +249,5 @@ public static class IPHelper
     private static IPAddress Normalize(IPAddress address)
     {
         return address.IsIPv4MappedToIPv6 ? address.MapToIPv4() : address;
-    }
-
-    /// <summary>
-    /// Checks whether the IP address is routable (not in a private, loopback or other reserved network).
-    /// </summary>
-    /// <param name="ipAddress">
-    /// The ip address.
-    /// </param>
-    /// <returns>
-    /// <see langword="true"/> if the address is a public IPv4 or IPv6 address.
-    /// </returns>
-    public static bool IsRoutable(this IPAddress ipAddress)
-    {
-        ArgumentNullException.ThrowIfNull(ipAddress);
-
-        // Reference: http://en.wikipedia.org/wiki/Reserved_IP_addresses
-        // an IPv4 address mapped to IPv6 (::ffff:0:0/96) is not routable (IPNetwork.Contains does not match it)
-        if (ipAddress.IsIPv4MappedToIPv6)
-        {
-            return false;
-        }
-
-        return ipAddress.AddressFamily switch
-            {
-                AddressFamily.InterNetwork => !NonRoutableIPv4Networks.Exists(network => network.Contains(ipAddress)),
-                AddressFamily.InterNetworkV6 => !NonRoutableIPv6Networks.Exists(network => network.Contains(ipAddress)),
-                _ => false
-            };
     }
 }

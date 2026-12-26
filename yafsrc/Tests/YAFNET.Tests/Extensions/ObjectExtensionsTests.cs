@@ -50,14 +50,6 @@ public class ObjectExtensionsTests
     }
 
     [Test]
-    [Description("HasInterface checks interface implementation")]
-    public void HasInterface_Test()
-    {
-        new List<int>().HasInterface<IEnumerable<int>>().Should().BeTrue();
-        "abc".HasInterface<IDisposable>().Should().BeFalse();
-    }
-
-    [Test]
     [Description("IsIn checks membership in the params list")]
     public void IsIn_Test()
     {

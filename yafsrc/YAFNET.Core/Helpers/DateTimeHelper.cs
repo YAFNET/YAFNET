@@ -195,23 +195,6 @@ public static partial class DateTimeHelper
     }
 
     /// <summary>
-    /// Counts the days between two dates (the times of day are ignored).
-    /// </summary>
-    /// <param name="startDate">
-    /// The start date.
-    /// </param>
-    /// <param name="endDate">
-    /// The end date.
-    /// </param>
-    /// <returns>
-    /// The number of days, negative if the end date is before the start date.
-    /// </returns>
-    public static int DateDiffDay(DateTime startDate, DateTime endDate)
-    {
-        return (endDate.Date - startDate.Date).Days;
-    }
-
-    /// <summary>
     /// Returns the relative version of the provided DateTime, relative to now. E.g.: "2 days ago", or "in 6 months".
     /// References: <see href="https://stackoverflow.com/a/5427203"/>
     /// </summary>

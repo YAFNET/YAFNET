@@ -231,29 +231,6 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the user with the reports the user made for a post.
-        /// </summary>
-        /// <param name="messageId">
-        /// The message id.
-        /// </param>
-        /// <param name="userId">
-        /// The user id.
-        /// </param>
-        /// <returns>
-        /// The user with each of the reports of the user for the post (empty if the user didn't report it).
-        /// </returns>
-        public Task<List<Tuple<User, MessageReportedAudit>>> MessageReporterAsync(int messageId,
-            int userId)
-        {
-            var expression = repository.DbAccess.From<User>();
-
-            expression.Join<MessageReportedAudit>((user, m) => m.UserID == userId && m.MessageID == messageId)
-                .Where<User>(user => user.ID == userId);
-
-            return repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<User, MessageReportedAudit>(expression).ToTuplesAsync());
-        }
-
-        /// <summary>
         /// Gets the users of the board (without the guest) with the most approved, not deleted posts since the
         /// start date.
         /// </summary>

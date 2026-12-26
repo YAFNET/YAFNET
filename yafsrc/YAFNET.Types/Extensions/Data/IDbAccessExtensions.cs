@@ -27,7 +27,6 @@ using System.Data.Common;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -513,53 +512,6 @@ public static class IDbAccessExtensions
 
                     return result;
                 });
-        }
-
-        /// <summary>
-        /// Runs a SQL script in one transaction; the statements are separated by <c>GO</c> lines.
-        /// </summary>
-        /// <param name="script">
-        /// The script.
-        /// </param>
-        /// <param name="scriptFile">
-        /// The name of the script file (for the error message).
-        /// </param>
-        /// <param name="timeOut">
-        /// The command time-out in seconds.
-        /// </param>
-        /// <exception cref="FormatException">A statement failed; the transaction is rolled back, the message has the file, the error and the statement.</exception>
-        public void SystemInitializeExecuteScripts(string script,
-            string scriptFile,
-            int timeOut)
-        {
-            var statements = Regex.Split(script, @"\sGO\s", RegexOptions.IgnoreCase, Constants.Constants.RegexTimeout)
-                .ToList();
-
-            using var connection = dbAccess.CreateConnectionOpen();
-            using var trans = connection.BeginTransaction();
-
-            statements.Select(sql0 => sql0.Trim()).Where(sql => sql.Length > 0).ForEach(
-                sql =>
-                {
-                    try
-                    {
-                        // the command uses the transaction of the connection
-                        using var cmd = connection.CreateCommand();
-
-                        // added so command won't time out anymore...
-                        cmd.CommandTimeout = timeOut;
-                        cmd.CommandType = CommandType.Text;
-                        cmd.CommandText = sql.Trim();
-                        cmd.ExecuteNonQuery();
-                    }
-                    catch (Exception x)
-                    {
-                        trans.Rollback();
-                        throw new FormatException($"FILE:\n{scriptFile}\n\nERROR:\n{x.Message}\n\nSTATEMENT:\n{sql}");
-                    }
-                });
-
-            trans.Commit();
         }
     }
 

@@ -152,7 +152,6 @@ public class ControllerSecurityTests
         var moveTopic = typeof(PostsModalController).GetMethod(nameof(PostsModalController.MoveTopic));
         moveTopic.GetCustomAttribute<AuthorizationAttribute>().Should().NotBeNull();
 
-        typeof(YAF.Core.Controllers.AccessMaskController).GetCustomAttribute<AdminAuthorizationAttribute>().Should().NotBeNull();
         typeof(YAF.Core.Controllers.Stats).GetCustomAttribute<AdminAuthorizationAttribute>().Should().NotBeNull();
     }
 

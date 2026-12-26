@@ -120,18 +120,4 @@ public abstract class FlagsBase
     {
         return Extensions.BitBoolExtensions.SetBitFromBool(bitValue, bitShift, value);
     }
-
-    /// <summary>
-    /// Converts a single flag of a flags enum to the zero-based index of its bit.
-    /// </summary>
-    /// <param name="theEnum">
-    /// The enum value of a single flag (e.g. <c>4</c>).
-    /// </param>
-    /// <returns>
-    /// The zero-based index of the bit (e.g. <c>2</c> for the value <c>4</c>).
-    /// </returns>
-    public static int EnumToIndex(Enum theEnum)
-    {
-        return System.Numerics.BitOperations.Log2((uint)Convert.ToInt32(theEnum));
-    }
 }

@@ -1588,49 +1588,6 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// A script for the edit role page (not used by the pages): when it is saved, the access mask of every forum is
-    /// sent to the api.
-    /// </summary>
-    /// <returns>
-    /// The script
-    /// </returns>
-    public const string SetGroupMaskJs = """
-                                         document.getElementById("Save").addEventListener("click", (e) => {
-                                           
-                                             document.querySelectorAll(".accessMasks").forEach(mask => {
-                                                 var roleId = document.getElementById("Input_Id").value;
-                                         
-                                                 if (roleId) {
-                                                     const forumId = mask.parentNode.querySelector("input[type='hidden']").value,
-                                                         accessMaskId = mask.parentNode.querySelector("select option:checked").value,
-                                                         data = {};
-                                         
-                                                     data.UserId = forumId;
-                                                     data.PageSize = accessMaskId;
-                                                     data.PageNumber = roleId;
-                                         
-                                                     const ajaxUrl = "/api/AccessMask/SetGroupMask";
-                                         
-                                                     // the form is submitted at the same time, keepalive finishes the request
-                                                     // when the page is left (otherwise the browser cancels it)
-                                                     fetch(ajaxUrl,
-                                                         {
-                                                             method: "POST",
-                                                             keepalive: true,
-                                                             body: JSON.stringify(data),
-                                                             headers: {
-                                                                 'Accept': "application/json",
-                                                                 'Content-Type': "application/json;charset=utf-8",
-                                                                 'RequestVerificationToken': document
-                                                                     .querySelector('input[name="__RequestVerificationToken"]').value
-                                                             }
-                                                         });
-                                                 }
-                                             });
-                                         });
-                                         """;
-
-    /// <summary>
     /// The <c>addConsentCookie(name, value, days)</c> function of the cookie consent.
     /// </summary>
     /// <returns>

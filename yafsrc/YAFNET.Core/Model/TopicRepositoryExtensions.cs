@@ -1700,20 +1700,6 @@ public static class TopicRepositoryExtensions
                 },
                 t => t.ID == topicId);
         }
-
-        /// <summary>
-        /// Gets the topic with its referenced records loaded.
-        /// </summary>
-        /// <param name="topicId">
-        /// The topic Id.
-        /// </param>
-        /// <returns>
-        /// The topic, or <see langword="null"/> when it doesn't exist.
-        /// </returns>
-        public Topic GetTopic(int topicId)
-        {
-            return repository.DbAccess.Execute(db => db.LoadSelect<Topic>(t => t.ID == topicId)).FirstOrDefault();
-        }
     }
 
     /// <summary>

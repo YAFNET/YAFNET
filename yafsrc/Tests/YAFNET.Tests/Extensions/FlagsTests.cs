@@ -86,16 +86,4 @@ public class FlagsTests
         copy.IsLocked.Should().BeFalse();
         copy.IsReported.Should().BeFalse();
     }
-
-    [TestCase(TopicFlags.Flags.IsLocked, 0)]
-    [TestCase(TopicFlags.Flags.IsDeleted, 3)]
-    [TestCase(TopicFlags.Flags.IsPersistent, 9)]
-    [Description("EnumToIndex returns the bit index of a single-bit flag")]
-    public void EnumToIndex_Test(TopicFlags.Flags flag, int expectedIndex)
-    {
-        var index = FlagsBase.EnumToIndex(flag);
-
-        index.Should().Be(expectedIndex);
-        new TopicFlags(flag)[index].Should().BeTrue();
-    }
 }

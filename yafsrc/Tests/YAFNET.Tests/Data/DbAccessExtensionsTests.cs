@@ -254,28 +254,6 @@ public class DbAccessExtensionsTests
     }
 
     [Test]
-    [Description("Install scripts run statement by statement (GO separated) in one transaction")]
-    public void Execute_Scripts_Test()
-    {
-        this.db.SystemInitializeExecuteScripts(
-            "create table script_test (id int)\nGO\ninsert into script_test values (1)\nGO\n",
-            "test.sql",
-            30);
-
-        this.db.Execute(c => c.Scalar<int>("select count(*) from script_test")).Should().Be(1);
-
-        this.db.Invoking(
-                d => d.SystemInitializeExecuteScripts(
-                    "insert into script_test values (2)\nGO\nthis is not sql\nGO\n",
-                    "broken.sql",
-                    30))
-            .Should().Throw<FormatException>().WithMessage("*broken.sql*");
-
-        this.db.Execute(c => c.Scalar<int>("select count(*) from script_test"))
-            .Should().Be(1, "the failing script is rolled back");
-    }
-
-    [Test]
     [Description("Command parameters: null, strings, guids and expando values")]
     public void Add_Param_Test()
     {

@@ -86,14 +86,6 @@ public class StringUtilsTests
             .Should().Be("&lt;a href=&quot;x&quot; title=&#39;y&#39;&gt;");
     }
 
-    [Test]
-    [Description("EncodeWithoutUnicode html-encodes but keeps latin-1 letters readable")]
-    public void EncodeWithoutUnicode_Test()
-    {
-        new UnicodeEncoder().EncodeWithoutUnicode("Ärger & <Grüße>")
-            .Should().Be("Ärger &amp; &lt;Grüße&gt;");
-    }
-
     [TestCase("Äpfel und Öl", "Apfel und Ol")]
     [TestCase("Привет", "Privet")]
     [TestCase("crème brûlée", "creme brulee")]

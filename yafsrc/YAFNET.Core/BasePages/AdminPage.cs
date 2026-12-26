@@ -42,22 +42,6 @@ public class AdminPage : ForumPage
     }
 
     /// <summary>
-    /// Gets the css classes of the badge that shows a yes/no value (green for yes, red for no).
-    /// </summary>
-    /// <param name="value">
-    /// The value to show.
-    /// </param>
-    /// <returns>
-    /// The css classes of the badge.
-    /// </returns>
-#pragma warning disable CA1822 // Mark members as static
-    public string GetItemColor(bool value)
-    {
-        return value ? "badge text-bg-success mb-2" : "badge text-bg-danger mb-2";
-    }
-#pragma warning restore CA1822 // Mark members as static
-
-    /// <summary>
     /// Gets the localized text of a yes/no value.
     /// </summary>
     /// <param name="value">

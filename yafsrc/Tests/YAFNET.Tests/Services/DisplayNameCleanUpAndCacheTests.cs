@@ -151,8 +151,6 @@ public class DisplayNameCleanUpAndCacheTests
     {
         var dictionary = new TypeDictionary { ["int"] = "42", ["bool"] = "true", ["text"] = 7 };
 
-        dictionary.AsInt("int").Should().Be(42);
-        dictionary.AsInt("missing").Should().BeNull();
         dictionary.AsBoolean("bool").Should().BeTrue();
         dictionary.AsBoolean("missing").Should().BeNull();
         dictionary.AsString("text").Should().Be("7");

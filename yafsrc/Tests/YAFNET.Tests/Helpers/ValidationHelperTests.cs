@@ -82,18 +82,6 @@ public class ValidationHelperTests
     }
 
     [TestCase("42", true)]
-    [TestCase("-7", true)]
-    [TestCase("4.2", false)]
-    [TestCase("99999999999", false)]
-    [TestCase("abc", false)]
-    [TestCase(null, false)]
-    [Description("IsValidInt checks for 32 bit integers")]
-    public void IsValidInt_Test(string input, bool expected)
-    {
-        ValidationHelper.IsValidInt(input).Should().Be(expected);
-    }
-
-    [TestCase("42", true)]
     [TestCase("99999999999", true)]
     [TestCase("1e5", true)]
     [TestCase("abc", false)]

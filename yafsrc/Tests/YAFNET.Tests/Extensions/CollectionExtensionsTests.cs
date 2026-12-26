@@ -106,8 +106,6 @@ public class CollectionExtensionsTests
         collection.Exists("missing").Should().BeFalse();
         collection.GetValueList("ids").Should().Equal("1", "2");
         collection.GetValueList("missing").Should().BeEmpty();
-        collection.GetFirstOrDefault("ids").Should().Be("1");
-        collection.GetFirstOrDefault("missing").Should().BeNull();
     }
 
     [Test]
