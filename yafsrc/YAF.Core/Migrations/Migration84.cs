@@ -65,28 +65,13 @@ public class Migration84 : IRepositoryMigration, IHaveServiceLocator
 
         if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
         {
-            var expression = repository.DbAccess.From<TopicTag>();
+            var table = db.GetDialect().QuoteTable<TopicTag>();
 
-            var oldTableName = repository.DbAccess.Dialect.QuoteName($"{nameof(TopicTag)}_old");
-
+            // the table had no key, so a tag could be saved twice for a topic
             db.Execute(
-                $"""
-                 BEGIN TRANSACTION;
-                                            ALTER TABLE {expression.Table<TopicTag>()} RENAME TO {oldTableName};
-                                        COMMIT;
-                 """);
+                $"DELETE FROM {table} WHERE rowid NOT IN (SELECT MIN(rowid) FROM {table} GROUP BY TagID, TopicID)");
 
-            db.CreateTable<TopicTag>();
-
-            db.Execute(
-                $"""
-                 BEGIN TRANSACTION;
-                                            INSERT INTO {expression.Table<TopicTag>()} SELECT * FROM {oldTableName};
-                                        COMMIT;
-                 """);
-
-            db.Execute(
-                $@"DROP TABLE {oldTableName};");
+            db.RebuildTable<TopicTag>();
         }
         else
         {

@@ -43,6 +43,12 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
     /// </param>
     public void MigrateDatabase(IDbAccess dbAccess)
     {
+        // SQLite does not limit the length of a text and can't change a column
+        if (dbAccess.Dialect.Kind == DatabaseKind.Sqlite)
+        {
+            return;
+        }
+
         dbAccess.Execute(
             db =>
             {
@@ -71,62 +77,27 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
 
         if (db.ColumnDataType<BBCode>(x => x.DisplayJS).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<BBCode>(x => x.DisplayJS, "_old");
-            }
-            else
-            {
-                db.AlterColumn<BBCode>(x => x.DisplayJS);
-            }
+            db.AlterColumn<BBCode>(x => x.DisplayJS);
         }
 
         if (db.ColumnDataType<BBCode>(x => x.EditJS).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<BBCode>(x => x.EditJS, "_old");
-            }
-            else
-            {
-                db.AlterColumn<BBCode>(x => x.EditJS);
-            }
+            db.AlterColumn<BBCode>(x => x.EditJS);
         }
 
         if (db.ColumnDataType<BBCode>(x => x.DisplayCSS).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<BBCode>(x => x.DisplayCSS, "_old");
-            }
-            else
-            {
-                db.AlterColumn<BBCode>(x => x.DisplayCSS);
-            }
+            db.AlterColumn<BBCode>(x => x.DisplayCSS);
         }
 
         if (db.ColumnDataType<BBCode>(x => x.SearchRegex).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<BBCode>(x => x.SearchRegex, "_old");
-            }
-            else
-            {
-                db.AlterColumn<BBCode>(x => x.SearchRegex);
-            }
+            db.AlterColumn<BBCode>(x => x.SearchRegex);
         }
 
         if (db.ColumnDataType<BBCode>(x => x.ReplaceRegex).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<BBCode>(x => x.ReplaceRegex, "_old");
-            }
-            else
-            {
-                db.AlterColumn<BBCode>(x => x.ReplaceRegex);
-            }
+            db.AlterColumn<BBCode>(x => x.ReplaceRegex);
         }
     }
 
@@ -139,14 +110,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
 
         if (db.ColumnDataType<EventLog>(x => x.Description).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<EventLog>(x => x.Description, "_old");
-            }
-            else
-            {
-                db.AlterColumn<EventLog>(x => x.Description);
-            }
+            db.AlterColumn<EventLog>(x => x.Description);
         }
     }
 
@@ -159,14 +123,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
 
         if (db.ColumnDataType<Medal>(x => x.Description).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<Medal>(x => x.Description, "_old");
-            }
-            else
-            {
-                db.AlterColumn<Medal>(x => x.Description);
-            }
+            db.AlterColumn<Medal>(x => x.Description);
         }
     }
 
@@ -179,14 +136,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
 
         if (db.ColumnDataType<Message>(x => x.MessageText).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<Message>(x => x.MessageText, "_old");
-            }
-            else
-            {
-                db.AlterColumn<Message>(x => x.MessageText);
-            }
+            db.AlterColumn<Message>(x => x.MessageText);
         }
     }
 
@@ -199,14 +149,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
 
         if (db.ColumnDataType<MessageHistory>(x => x.Message).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<MessageHistory>(x => x.Message, "_old");
-            }
-            else
-            {
-                db.AlterColumn<MessageHistory>(x => x.Message);
-            }
+            db.AlterColumn<MessageHistory>(x => x.Message);
         }
     }
 
@@ -219,14 +162,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
 
         if (db.ColumnDataType<PMessage>(x => x.Body).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<PMessage>(x => x.Body, "_old");
-            }
-            else
-            {
-                db.AlterColumn<PMessage>(x => x.Body);
-            }
+            db.AlterColumn<PMessage>(x => x.Body);
         }
     }
 
@@ -239,14 +175,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
 
         if (db.ColumnDataType<ProfileCustom>(x => x.Value).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<ProfileCustom>(x => x.Value, "_old");
-            }
-            else
-            {
-                db.AlterColumn<ProfileCustom>(x => x.Value);
-            }
+            db.AlterColumn<ProfileCustom>(x => x.Value);
         }
     }
 
@@ -259,14 +188,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
 
         if (db.ColumnDataType<User>(x => x.Signature).StartsWithIgnoreCase("varchar"))
         {
-            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
-            {
-                db.AlterColumn<User>(x => x.Signature, "_old");
-            }
-            else
-            {
-                db.AlterColumn<User>(x => x.Signature);
-            }
+            db.AlterColumn<User>(x => x.Signature);
         }
     }
 

@@ -1,6 +1,9 @@
 YetAnotherForum.NET Changelog
 ====================
 
+# YetAnotherForum.NET v3.2.23
+* [FIXED] Upgrade from YAF.NET 3.0.0 - 3.1.2 (SQLite): the upgrade stopped with "index idx_topictag_topicid already exists" (migration 84) or "SQLite can't change a column of an existing table" (migration 86); the table of the topic tags is created again with its rows, a tag that is there twice for a topic is kept once, and the text columns stay as they are (SQLite does not limit their length)
+
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages
 * [CHANGES] Database: the forum uses our own library YAFNET.Orm (Apache License) for all queries, migrations and tables instead of the fork of ServiceStack.OrmLite; the tables, columns, indexes and stored values stay the same. For plugins, extensions and modules: IDbAccess.Execute passes the connection instead of a command, the attributes of the models are in YAF.Orm.Attributes, and OrmLiteConfig.DialectProvider is replaced by IDbAccess.Dialect
