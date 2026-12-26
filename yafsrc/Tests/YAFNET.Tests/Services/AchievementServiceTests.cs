@@ -421,6 +421,22 @@ public class AchievementServiceTests
         defaults.Should().OnlyContain(a => Enum.IsDefined(typeof(AchievementType), a.Type));
     }
 
+    [Test]
+    [Description("The reputation is awarded, an unknown type or user has no value")]
+    public async Task Reputation_Is_Awarded_Test()
+    {
+        var achievement = this.AddAchievement(AchievementType.Reputation, 50);
+
+        await this.Repository<User>().UpdateOnlyAsync(() => new User { Points = 49 }, u => u.ID == this.alice);
+        (await this.service.CheckUserAsync(this.alice)).Should().BeEmpty();
+
+        await this.Repository<User>().UpdateOnlyAsync(() => new User { Points = 50 }, u => u.ID == this.alice);
+        (await this.service.CheckUserAsync(this.alice)).Select(a => a.ID).Should().Equal(achievement);
+
+        (await this.service.GetUserValuesAsync(this.alice, [(AchievementType)99]))[(AchievementType)99].Should().Be(0);
+        (await this.service.GetUserValuesAsync(9999, [AchievementType.Reputation])).Should().BeEmpty();
+    }
+
     private int AddAchievement(AchievementType type, int threshold, Action<Achievement> configure = null)
     {
         var achievement = new Achievement

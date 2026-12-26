@@ -230,6 +230,26 @@ public class HubHttpContextFilterTests
         return caller;
     }
 
+    [Test]
+    [Description("The start of a long polling connection gets the http context of the connection too")]
+    public async Task Long_Polling_On_Connected_Gets_The_Connection_Context_Test()
+    {
+        var connectionContext = new DefaultHttpContext();
+
+        HttpContext seen = null;
+
+        await new HubHttpContextFilter(this.accessor).OnConnectedAsync(
+            new HubLifetimeContext(Caller(connectionContext, "connection-5"), Substitute.For<IServiceProvider>(), Substitute.For<Hub>()),
+            _ =>
+            {
+                seen = this.accessor.HttpContext;
+                return Task.CompletedTask;
+            });
+
+        seen.Should().BeSameAs(connectionContext);
+        seen!.Session.Id.Should().Be("connection-5");
+    }
+
     /// <summary>
     /// The invocation of a hub method.
     /// </summary>

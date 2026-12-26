@@ -117,6 +117,31 @@ public class EventLogCleanUpTaskTests
             .AnonymizeOld(new Dictionary<int, int> { [TestDatabase.BoardId] = 30 }).Should().Be(0);
     }
 
+    [Test]
+    [Description("More entries than one part (500) are changed")]
+    public async Task Removes_The_Ip_Addresses_Of_Many_Entries_Test()
+    {
+        var entries = Enumerable.Range(1, 1001).Select(
+            i => new EventLog
+                 {
+                     EventTime = DateTime.UtcNow.AddDays(-40),
+                     Type = (int)EventLogTypes.Error,
+                     BoardID = TestDatabase.BoardId,
+                     Source = "test",
+                     Description = $$"""{"Message":"{{i}}","UserIP":"203.0.113.10"}"""
+                 });
+
+        using (var connection = this.board.Database.Open())
+        {
+            connection.InsertAll(entries);
+        }
+
+        this.board.Current.GetRepository<EventLog>()
+            .AnonymizeOld(new Dictionary<int, int> { [TestDatabase.BoardId] = 30 }).Should().Be(1001);
+
+        (await this.board.Current.GetRepository<EventLog>().CountAsync(e => e.Description.Contains("203.0.113.10"))).Should().Be(0);
+    }
+
     private List<string> Descriptions()
     {
         return [.. this.board.Current.GetRepository<EventLog>().Get(_ => true).Select(e => e.Description)];
