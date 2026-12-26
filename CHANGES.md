@@ -30,6 +30,7 @@ YetAnotherForum.NET Changelog
 * Warnings: a warning that reached the limit of the warning points replaced a longer suspension of the member (e.g. a year, by an admin) with the shorter one of the warnings, the longer one stays now
 * Admin > Forums: if a forum was added to an empty category while the list was open, "Delete" deleted the category and the forum was lost in the lists (SQLite) or showed an error (the other databases), now the message that the category still has a forum
 * Login: the login with a deleted account only showed the login page again without a message, now the message of a failed login
+* Roles: a role without a group gets a new group with the forum access of the start groups; if that failed, the error was hidden and the group got a mask with reply access (for wrong forums) instead, now the error is shown and the group has no access
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

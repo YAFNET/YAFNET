@@ -132,46 +132,24 @@ public static class UserGroupRepositoryExtensions
                     groupId = repository.GetRepository<Group>()
                         .Insert(new Group { Name = role, BoardID = boardId, Flags = 0 });
 
-                    try
-                    {
-                        var expression = repository.DbAccess.From<ForumAccess>();
+                    var expression = repository.DbAccess.From<ForumAccess>();
 
-                        expression.Join<Group>((a, b) => b.ID == a.GroupID)
-                            .Where<ForumAccess, Group>((a, b) => b.BoardID == boardId && (b.Flags & 4) == 4)
-                            .GroupBy(a => a.ForumID).Select<ForumAccess>(
-                                a => new { a.ForumID, AccessMaskID = Sql.Min(a.AccessMaskID) });
+                    expression.Join<Group>((a, b) => b.ID == a.GroupID)
+                        .Where<ForumAccess, Group>((a, b) => b.BoardID == boardId && (b.Flags & 4) == 4)
+                        .GroupBy(a => a.ForumID).Select<ForumAccess>(
+                            a => new { a.ForumID, AccessMaskID = Sql.Min(a.AccessMaskID) });
 
-                        var list = repository.DbAccess.Execute(
-                            db => db.Select(expression));
+                    var list = repository.DbAccess.Execute(
+                        db => db.Select(expression));
 
-                        // -- the new group gets the access of the start group(s)
-                        var forumAccessList = list.Select(
-                            access => new ForumAccess
-                            {
-                                GroupID = groupId.Value, ForumID = access.ForumID, AccessMaskID = access.AccessMaskID
-                            }).ToList();
+                    // -- the new group gets the access of the start group(s)
+                    var forumAccessList = list.Select(
+                        access => new ForumAccess
+                        {
+                            GroupID = groupId.Value, ForumID = access.ForumID, AccessMaskID = access.AccessMaskID
+                        }).ToList();
 
-                        repository.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
-                    }
-                    catch (Exception)
-                    {
-                        var guestAccessMask = repository.GetRepository<AccessMask>()
-                            .GetSingle(a => a.BoardID == boardId && (a.Flags & 4) == 4);
-
-                        var forums = repository.GetRepository<Forum>().ListAll(boardId);
-
-                        var forumAccessList = new List<ForumAccess>();
-
-                        forums.ForEach(
-                            forum => forumAccessList.Add(
-                                new ForumAccess {
-                                    AccessMaskID = guestAccessMask.ID,
-                                    ForumID = forum.Item1.ID,
-                                    GroupID = groupId.Value
-                                }));
-
-                        repository.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
-                    }
+                    repository.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
                 }
                 else
                 {
