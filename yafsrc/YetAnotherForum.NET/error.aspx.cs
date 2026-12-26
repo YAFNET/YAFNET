@@ -46,6 +46,10 @@ public partial class Error : Page
             this.ErrorMessage.Text = this.Server.HtmlEncode(this.Session["StartupException"].ToString());
 
             this.Session["StartupException"] = null;
+
+            // the database is only checked at the start of a session: "Try Again" checks it again, the next page of the
+            // same session failed with an error 500
+            this.Session.Abandon();
         }
         else if (this.Application["Exception"] != null && IsHostAdmin())
         {
