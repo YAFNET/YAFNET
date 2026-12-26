@@ -1,0 +1,18 @@
+# Only in the upgraded database (differences to the models)
+AlterColumn: Column yaf_BBCode.DisplayCSS is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in BBCode
+AlterColumn: Column yaf_BBCode.DisplayJS is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in BBCode
+AlterColumn: Column yaf_BBCode.EditJS is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in BBCode
+AlterColumn: Column yaf_BBCode.ReplaceRegex is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in BBCode
+AlterColumn: Column yaf_BBCode.SearchRegex is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in BBCode
+AlterColumn: Column yaf_EventLog.Description is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in EventLog
+AlterColumn: Column yaf_Medal.Description is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in Medal
+AlterColumn: Column yaf_Message.Message is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in Message
+AlterColumn: Column yaf_MessageHistory.Message is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in MessageHistory
+AlterColumn: Column yaf_MessageReportedAudit.ReportText is NVARCHAR(4000) NULL in the database, NVARCHAR(1000000) NULL in MessageReportedAudit
+AlterColumn: Column yaf_ProfileCustom.Value is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in ProfileCustom
+AlterColumn: Column yaf_Tag.TagName is NVARCHAR(8000) NOT NULL in the database, NVARCHAR(1000000) NOT NULL in Tag
+AlterColumn: Column yaf_User.Signature is VARCHAR(1000000) NULL in the database, NVARCHAR(1000000) NULL in User
+DropColumn: Column yaf_AspNetUsers.Profile_Facebook isn't in AspNetUsers: NVARCHAR(400) NULL
+DropColumn: Column yaf_AspNetUsers.Profile_XMPP isn't in AspNetUsers: NVARCHAR(255) NULL
+DropColumn: Column yaf_Message.ReferenceMessageId isn't in Message: NVARCHAR(255) NULL
+# Only in a new install (differences to the models)

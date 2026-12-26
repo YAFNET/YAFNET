@@ -181,6 +181,11 @@ public class UpgradeService(
             await migration82().MigrateDatabaseAsync(this.DbAccess);
         }
 
+        await this.MigratePre40Async(prevVersion);
+
+        this.Migrate(prevVersion);
+
+        // the user manager reads the board settings, so these steps run when the tables have all their columns
         await this.RenameRegisteredRoleAsync();
 
         if (prevVersion is >= 80 and <= 84)
@@ -201,10 +206,6 @@ public class UpgradeService(
                 }
             }
         }
-
-        await this.MigratePre40Async(prevVersion);
-
-        this.Migrate(prevVersion);
 
         // 1.x: these steps use the models of the current version (the users and roles of ASP.NET Identity, the
         // boards, the topics), so they run when the tables have all their columns
