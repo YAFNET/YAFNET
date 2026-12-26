@@ -63,7 +63,8 @@ public interface IBBCodeService
     /// Creates the rules that convert BBCode to HTML
     /// </summary>
     /// <param name="messageId">
-    /// The message Id.
+    /// The message Id: the images of a post (greater than 0) are links to its gallery (lightbox). The rules are
+    /// cached for all posts, the id itself is set by <see cref="SetImageGallery"/>.
     /// </param>
     /// <param name="ruleEngine">
     /// The rule Engine.
@@ -112,6 +113,20 @@ public interface IBBCodeService
     /// The html with the localized alternative texts.
     /// </returns>
     string LocalizePostedImageAlt(string html);
+
+    /// <summary>
+    /// Sets the gallery of the images of a post (the replace rules are cached for all posts).
+    /// </summary>
+    /// <param name="html">
+    /// The html of the message.
+    /// </param>
+    /// <param name="messageId">
+    /// The message id.
+    /// </param>
+    /// <returns>
+    /// The html with the gallery of the post.
+    /// </returns>
+    string SetImageGallery(string html, int messageId);
 
     /// <summary>
     /// Converts a string containing BBCode to the equivalent HTML string.

@@ -65,6 +65,12 @@ public partial class BBCodeService(
     private const string PostedImageAlt = "yaf-posted-image";
 
     /// <summary>
+    ///   The placeholder of the gallery (lightbox) of the images of a post: the rules are cached for all posts,
+    ///   <see cref="SetImageGallery"/> replaces it with the gallery of the post.
+    /// </summary>
+    private const string ImageGallery = "data-gallery=\"yaf-gallery\"";
+
+    /// <summary>
     /// The types of the modules of the custom BBCodes, by their name.
     /// </summary>
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Type> ModuleTypes = new();
@@ -572,7 +578,8 @@ public partial class BBCodeService(
     /// Creates the rules that convert BB code to HTML (also the rules of the custom BB codes).
     /// </summary>
     /// <param name="messageId">
-    /// The message Id.
+    /// The message Id: the images of a post (greater than 0) are links to its gallery (lightbox). The rules are
+    /// cached for all posts, the id itself is set by <see cref="SetImageGallery"/>.
     /// </param>
     /// <param name="ruleEngine">
     /// The rules engine the rules are added to.
@@ -847,9 +854,9 @@ public partial class BBCodeService(
             if (messageId > 0)
             {
                 imageHtml =
-                    $"<a href=\"${{http}}${{inner}}\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"{PostedImageAlt}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
+                    $"<a href=\"${{http}}${{inner}}\" data-toggle=\"lightbox\" {ImageGallery}><img src=\"${{http}}${{inner}}\" alt=\"{PostedImageAlt}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
                 imageHtmlWithDesc =
-                    $"<a href=\"${{http}}${{inner}}\" title=\"${{description}}\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"${{description}}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
+                    $"<a href=\"${{http}}${{inner}}\" title=\"${{description}}\" data-toggle=\"lightbox\" {ImageGallery}><img src=\"${{http}}${{inner}}\" alt=\"${{description}}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
             }
             else
             {
@@ -1018,6 +1025,25 @@ public partial class BBCodeService(
         var text = WebUtility.HtmlEncode(localization().GetText("COMMON", "POSTED_IMAGE"));
 
         return html.Replace(Placeholder, $"alt=\"{text}\"", StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// Sets the gallery of the images of a post (the replace rules are cached for all posts).
+    /// </summary>
+    /// <param name="html">
+    /// The html of the message.
+    /// </param>
+    /// <param name="messageId">
+    /// The message id.
+    /// </param>
+    /// <returns>
+    /// The html with the gallery of the post.
+    /// </returns>
+    public string SetImageGallery(string html, int messageId)
+    {
+        return html.IsNotSet()
+                   ? html
+                   : html.Replace(ImageGallery, $"data-gallery=\"gallery-{messageId}\"", StringComparison.Ordinal);
     }
 
     /// <summary>

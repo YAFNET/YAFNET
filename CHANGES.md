@@ -22,6 +22,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit User > Kill User: if a post of the user had no IP address (e.g. an imported post), an empty address was reported to StopForumSpam.com instead of the address of the other posts
 * Admin > Edit User > Kill User: if StopForumSpam.com could not be reached, the posts were deleted but the user was not suspended or deleted; and if it refused the report (e.g. a wrong API key) the admin was not told. The user is suspended or deleted now in both cases, and the admin gets a message that the report failed
 * Help: the search marked the word also inside of the HTML tags and entities of the help (e.g. "help" or "strong"), links and formats were broken, and it found topics that only have the word in a tag; only the text is searched and marked now
+* Posts: an image of a post ([img]) did not open in the lightbox but left the page, and the images of all posts had the gallery of the first shown post; the images open in the lightbox now, with the images of the same post as the gallery
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features
