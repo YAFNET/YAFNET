@@ -4,6 +4,7 @@ YetAnotherForum.NET Changelog
 # YetAnotherForum.NET v3.2.23
 * [FIXED] Upgrade from YAF.NET 3.0.0 - 3.1.2 (SQLite): the upgrade stopped with "index idx_topictag_topicid already exists" (migration 84) or "SQLite can't change a column of an existing table" (migration 86); the table of the topic tags is created again with its rows, a tag that is there twice for a topic is kept once, and the text columns stay as they are (SQLite does not limit their length)
 * [FIXED] Upgrade from older 3.x versions: the old column DarkMode of the users was only removed on SQL Server, now on all databases
+* [FIXED] Upgrade from YAF.NET 3.0.0 - 3.1.1: the upgrade stopped with "Object reference not set to an instance of an object" if the forum had a login without a forum user (or a user of another board); such a user of another board without roles gets the roles of its own board now
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

@@ -186,9 +186,10 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
                     {
                         var roles = this.Get<IAspNetRolesHelper>().GetRolesForUser(user);
 
-                        var yafUser = this.Get<IAspNetUsersHelper>().GetUserFromProviderUserKey(user.Id);
+                        // the user can be a member of another board, a login without a forum user gets its roles with the forum user
+                        var yafUser = this.Get<IAspNetUsersHelper>().GetUserFromProviderUserKey(user.Id, false);
 
-                        if (roles.NullOrEmpty())
+                        if (yafUser != null && roles.NullOrEmpty())
                         {
                             // FIX initial roles (if any) for this user
                             this.Get<IAspNetRolesHelper>().SetupUserRoles(yafUser.BoardID, user);
