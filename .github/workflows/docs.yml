@@ -45,10 +45,11 @@ jobs:
         run: npm ci
 
       # the API pages are read from the assemblies (DocFX skips the members of C# 14 extension blocks in the source)
+      # the chat is built against the projects, not the released packages: the source can be ahead of the last release
       - name: Build the libraries
         run: |
           dotnet build yafsrc/YAFNET.Web/YAFNET.Web.csproj -c Release -o docs/obj/bin -p:CopyLocalLockFileAssemblies=true
-          dotnet build yafsrc/YAFNET.UI/YAFNET.UI.Chat/YAFNET.UI.Chat.csproj -c Release -o docs/obj/bin -p:CopyLocalLockFileAssemblies=true
+          dotnet build yafsrc/YAFNET.UI/YAFNET.UI.Chat/YAFNET.UI.Chat.csproj -c Release -o docs/obj/bin -p:CopyLocalLockFileAssemblies=true -p:UseForumProjects=true
 
       - name: Checkout the wiki
         uses: actions/checkout@v7

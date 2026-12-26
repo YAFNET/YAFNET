@@ -68,9 +68,19 @@
 	  <PrivateAssets>all</PrivateAssets>
 	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	</PackageReference>
+  </ItemGroup>
+
+  <!-- the released packages of the forum; with -p:UseForumProjects=true the projects of this repository instead (the
+       documentation workflow, which also has to build while the source is ahead of the last release) -->
+  <ItemGroup Condition="'$(UseForumProjects)' != 'true'">
 	<PackageReference Include="YAFNET.Core" />
 	<PackageReference Include="YAFNET.Types" />
 	<PackageReference Include="YAFNET.Web" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseForumProjects)' == 'true'">
+	<ProjectReference Include="..\..\YAFNET.Core\YAFNET.Core.csproj" />
+	<ProjectReference Include="..\..\YAFNET.Types\YAFNET.Types.csproj" />
+	<ProjectReference Include="..\..\YAFNET.Web\YAFNET.Web.csproj" />
   </ItemGroup>
 
 	<Target Name="MyPreCompileTarget" BeforeTargets="Build">
