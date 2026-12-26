@@ -82,7 +82,7 @@ public class StartupInitializeDb : BaseStartupService, ICriticalStartupService, 
             return true;
         }
 
-        if (Config.ConnectionString == null)
+        if (Config.ConnectionString.IsNotSet())
         {
             // attempt to create a connection string...
             this.HttpResponseBase.Redirect($"{BoardInfo.ForumClientFileRoot}install/default.aspx");

@@ -174,6 +174,31 @@ public class DbAccessExtensionsTests
         access.Invoking(a => a.GetDatabaseFragmentationInfo()).Should().Throw<DbException>().WithMessage("*nosuchtable*");
     }
 
+    [TestCase(null, "The connection string \"*\" is not set*")]
+    [TestCase("", "The connection string \"*\" is not set*")]
+    [TestCase("yafnet", "Invalid ConnectionString format*")]
+    [Description("A missing or wrong connection string is a failed connection with a reason (it was an error on every page)")]
+    public void Wrong_Connection_String_Test(string connectionString, string reason)
+    {
+        var information = this.db.Information;
+        var previous = information.ConnectionString;
+
+        information.ConnectionString = () => connectionString;
+
+        try
+        {
+            this.db.TestConnection(out var message).Should().BeFalse();
+
+            message.Should().Match(reason);
+        }
+        finally
+        {
+            information.ConnectionString = previous;
+        }
+
+        this.db.TestConnection(out _).Should().BeTrue();
+    }
+
     /// <summary>
     /// The database of the test with another statement of the data provider.
     /// </summary>

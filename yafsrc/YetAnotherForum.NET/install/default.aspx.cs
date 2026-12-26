@@ -55,7 +55,11 @@ public partial class install : BasePage, IHaveServiceLocator
     /// <summary>
     /// Gets a value indicating whether is forum installed.
     /// </summary>
-    public bool IsForumInstalled => this.InstallService.IsForumInstalled;
+    /// <remarks>
+    /// A database that can't be opened (e.g. the connection string selected in the wizard) has no forum. The database
+    /// of the forum itself is checked before (<see cref="Page_Init"/>).
+    /// </remarks>
+    public bool IsForumInstalled => this.DbAccess.TestConnection(out _) && this.InstallService.IsForumInstalled;
 
     /// <summary>
     ///     Gets ServiceLocator.
@@ -111,7 +115,20 @@ public partial class install : BasePage, IHaveServiceLocator
     {
         // the installed forum keeps its connection (the wizard is closed): the connection string provider is shared
         // by all requests, every request of the wizard wrapped the provider of the forum again
-        if (Config.IsAnyPortal || this.InstallService.IsForumInstalled)
+        if (Config.IsAnyPortal)
+        {
+            return;
+        }
+
+        // the wizard stays closed while the database of the forum can't be opened: it is maybe installed
+        if (Config.ConnectionString.IsSet() && !this.DbAccess.TestConnection(out var errorString))
+        {
+            this.Session["StartupException"] = errorString;
+            this.Get<HttpResponseBase>().Redirect($"{BoardInfo.ForumClientFileRoot}error.aspx");
+            return;
+        }
+
+        if (this.IsForumInstalled)
         {
             return;
         }
@@ -651,7 +668,7 @@ public partial class install : BasePage, IHaveServiceLocator
             return;
         }
 
-        if (this.InstallService.IsForumInstalled)
+        if (this.IsForumInstalled)
         {
             this.Get<HttpResponseBase>().Redirect("~/");
             return;

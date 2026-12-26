@@ -20,6 +20,7 @@
  */
 namespace YAF.Core.Extensions;
 
+using System;
 using System.Data.Common;
 
 /// <summary>
@@ -72,9 +73,9 @@ public static class DbAccessV2Extensions
             // success
             success = true;
         }
-        catch (DbException x)
+        catch (Exception x) when (x is DbException or ArgumentException or InvalidOperationException)
         {
-            // unable to connect...
+            // unable to connect, or a wrong or missing connection string...
             exceptionMessage = x.Message;
         }
 

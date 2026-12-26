@@ -100,6 +100,12 @@ public abstract class DbAccessBase : IDbAccess
             var connectionString = this.Information.ConnectionString();
             var current = this.database;
 
+            if (string.IsNullOrEmpty(connectionString))
+            {
+                throw new InvalidOperationException(
+                    $"The connection string \"{Config.ConnectionStringName}\" is not set (web.config).");
+            }
+
             if (current?.ConnectionString != connectionString || current.CommandTimeout != Config.SqlCommandTimeout)
             {
                 current = new Database(this.Dialect, connectionString)

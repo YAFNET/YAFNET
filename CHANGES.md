@@ -8,6 +8,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Upgrade from YAF.NET 0.9.9 - 1.9.1 (SQL Server): the upgrade stopped with "Cannot find the object yaf_prov_Profile" (these versions have no membership provider), "Unrecognized Guid format" or "Invalid column name 'Points'"; an upgrade that had stopped can be continued. From 0.9.9 also the approved users and host admins, the administrator group and the locked topics are kept (they were columns of their own), the posts are no longer marked as deleted and reported, and a setting can be longer than 400 characters. The users get a new password with "Forgot password"
 * [FIXED] Admin > Database Maintenance: "Shrink" showed the id of the database in front of the message (SQL Server, e.g. "5 Shrink operation was Successful"), and an error if the size of the database could not be read afterwards
 * [FIXED] Admin > Database Maintenance: the index statistics showed "Not Supported" if the database returned an error, e.g. when the database user is not allowed to read them; the error message is shown now (without the stack trace)
+* [FIXED] Install: a missing or empty connection string failed with an error 500 instead of showing the install wizard, and a wrong connection string (e.g. an unknown option) failed on every page; the error page shows the reason now
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages
