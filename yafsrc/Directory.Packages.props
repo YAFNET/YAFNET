@@ -66,8 +66,8 @@
   </ItemGroup>
   <!-- the released packages of the forum, used by YAFNET.RazorPages and YAFNET.UI.Chat -->
   <ItemGroup>
-    <PackageVersion Include="YAFNET.Core" Version="4.2.2" />
-    <PackageVersion Include="YAFNET.Types" Version="4.2.2" />
-    <PackageVersion Include="YAFNET.Web" Version="4.2.2" />
+    <PackageVersion Include="YAFNET.Core" Version="4.2.3" />
+    <PackageVersion Include="YAFNET.Types" Version="4.2.3" />
+    <PackageVersion Include="YAFNET.Web" Version="4.2.3" />
   </ItemGroup>
 </Project>
