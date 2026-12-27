@@ -119,6 +119,248 @@ public class AspNetUsersHelperTests
         this.Repository<User>().GetById(disabled).Should().NotBeNull("disabled accounts are not listed");
     }
 
+    [Test]
+    [Description("The inactive accounts are locked with their login, not the admins, the guest, the current user and active users")]
+    public void Lock_Inactive_Accounts_Test()
+    {
+        var old = DateTime.UtcNow.AddYears(-2);
+        var inactive = this.AddMember("inactive", old);
+        var active = this.AddMember("active", DateTime.UtcNow);
+        var me = this.AddMember("me", old);
+        var host = this.AddMember("host", old, UserFlags.Flags.IsHostAdmin);
+        var guest = this.AddMember("guest", old, UserFlags.Flags.IsGuest);
+        this.board.PageUser.ID = me;
+
+        this.helper.LockInactiveAccounts(DateTime.UtcNow.AddYears(-1));
+
+        var flags = this.Repository<User>().GetById(inactive).UserFlags;
+        flags.IsApproved.Should().BeFalse();
+        flags.IsDeleted.Should().BeTrue();
+        this.Identity("inactive").IsApproved.Should().BeFalse();
+
+        foreach (var id in new[] { active, me, host, guest })
+        {
+            this.Repository<User>().GetById(id).UserFlags.IsApproved.Should().BeTrue();
+        }
+    }
+
+    [Test]
+    [Description("The login with the user name, the e-mail address or the display name (only if they are enabled)")]
+    public void Validate_User_Test()
+    {
+        var id = this.AddMember("alice", DateTime.UtcNow);
+        this.Repository<User>().UpdateOnly(() => new User { DisplayName = "Wonder" }, u => u.ID == id);
+
+        this.helper.ValidateUser("alice").Id.Should().Be("alice-key");
+        this.helper.ValidateUser("alice@example.com").Id.Should().Be("alice-key");
+        this.helper.ValidateUser("nobody@example.com").Should().BeNull();
+
+        this.board.BoardSettings.EnableDisplayName = false;
+        this.helper.ValidateUser("Wonder").Should().BeNull();
+
+        this.board.BoardSettings.EnableDisplayName = true;
+        this.helper.ValidateUser("Wonder").Id.Should().Be("alice-key");
+        this.helper.ValidateUser("nobody").Should().BeNull();
+    }
+
+    [Test]
+    [Description("The user is found by name, e-mail address and id")]
+    public void Find_User_Test()
+    {
+        var id = this.AddMember("alice", DateTime.UtcNow);
+
+        this.helper.UserExists("alice", null).Should().BeTrue();
+        this.helper.UserExists("bob", null).Should().BeFalse();
+        this.helper.UserExists(null, "alice@example.com").Should().BeTrue();
+        this.helper.UserExists(null, "bob@example.com").Should().BeFalse();
+        this.helper.UserExists(null, null).Should().BeFalse();
+
+        this.helper.GetMembershipUserById(id).UserName.Should().Be("alice");
+        this.helper.GetUserProviderKeyFromUserID(id).Should().Be("alice-key");
+        this.helper.GetUserFromProviderUserKey("alice-key").ID.Should().Be(id);
+        this.helper.IsGuestUser(9999).Should().BeTrue();
+        this.helper.IsGuestUser(id).Should().BeFalse();
+    }
+
+    [Test]
+    [Description("A new e-mail address is saved for the login and the forum user, the other logins end")]
+    public void Update_Email_Test()
+    {
+        var id = this.AddMember("alice", DateTime.UtcNow);
+        var user = this.Identity("alice");
+        var stamp = user.SecurityStamp;
+
+        this.helper.UpdateEmail(user, "new@example.com").Should().BeTrue();
+
+        this.Identity("alice").Email.Should().Be("new@example.com");
+        this.Identity("alice").SecurityStamp.Should().NotBe(stamp).And.NotBeNullOrEmpty();
+        this.Repository<User>().GetById(id).Email.Should().Be("new@example.com");
+    }
+
+    [Test]
+    [Description("Only one external login is saved for a user")]
+    public void Add_Login_Test()
+    {
+        this.AddMember("alice", DateTime.UtcNow);
+
+        this.helper.AddLogin("alice-key", new Microsoft.AspNet.Identity.UserLoginInfo("Google", "g1"));
+        this.helper.AddLogin("alice-key", new Microsoft.AspNet.Identity.UserLoginInfo("Google", "g2"));
+
+        this.Repository<AspNetUserLogins>().Get(l => l.UserId == "alice-key").Should().ContainSingle().Which.ProviderKey
+            .Should().Be("g1");
+    }
+
+    [Test]
+    [Description("Approving a single user, an unknown user is not approved")]
+    public void Approve_User_Test()
+    {
+        var waiting = this.AddUser("waiting", UserFlags.Flags.None);
+        this.Repository<CheckEmail>().Insert(new CheckEmail { UserID = waiting, Email = "waiting@example.com", Created = DateTime.UtcNow, Hash = "x" });
+
+        this.helper.ApproveUser(waiting).Should().BeTrue();
+        this.helper.ApproveUser(8888).Should().BeFalse();
+
+        this.Repository<User>().GetById(waiting).UserFlags.IsApproved.Should().BeTrue();
+        this.Identity("waiting").IsApproved.Should().BeTrue();
+        this.Repository<CheckEmail>().Count(c => c.UserID == waiting).Should().Be(0);
+    }
+
+    [Test]
+    [Description("The guest is found in the database, two guests are an error")]
+    public void Guest_User_Test()
+    {
+        var guest = this.AddMember("guest", DateTime.UtcNow, UserFlags.Flags.IsGuest);
+
+        this.helper.GuestUser(1).ID.Should().Be(guest);
+
+        this.AddMember("guest2", DateTime.UtcNow, UserFlags.Flags.IsGuest);
+        this.board.Cache.Remove(YAF.Types.Constants.Constants.Cache.GuestUser);
+
+        FluentActions.Invoking(() => this.helper.GuestUser(1)).Should().Throw<ArgumentNullException>();
+    }
+
+    [Test]
+    [Description("The filters and the pages of the user list of the admin")]
+    public void Users_Paged_Test()
+    {
+        var rank = this.AddRank("Newbie");
+        var alice = this.AddMember("alice", DateTime.UtcNow, UserFlags.Flags.None, rank);
+        var bob = this.AddMember("bob", DateTime.UtcNow, UserFlags.Flags.None, rank);
+        this.AddMember("guest", DateTime.UtcNow, UserFlags.Flags.IsGuest, rank);
+        this.AddUser("waiting", UserFlags.Flags.None);
+
+        this.Repository<User>().UpdateOnly(() => new User { Suspended = DateTime.UtcNow.AddDays(1), Joined = DateTime.UtcNow.AddYears(-1) }, u => u.ID == bob);
+        this.Repository<User>().UpdateOnly(() => new User { Joined = DateTime.UtcNow, Email = "alice@example.com" }, u => u.ID == alice);
+        this.Repository<UserGroup>().Insert(new UserGroup { UserID = alice, GroupID = 7 }, false);
+
+        List<string> Names(
+            string name = null,
+            string email = null,
+            DateTime? joined = null,
+            bool suspended = false,
+            int? group = null,
+            int? rankId = null,
+            bool guests = true)
+        {
+            return [.. this.helper.GetUsersPaged(1, 0, 10, name, email, joined, suspended, group, rankId, guests).Select(u => u.Name)];
+        }
+
+        Names().Should().Equal("alice", "bob", "guest");
+        Names(guests: false).Should().Equal("alice", "bob");
+        Names(name: "li").Should().Equal("alice");
+        Names(email: "alice@").Should().Equal("alice");
+        Names(joined: DateTime.UtcNow.AddDays(-2), guests: false).Should().Equal("alice");
+        Names(suspended: true).Should().Equal("bob");
+        Names(group: 7).Should().Equal("alice");
+        Names(rankId: rank + 1).Should().BeEmpty();
+
+        var second = this.helper.GetUsersPaged(1, 1, 2, null, null, null, false, null, null).Should().ContainSingle().Subject;
+        second.Name.Should().Be("guest");
+        second.IsGuest.Should().BeTrue();
+        second.RankName.Should().Be("Newbie");
+        second.TotalRows.Should().Be(3);
+    }
+
+    [Test]
+    [Description("The filters and the order of the member list")]
+    public void Members_Paged_Test()
+    {
+        var low = this.AddRank("A Rank");
+        var high = this.AddRank("B Rank");
+        var alice = this.AddMember("alice", DateTime.UtcNow.AddDays(-1), UserFlags.Flags.None, high);
+        var bob = this.AddMember("bob", DateTime.UtcNow, UserFlags.Flags.None, low);
+        this.AddMember("guest", DateTime.UtcNow, UserFlags.Flags.IsGuest, low);
+        this.AddMember("deleted", DateTime.UtcNow, UserFlags.Flags.IsDeleted, low);
+
+        this.Repository<User>().UpdateOnly(() => new User { NumPosts = 5, Joined = DateTime.UtcNow }, u => u.ID == alice);
+        this.Repository<User>().UpdateOnly(() => new User { NumPosts = 9, Joined = DateTime.UtcNow.AddYears(-1) }, u => u.ID == bob);
+        this.Repository<UserGroup>().Insert(new UserGroup { UserID = alice, GroupID = 7 }, false);
+
+        List<string> Names(
+            char letter = char.MinValue,
+            string name = null,
+            int? group = null,
+            int? rank = null,
+            int? byName = null,
+            int? byRank = null,
+            int? byJoined = null,
+            int? byPosts = null,
+            int? byVisit = null,
+            int? posts = null,
+            int compare = 0)
+        {
+            return
+            [
+                .. this.helper.ListMembersPaged(
+                    1, group, rank, letter, name, 0, 10, byName, byRank, byJoined, byPosts, byVisit, posts, compare).Select(u => u.Name)
+            ];
+        }
+
+        Names(byName: 1).Should().Equal("alice", "bob");
+        Names(byName: 2).Should().Equal("bob", "alice");
+        Names(byRank: 1).Should().Equal("bob", "alice");
+        Names(byRank: 2).Should().Equal("alice", "bob");
+        Names(byJoined: 1).Should().Equal("bob", "alice");
+        Names(byJoined: 2).Should().Equal("alice", "bob");
+        Names(byPosts: 1).Should().Equal("alice", "bob");
+        Names(byPosts: 2).Should().Equal("bob", "alice");
+        Names(byVisit: 1).Should().Equal("alice", "bob");
+        Names(byVisit: 2).Should().Equal("bob", "alice");
+
+        // the page sends 0 for the other columns
+        Names(byName: 0, byRank: 2, byJoined: 0, byPosts: 0, byVisit: 0).Should().Equal("alice", "bob");
+        Names(byName: 0, byRank: 0, byJoined: 0, byPosts: 1, byVisit: 0).Should().Equal("alice", "bob");
+
+        Names(letter: 'a').Should().Equal("alice");
+        Names(letter: 'x').Should().BeEmpty();
+        Names(name: "ob").Should().Equal("bob");
+        Names(group: 7).Should().Equal("alice");
+        Names(rank: low).Should().Equal("bob");
+        Names(posts: 5, compare: 1).Should().Equal("alice");
+        Names(posts: 5, compare: 2).Should().Equal("alice");
+        Names(posts: 6, compare: 3).Should().Equal("bob");
+
+        this.helper.ListMembersPaged(1, null, null, char.MinValue, null, 1, 1, 1, null, null, null, null, null, 0)
+            .Should().ContainSingle().Which.TotalRows.Should().Be(2);
+    }
+
+    private int AddRank(string name)
+    {
+        return this.Repository<Rank>().Insert(new Rank { BoardID = 1, Name = name });
+    }
+
+    private int AddMember(string name, DateTime lastVisit, UserFlags.Flags flags = UserFlags.Flags.None, int rankId = 1)
+    {
+        var id = this.AddUser(name, flags | UserFlags.Flags.IsApproved);
+
+        this.Repository<AspNetUsers>().UpdateOnly(() => new AspNetUsers { IsApproved = true }, u => u.UserName == name);
+        this.Repository<User>().UpdateOnly(
+            () => new User { LastVisit = lastVisit, RankID = rankId },
+            u => u.ID == id);
+
+        return id;
+    }
+
     private int AddUser(string name, UserFlags.Flags flags, DateTime? created = null)
     {
         var aspNetUser = new AspNetUsers

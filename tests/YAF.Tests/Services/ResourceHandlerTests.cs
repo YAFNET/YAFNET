@@ -105,12 +105,14 @@ public class ResourceHandlerTests
             Path.Combine(folder, "mimeTypes.json"));
 
         SetApplication(this.board.HttpContext);
+        ResetMimeTypes();
     }
 
     [TearDown]
     public void TearDown()
     {
         this.board?.Dispose();
+        ResetMimeTypes();
     }
 
     [Test]
@@ -357,6 +359,13 @@ public class ResourceHandlerTests
 
         response.Status.Should().Be(status);
         response.Text.Should().Be(access ? "[]" : string.Empty);
+    }
+
+    private static void ResetMimeTypes()
+    {
+        // the list is kept for the whole process, other tests use an own one
+        typeof(YAF.Core.Utilities.MimeTypes).GetField("mimeTypes", BindingFlags.Static | BindingFlags.NonPublic)
+            .SetValue(null, null);
     }
 
     private static void SetApplication(HttpContext context)

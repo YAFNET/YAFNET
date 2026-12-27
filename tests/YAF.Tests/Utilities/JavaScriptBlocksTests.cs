@@ -23,6 +23,7 @@ namespace YAF.Tests.Utilities;
 
 using Acornima;
 
+using YAF.Configuration;
 using YAF.Core.Helpers;
 using YAF.Core.Utilities;
 using YAF.Tests.TestInfrastructure;
@@ -131,6 +132,73 @@ public class JavaScriptBlocksTests
     {
         AssertValidScript(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.BootBoxConfirmJs(Evil, Evil, Evil, Evil, Evil)));
         AssertValidScript(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.LogOutJs(Evil, Evil, Evil, Evil, "/logout")));
+    }
+
+    /// <summary>
+    /// All public blocks of the class, called with simple values.
+    /// </summary>
+    private static IEnumerable<TestCaseData> AllBlocks()
+    {
+        const System.Reflection.BindingFlags Public =
+            System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.DeclaredOnly;
+
+        return typeof(JavaScriptBlocks).GetMethods(Public).Where(m => m.ReturnType == typeof(string))
+            // parts of other scripts, tested below
+            .Where(m => m.Name is not ("CreateSCEditorJs" or "SCEditorDragDropJs" or "ClickOnEnterJs"))
+            .Select(m => new TestCaseData(m).SetArgDisplayNames($"{m.Name} {m.GetParameters().Length}"));
+    }
+
+    [TestCaseSource(nameof(AllBlocks))]
+    [Description("Every block is valid JavaScript, also with all switches off and on")]
+    public void Every_Block_Is_Valid_Script_Test(System.Reflection.MethodInfo method)
+    {
+        foreach (var flag in new[] { false, true })
+        {
+            var arguments = method.GetParameters().Select(
+                p =>
+                {
+                    var type = Nullable.GetUnderlyingType(p.ParameterType) ?? p.ParameterType;
+
+                    if (type == typeof(string))
+                    {
+                        return "value1";
+                    }
+
+                    return type == typeof(bool) ? flag : type.IsValueType ? Activator.CreateInstance(type) : null;
+                }).ToArray();
+
+            var script = (string)method.Invoke(null, arguments);
+
+            AssertValidScript(script);
+            AssertValidScript(JsAndCssHelper.CompressJavaScript(script));
+        }
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    [Description("The script of the editor is valid, with and without the upload of images")]
+    public void Editor_Block_Test(bool upload)
+    {
+        var script = JavaScriptBlocks.CreateSCEditorJs(
+            "editor",
+            upload ? 100 : 0,
+            "en",
+            "bold",
+            "/forum/",
+            "'a.css', 'b.css'",
+            "/forum/resource.ashx?bbcodelist=json",
+            upload ? JavaScriptBlocks.SCEditorDragDropJs("/forum/FileUploader.ashx") : string.Empty);
+
+        AssertValidScript(script);
+        script.Should().Contain($"albumsPreviewUrl: '{BoardInfo.ForumClientFileRoot}resource.ashx?imgprv='")
+            .And.Contain($"mentionsUrl: '{BoardInfo.ForumClientFileRoot}resource.ashx?users={{q}}'");
+    }
+
+    [Test]
+    [Description("The handler of the enter key is a valid part of a function")]
+    public void Click_On_Enter_Test()
+    {
+        AssertValidScript($"function handler(event) {{ {JavaScriptBlocks.ClickOnEnterJs("button")} }}");
     }
 
     private static TestCaseData Case(string name, Func<string> block)

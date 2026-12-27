@@ -365,6 +365,135 @@ public class SendNotificationTests
         RecordingMailService.TextOf(this.mail.Sent.Should().ContainSingle().Subject).Should().Contain(token);
     }
 
+    [Test]
+    [Description("The admins of the list get a mail for a new user, empty entries of the list are skipped")]
+    public void Registration_Mail_Test()
+    {
+        this.board.Localization.Add("TEMPLATES", "NOTIFICATION_ON_USER_REGISTER_TEXT", "New: {user} {email}");
+        var user = new AspNetUsers { Id = "bob-key", UserName = "Bob", Email = "bob@example.com" };
+
+        this.Notifications.SendRegistrationNotificationEmail(user, this.bob);
+        this.mail.Sent.Should().BeEmpty("nobody is in the list");
+
+        this.board.BoardSettings.NotificationOnUserRegisterEmailList = "a@example.com; b@example.com;;";
+        this.Notifications.SendRegistrationNotificationEmail(user, this.bob);
+
+        this.mail.Recipients.Should().Equal("a@example.com", "b@example.com");
+        RecordingMailService.TextOf(this.mail.Sent[0]).Should().Be("New: Bob bob@example.com");
+    }
+
+    [Test]
+    [Description("The admins of the board get a mail for a spam bot, each address once")]
+    public void Spam_Bot_Mail_Test()
+    {
+        this.board.Localization.Add("TEMPLATES", "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT", "Bot: {user}");
+
+        foreach (var name in new[] { "Admins", "Chiefs" })
+        {
+            var group = this.Repository<Group>().Insert(
+                new Group { BoardID = 1, Name = name, Flags = new GroupFlags { IsAdmin = true }.BitValue });
+            this.Repository<UserGroup>().Insert(new UserGroup { UserID = this.alice, GroupID = group }, false);
+        }
+
+        this.Repository<User>().UpdateOnly(() => new User { Email = "alice@example.com" }, u => u.ID == this.alice);
+
+        this.Notifications.SendSpamBotNotificationToAdmins(
+            new AspNetUsers { Id = "bob-key", UserName = "Bob", Email = "bob@example.com" }, this.bob);
+
+        this.mail.Recipients.Should().Equal("alice@example.com");
+        RecordingMailService.TextOf(this.mail.Sent[0]).Should().Be("Bot: Bob");
+    }
+
+    [Test]
+    [Description("A new user is welcomed by mail or by a private message of the host admin")]
+    public void Welcome_Test()
+    {
+        this.board.Localization.Add("TEMPLATES", "NOTIFICATION_ON_WELCOME_USER_TEXT", "Welcome {user}");
+        this.Repository<User>().UpdateOnly(() => new User { Email = "bob@example.com" }, u => u.ID == this.bob);
+        this.Repository<User>().UpdateOnly(() => new User { Flags = 3 }, u => u.ID == this.alice);
+        var user = this.Repository<User>().GetById(this.bob);
+
+        this.board.BoardSettings.SendWelcomeNotificationAfterRegister = 0;
+        this.Notifications.SendUserWelcomeNotification(user);
+        this.mail.Sent.Should().BeEmpty();
+
+        this.board.BoardSettings.SendWelcomeNotificationAfterRegister = 1;
+        this.Notifications.SendUserWelcomeNotification(user);
+        this.mail.Recipients.Should().Equal("bob@example.com");
+        RecordingMailService.TextOf(this.mail.Sent[0]).Should().Be("Welcome Bob");
+
+        this.board.BoardSettings.SendWelcomeNotificationAfterRegister = 2;
+        this.board.BoardSettings.AllowPrivateMessages = true;
+        this.Notifications.SendUserWelcomeNotification(user);
+        this.mail.Sent.Should().HaveCount(1);
+        var message = this.Repository<PMessage>().Get(m => m.FromUserID == this.alice).Should().ContainSingle().Subject;
+        message.Body.Should().Contain("Welcome Bob");
+        this.Repository<UserPMessage>().Get(m => m.UserID == this.bob).Should().ContainSingle();
+
+        this.board.BoardSettings.AllowPrivateMessages = false;
+        this.Notifications.SendUserWelcomeNotification(user);
+        this.mail.Sent.Should().HaveCount(2, "without private messages it is a mail");
+    }
+
+    [Test]
+    [Description("The confirmation of a new e-mail address is sent to the new address, only the latest request is valid")]
+    public void Change_Email_Test()
+    {
+        this.aspNetUsers.GenerateEmailConfirmationResetToken(Arg.Any<string>()).Returns("first", "second");
+        this.board.Localization.Add("TEMPLATES", "CHANGEEMAIL_TEXT", "{user}: {newemail} {key}");
+        var user = new AspNetUsers { Id = "bob-key", UserName = "Bob", Email = "bob@example.com" };
+
+        this.Notifications.SendChangeEmailConfirmation(user, "new@example.com", this.bob);
+        this.Notifications.SendChangeEmailConfirmation(user, "newer@example.com", this.bob);
+
+        this.mail.Recipients.Should().Equal("new@example.com", "newer@example.com");
+        RecordingMailService.TextOf(this.mail.Sent[1]).Should().Be("Bob: newer@example.com second");
+        this.Repository<CheckEmail>().Get(c => c.UserID == this.bob).Should().ContainSingle().Which.Email.Should()
+            .Be("newer@example.com");
+    }
+
+    [Test]
+    [Description("The account data of an external login and the password reset are sent to the user")]
+    public void Account_Mails_Test()
+    {
+        this.board.Localization
+            .Add("TEMPLATES", "FACEBOOK_TEXT", "{user} {email} {pass}")
+            .Add("TEMPLATES", "RESET_PASS_TEXT", "Reset {forumname}: {link}");
+        var user = new AspNetUsers { Id = "bob-key", UserName = "Bob", Email = "bob@example.com" };
+
+        this.Notifications.SendRegistrationNotificationToUser(user, "secret", "FACEBOOK");
+        this.Notifications.SendPasswordReset(user, "token");
+
+        this.mail.Recipients.Should().Equal("bob@example.com", "bob@example.com");
+        RecordingMailService.TextOf(this.mail.Sent[0]).Should().Be("Bob bob@example.com secret");
+        RecordingMailService.TextOf(this.mail.Sent[1]).Should().StartWith("Reset Test Forum: http").And.Contain("token");
+    }
+
+    [Test]
+    [Description("A private message is only announced by mail if the user wants it")]
+    public void Private_Message_Mail_Test()
+    {
+        this.board.Localization
+            .Add("COMMON", "PM_NOTIFICATION_SUBJECT", "{0} {1} {2}")
+            .Add("TEMPLATES", "PMNOTIFICATION_TEXT", "{username}: {subject}");
+        this.Repository<User>().UpdateOnly(() => new User { Email = "bob@example.com", PMNotification = false }, u => u.ID == this.bob);
+
+        var id = this.Repository<PMessage>().Insert(
+            new PMessage { FromUserID = this.alice, Created = DateTime.UtcNow, Subject = "Hi", Body = "x", ReplyTo = -1 });
+        this.Repository<UserPMessage>().Insert(new UserPMessage { UserID = this.bob, PMessageID = id });
+
+        this.Notifications.ToPrivateMessageRecipient(this.bob, "Hi");
+        this.Notifications.ToPrivateMessageRecipient(9999, "Hi");
+        this.mail.Sent.Should().BeEmpty();
+
+        this.Repository<User>().UpdateOnly(() => new User { PMNotification = true }, u => u.ID == this.bob);
+        this.Notifications.ToPrivateMessageRecipient(this.bob, "Hi");
+        RecordingMailService.TextOf(this.mail.Sent.Should().ContainSingle().Subject).Should().Be("Bob: Hi");
+
+        this.mail.Error = new SmtpException("the server is down");
+        FluentActions.Invoking(() => this.Notifications.ToPrivateMessageRecipient(this.bob, "Hi")).Should().NotThrow();
+    }
+
     private ISendNotification Notifications => this.board.Resolve<ISendNotification>();
 
     private Message Post(int userId, string text)
