@@ -244,6 +244,34 @@ public class GroupsRanksMessagesTests
     }
 
     [Test]
+    [Description("Without a start group the new group gets the access mask without rights in every forum of the board")]
+    public void SetRole_New_Group_Without_Start_Group_Test()
+    {
+        var first = this.db.AddForum("First");
+        var second = this.db.AddForum("Second");
+
+        this.InsertMask("Admin Access", TestDatabase.MemberAccess | AccessFlags.Flags.ModeratorAccess);
+        this.Insert(new AccessMask { BoardID = TestDatabase.BoardId + 1, Name = "No Access of another board", Flags = 0, SortOrder = 1 });
+
+        // the board has no mask without rights: no access
+        this.Repository<UserGroup>().SetRole(TestDatabase.BoardId, this.alice, "Role 1");
+        var withoutMask = this.Repository<Group>().GetSingle(g => g.Name == "Role 1");
+        this.Repository<ForumAccess>().Get(a => a.GroupID == withoutMask.ID).Should().BeEmpty();
+
+        var noAccess = this.InsertMask("No Access", 0);
+
+        this.Repository<UserGroup>().SetRole(TestDatabase.BoardId, this.alice, "Role 2");
+        var newGroup = this.Repository<Group>().GetSingle(g => g.Name == "Role 2");
+
+        this.Repository<ForumAccess>().Get(a => a.GroupID == newGroup.ID).Select(a => (a.ForumID, a.AccessMaskID))
+            .Should().BeEquivalentTo([(first, noAccess), (second, noAccess)]);
+
+        // the page of the group shows the forums
+        this.Repository<ForumAccess>().ListByGroups(newGroup.ID).Select(f => f.ForumID)
+            .Should().BeEquivalentTo([first, second]);
+    }
+
+    [Test]
     [Description("The group style with the lowest sort order wins")]
     public async Task Group_Style_Test()
     {

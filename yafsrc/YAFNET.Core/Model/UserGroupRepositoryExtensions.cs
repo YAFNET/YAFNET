@@ -101,7 +101,8 @@ public static class UserGroupRepositoryExtensions
 
         /// <summary>
         /// Adds a user to the group with the name of the role; a missing group is created with the forum access of
-        /// the start groups. An empty role removes the user from all groups.
+        /// the start groups (the access mask without rights in every forum if there is none). An empty role removes the
+        /// user from all groups.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -148,6 +149,12 @@ public static class UserGroupRepositoryExtensions
                         {
                             GroupID = groupId.Value, ForumID = access.ForumID, AccessMaskID = access.AccessMaskID
                         }).ToList();
+
+                    // -- without a start group: no rights, but the forums are listed on the page of the group
+                    if (forumAccessList.Count == 0)
+                    {
+                        forumAccessList = repository.GetRepository<ForumAccess>().GetNoAccessList(boardId, groupId.Value);
+                    }
 
                     repository.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
                 }

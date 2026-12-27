@@ -75,6 +75,37 @@ public static class ForumAccessRepositoryExtensions
         }
 
         /// <summary>
+        /// Gets the access of a group without any rights ("No Access") in every forum of the board.
+        /// </summary>
+        /// <param name="boardId">The board id.</param>
+        /// <param name="groupId">The group id.</param>
+        /// <returns>The access rows (not saved), empty if the board has no access mask without rights.</returns>
+        public List<ForumAccess> GetNoAccessList(int boardId, int groupId)
+        {
+            var noAccessMask = repository.GetRepository<AccessMask>()
+                .GetSingle(m => m.BoardID == boardId && m.Flags == 0);
+
+            if (noAccessMask is null)
+            {
+                return [];
+            }
+
+            var expression = repository.DbAccess.From<Forum>();
+
+            expression.Join<Category>((f, c) => c.ID == f.CategoryID)
+                .Where<Category>(c => c.BoardID == boardId);
+
+            return
+            [
+                .. repository.DbAccess.Execute(db => db.Select(expression)).Select(
+                    forum => new ForumAccess
+                    {
+                        GroupID = groupId, ForumID = forum.ID, AccessMaskID = noAccessMask.ID
+                    })
+            ];
+        }
+
+        /// <summary>
         /// Lists the forums of the active categories with the access mask the group has in them, ordered by board,
         /// category and forum sort order.
         /// </summary>
