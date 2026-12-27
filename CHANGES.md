@@ -52,6 +52,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Avatar: an uploaded file that is no image was logged as an error in the event log, the user gets the message as before
 * [CHANGES] Event log: a warning is logged if the number or the positions of the posts of a topic could not be updated after a post was deleted or restored (these errors were hidden)
 * [CHANGES] Exceptions are no longer used for expected cases (e.g. an unknown page size, a quote of a deleted post, a wrong value in a cookie or the first category), they are checked instead
+* [FIXED] Admin > Roles: a new role had no access entries if the board has no start role, no forum was listed on the page of the role to set the access; it gets the access mask without rights ("No Access") in every forum now
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

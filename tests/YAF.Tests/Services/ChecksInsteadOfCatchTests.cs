@@ -53,17 +53,29 @@ public class ChecksInsteadOfCatchTests
     }
 
     [Test]
-    [Description("Without a start group a new group gets no access (and no access mask of the admins)")]
+    [Description("Without a start group a new group gets the access mask without rights in every forum of the board")]
     public void Start_Group_Access_Without_Start_Group_Test()
     {
-        this.Repository<AccessMask>().Insert(
-            new AccessMask { BoardID = TestDatabase.BoardId, Name = "Admin Access", Flags = 1023, SortOrder = 4 });
+        var first = this.board.Database.AddForum("First");
+        var second = this.board.Database.AddForum("Second");
 
+        this.AddMask(TestDatabase.BoardId, "Admin Access", 1023);
+        this.AddMask(TestDatabase.BoardId + 1, "No Access of another board", 0);
+
+        // the board has no mask without rights: no access
         var group = this.Repository<Group>().Insert(new Group { BoardID = TestDatabase.BoardId, Name = "New" });
+        this.Repository<ForumAccess>().AddStartGroupAccess(TestDatabase.BoardId, group);
+        this.Repository<ForumAccess>().Get(a => a.GroupID == group).Should().BeEmpty();
+
+        var noAccess = this.AddMask(TestDatabase.BoardId, "No Access", 0);
 
         this.Repository<ForumAccess>().AddStartGroupAccess(TestDatabase.BoardId, group);
 
-        this.Repository<ForumAccess>().Get(a => a.GroupID == group).Should().BeEmpty();
+        this.Repository<ForumAccess>().Get(a => a.GroupID == group).Select(a => (a.ForumID, a.AccessMaskID))
+            .Should().BeEquivalentTo([(first, noAccess), (second, noAccess)]);
+
+        // the page of the group shows the forums
+        this.Repository<ForumAccess>().ListByGroups(group).Select(f => f.ForumID).Should().BeEquivalentTo([first, second]);
     }
 
     [Test]
@@ -103,6 +115,11 @@ public class ChecksInsteadOfCatchTests
     public void Unknown_Time_Zone_Test(string timeZone)
     {
         DateTimeHelper.GetTimeZoneOffset(timeZone).Should().Be(DateTimeHelper.GetTimeZoneOffset(TimeZoneInfo.Local));
+    }
+
+    private int AddMask(int boardId, string name, int flags)
+    {
+        return this.Repository<AccessMask>().Insert(new AccessMask { BoardID = boardId, Name = name, Flags = flags });
     }
 
     private IRepository<T> Repository<T>()

@@ -71,7 +71,8 @@ public static class ForumAccessRepositoryExtensions
 
     /// <summary>
     /// Gives the group the access of the start group(s) of the board in every forum
-    /// (e.g. a group created for a role), no access if there is no start group access.
+    /// (e.g. a group created for a role). Without start group access it gets the access mask without any rights
+    /// ("No Access") in every forum, so the access can be changed on the page of the group.
     /// </summary>
     /// <param name="repository">
     /// The repository.
@@ -102,6 +103,11 @@ public static class ForumAccessRepositoryExtensions
                               ForumID = access.ForumID,
                               AccessMaskID = access.AccessMaskID
                           }).ToList();
+
+        if (forumAccessList.Count == 0)
+        {
+            forumAccessList = GetNoAccessList(repository, boardId, groupId);
+        }
 
         repository.BulkInsert(forumAccessList);
     }
@@ -231,5 +237,36 @@ public static class ForumAccessRepositoryExtensions
             .Where(fa => fa.ForumID == forumId);
 
         return repository.DbAccess.Execute(db => db.SelectMulti<ForumAccess, AccessMask, Group>(expression).ToTuples());
+    }
+
+    /// <summary>
+    /// Gets the access of a group without any rights in every forum of the board.
+    /// </summary>
+    /// <param name="repository">The repository.</param>
+    /// <param name="boardId">The board id.</param>
+    /// <param name="groupId">The group id.</param>
+    /// <returns>Returns the access of every forum, empty if the board has no access mask without rights.</returns>
+    private static List<ForumAccess> GetNoAccessList(IRepository<ForumAccess> repository, int boardId, int groupId)
+    {
+        var noAccessMask = BoardContext.Current.GetRepository<AccessMask>()
+            .GetSingle(m => m.BoardID == boardId && m.Flags == 0);
+
+        if (noAccessMask == null)
+        {
+            return [];
+        }
+
+        var expression = repository.DbAccess.From<Forum>();
+
+        expression.Join<Category>((f, c) => c.ID == f.CategoryID)
+            .Where<Category>(c => c.BoardID == boardId);
+
+        return repository.DbAccess.Execute(db => db.Select(expression)).Select(
+            forum => new ForumAccess
+                         {
+                             GroupID = groupId,
+                             ForumID = forum.ID,
+                             AccessMaskID = noAccessMask.ID
+                         }).ToList();
     }
 }
