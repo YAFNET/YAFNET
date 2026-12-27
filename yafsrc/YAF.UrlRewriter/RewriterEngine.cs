@@ -442,7 +442,7 @@ public class RewriterEngine
             {
                 var match = Regex.Match(
                     expr,
-                    @"^([^\(]+)\((.+)\)$",
+                    @"^([^\(]+)\((.*)\)$",
                     RegexOptions.None,
                     YAF.Types.Constants.Constants.Regex.Timeout);
                 var functionName = match.Groups[1].Value;
