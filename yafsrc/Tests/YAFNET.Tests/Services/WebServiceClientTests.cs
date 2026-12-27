@@ -236,6 +236,10 @@ public class WebServiceClientTests
         this.handler.Respond("""{"statusCode":"ERROR","statusMessage":"limit reached"}""");
         (await service.GetUserIpLocatorAsync("10.0.0.1")).Should().BeNull();
 
+        // an answer without a status (e.g. the error of another service)
+        this.handler.Respond("""{"error":"not found"}""");
+        (await service.GetUserIpLocatorAsync("10.0.0.1")).Should().BeNull();
+
         this.handler.Fail();
         (await service.GetUserIpLocatorAsync("10.0.0.1")).Should().BeNull();
     }
