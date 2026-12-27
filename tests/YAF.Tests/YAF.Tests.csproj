@@ -28,6 +28,7 @@
   <ItemGroup>
     <None Include="..\..\yafsrc\YetAnotherForum.NET\languages\english.json" Link="languages\english.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\yafsrc\YetAnotherForum.NET\languages\german-du.json" Link="languages\german-du.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\yafsrc\YetAnotherForum.NET\UrlRewriter.config" Link="UrlRewriter.config" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Acornima" Version="1.9.6" />
