@@ -30,6 +30,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Albums: the placeholder of an empty title or caption (e.g. "Titel hinzufügen") was saved as the title if it was typed in again or only a space was added, in the languages where the text has an umlaut or an accent (e.g. German, French, Spanish)
 * [FIXED] Edit Profile and Admin > Edit User > Profile: "Get location" failed with an error 500 if the IP locator service could not be reached or does not know the address, the page is shown without a change now
 * [CHANGES] For developers: types and members nothing in the forum used were removed: SimpleEvent, SettingsPropertyColumn, ViewStateExtensions, INavigatablePage, IAuthBase, IObjectStore.CountOf, StreamExtensions.AsString, and IDbAccess.BeginTransaction and CreateConnection (CreateConnectionOpen stays)
+* [FIXED] URL rewriting: additional parameters in the address of a forum, topic, post, category or profile (e.g. "/posts/t5-name?x=1") were lost, on the other pages of a forum the first one had the wrong name ("?x"); a changed UrlRewriter.config needs the new rules
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages
