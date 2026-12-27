@@ -158,7 +158,7 @@ public class Attachments : IAttachment, IHaveServiceLocator
     {
         try
         {
-            var etag = $@"""{context.Request.QueryString.GetFirstOrDefault("i")}""";
+            var etag = $@"""{context.Request.QueryString.GetFirstOrDefault("i")}-{BoardContext.Current.PageUserID}""";
 
             // AttachmentID
             var attachment =
@@ -242,8 +242,7 @@ public class Attachments : IAttachment, IHaveServiceLocator
             }
 
             // the access was checked for this user: a proxy or a cdn must not send it to others
-            context.Response.Cache.SetCacheability(HttpCacheability.Private);
-            context.Response.Cache.SetETag(etag);
+            context.Response.SetPrivateETag(etag);
             context.Response.OutputStream.Write(data, 0, data.Length);
         }
         catch (Exception x)

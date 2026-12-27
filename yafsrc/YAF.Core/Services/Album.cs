@@ -467,7 +467,8 @@ public class Album : IAlbum, IHaveServiceLocator
             return;
         }
 
-        var etag = $@"""{context.Request.QueryString.GetFirstOrDefault("p")}{localizationFile.GetHashCode()}""";
+        var etag =
+            $@"""{context.Request.QueryString.GetFirstOrDefault("p")}{localizationFile.GetHashCode()}-{BoardContext.Current.PageUserID}""";
 
         try
         {
@@ -537,10 +538,9 @@ public class Album : IAlbum, IHaveServiceLocator
             // output stream...
             context.Response.OutputStream.Write(data.ToArray(), 0, data.Length.ToType<int>());
             // the access was checked for this user: a proxy or a cdn must not send it to others
-            context.Response.Cache.SetCacheability(HttpCacheability.Private);
+            context.Response.SetPrivateETag(etag);
             context.Response.Cache.SetMaxAge(TimeSpan.FromHours(2));
             context.Response.Cache.SetLastModified(DateTime.UtcNow);
-            context.Response.Cache.SetETag(etag);
 
             data.Dispose();
         }

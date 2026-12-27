@@ -96,7 +96,9 @@ public class ResourceHandler : IHttpHandler, IReadOnlySessionState, IHaveService
             }
             else if (context.Request.QueryString.Exists("i"))
             {
-                var etagCodeCode = $"{context.Request.QueryString.GetFirstOrDefault("i")}";
+                // the access is checked for each user: another user of the same browser must not get the cached image
+                var etagCodeCode =
+                    $"{context.Request.QueryString.GetFirstOrDefault("i")}-{BoardContext.Current.PageUserID}";
 
                 if (!CheckETagCode(context, etagCodeCode))
                 {
@@ -106,7 +108,7 @@ public class ResourceHandler : IHttpHandler, IReadOnlySessionState, IHaveService
             else if (context.Request.QueryString.Exists("p"))
             {
                 var etagCodeCode =
-                    $"{context.Request.QueryString.GetFirstOrDefault("p")}{localizationFile.GetHashCode()}";
+                    $"{context.Request.QueryString.GetFirstOrDefault("p")}{localizationFile.GetHashCode()}-{BoardContext.Current.PageUserID}";
 
                 if (!CheckETagCode(context, etagCodeCode))
                 {
@@ -118,7 +120,8 @@ public class ResourceHandler : IHttpHandler, IReadOnlySessionState, IHaveService
                 var etagCode =
                     $"{context.Request.QueryString.GetFirstOrDefault("cover")}{localizationFile.GetHashCode()}";
 
-                if (!CheckETagCode(context, etagCode))
+                // without a cover it is a random image of the album
+                if (context.Request.QueryString.GetFirstOrDefault("cover") == "0" || !CheckETagCode(context, etagCode))
                 {
                     // album cover
                     this.Get<IAlbum>().GetAlbumCover(context, localizationFile, previewCropped);
@@ -171,7 +174,12 @@ public class ResourceHandler : IHttpHandler, IReadOnlySessionState, IHaveService
     {
         var ifNoneMatch = context.Request.Headers["If-None-Match"];
 
-        if (!etagCode.Equals(ifNoneMatch, StringComparison.Ordinal))
+        // the browser sends the ETag as it was sent to it: in quotation marks (without them it never matched), a
+        // proxy that compresses the answer marks it as weak
+        var etag = $"\"{etagCode}\"";
+
+        if (ifNoneMatch.IsNotSet() || !ifNoneMatch.Split(',').Select(x => x.Trim())
+                .Any(x => x.Equals(etag, StringComparison.Ordinal) || x.Equals($"W/{etag}", StringComparison.Ordinal)))
         {
             return false;
         }
@@ -185,8 +193,7 @@ public class ResourceHandler : IHttpHandler, IReadOnlySessionState, IHaveService
         context.Response.StatusCode = HttpStatusCode.NotModified.ToType<int>();
         context.Response.StatusDescription = "Not modified";
         context.Response.SuppressContent = true;
-        context.Response.Cache.SetCacheability(HttpCacheability.Public);
-        context.Response.Cache.SetETag(etagCode);
+        context.Response.SetPrivateETag(etag);
         context.Response.Flush();
 
         return true;
