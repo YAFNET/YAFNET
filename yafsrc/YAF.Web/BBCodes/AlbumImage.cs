@@ -57,7 +57,7 @@ public class AlbumImage : BBCodeControl
             """<a href="{0}resource.ashx?image={1}" data-toggle="lightbox" data-gallery="gallery-{2}" title="{1}">""",
             BoardInfo.ForumClientFileRoot,
             imageId,
-            this.MessageID.Value);
+            this.MessageID ?? 0);
 
         writer.Write(
             """<img src="{0}resource.ashx?imgprv={1}" class="img-user-posted card-img-top" style="max-height:{2}px;max-width:{3}px;object-fit:contain" alt="{1}">""",

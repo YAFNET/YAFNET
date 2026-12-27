@@ -95,7 +95,7 @@ public class Attach : BBCodeControl
                     attachment.ID,
                     this.HtmlEncode(attachment.FileName),
                     this.PageBoardContext.PageBoardID,
-                    this.MessageID.Value,
+                    this.MessageID ?? 0,
                     signature);
 
                 writer.Write(
