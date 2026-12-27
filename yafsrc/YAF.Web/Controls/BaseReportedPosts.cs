@@ -79,17 +79,22 @@ public class BaseReportedPosts : BaseUserControl
                     // and can add an info about last user who resolved the message
                     if (this.ResolvedDate.IsSet() && DateTime.Parse(this.ResolvedDate, CultureInfo.CurrentCulture) > DateTime.MinValue)
                     {
-                        var resolvedBy = this.GetRepository<User>().GetById(
-                            this.ResolvedBy.Value);
+                        var resolvedBy = this.ResolvedBy.HasValue
+                                             ? this.GetRepository<User>().GetById(this.ResolvedBy.Value)
+                                             : null;
 
-                        var resolvedByName = resolvedBy.DisplayOrUserName();
+                        // the user who resolved the older report may be deleted
+                        if (resolvedBy != null)
+                        {
+                            var resolvedByName = resolvedBy.DisplayOrUserName();
 
-                        writer.Write(
-                            """<span class="fw-bold me-2">{0}</span><a href="{1}">{2}</a> : {3}""",
-                            this.GetText("RESOLVEDBY"),
-                            this.Get<LinkBuilder>().GetUserProfileLink(this.ResolvedBy.ToType<int>(), resolvedByName),
-                            this.HtmlEncode(resolvedByName),
-                            this.Get<IDateTimeService>().FormatDateTimeTopic(this.ResolvedDate));
+                            writer.Write(
+                                """<span class="fw-bold me-2">{0}</span><a href="{1}">{2}</a> : {3}""",
+                                this.GetText("RESOLVEDBY"),
+                                this.Get<LinkBuilder>().GetUserProfileLink(resolvedBy.ID, resolvedByName),
+                                this.HtmlEncode(resolvedByName),
+                                this.Get<IDateTimeService>().FormatDateTimeTopic(this.ResolvedDate));
+                        }
                     }
 
                     writer.Write(
