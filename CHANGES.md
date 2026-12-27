@@ -36,6 +36,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] URL rewriting: a function in an own rule (e.g. "${lower($1)}") was an error on the page if its value is empty
 * [FIXED] Moderating: the reported posts page was an error if the user who resolved an older report of the post was deleted
 * [FIXED] Edit signature: the preview was an error if the signature has an album image or an attached image
+* [FIXED] Page numbers: an address with the page 0 or a negative page was used as it is, now the first page is shown
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

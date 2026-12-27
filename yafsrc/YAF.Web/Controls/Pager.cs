@@ -169,7 +169,7 @@ public class Pager : BaseControl, IPostBackEventHandler, IPager
         {
             // set a new page...
             this.CurrentPageIndex =
-                this.Get<LinkBuilder>().StringToIntOrRedirect(this.Get<HttpRequestBase>().QueryString.GetFirstOrDefault("p")) - 1;
+                Math.Max(1, this.Get<LinkBuilder>().StringToIntOrRedirect(this.Get<HttpRequestBase>().QueryString.GetFirstOrDefault("p"))) - 1;
         }
     }
 
