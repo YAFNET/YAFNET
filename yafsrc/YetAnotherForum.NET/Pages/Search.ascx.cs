@@ -103,14 +103,7 @@ public partial class Search : ForumPage
 
         if (searchString.IsSet())
         {
-            try
-            {
-                this.ForumListSelected.Value = this.Get<HttpRequestBase>().QueryString.GetFirstOrDefault("forum");
-            }
-            catch (Exception)
-            {
-                this.ForumListSelected.Value = "0";
-            }
+            this.ForumListSelected.Value = this.Get<HttpRequestBase>().QueryString.GetFirstOrDefault("forum");
         }
 
         var postedBy = this.Get<HttpRequestBase>().QueryString.GetFirstOrDefault("postedby");

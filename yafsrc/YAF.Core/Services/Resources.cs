@@ -372,17 +372,8 @@ public class Resources : IResources, IHaveServiceLocator
     {
         try
         {
-            User user;
-
-            try
-            {
-                user = BoardContext.Current.GetRepository<User>()
-                    .GetById(context.Request.QueryString.GetFirstOrDefaultAs<int>("u"));
-            }
-            catch (Exception)
-            {
-                return;
-            }
+            var user = BoardContext.Current.GetRepository<User>()
+                .GetById(context.Request.QueryString.GetFirstOrDefaultAs<int>("u"));
 
             if (user == null)
             {

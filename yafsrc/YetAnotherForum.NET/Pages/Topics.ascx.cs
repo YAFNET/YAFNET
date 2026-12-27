@@ -165,14 +165,7 @@ public partial class Topics : ForumPage
             this.PageSize.DataValueField = "Value";
             this.PageSize.DataBind();
 
-            try
-            {
-                this.PageSize.SelectedValue = this.PageBoardContext.PageUser.PageSize.ToString();
-            }
-            catch (Exception)
-            {
-                this.PageSize.SelectedValue = "5";
-            }
+            this.PageSize.SelectPageSize(this.PageBoardContext.PageUser.PageSize);
 
 
             this.moderate1.NavigateUrl =

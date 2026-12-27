@@ -88,16 +88,7 @@ public static class UrlRewriteHelper
 
             case "Translit":
                 {
-                    string uniDecode;
-
-                    try
-                    {
-                        uniDecode = inputString.Unidecode().Replace(" ", "-");
-                    }
-                    catch (Exception)
-                    {
-                        uniDecode = inputString;
-                    }
+                    var uniDecode = inputString.Unidecode().Replace(" ", "-");
 
                     uniDecode.ForEach(
                         currentChar =>

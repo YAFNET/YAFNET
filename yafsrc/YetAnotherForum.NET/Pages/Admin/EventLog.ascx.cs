@@ -69,19 +69,7 @@ public partial class EventLog : AdminPage
     {
         string cssClass, icon;
 
-        EventLogTypes eventType;
-
-        try
-        {
-            // find out of what type event log entry is
-            eventType = item.Type.ToEnum<EventLogTypes>();
-        }
-        catch (Exception)
-        {
-            eventType = EventLogTypes.Information;
-        }
-
-        switch (eventType)
+        switch ((EventLogTypes)item.Type)
         {
             case EventLogTypes.Error:
                 icon = "radiation";
@@ -159,38 +147,32 @@ public partial class EventLog : AdminPage
         {
             dynamic json = JsonConvert.DeserializeObject(input);
 
-            try
-            {
-                var addressLink = this.HtmlEncode(string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, json.UserIP));
+            var addressLink = this.HtmlEncode(string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, json.UserIP));
 
-                var exceptionSource = ((string)json.ExceptionSource).IsSet()
-                    ? $"""<span class="badge text-light-emphasis bg-light-subtle m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode((string)json.ExceptionSource)}</span>"""
+            var exceptionSource = ((string)json.ExceptionSource).IsSet()
+                ? $"""<span class="badge text-light-emphasis bg-light-subtle m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode((string)json.ExceptionSource)}</span>"""
+                                    : "";
+
+                                var url = ((string)json.Url).IsSet()
+                                    ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-globe me-1"></i>{this.HtmlEncode((string)json.Url)}</span>"""
+                                    : "";
+
+                                var userIp = ((string)json.UserIP).IsSet()
+                                    ? $"""<span class="badge text-bg-info m-1"><i class="fa-solid fa-desktop me-1"></i><a href="{addressLink}" target="_blank">{this.HtmlEncode((string)json.UserIP)}</a></span>"""
+                                    : "";
+
+                                var userAgent = ((string)json.UserAgent).IsSet()
+                                    ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-computer me-1"></i>{this.HtmlEncode((string)json.UserAgent)}</span>"""
                                         : "";
 
-                                    var url = ((string)json.Url).IsSet()
-                                        ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-globe me-1"></i>{this.HtmlEncode((string)json.Url)}</span>"""
-                                        : "";
-
-                                    var userIp = ((string)json.UserIP).IsSet()
-                                        ? $"""<span class="badge text-bg-info m-1"><i class="fa-solid fa-desktop me-1"></i><a href="{addressLink}" target="_blank">{this.HtmlEncode((string)json.UserIP)}</a></span>"""
-                                        : "";
-
-                                    var userAgent = ((string)json.UserAgent).IsSet()
-                                        ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-computer me-1"></i>{this.HtmlEncode((string)json.UserAgent)}</span>"""
-                                            : "";
-
-                                        return $"""
+                                    return $"""
                         <h6 class="card-subtitle">{this.HtmlEncode((string)json.Message)}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}</h5><div>{this.HtmlEncode((string)json.ExceptionMessage)}</div>
                                                  <div>{this.beautify.Beautify(this.HtmlEncode((string)json.ExceptionStackTrace ?? string.Empty))}</div>
                         """;
-            }
-            catch (Exception)
-            {
-                return this.beautify.Beautify(this.HtmlEncode(input));
-            }
         }
-        catch (JsonReaderException)
+        catch (Exception)
         {
+            // an old entry without the details as json
             return this.beautify.Beautify(this.HtmlEncode(input));
         }
     }
@@ -263,14 +245,7 @@ public partial class EventLog : AdminPage
         this.PageSize.DataValueField = "Value";
         this.PageSize.DataBind();
 
-        try
-        {
-            this.PageSize.SelectedValue = this.PageBoardContext.PageUser.PageSize.ToString();
-        }
-        catch (Exception)
-        {
-            this.PageSize.SelectedValue = "5";
-        }
+        this.PageSize.SelectPageSize(this.PageBoardContext.PageUser.PageSize);
 
         var allItem = new ListItem(this.GetText("ALL"), "-1");
 
@@ -413,14 +388,9 @@ public partial class EventLog : AdminPage
             if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
             {
                 // a value that is no date keeps the default
-                try
+                if (DateTimeHelper.TryReadPersianDateField(this.SinceDate.Text, out var persianSinceDate))
                 {
-                    sinceDate = PersianDateConverter.ToGregorianDateTime(
-                        new PersianDate(this.SinceDate.Text.PersianNumberToEnglish()));
-                }
-                catch (Exception)
-                {
-                    // the default
+                    sinceDate = persianSinceDate;
                 }
             }
             else
@@ -438,14 +408,9 @@ public partial class EventLog : AdminPage
             if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
             {
                 // a value that is no date keeps the default
-                try
+                if (DateTimeHelper.TryReadPersianDateField(this.ToDate.Text, out var persianToDate))
                 {
-                    toDate = PersianDateConverter.ToGregorianDateTime(
-                        new PersianDate(this.ToDate.Text.PersianNumberToEnglish()));
-                }
-                catch (Exception)
-                {
-                    // the default
+                    toDate = persianToDate;
                 }
             }
             else

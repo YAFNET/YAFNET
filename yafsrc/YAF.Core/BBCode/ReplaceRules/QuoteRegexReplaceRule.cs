@@ -98,25 +98,25 @@ public class QuoteRegexReplaceRule : VariableRegexReplaceRule
             var localization = BoardContext.Current.Get<ILocalization>();
             var topicLink = string.Empty;
 
-            if (author.Contains(";"))
+            var separator = author.LastIndexOf(';');
+
+            if (separator >= 0)
             {
                 // [quote=name;post id] is the quote of a post: the name links to it
-                try
+                if (int.TryParse(author[(separator + 1)..], out var postId))
                 {
-                    var postId = author[(author.LastIndexOf(";", StringComparison.Ordinal) + 1)..];
-                    author = author[..author.LastIndexOf(";", StringComparison.Ordinal)];
+                    var topic = BoardContext.Current.GetRepository<Topic>().GetTopicFromMessage(postId);
 
-                    // the quoted post does not exist (anymore)
-                    var topic = BoardContext.Current.GetRepository<Topic>().GetTopicFromMessage(postId.ToType<int>()) ?? throw new InvalidOperationException($"The quoted post {postId} was not found");
-                    topicLink = BoardContext.Current.Get<LinkBuilder>().GetLink(
-                        ForumPages.Posts,
-                        new { m = postId, name = topic.TopicName });
+                    // the post can be deleted
+                    if (topic != null)
+                    {
+                        topicLink = BoardContext.Current.Get<LinkBuilder>().GetLink(
+                            ForumPages.Posts,
+                            new { m = postId, name = topic.TopicName });
+                    }
                 }
-                catch (Exception)
-                {
-                    // the post id is missing or the post was deleted
-                    topicLink = string.Empty;
-                }
+
+                author = author[..separator];
             }
 
             // the quotes are rendered innermost first: the quotes around this one are still BBCode

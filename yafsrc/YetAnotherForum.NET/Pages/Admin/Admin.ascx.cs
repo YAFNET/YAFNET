@@ -178,15 +178,8 @@ public partial class Admin : AdminPage
         this.PageSizeUnverified.DataValueField = "Value";
         this.PageSizeUnverified.DataBind();
 
-        try
-        {
-            this.PageSize.SelectedValue =
-                this.PageSizeUnverified.SelectedValue = this.PageBoardContext.PageUser.PageSize.ToString();
-        }
-        catch (Exception)
-        {
-            this.PageSize.SelectedValue = this.PageSizeUnverified.SelectedValue = "5";
-        }
+        this.PageSize.SelectPageSize(this.PageBoardContext.PageUser.PageSize);
+        this.PageSizeUnverified.SelectPageSize(this.PageBoardContext.PageUser.PageSize);
 
         this.BoardStatsSelect.Visible = this.PageBoardContext.PageUser.UserFlags.IsHostAdmin;
 

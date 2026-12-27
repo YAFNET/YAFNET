@@ -178,15 +178,8 @@ public partial class ForumStatsUsers : BaseUserControl
 
                 if (activeUsers1Day1.Any())
                 {
-                    try
-                    {
-                        this.RecentUsers.ActiveUsersList = activeUsers1Day1;
-                        this.RecentUsersPlaceHolder.Visible = true;
-                    }
-                    catch (Exception)
-                    {
-                        this.RecentUsersPlaceHolder.Visible = false;
-                    }
+                    this.RecentUsers.ActiveUsersList = activeUsers1Day1;
+                    this.RecentUsersPlaceHolder.Visible = true;
                 }
                 else
                 {

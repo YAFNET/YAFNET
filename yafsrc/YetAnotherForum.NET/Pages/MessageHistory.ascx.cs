@@ -243,23 +243,16 @@ public partial class MessageHistory : ForumPage
             return;
         }
 
-        try
-        {
-            var text1 = messages[0];
-            var text2 = messages[1];
+        var text1 = messages[0];
+        var text2 = messages[1];
 
-            var dmp = new DiffMatchPatch();
+        var dmp = new DiffMatchPatch();
 
-            var diff = dmp.DiffMain(text1, text2, true);
+        var diff = dmp.DiffMain(text1, text2, true);
 
-            dmp.CleanupSemantic(diff);
+        dmp.CleanupSemantic(diff);
 
-            this.DiffView.Text = dmp.PrettyHtml(diff);
-        }
-        catch (Exception)
-        {
-            this.DiffView.Text = string.Empty;
-        }
+        this.DiffView.Text = dmp.PrettyHtml(diff);
 
         this.InfoSelect.Visible = false;
     }

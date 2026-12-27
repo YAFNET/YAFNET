@@ -76,14 +76,8 @@ public class DigestSendTask : LongBackgroundTask
 
         if (boardSettings.LastDigestSend.IsSet())
         {
-            try
-            {
-                lastSend = Convert.ToDateTime(boardSettings.LastDigestSend, CultureInfo.InvariantCulture);
-            }
-            catch (Exception)
-            {
-                lastSend = DateTime.MinValue;
-            }
+            // the minimum date if it is no date
+            DateTime.TryParse(boardSettings.LastDigestSend, CultureInfo.InvariantCulture, DateTimeStyles.None, out lastSend);
         }
 
 #if (DEBUG)

@@ -51,26 +51,13 @@ public class PanelSessionState : IPanelSessionState
                 return CollapsiblePanelState.None;
             }
 
-            try
+            if (int.TryParse(BoardContext.Current.Get<HttpRequestBase>().Cookies[sessionPanelID].Value, out var state))
             {
-                // we must convert string to int, better get is safe
-                if (BoardContext.Current.Get<HttpRequestBase>() != null)
-                {
-                    return (CollapsiblePanelState)int.Parse(
-                        BoardContext.Current.Get<HttpRequestBase>().Cookies[sessionPanelID].Value);
-                }
+                return (CollapsiblePanelState)state;
             }
-            catch
-            {
-                // in case cookie has wrong value
-                if (BoardContext.Current.Get<HttpRequestBase>() != null)
-                {
-                    BoardContext.Current.Get<HttpRequestBase>().Cookies
-                        .Remove(sessionPanelID); // scrap wrong cookie
-                }
 
-                return CollapsiblePanelState.None;
-            }
+            // scrap wrong cookie
+            BoardContext.Current.Get<HttpRequestBase>().Cookies.Remove(sessionPanelID);
 
             return CollapsiblePanelState.None;
         }

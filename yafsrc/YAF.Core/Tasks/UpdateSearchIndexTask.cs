@@ -178,23 +178,12 @@ public class UpdateSearchIndexTask : LongBackgroundTask
     /// <returns>DateTime.</returns>
     private static DateTime GetLastSend()
     {
-        var lastSend = DateTime.MinValue;
-
-        var boardSettings = BoardContext.Current.BoardSettings;
-
-        if (!boardSettings.LastSearchIndexUpdated.IsSet())
-        {
-            return lastSend;
-        }
-
-        try
-        {
-            lastSend = Convert.ToDateTime(boardSettings.LastSearchIndexUpdated, CultureInfo.InvariantCulture);
-        }
-        catch (Exception)
-        {
-            lastSend = DateTime.MinValue;
-        }
+        // the minimum date if it is not set or no date
+        DateTime.TryParse(
+            BoardContext.Current.BoardSettings.LastSearchIndexUpdated,
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
+            out var lastSend);
 
         return lastSend;
     }

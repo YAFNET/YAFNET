@@ -61,13 +61,7 @@ public class SyndicationFeeds : IHaveServiceLocator
     {
         FeedItem feed = null;
 
-        RssFeeds feedType;
-
-        try
-        {
-            feedType = this.Get<HttpRequestBase>().QueryString.GetFirstOrDefault("feed").ToEnum<RssFeeds>(true);
-        }
-        catch
+        if (!Enum.TryParse<RssFeeds>(this.Get<HttpRequestBase>().QueryString.GetFirstOrDefault("feed"), true, out var feedType))
         {
             // default to Forum Feed.
             feedType = RssFeeds.LatestPosts;

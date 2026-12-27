@@ -699,16 +699,7 @@ public partial class EditUsersProfile : BaseUserControl
 
         if (this.PageBoardContext.BoardSettings.UseFarsiCalender && this.CurrentCultureInfo.IsFarsiCulture())
         {
-            try
-            {
-                var persianDate = new PersianDate(this.Birthday.Text.PersianNumberToEnglish());
-
-                userBirthdate = PersianDateConverter.ToGregorianDateTime(persianDate);
-            }
-            catch (Exception)
-            {
-                userBirthdate = DateTimeHelper.SqlDbMinTime().Date;
-            }
+            DateTimeHelper.TryReadPersianDateField(this.Birthday.Text, out userBirthdate);
 
             // the minimum date is "no birthday" (the empty field showed it and it was saved)
             if (userBirthdate > DateTimeHelper.SqlDbMinTime().Date)

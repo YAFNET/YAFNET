@@ -75,23 +75,10 @@ public class AdvancedUrlBuilder : BaseUrlBuilder
             var description = string.Empty;
             var pageName = parser["g"];
             var forumPage = ForumPages.Board;
-            var getDescription = false;
+            var getDescription = pageName.IsSet() && Enum.TryParse(pageName, out forumPage);
 
             var isFeed = false;
             var handlePage = false;
-
-            if (pageName.IsSet())
-            {
-                try
-                {
-                    forumPage = pageName.ToEnum<ForumPages>();
-                    getDescription = true;
-                }
-                catch (Exception)
-                {
-                    getDescription = false;
-                }
-            }
 
             if (getDescription)
             {

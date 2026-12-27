@@ -185,16 +185,7 @@ public partial class EditCategory : AdminPage
         this.IconHeader.Text = this.GetText("NEW_CATEGORY");
 
         // Currently creating a New Category, and auto fill the Category Sort Order + 1
-        var sortOrder = 1;
-
-        try
-        {
-            sortOrder = this.GetRepository<Category>().GetHighestSortOrder() + sortOrder;
-        }
-        catch
-        {
-            sortOrder = 1;
-        }
+        var sortOrder = this.GetRepository<Category>().GetHighestSortOrder() + 1;
 
         this.SortOrder.Text = sortOrder.ToString();
 

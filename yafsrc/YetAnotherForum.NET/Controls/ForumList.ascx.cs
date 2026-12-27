@@ -173,34 +173,27 @@ public partial class ForumList : BaseUserControl
                     $"{BoardInfo.ForumClientFileRoot}{this.Get<BoardFolders>().Forums}/{item.ImageURL}";
 
                 // Highlight custom icon images and add tool tips to them. 
-                try
+                if (flags.IsLocked)
                 {
-                    if (flags.IsLocked)
-                    {
-                        forumImage.CssClass = "forum_customimage_locked";
-                        forumImage.AlternateText = this.GetText("ICONLEGEND", "FORUM_LOCKED");
-                        forumImage.ToolTip = this.GetText("ICONLEGEND", "FORUM_LOCKED");
-                    }
-                    else if (lastPosted > lastRead && item.ReadAccess)
-                    {
-                        // like the icon: the new posts of a forum without read access are not shown
-                        forumImage.CssClass = "forum_customimage_newposts";
-                        forumImage.AlternateText = this.GetText("ICONLEGEND", "NEW_POSTS");
-                        forumImage.ToolTip = this.GetText("ICONLEGEND", "NEW_POSTS");
-                    }
-                    else
-                    {
-                        forumImage.CssClass = "forum_customimage_nonewposts";
-                        forumImage.AlternateText = this.GetText("ICONLEGEND", "NO_NEW_POSTS");
-                        forumImage.ToolTip = this.GetText("ICONLEGEND", "NO_NEW_POSTS");
-                    }
+                    forumImage.CssClass = "forum_customimage_locked";
+                    forumImage.AlternateText = this.GetText("ICONLEGEND", "FORUM_LOCKED");
+                    forumImage.ToolTip = this.GetText("ICONLEGEND", "FORUM_LOCKED");
+                }
+                else if (lastPosted > lastRead && item.ReadAccess)
+                {
+                    // like the icon: the new posts of a forum without read access are not shown
+                    forumImage.CssClass = "forum_customimage_newposts";
+                    forumImage.AlternateText = this.GetText("ICONLEGEND", "NEW_POSTS");
+                    forumImage.ToolTip = this.GetText("ICONLEGEND", "NEW_POSTS");
+                }
+                else
+                {
+                    forumImage.CssClass = "forum_customimage_nonewposts";
+                    forumImage.AlternateText = this.GetText("ICONLEGEND", "NO_NEW_POSTS");
+                    forumImage.ToolTip = this.GetText("ICONLEGEND", "NO_NEW_POSTS");
+                }
 
-                    forumImage.Visible = true;
-                }
-                catch
-                {
-                    forumImage.Visible = false;
-                }
+                forumImage.Visible = true;
             }
         }
 

@@ -90,22 +90,10 @@ public abstract class BaseUrlBuilder : IUrlBuilder
     {
         get
         {
-            string baseUrlMask;
-
-            try
-            {
-                var boardSettings = MemoryCache.Default["BoardSettings$1"] as BoardSettings;
-
-                baseUrlMask = boardSettings.BaseUrlMask.IsSet()
-                                  ? TreatBaseUrl(boardSettings.BaseUrlMask)
-                                  : GetBaseUrlFromVariables();
-            }
-            catch (Exception)
-            {
-                baseUrlMask = GetBaseUrlFromVariables();
-            }
-
-            return baseUrlMask;
+            // the settings are not cached yet at the start
+            return MemoryCache.Default["BoardSettings$1"] is BoardSettings boardSettings && boardSettings.BaseUrlMask.IsSet()
+                       ? TreatBaseUrl(boardSettings.BaseUrlMask)
+                       : GetBaseUrlFromVariables();
         }
     }
 
@@ -196,54 +184,53 @@ public abstract class BaseUrlBuilder : IUrlBuilder
     /// </returns>
     static protected string TreatPathStr(string altRoot)
     {
-        var pathBuilder = new StringBuilder();
+        var virtualPath = HostingEnvironment.ApplicationVirtualPath;
 
-        try
+        // not hosted in a website
+        if (virtualPath == null)
         {
-            pathBuilder.Append(HostingEnvironment.ApplicationVirtualPath);
-
-            if (!HostingEnvironment.ApplicationVirtualPath.EndsWith("/"))
-            {
-                pathBuilder.Append("/");
-            }
-
-            if (altRoot.IsSet())
-            {
-                pathBuilder.Clear();
-
-                // use specified root
-                pathBuilder.Append(altRoot);
-
-                if (altRoot.StartsWith("~"))
-                {
-                    // transform with application path...
-                    pathBuilder = pathBuilder.Replace("~", HostingEnvironment.ApplicationVirtualPath);
-                }
-
-                if (pathBuilder[0] != '/')
-                {
-                    pathBuilder = pathBuilder.Insert(0, "/");
-                }
-            }
-            else if (Config.IsDotNetNuke)
-            {
-                pathBuilder.Append("DesktopModules/YetAnotherForumDotNet/");
-            }
-
-            if (!pathBuilder.ToString().EndsWith("/"))
-            {
-                pathBuilder.Append("/");
-            }
-
-            // remove redundant slashes...
-            while (pathBuilder.ToString().Contains("//"))
-            {
-                pathBuilder = pathBuilder.Replace("//", "/");
-            }
+            return "/";
         }
-        catch (Exception)
+
+        var pathBuilder = new StringBuilder(virtualPath);
+
+        if (!virtualPath.EndsWith("/"))
         {
             pathBuilder.Append("/");
+        }
+
+        if (altRoot.IsSet())
+        {
+            pathBuilder.Clear();
+
+            // use specified root
+            pathBuilder.Append(altRoot);
+
+            if (altRoot.StartsWith("~"))
+            {
+                // transform with application path...
+                pathBuilder = pathBuilder.Replace("~", virtualPath);
+            }
+
+            if (pathBuilder[0] != '/')
+            {
+                pathBuilder = pathBuilder.Insert(0, "/");
+            }
+        }
+        else if (Config.IsDotNetNuke)
+        {
+            pathBuilder.Append("DesktopModules/YetAnotherForumDotNet/");
+        }
+
+        if (!pathBuilder.ToString().EndsWith("/"))
+        {
+            pathBuilder.Append("/");
+        }
+
+        // remove redundant slashes...
+        while (pathBuilder.ToString().Contains("//"))
+        {
+            pathBuilder = pathBuilder.Replace("//", "/");
         }
 
         return pathBuilder.ToString();

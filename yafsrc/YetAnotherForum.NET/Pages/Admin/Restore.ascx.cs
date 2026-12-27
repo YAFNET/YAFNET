@@ -58,15 +58,8 @@ public partial class Restore : AdminPage
         this.PageSizeMessages.DataValueField = "Value";
         this.PageSizeMessages.DataBind();
 
-        try
-        {
-            this.PageSize.SelectedValue =
-                this.PageSizeMessages.SelectedValue = this.PageBoardContext.PageUser.PageSize.ToString();
-        }
-        catch (Exception)
-        {
-            this.PageSize.SelectedValue = this.PageSizeMessages.SelectedValue = "5";
-        }
+        this.PageSize.SelectPageSize(this.PageBoardContext.PageUser.PageSize);
+        this.PageSizeMessages.SelectPageSize(this.PageBoardContext.PageUser.PageSize);
 
         this.BindData();
     }

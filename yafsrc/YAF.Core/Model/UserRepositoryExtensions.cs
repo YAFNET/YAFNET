@@ -527,22 +527,19 @@ public static class UserRepositoryExtensions
         }
         else
         {
-            int rankId;
+            var startRank = BoardContext.Current.GetRepository<Rank>()
+                .GetSingle(r => r.BoardID == boardId && (r.Flags & 1) == 1);
 
-            try
+            if (startRank == null)
             {
-                rankId = BoardContext.Current.GetRepository<Rank>()
-                    .GetSingle(r => r.BoardID == boardId && (r.Flags & 1) == 1).ID;
-            }
-            catch (Exception)
-            {
-                BoardContext.Current.Get<ILoggerService>().Log(
-                    null,
-                    "Register User Error",
-                    "No Rank found with Is Start Setting set, new users wont be able to register!");
+                const string NoStartRank = "No Rank found with Is Start Setting set, new users wont be able to register!";
 
-                throw;
+                BoardContext.Current.Get<ILoggerService>().Log(null, "Register User Error", NoStartRank);
+
+                throw new InvalidOperationException(NoStartRank);
             }
+
+            var rankId = startRank.ID;
 
             if (displayName.IsNotSet())
             {

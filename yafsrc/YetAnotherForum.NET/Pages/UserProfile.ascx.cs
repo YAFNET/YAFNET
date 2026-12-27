@@ -437,21 +437,15 @@ public partial class UserProfile : ForumPage
                 $"<span class=\"fi fi-{Regex.Replace(user.Item2.Profile_Country.Trim().ToLower(), "[^a-z]", string.Empty)}\"></span>&nbsp;{this.HtmlEncode(this.Get<IBadWordReplace>().Replace(this.GetText("COUNTRY", user.Item2.Profile_Country.Trim())))}";
         }
 
-        if (user.Item2.Profile_Region.IsSet())
+        // the text of a region is the one of its country
+        if (user.Item2.Profile_Region.IsSet() && user.Item2.Profile_Country.IsSet())
         {
             this.RegionTR.Visible = true;
 
-            try
-            {
-                var tag =
-                    $"RGN_{(user.Item2.Profile_Country.Trim().IsSet() ? user.Item2.Profile_Country.Trim() : this.Get<ILocalization>().Culture.Name.Remove(0, 3).ToUpperInvariant())}_{user.Item2.Profile_Region}";
-                this.RegionLabel.Text =
-                    this.HtmlEncode(this.Get<IBadWordReplace>().Replace(this.GetText("REGION", tag)));
-            }
-            catch (Exception)
-            {
-                this.RegionTR.Visible = false;
-            }
+            var tag = $"RGN_{user.Item2.Profile_Country.Trim()}_{user.Item2.Profile_Region}";
+
+            this.RegionLabel.Text =
+                this.HtmlEncode(this.Get<IBadWordReplace>().Replace(this.GetText("REGION", tag)));
         }
 
         if (user.Item2.Profile_City.IsSet())

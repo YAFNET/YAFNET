@@ -244,18 +244,12 @@ public partial class PollChoiceList : BaseUserControl
     /// </returns>
     protected int VoteWidth(object o)
     {
-        try
-        {
-            var itemTuple = (Tuple<Poll, Choice>)o;
+        var itemTuple = (Tuple<Poll, Choice>)o;
 
-            var votes = this.DataSource.Sum(x => x.Item2.Votes);
+        var votes = this.DataSource.Sum(x => x.Item2.Votes);
 
-            return 100 * itemTuple.Item2.Votes / votes;
-        }
-        catch (Exception)
-        {
-            return 0;
-        }
+        // no votes yet
+        return votes == 0 ? 0 : 100 * itemTuple.Item2.Votes / votes;
     }
 
     /// <summary>

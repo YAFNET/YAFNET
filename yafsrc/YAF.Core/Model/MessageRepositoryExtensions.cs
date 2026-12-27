@@ -1807,19 +1807,11 @@ public static class MessageRepositoryExtensions
     {
         var replyToId = repository.GetSingle(x => x.Position == 0 && x.TopicID == moveToTopicId)?.ID;
 
-        int position;
-
-        try
-        {
-            position = repository.DbAccess.Execute(
-                db => db.Scalar<Message, int>(
-                    x => Sql.Max(x.Position) + 1,
-                    x => x.TopicID == moveToTopicId && x.Posted < message.Posted));
-        }
-        catch (Exception)
-        {
-            position = 0;
-        }
+        // 0 without a post before it
+        var position = repository.DbAccess.Execute(
+            db => db.Scalar<Message, int>(
+                x => Sql.Max(x.Position) + 1,
+                x => x.TopicID == moveToTopicId && x.Posted < message.Posted));
 
         repository.UpdateAdd(
             () => new Message { Position = 1 },

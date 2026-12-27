@@ -81,19 +81,9 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     /// </returns>
     public string FormatDateLong(DateTime dateTime)
     {
-        string dateFormat;
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
 
-        try
-        {
-            dateFormat =
-                this.Get<ILocalization>()
-                    .FormatDateTime(this.Get<ILocalization>().GetText("FORMAT_DATE_LONG"), dateTime);
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("D");
-        }
+        var dateFormat = this.FormatOrDefault("FORMAT_DATE_LONG", dateTime, "D");
 
         return this.FormatForUser(dateTime, dateFormat, () => PersianDateConverter.ToPersianDate(dateTime).ToString("D"));
     }
@@ -109,19 +99,9 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     /// </returns>
     public string FormatDateShort(DateTime dateTime)
     {
-        string dateFormat;
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
 
-        try
-        {
-            dateFormat =
-                BoardContext.Current.Get<ILocalization>()
-                    .FormatDateTime(BoardContext.Current.Get<ILocalization>().GetText("FORMAT_DATE_SHORT"), dateTime);
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("d");
-        }
+        var dateFormat = this.FormatOrDefault("FORMAT_DATE_SHORT", dateTime, "d");
 
         return this.FormatForUser(dateTime, dateFormat, () => PersianDateConverter.ToPersianDate(dateTime).ToString("d"));
     }
@@ -139,20 +119,7 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     {
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
 
-        string dateFormat;
-
-        try
-        {
-            dateFormat =
-                BoardContext.Current.Get<ILocalization>()
-                    .FormatDateTime(
-                        BoardContext.Current.Get<ILocalization>().GetText("FORMAT_DATE_TIME_LONG"),
-                        dateTime);
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("F");
-        }
+        var dateFormat = this.FormatOrDefault("FORMAT_DATE_TIME_LONG", dateTime, "F");
 
         return this.FormatForUser(dateTime, dateFormat, () => PersianDateConverter.ToPersianDate(dateTime).ToString());
     }
@@ -168,22 +135,9 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     /// </returns>
     public string FormatDateTimeShort(DateTime dateTime)
     {
-        string dateFormat;
-
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
 
-        try
-        {
-            dateFormat =
-                BoardContext.Current.Get<ILocalization>()
-                    .FormatDateTime(
-                        BoardContext.Current.Get<ILocalization>().GetText("FORMAT_DATE_TIME_SHORT"),
-                        dateTime);
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("G");
-        }
+        var dateFormat = this.FormatOrDefault("FORMAT_DATE_TIME_SHORT", dateTime, "G");
 
         return this.FormatForUser(dateTime, dateFormat, () => PersianDateConverter.ToPersianDate(dateTime).ToString("G"));
     }
@@ -208,35 +162,23 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
         var nowDateTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, BoardContext.Current.TimeZoneInfoUser);
 
+        var localization = BoardContext.Current.Get<ILocalization>();
+
         string dateFormat;
-        try
+
+        if (dateTime.Date == nowDateTime.Date)
         {
-            if (dateTime.Date == nowDateTime.Date)
-            {
-                // today
-                dateFormat =
-                    BoardContext.Current.Get<ILocalization>()
-                        .FormatString(BoardContext.Current.Get<ILocalization>().GetText("TodayAt"), dateTime);
-            }
-            else if (dateTime.Date == nowDateTime.AddDays(-1).Date)
-            {
-                // yesterday
-                dateFormat =
-                    BoardContext.Current.Get<ILocalization>()
-                        .FormatString(BoardContext.Current.Get<ILocalization>().GetText("YesterdayAt"), dateTime);
-            }
-            else
-            {
-                dateFormat =
-                    BoardContext.Current.Get<ILocalization>()
-                        .FormatDateTime(
-                            BoardContext.Current.Get<ILocalization>().GetText("FORMAT_DATE_TIME_SHORT"),
-                            dateTime);
-            }
+            // today
+            dateFormat = FormatOrDefault(() => localization.FormatString(localization.GetText("TodayAt"), dateTime), dateTime, "G");
         }
-        catch (Exception)
+        else if (dateTime.Date == nowDateTime.AddDays(-1).Date)
         {
-            dateFormat = dateTime.ToString("G");
+            // yesterday
+            dateFormat = FormatOrDefault(() => localization.FormatString(localization.GetText("YesterdayAt"), dateTime), dateTime, "G");
+        }
+        else
+        {
+            dateFormat = this.FormatOrDefault("FORMAT_DATE_TIME_SHORT", dateTime, "G");
         }
 
         return this.FormatForUser(dateTime, dateFormat, () => PersianDateConverter.ToPersianDate(dateTime).ToString("G"));
@@ -253,20 +195,9 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     /// </returns>
     public string FormatTime(DateTime dateTime)
     {
-        string dateFormat;
-
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, BoardContext.Current.TimeZoneInfoUser);
 
-        try
-        {
-            dateFormat =
-                BoardContext.Current.Get<ILocalization>()
-                    .FormatDateTime(BoardContext.Current.Get<ILocalization>().GetText("FORMAT_TIME"), dateTime);
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("T");
-        }
+        var dateFormat = this.FormatOrDefault("FORMAT_TIME", dateTime, "T");
 
         return this.FormatForUser(dateTime, dateFormat, () => PersianDateConverter.ToPersianDate(dateTime).ToString("T"));
     }
@@ -292,6 +223,43 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     public DateTime GetUserDateTime(DateTime dateTime, TimeZoneInfo timeZone)
     {
         return TimeZoneInfo.ConvertTimeFromUtc(dateTime, timeZone);
+    }
+
+    /// <summary>
+    /// Formats a date, or with a standard format if the format of the language file is not valid (the language files
+    /// can be edited).
+    /// </summary>
+    /// <param name="format">Formats the date with the text of the language file.</param>
+    /// <param name="dateTime">The date.</param>
+    /// <param name="standardFormat">The .NET standard format, e.g. "D".</param>
+    /// <returns>Returns the formatted date.</returns>
+    private static string FormatOrDefault(Func<string> format, DateTime dateTime, string standardFormat)
+    {
+        try
+        {
+            return format();
+        }
+        catch (Exception)
+        {
+            return dateTime.ToString(standardFormat);
+        }
+    }
+
+    /// <summary>
+    /// Formats a date with the format of the language file, or with a standard format if that one is not valid.
+    /// </summary>
+    /// <param name="formatTag">The text of the language file with the format.</param>
+    /// <param name="dateTime">The date.</param>
+    /// <param name="standardFormat">The .NET standard format, e.g. "D".</param>
+    /// <returns>Returns the formatted date.</returns>
+    private string FormatOrDefault(string formatTag, DateTime dateTime, string standardFormat)
+    {
+        var localization = this.Get<ILocalization>();
+
+        return FormatOrDefault(
+            () => localization.FormatDateTime(localization.GetText(formatTag), dateTime),
+            dateTime,
+            standardFormat);
     }
 
     /// <summary>

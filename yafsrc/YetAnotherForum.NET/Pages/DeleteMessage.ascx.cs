@@ -241,20 +241,9 @@ public partial class DeleteMessage : ForumPage
             this.Get<LinkBuilder>().AccessDenied();
         }
 
-        var deleteAllLinked = false;
-
-        if (this.LinkedPosts.Visible)
-        {
-            try
-            {
-                var deleteAllPosts = this.LinkedPosts.Controls[0].Controls[3].ToType<CheckBox>();
-                deleteAllLinked = deleteAllPosts.Checked;
-            }
-            catch (Exception)
-            {
-                deleteAllLinked = false;
-            }
-        }
+        // the check box is in the header of the list
+        var deleteAllLinked = this.LinkedPosts.Visible
+                              && this.LinkedPosts.Controls[0].FindControlAs<CheckBox>("DeleteAllPosts").Checked;
 
         this.GetRepository<Message>().Delete(
             this.PageBoardContext.PageForumID,

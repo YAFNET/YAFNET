@@ -166,23 +166,11 @@ public partial class EditForum : AdminPage
         {
             this.IconHeader.Text = this.GetText("NEW_FORUM");
 
-            var sortOrder = 1;
+            // Currently creating a New Forum, and auto fill the Forum Sort Order + 1
+            var lastForum = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
+                .OrderByDescending(a => a.Item2.SortOrder).FirstOrDefault();
 
-            try
-            {
-                // Currently creating a New Forum, and auto fill the Forum Sort Order + 1
-                var forumCheck = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
-                    .OrderByDescending(a => a.Item2.SortOrder).FirstOrDefault();
-
-                if (forumCheck != null)
-                {
-                    sortOrder = forumCheck.Item2.SortOrder + sortOrder;
-                }
-            }
-            catch
-            {
-                sortOrder = 1;
-            }
+            var sortOrder = lastForum == null ? 1 : lastForum.Item2.SortOrder + 1;
 
             this.SortOrder.Text = sortOrder.ToString();
 

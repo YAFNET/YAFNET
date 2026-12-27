@@ -25,6 +25,8 @@ using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
+using FarsiLibrary.Utils;
+
 /// <summary>
 /// DateTime Helper
 /// </summary>
@@ -88,6 +90,34 @@ public static class DateTimeHelper
     }
 
     /// <summary>
+    /// Reads the value of a date field with the persian calendar.
+    /// </summary>
+    /// <param name="value">The value, also with persian digits.</param>
+    /// <param name="date">The (gregorian) date, the default if the value is no date.</param>
+    /// <returns>Returns if the value is a date.</returns>
+    public static bool TryReadPersianDateField(string value, out DateTime date)
+    {
+        date = default;
+
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return false;
+        }
+
+        try
+        {
+            date = PersianDateConverter.ToGregorianDateTime(new PersianDate(value.PersianNumberToEnglish()));
+
+            return true;
+        }
+        catch (Exception)
+        {
+            // the library can only read a date or throw an error
+            return false;
+        }
+    }
+
+    /// <summary>
     /// Gets the time zone by id
     /// </summary>
     /// <param name="input">The input.</param>
@@ -118,18 +148,7 @@ public static class DateTimeHelper
     /// </returns>
     public static int GetTimeZoneOffset(string input)
     {
-        TimeZoneInfo timeZone;
-
-        try
-        {
-            timeZone = TimeZoneInfo.FindSystemTimeZoneById(input);
-        }
-        catch (Exception)
-        {
-            timeZone = TimeZoneInfo.Local;
-        }
-
-        return GetTimeZoneOffset(timeZone);
+        return GetTimeZoneOffset(GetTimeZoneInfo(input ?? string.Empty));
     }
 
     /// <summary>

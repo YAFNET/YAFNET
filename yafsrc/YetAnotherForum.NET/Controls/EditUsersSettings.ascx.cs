@@ -297,14 +297,7 @@ public partial class EditUsersSettings : BaseUserControl
 
         this.DataBind();
 
-        try
-        {
-            this.PageSize.SelectedValue = this.User.PageSize.ToString();
-        }
-        catch (Exception)
-        {
-            this.PageSize.SelectedValue = "5";
-        }
+        this.PageSize.SelectPageSize(this.User.PageSize);
 
         this.Email.Text = this.User.Email;
 

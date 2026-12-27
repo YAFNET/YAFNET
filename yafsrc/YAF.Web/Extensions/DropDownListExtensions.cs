@@ -42,6 +42,19 @@ public static class DropDownListExtensions
                    ? $$"""{ "label": "{{label}}" }"""
                    : $$"""{ "label": "{{label}}", "url": "{{HttpUtility.JavaScriptStringEncode(url)}}" }""";
     }
+
+    /// <summary>
+    /// Selects the page size of the user in the list of the page sizes, the first one if it is not in the list.
+    /// </summary>
+    /// <param name="dropDownList">The drop down list (with its items).</param>
+    /// <param name="pageSize">The page size of the user.</param>
+    public static void SelectPageSize(this DropDownList dropDownList, int pageSize)
+    {
+        var value = pageSize.ToString();
+
+        dropDownList.SelectedValue = dropDownList.Items.FindByValue(value) != null ? value : "5";
+    }
+
     /// <summary>
     /// Add forum and category icons to dropdown list.
     /// </summary>

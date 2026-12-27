@@ -54,14 +54,7 @@ public partial class Tags : AdminPage
         this.PageSize.DataValueField = "Value";
         this.PageSize.DataBind();
 
-        try
-        {
-            this.PageSize.SelectedValue = this.PageBoardContext.PageUser.PageSize.ToString();
-        }
-        catch (Exception)
-        {
-            this.PageSize.SelectedValue = "5";
-        }
+        this.PageSize.SelectPageSize(this.PageBoardContext.PageUser.PageSize);
 
         // bind data to controls
         this.BindData();

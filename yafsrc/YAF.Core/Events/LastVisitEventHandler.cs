@@ -92,14 +92,13 @@ public class LastVisitEventHandler : IHandleEvent<ForumPagePreLoadEvent>, IHandl
                 // have previous visit cookie...
                 var previousVisitInsecure = this.request.Cookies.Get(previousVisitKey).Value;
 
-                try
-                {
-                    this.YafSession.LastVisit = DateTime.Parse(previousVisitInsecure, CultureInfo.InvariantCulture);
-                }
-                catch
-                {
-                    this.YafSession.LastVisit = DateTimeHelper.SqlDbMinTime();
-                }
+                this.YafSession.LastVisit = DateTime.TryParse(
+                    previousVisitInsecure,
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out var previousVisit)
+                    ? previousVisit
+                    : DateTimeHelper.SqlDbMinTime();
             }
             else
             {
