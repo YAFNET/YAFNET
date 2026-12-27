@@ -6,7 +6,7 @@ import '../forum/similarTitles';
 import { initDrafts } from '../forum/drafts';
 import { initBookmarks } from '../forum/bookmarks';
 import '../forum/cannedReplies';
-import Lightbox from '@w8tcha/bs5-lightbox';
+import Lightbox from '../forum/lightbox';
 import * as bootstrap from 'bootstrap';
 import { fetchHtml, highlight, onPostPublished, toElements, withParams } from '../forum/liveUpdates';
 

@@ -52,29 +52,31 @@ public class AlbumImage : BBCodeControl
             return Task.CompletedTask;
         }
 
+        // the caption is stored encoded, it is the caption of the image in the lightbox too
+        var title = ReplaceTemplate.EncodeAttribute(
+            HtmlEncode(
+                albumImage.Caption.IsSet() ? HttpUtility.HtmlDecode(albumImage.Caption) : albumImage.FileName));
+
         stringBuilder.Append(
-            $"""<div class="card text-bg-dark" style="max-width:{PageContext.BoardSettings.ImageThumbnailMaxWidth}px">""");
+            $"""<div class="card post-image" style="max-width:{PageContext.BoardSettings.ImageThumbnailMaxWidth}px">""");
 
         stringBuilder.AppendFormat(
             """<a href="{0}" data-gallery="gallery-{2}" data-toggle="lightbox" title="{1}">""",
             this.Get<IUrlHelper>().Action("GetImage", "Albums", new { imageId }),
-            imageId,
+            title,
             this.MessageID.Value);
 
         stringBuilder.AppendFormat(
             """<img src="{0}" class="img-user-posted card-img-top" style="max-height:{2}px;max-width:{3}px;object-fit:contain" alt="{1}">""",
             this.Get<IUrlHelper>().Action("GetImagePreview", "Albums", new { imageId }),
-            imageId,
+            title,
             PageContext.BoardSettings.ImageThumbnailMaxHeight,
             PageContext.BoardSettings.ImageThumbnailMaxWidth);
 
-        stringBuilder.Append("</a>");
+        stringBuilder.Append(
+            $"""<span class="post-image-footer"><span><i class="fa fa-magnifying-glass-plus"></i>&nbsp;{this.GetText("IMAGE_RESIZE_ENLARGE")}</span></span>""");
 
-        stringBuilder.Append("""<div class="card-body py-1">""");
-
-        stringBuilder.Append($"""<p class="card-text text-center small">{this.GetText("IMAGE_RESIZE_ENLARGE")}</p>""");
-
-        stringBuilder.Append("</div></div>");
+        stringBuilder.Append("</a></div>");
 
         return Task.CompletedTask;
     }

@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Sluiten"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Downloaden"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "De afbeelding kon niet worden geladen."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Afbeelding {0} van {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Volgende afbeelding"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Origineel openen"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Vorige afbeelding"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Afbeeldingenviewer"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Zoomen"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

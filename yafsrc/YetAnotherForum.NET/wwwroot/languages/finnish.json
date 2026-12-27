@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Sulje"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Lataa"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Kuvaa ei voitu ladata."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Kuva {0} / {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Seuraava kuva"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Avaa alkuperäinen"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Edellinen kuva"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kuvien katselu"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Zoomaa"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

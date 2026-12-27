@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Sulge"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Laadi alla"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Pilti ei õnnestunud laadida."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Pilt {0} / {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Järgmine pilt"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Ava originaal"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Eelmine pilt"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Pildivaatur"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Suumi"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

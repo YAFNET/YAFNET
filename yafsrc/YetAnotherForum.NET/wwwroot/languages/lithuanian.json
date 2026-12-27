@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Uždaryti"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Atsisiųsti"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Nepavyko įkelti paveikslėlio."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Paveikslėlis {0} iš {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Kitas paveikslėlis"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Atidaryti originalą"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Ankstesnis paveikslėlis"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Paveikslėlių peržiūra"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Priartinti"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

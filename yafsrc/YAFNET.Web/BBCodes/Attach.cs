@@ -83,7 +83,7 @@ public class Attach : BBCodeControl
             if (PageContext.BoardSettings.EnableImageAttachmentResize)
             {
                 stringBuilder.Append(
-                    $"""<div class="card text-bg-dark" style="max-width:{PageContext.BoardSettings.ImageThumbnailMaxWidth}px">""");
+                    $"""<div class="card post-image" style="max-width:{PageContext.BoardSettings.ImageThumbnailMaxWidth}px">""");
 
                 stringBuilder.AppendFormat(
                     """<a href="{0}" title="{1}" data-toggle="lightbox" data-gallery="gallery-{2}">""",
@@ -98,15 +98,13 @@ public class Attach : BBCodeControl
                     PageContext.BoardSettings.ImageThumbnailMaxHeight,
                     PageContext.BoardSettings.ImageThumbnailMaxWidth);
 
-                stringBuilder.Append("</a>");
+                stringBuilder.Append(
+                    $"""<span class="post-image-footer"><span><i class="fa fa-magnifying-glass-plus"></i>&nbsp;{this.GetText("IMAGE_RESIZE_ENLARGE")}</span>""");
 
                 stringBuilder.Append(
-                    $"""<div class="card-body py-1"><p class="card-text small">{this.GetText("IMAGE_RESIZE_ENLARGE")}""");
+                    $"""<span>{this.GetTextFormatted("IMAGE_RESIZE_VIEWS", attachment.Downloads)}</span></span>""");
 
-                stringBuilder.Append(
-                    $"""<span class="text-body-secondary float-end">{this.GetTextFormatted("IMAGE_RESIZE_VIEWS", attachment.Downloads)}</span></p>""");
-
-                stringBuilder.Append("</div></div>");
+                stringBuilder.Append("</a></div>");
             }
             else
             {

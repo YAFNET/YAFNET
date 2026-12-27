@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Lukk"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Last ned"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Bildet kunne ikke lastes inn."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Bilde {0} av {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Neste bilde"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Åpne original"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Forrige bilde"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Bildeviser"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Zoom"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

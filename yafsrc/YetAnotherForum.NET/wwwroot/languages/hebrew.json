@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "סגירה"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "הורדה"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "לא ניתן היה לטעון את התמונה."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "תמונה {0} מתוך {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "התמונה הבאה"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "פתיחת המקור"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "התמונה הקודמת"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "מציג התמונות"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "הגדלה"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

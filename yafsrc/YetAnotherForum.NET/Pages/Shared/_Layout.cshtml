@@ -29,6 +29,11 @@
     {
         darkLogo = null;
     }
+
+    // the labels of the lightbox (lib/forum/lightbox.ts)
+    var lightboxLabels = System.Text.Json.JsonSerializer.Serialize(
+        new[] { "title", "close", "previous", "next", "zoom", "original", "download", "item", "error" }
+            .ToDictionary(name => name, name => Current.Get<ILocalization>().GetText("LIGHTBOX", name.ToUpperInvariant())));
 }
 
 <!DOCTYPE html>
@@ -50,7 +55,8 @@
     @Html.CanonicalMetaTag()
 </head>
 <body id="YafBody" data-live-updates="@(Current.BoardSettings.EnableLiveUpdates ? "true" : null)"
-      data-relative-time="@(Current.BoardSettings.ShowRelativeTime ? DateTimeHelper.GetRelativeTimeTextsJson() : null)">
+      data-relative-time="@(Current.BoardSettings.ShowRelativeTime ? DateTimeHelper.GetRelativeTimeTextsJson() : null)"
+      data-lightbox-labels="@lightboxLabels">
     @* keyboard and screen reader users jump over the header and the menus, shown when it has the focus *@
     <a href="#yaf-main" class="visually-hidden-focusable position-absolute top-0 start-0 z-3 m-2 px-3 py-2 rounded bg-body text-body shadow">@Html.LocalizedText("COMMON", "SKIP_TO_CONTENT")</a>
     <a title="@Html.Raw(Current.Get<ILocalization>().GetText("TOOLBAR", "FORUM_TITLE"))" href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Index))" class="d-block w-50">

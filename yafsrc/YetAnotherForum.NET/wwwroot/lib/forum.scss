@@ -18,6 +18,7 @@
 @use "forum/quick-reply.scss";
 @use "forum/similar-topics.scss";
 @use "forum/bbcode-attach.scss";
+@use "forum/lightbox.scss";
 @use "forum/user-card.scss";
 @use "forum/new-member-notice.scss";
 
@@ -219,10 +220,6 @@
     max-height: 200px;
     margin-bottom: 10px;
     overflow: scroll;
-}
-
-.lightbox-carousel .active {
-    touch-action: pinch-zoom !important;
 }
 
 .card {

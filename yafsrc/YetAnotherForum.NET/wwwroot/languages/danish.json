@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Luk"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Download"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Billedet kunne ikke indlæses."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Billede {0} af {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Næste billede"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Åbn original"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Forrige billede"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Billedfremviser"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Zoom"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

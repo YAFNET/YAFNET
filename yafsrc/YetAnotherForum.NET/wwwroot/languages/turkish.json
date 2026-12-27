@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Kapat"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "İndir"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Resim yüklenemedi."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Resim {0} / {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Sonraki resim"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Orijinali aç"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Önceki resim"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Resim görüntüleyici"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Yakınlaştır"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

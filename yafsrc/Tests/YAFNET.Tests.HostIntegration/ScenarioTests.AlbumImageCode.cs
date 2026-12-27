@@ -64,6 +64,8 @@ public partial class ScenarioTests
             OkPage(response, body);
             body.Should().Contain($"GetImagePreview?imageId={image}", "the image of the album is shown");
             body.Should().Contain($"GetImage?imageId={image}", "it links the full image");
+            body.Should().Contain("title=\"Posted\"", "the caption of the image is shown in the lightbox")
+                .And.Contain("data-lightbox-labels=", "the page has the labels of the lightbox");
             body.Should().NotContain("imageId=999999").And.NotContain("imageId=1.5");
             body.Should().NotContain("[albumimg]", "the codes without an image are removed");
         }

@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Schließen"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Herunterladen"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Das Bild konnte nicht geladen werden."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Bild {0} von {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Nächstes Bild"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Original öffnen"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Vorheriges Bild"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Bildanzeige"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Zoom"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

@@ -159,6 +159,53 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
     }
 
     /// <summary>
+    /// An image of the album opens in the lightbox: the position, the previews, the labels and the keys.
+    /// </summary>
+    [Test, DependsOnTest(nameof(AddAdditionalImageTest))]
+    public async Task OpenImageInLightboxTest()
+    {
+        await this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+                {
+                    // Log user in first!
+                    Assert.That(
+                        await page.LoginUserAsync(
+                            this.TestSettings,
+                            this.TestSettings.TestUserName,
+                            this.TestSettings.TestUserPassword), Is.True,
+                        "Login failed");
+
+                    await page.GotoAsync($"{this.TestSettings.TestForumUrl}MyAccount");
+
+                    await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
+
+                    // View Album
+                    await page.SubmitAndWaitAsync(page.Locator(".album-card .album-cover-link").First);
+
+                    await page.Locator(".album-image-grid .album-cover-link").First.ClickAsync();
+
+                    var lightbox = page.Locator(".lightbox.show");
+
+                    await Assertions.Expect(lightbox.Locator(".lightbox-slide.active")).ToHaveAttributeAsync("data-state", "loaded");
+                    await Assertions.Expect(lightbox.Locator(".lightbox-counter")).ToHaveTextAsync("1 / 2");
+                    await Assertions.Expect(lightbox.Locator(".lightbox-thumbnail")).ToHaveCountAsync(2);
+                    await Assertions.Expect(lightbox.Locator(".lightbox-next")).ToHaveAttributeAsync("aria-label", "Next image");
+
+                    await page.Keyboard.PressAsync("ArrowRight");
+
+                    await Assertions.Expect(lightbox.Locator(".lightbox-counter")).ToHaveTextAsync("2 / 2");
+
+                    // no key while the image slides in, it would be ignored
+                    await Assertions.Expect(lightbox.Locator(".lightbox-carousel .carousel-item-start")).ToHaveCountAsync(0);
+
+                    await page.Keyboard.PressAsync("Escape");
+
+                    await Assertions.Expect(page.Locator(".lightbox")).ToHaveCountAsync(0);
+                });
+    }
+
+    /// <summary>
     /// Set the image as cover test.
     /// </summary>
     [Test, DependsOnTest(nameof(AddAdditionalImageTest))]

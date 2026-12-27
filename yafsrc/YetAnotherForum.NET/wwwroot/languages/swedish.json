@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Stäng"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Ladda ner"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Bilden kunde inte läsas in."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Bild {0} av {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Nästa bild"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Öppna original"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Föregående bild"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Bildvisare"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Zooma"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

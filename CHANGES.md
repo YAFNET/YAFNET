@@ -3,10 +3,13 @@ YetAnotherForum.NET Changelog
 
 # YetAnotherForum.NET v4.2.4
 ## 🛠️ Improvements
+* Images in posts and albums: the lightbox has a new look in the colors of the theme (light and dark) and uses the whole window, with the caption or file name (also on phones), previews of the other images, zoom to the original size, "Open original", "Download" and translated labels; only the shown image and its neighbours are loaded; the previews of attached images and album images in posts have the colors of the theme too
 * Topic: an error (e.g. of the database) while adding or removing a friend, ignoring a user, changing the reputation or marking an answer was hidden, the user only came back to the topic; the error page is shown now and the error is in the event log. The same for "Report Post", which said that the post is moderated
 * Event log: a feed that could not be created, and the number or the positions of the posts of a topic that could not be updated after a post was deleted or restored, are logged now (these errors were hidden)
 * Exceptions are no longer used for expected cases (e.g. the page name of every request to a controller, an unknown time zone, a quote of a deleted post); for extensions: `ToPageName` is `TryGetPageName` now
 ## 🐞 Bug fixes
+* Images in posts and albums: a click could open another image of the post or album (e.g. image 12 instead of image 1), and an image with "instagram" in its address was opened as a page
+* Album images in posts ([albumimg]): the title and the alternative text were the number of the image, now its caption or file name
 * Attachments and avatars: photos of phones lay on their side after the upload (an avatar always, an attachment if it was made smaller), very flat images could not be made smaller
 * Suspended users: the end of the suspension in the tooltip of the status dot was not in the time zone and date format of the reader
 * Mentioned users: the own name was not highlighted in the posts

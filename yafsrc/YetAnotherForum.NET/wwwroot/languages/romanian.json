@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Închide"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Descarcă"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Imaginea nu a putut fi încărcată."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Imaginea {0} din {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Imaginea următoare"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Deschide originalul"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Imaginea anterioară"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Vizualizator de imagini"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Zoom"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

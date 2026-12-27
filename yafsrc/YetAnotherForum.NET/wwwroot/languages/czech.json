@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Zavřít"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Stáhnout"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Obrázek se nepodařilo načíst."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Obrázek {0} z {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Další obrázek"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Otevřít originál"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Předchozí obrázek"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Prohlížeč obrázků"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Přiblížit"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

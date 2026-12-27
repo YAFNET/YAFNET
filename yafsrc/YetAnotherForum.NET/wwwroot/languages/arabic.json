@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "إغلاق"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "تنزيل"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "تعذر تحميل الصورة."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "الصورة {0} من {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "الصورة التالية"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "فتح الصورة الأصلية"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "الصورة السابقة"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "عارض الصور"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "تكبير"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

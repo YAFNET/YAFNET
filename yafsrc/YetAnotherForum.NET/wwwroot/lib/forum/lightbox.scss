@@ -1,0 +1,40 @@
+// The lightbox of the images in posts and albums (the icons and labels are set in lightbox.ts)
+@use "@w8tcha/bs5-lightbox/dist/bs5-lightbox";
+
+// An image of a post ([attach] and [albumimg]): the preview with a hint below, a click opens the lightbox
+.post-image {
+    overflow: hidden;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+
+    &:hover {
+        border-color: var(--bs-primary-border-subtle);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .1);
+    }
+
+    a {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .card-img-top {
+        display: block;
+        background-color: rgba(var(--bs-body-color-rgb), .05);
+    }
+}
+
+.post-image-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: .375rem .75rem;
+    border-top: var(--bs-border-width) solid var(--bs-border-color);
+    font-size: .8125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .post-image {
+        transition: none;
+    }
+}

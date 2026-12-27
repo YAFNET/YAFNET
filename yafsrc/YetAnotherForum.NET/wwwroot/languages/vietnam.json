@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "Đóng"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "Tải xuống"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "Không thể tải hình ảnh."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "Hình ảnh {0} / {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "Hình ảnh tiếp theo"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "Mở ảnh gốc"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "Hình ảnh trước"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Trình xem hình ảnh"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "Thu phóng"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {

@@ -1,7 +1,7 @@
 ﻿import '@popperjs/core';
 import 'bootstrap';
 
-import '@w8tcha/bs5-lightbox';
+import '../forum/lightbox';
 
 // Custom JS imports
 import DarkEditable from '@w8tcha/dark-editable';

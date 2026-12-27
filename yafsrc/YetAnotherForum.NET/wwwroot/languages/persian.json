@@ -14446,6 +14446,47 @@
         ]
       },
       {
+        "@name": "LIGHTBOX",
+        "Resource": [
+          {
+            "@tag": "CLOSE",
+            "#text": "بستن"
+          },
+          {
+            "@tag": "DOWNLOAD",
+            "#text": "دانلود"
+          },
+          {
+            "@tag": "ERROR",
+            "#text": "تصویر بارگذاری نشد."
+          },
+          {
+            "@tag": "ITEM",
+            "#text": "تصویر {0} از {1}"
+          },
+          {
+            "@tag": "NEXT",
+            "#text": "تصویر بعدی"
+          },
+          {
+            "@tag": "ORIGINAL",
+            "#text": "باز کردن تصویر اصلی"
+          },
+          {
+            "@tag": "PREVIOUS",
+            "#text": "تصویر قبلی"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "نمایشگر تصویر"
+          },
+          {
+            "@tag": "ZOOM",
+            "#text": "بزرگ‌نمایی"
+          }
+        ]
+      },
+      {
         "@name": "LOGIN",
         "Resource": [
           {
