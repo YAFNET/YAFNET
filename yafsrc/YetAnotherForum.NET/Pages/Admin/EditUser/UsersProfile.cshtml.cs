@@ -294,7 +294,8 @@ public class UsersProfileModel : AdminPage
 
         this.EditUser = user;
 
-        var userIpLocator = await this.Get<IIpInfoService>().GetUserIpLocatorAsync(this.Request.GetUserRealIPAddress());
+        // the last address of the user, not the one of the admin
+        var userIpLocator = await this.Get<IIpInfoService>().GetUserIpLocatorAsync(this.EditUser.Item1.IP);
 
         if (userIpLocator is not null)
         {

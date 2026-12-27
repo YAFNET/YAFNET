@@ -37,6 +37,7 @@ YetAnotherForum.NET Changelog
 * Roles: a role without a group gets a new group with the forum access of the start groups; if that failed, the error was hidden and the group got a mask with reply access (for wrong forums) instead, now the error is shown and the group has no access
 * Albums: the placeholder of an empty title or caption (e.g. "Titel hinzufügen") was saved as the title if it was typed in again or only a space was added, in the languages where the text has an umlaut or an accent (e.g. German, French, Spanish)
 * Edit Profile, Admin > Edit User > Profile: "Get location" showed an error if the answer of the IP locator service has no status (e.g. a wrong address of the service), now the message that no location was found
+* Admin > Edit User > Profile: "Get location" used the IP address of the admin and not the one of the user, the country and city of the admin were filled in; the last IP address of the user is used now
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features

@@ -25,8 +25,8 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 /// <summary>
 /// The checks of the profile of a user in Admin > Edit user: an invalid home page or blog, a name that is not
 /// allowed, too long fields and a custom number field without a number are refused; "Get location" on the profile
-/// page of the member and of the admin fills the country and the city that the IP locator finds into the form, a
-/// browser without an address gets a message.
+/// page of the member (the address of the browser) and of the admin (the last address of the user, not the one of the
+/// admin) fills the country and the city that the IP locator finds into the form, without an address there is a message.
 /// </summary>
 public partial class ScenarioTests
 {
@@ -94,8 +94,8 @@ public partial class ScenarioTests
             this.Value(RealName).Should().NotBe("Not saved", $"the {field} is refused: {Shorten(body)}");
         }
 
-        // "Get location": without the address of the browser nothing is found, with it the IP locator of the host
-        // finds the country and the city; the form keeps the other posted values
+        // "Get location": without an address nothing is found, with it the IP locator of the host finds the country
+        // and the city; the form keeps the other posted values
         await this.HostSettingsAsync(
             admin,
             new Dictionary<string, string>
@@ -111,12 +111,15 @@ public partial class ScenarioTests
             using var locatedMember = await this.SignInAsync("Checked", address);
             using var locatedAdmin = await this.SignInAsync(HostApplication.AdminName, address);
 
-            foreach (var (browser, form, located) in new[]
+            // the admin page locates the user: the address of the admin is not used
+            foreach (var (browser, form, userAddress, located) in new[]
                      {
-                         (admin, page, false), (member, "/Profile/EditProfile", false), (locatedAdmin, page, true),
-                         (locatedMember, "/Profile/EditProfile", true)
+                         (locatedAdmin, page, "null", false), (admin, page, "'203.0.113.7'", true),
+                         (member, "/Profile/EditProfile", "null", false), (locatedMember, "/Profile/EditProfile", "null", true)
                      })
             {
+                this.Scalar($"update yaf_User set IP = {userAddress} where UserID = {userId}");
+
                 // the cache of Edit user is the one of the admin
                 await this.OpenEditUserAsync(userId, form == page ? browser : admin);
 
