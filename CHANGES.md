@@ -2,6 +2,8 @@ YetAnotherForum.NET Changelog
 ====================
 
 # YetAnotherForum.NET v3.2.23
+* [CHANGES] The seven old files in the folder App_Browsers were replaced by one small file (yaf.browser), the old ones can be deleted on an upgrade. The names of the search engines and bots in the active users list come from the user agent now (e.g. "bingbot 2.0" or "GPTBot 1.3" instead of "Chrome 143.0" or "Mozilla 0.0")
+* [FIXED] Active users: Edge and Opera were shown as Chrome, and a visitor could be shown with the browser version of another visitor. For the version add `<browserCaps userAgentCacheKeyLength="512" />` to the `<system.web>` section of an existing web.config (see recommended.web.config)
 * [CHANGES] The example of a BB code module (ExampleBBCodeModule) was removed, the wiki page "BBCode Extensions" explains how to write a BB code extension with and without a module
 * [CHANGES] For developers: types and members nothing in the forum used were removed: SimpleEvent, SettingsPropertyColumn, ViewStateExtensions, INavigatablePage, IAuthBase, IObjectStore.CountOf, StreamExtensions.AsString, and IDbAccess.BeginTransaction and CreateConnection (CreateConnectionOpen stays)
 * [CHANGES] Event log: a warning is logged if the number or the positions of the posts of a topic could not be updated after a post was deleted or restored (these errors were hidden)

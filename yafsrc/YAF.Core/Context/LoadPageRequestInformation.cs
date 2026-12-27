@@ -63,7 +63,6 @@ public class LoadPageRequestInformation : IHandleEvent<InitPageLoadEvent>, IHave
     /// <param name="event">The @event.</param>
     public void Handle(InitPageLoadEvent @event)
     {
-        var browser = $"{this.HttpRequestBase.Browser.Browser} {this.HttpRequestBase.Browser.Version}";
         var platform = this.HttpRequestBase.Browser.Platform;
 
         var userAgent = this.HttpRequestBase.UserAgent;
@@ -74,6 +73,11 @@ public class LoadPageRequestInformation : IHandleEvent<InitPageLoadEvent>, IHave
             this.HttpRequestBase.Browser.Crawler,
             ref platform,
             out var isSearchEngine);
+
+        var browser = UserAgentHelper.BrowserName(
+            userAgent,
+            isSearchEngine,
+            $"{this.HttpRequestBase.Browser.Browser} {this.HttpRequestBase.Browser.Version}");
 
         var doNotTrack = !this.Get<BoardSettings>().ShowCrawlersInActiveList && isSearchEngine;
 

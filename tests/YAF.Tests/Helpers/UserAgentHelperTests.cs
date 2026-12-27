@@ -70,6 +70,11 @@ public class UserAgentHelperTests
     [TestCase("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", true)]
     [TestCase("Mozilla/5.0 (compatible; YandexBot/3.0)", true)]
     [TestCase("Baiduspider+(+http://www.baidu.com/search/spider.htm)", true)]
+    [TestCase("Mozilla/5.0 (compatible; Yahoo! Slurp; http://help.yahoo.com/help/us/ysearch/slurp)", true)]
+    [TestCase("ia_archiver", true)]
+    [TestCase("curl/8.5.0", true)]
+    [TestCase("Wget/1.21.4", true)]
+    [TestCase("W3C_Validator/1.3 http://validator.w3.org/services", true)]
     [TestCase("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0", false)]
     [TestCase("", false)]
     [TestCase(null, false)]
@@ -82,5 +87,39 @@ public class UserAgentHelperTests
 
         UserAgentHelper.Platform("Mozilla/5.0 (Windows NT 10.0)", true, ref platform, out var isCrawler);
         isCrawler.Should().BeTrue("the crawler flag of the browser capabilities");
+    }
+
+    [TestCase("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "Googlebot 2.1")]
+    [TestCase("Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "Googlebot 2.1")]
+    [TestCase("Googlebot-Image/1.0", "Googlebot-Image 1.0")]
+    [TestCase("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/143.0.0.0 Safari/537.36", "bingbot 2.0")]
+    [TestCase("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.3; +https://openai.com/gptbot)", "GPTBot 1.3")]
+    [TestCase("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)", "ClaudeBot 1.0")]
+    [TestCase("Mozilla/5.0 (compatible; YandexImages/3.0; +http://yandex.com/bots)", "YandexImages 3.0")]
+    [TestCase("Mozilla/5.0 (compatible; MJ12bot/v1.4.8; http://mj12bot.com/)", "MJ12bot 1.4.8")]
+    [TestCase("Baiduspider+(+http://www.baidu.com/search/spider.htm)", "Baiduspider")]
+    [TestCase("Mozilla/5.0 (compatible; Yahoo! Slurp; http://help.yahoo.com/help/us/ysearch/slurp)", "Yahoo! Slurp")]
+    [TestCase("curl/8.5.0", "curl 8.5.0")]
+    [TestCase("W3C_Validator/1.3 http://validator.w3.org/services", "W3C_Validator 1.3")]
+    [TestCase("Mozilla/5.0 (compatible; Example/1.2; +http://www.example.com/bot.html)", "Example 1.2")]
+    [TestCase("Something else", "Default 1.0")]
+    [TestCase(null, "Default 1.0")]
+    [Description("The name of a search engine comes from its user agent, not from an address in it")]
+    public void Browser_Name_Search_Engine_Test(string userAgent, string expected)
+    {
+        UserAgentHelper.BrowserName(userAgent, true, "Default 1.0").Should().Be(expected);
+    }
+
+    [TestCase("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0", "Edge 143.0")]
+    [TestCase("Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36 EdgA/143.0.0.0", "Edge 143.0")]
+    [TestCase("Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 EdgiOS/143.0.0.0 Mobile/15E148 Safari/604.1", "Edge 143.0")]
+    [TestCase("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 OPR/126.0.0.0", "Opera 126.0")]
+    [TestCase("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36", "Default 1.0")]
+    [TestCase("", "Default 1.0")]
+    [TestCase(null, "Default 1.0")]
+    [Description("Edge and Opera are not listed as Chrome, other browsers keep the name of the browser capabilities")]
+    public void Browser_Name_Test(string userAgent, string expected)
+    {
+        UserAgentHelper.BrowserName(userAgent, false, "Default 1.0").Should().Be(expected);
     }
 }

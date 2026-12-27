@@ -1,0 +1,24 @@
+<browsers>
+  <!-- Clients ASP.NET does not know get HTML 3.2 by default (e.g. tables instead of div elements) -->
+  <browser refID="Default">
+    <capabilities>
+      <capability name="tagwriter" value="System.Web.UI.HtmlTextWriter" />
+    </capabilities>
+  </browser>
+
+  <!-- Tools and bots with a user agent like "facebookexternalhit/1.1" or "python-requests/2.32.3" are crawlers.
+       The names of the other crawlers are in YAF.Core.Helpers.UserAgentHelper -->
+  <browser id="YafUnknownClient" parentID="Default">
+    <identification>
+      <userAgent match="^(?'browser'[^/\s]+)/v?(?'version'(?'major'\d+)(?'minor'\.\d+)[.\d]*)" />
+      <userAgent nonMatch="^(Mozilla|Opera)/" />
+    </identification>
+    <capabilities>
+      <capability name="browser" value="${browser}" />
+      <capability name="version" value="${version}" />
+      <capability name="majorversion" value="${major}" />
+      <capability name="minorversion" value="${minor}" />
+      <capability name="crawler" value="true" />
+    </capabilities>
+  </browser>
+</browsers>

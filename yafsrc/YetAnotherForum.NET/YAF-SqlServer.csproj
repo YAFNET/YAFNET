@@ -2798,13 +2798,7 @@
       <DependentUpon>Topics.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Content Include="App_Browsers\ie.browser" />
-    <Content Include="App_Browsers\ie11.browser" />
-    <Content Include="App_Browsers\MozillaPatch.browser" />
-    <Content Include="App_Browsers\Net4Patch.browser" />
-    <Content Include="App_Browsers\OceanAppleWebKit.browser" />
-    <Content Include="App_Browsers\OceanSpiders.browser" />
-    <Content Include="App_Browsers\w3cvalidator.browser" />
+    <Content Include="App_Browsers\yaf.browser" />
     <None Include="BuildScripts\YAF-SqlServer.Package.targets">
       <SubType>Designer</SubType>
     </None>

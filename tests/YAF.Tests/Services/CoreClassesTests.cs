@@ -660,10 +660,10 @@ public class CoreClassesTests
         this.board.ControlSettings.CategoryID = 0;
     }
 
-    [TestCase("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/140.0", false)]
-    [TestCase("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", true)]
+    [TestCase("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/140.0", false, "Firefox 140.0")]
+    [TestCase("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", true, "Googlebot 2.1")]
     [Description("The browser of the request, search engines are not listed as active users if this is turned off")]
-    public void Load_Request_Test(string agent, bool searchEngine)
+    public void Load_Request_Test(string agent, bool searchEngine, string expectedBrowser)
     {
         var browser = Substitute.For<HttpBrowserCapabilitiesBase>();
         browser.Browser.Returns("Firefox");
@@ -678,7 +678,7 @@ public class CoreClassesTests
 
         new LoadPageRequestInformation(this.board.Current.ServiceLocator, request).Handle(pageLoad);
 
-        pageLoad.UserRequestData.Browser.Should().Be("Firefox 140.0");
+        pageLoad.UserRequestData.Browser.Should().Be(expectedBrowser);
         pageLoad.UserRequestData.UserAgent.Should().Be(agent);
         pageLoad.UserRequestData.IsSearchEngine.Should().Be(searchEngine);
         pageLoad.UserRequestData.DontTrack.Should().Be(searchEngine);
