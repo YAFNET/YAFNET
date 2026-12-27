@@ -24,8 +24,6 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 
-using SkiaSharp;
-
 namespace YAF.Pages.Profile;
 
 using System.Collections.Generic;
@@ -181,7 +179,7 @@ public class EditAvatarModel : ProfilePage
 
         try
         {
-            using var image = SKBitmap.Decode(this.Upload.OpenReadStream());
+            using var image = ImageHelper.Decode(this.Upload.OpenReadStream());
 
             if (image is null)
             {
@@ -338,7 +336,7 @@ public class EditAvatarModel : ProfilePage
     {
         if (resized is null)
         {
-            using var image = SKBitmap.Decode(this.Upload.OpenReadStream());
+            using var image = ImageHelper.Decode(this.Upload.OpenReadStream());
 
             var memoryStream = new MemoryStream();
 
@@ -383,7 +381,7 @@ public class EditAvatarModel : ProfilePage
 
         if (resized is null)
         {
-            using var avatarImage = SKBitmap.Decode(this.Upload.OpenReadStream());
+            using var avatarImage = ImageHelper.Decode(this.Upload.OpenReadStream());
 
             using var memory = new MemoryStream();
 

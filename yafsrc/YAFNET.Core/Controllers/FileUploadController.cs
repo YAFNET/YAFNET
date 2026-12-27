@@ -19,8 +19,6 @@
  * limitations under the License.
  */
 
-using SkiaSharp;
-
 namespace YAF.Core.Controllers;
 
 using System;
@@ -140,7 +138,7 @@ public class FileUpload : ForumBaseController
             try
             {
                 // resize image ?!
-                using var img = SKBitmap.Decode(file.OpenReadStream());
+                using var img = ImageHelper.Decode(file.OpenReadStream());
 
                 if (img != null && (img.Width > this.Get<BoardSettings>().ImageAttachmentResizeWidth
                     || img.Height > this.Get<BoardSettings>().ImageAttachmentResizeHeight))

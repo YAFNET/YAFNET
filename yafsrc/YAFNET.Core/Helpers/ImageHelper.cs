@@ -37,6 +37,58 @@ public static class ImageHelper
     private const int WebpQuality = 90;
 
     /// <summary>
+    /// Reads an uploaded image, turned upright: photos of phones are saved turned with the orientation in the file
+    /// (EXIF), which is lost when the image is encoded again.
+    /// </summary>
+    /// <param name="stream">The uploaded file.</param>
+    /// <returns>The image, or <c>null</c> if the file is not an image.</returns>
+    public static SKBitmap Decode(Stream stream)
+    {
+        using var codec = SKCodec.Create(stream);
+
+        if (codec is null)
+        {
+            return null;
+        }
+
+        var bitmap = SKBitmap.Decode(codec);
+
+        if (bitmap is null || codec.EncodedOrigin is SKEncodedOrigin.TopLeft or SKEncodedOrigin.Default)
+        {
+            return bitmap;
+        }
+
+        using (bitmap)
+        {
+            float width = bitmap.Width;
+            float height = bitmap.Height;
+
+            // where a point of the saved image is in the upright one
+            var (matrix, isTurned) = codec.EncodedOrigin switch
+            {
+                SKEncodedOrigin.TopRight => (new SKMatrix(-1, 0, width, 0, 1, 0, 0, 0, 1), false),
+                SKEncodedOrigin.BottomRight => (new SKMatrix(-1, 0, width, 0, -1, height, 0, 0, 1), false),
+                SKEncodedOrigin.BottomLeft => (new SKMatrix(1, 0, 0, 0, -1, height, 0, 0, 1), false),
+                SKEncodedOrigin.LeftTop => (new SKMatrix(0, 1, 0, 1, 0, 0, 0, 0, 1), true),
+                SKEncodedOrigin.RightTop => (new SKMatrix(0, -1, height, 1, 0, 0, 0, 0, 1), true),
+                SKEncodedOrigin.RightBottom => (new SKMatrix(0, -1, height, -1, 0, width, 0, 0, 1), true),
+                _ => (new SKMatrix(0, 1, 0, -1, 0, width, 0, 0, 1), true)
+            };
+
+            var info = isTurned ? bitmap.Info.WithSize(bitmap.Height, bitmap.Width) : bitmap.Info;
+            var upright = new SKBitmap(info);
+
+            using var canvas = new SKCanvas(upright);
+
+            canvas.Clear(SKColors.Transparent);
+            canvas.SetMatrix(matrix);
+            canvas.DrawBitmap(bitmap, 0, 0, SKSamplingOptions.Default);
+
+            return upright;
+        }
+    }
+
+    /// <summary>
     /// Resizes the image to fit into the maximum size (the aspect ratio is kept, a smaller image keeps its size)
     /// and encodes it as WebP.
     /// </summary>
@@ -69,8 +121,8 @@ public static class ImageHelper
             newHeight = y;
         }
 
-        // Resize
-        var info = new SKImageInfo((int)newWidth, (int)newHeight);
+        // Resize (a very flat or narrow image has at least one pixel)
+        var info = new SKImageInfo(Math.Max((int)newWidth, 1), Math.Max((int)newHeight, 1));
 
         using var resizedImage = image.Resize(info, new SKSamplingOptions(SKCubicResampler.Mitchell));
 

@@ -21,8 +21,6 @@
 
 using System.Threading.Tasks;
 
-using SkiaSharp;
-
 using YAF.Core.Logger;
 using YAF.Core.Model;
 
@@ -191,7 +189,7 @@ public class UsersAvatarModel : AdminPage
 
         try
         {
-            using var image = SKBitmap.Decode(this.Upload.OpenReadStream());
+            using var image = ImageHelper.Decode(this.Upload.OpenReadStream());
 
             if (image is null)
             {
@@ -362,7 +360,7 @@ public class UsersAvatarModel : AdminPage
     {
         if (resized is null)
         {
-            using var image = SKBitmap.Decode(this.Upload.OpenReadStream());
+            using var image = ImageHelper.Decode(this.Upload.OpenReadStream());
 
             var memoryStream = new MemoryStream();
 
@@ -431,7 +429,7 @@ public class UsersAvatarModel : AdminPage
 
         if (resized is null)
         {
-            using var avatarImage = SKBitmap.Decode(this.Upload.OpenReadStream());
+            using var avatarImage = ImageHelper.Decode(this.Upload.OpenReadStream());
 
             using var memory = new MemoryStream();
             await using var fs = new FileStream(filePath, FileMode.Create, FileAccess.ReadWrite);

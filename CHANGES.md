@@ -7,6 +7,7 @@ YetAnotherForum.NET Changelog
 * Event log: a feed that could not be created, and the number or the positions of the posts of a topic that could not be updated after a post was deleted or restored, are logged now (these errors were hidden)
 * Exceptions are no longer used for expected cases (e.g. the page name of every request to a controller, an unknown time zone, a quote of a deleted post); for extensions: `ToPageName` is `TryGetPageName` now
 ## 🐞 Bug fixes
+* Attachments and avatars: photos of phones lay on their side after the upload (an avatar always, an attachment if it was made smaller), very flat images could not be made smaller
 * Suspended users: the end of the suspension in the tooltip of the status dot was not in the time zone and date format of the reader
 * Mentioned users: the own name was not highlighted in the posts
 * Avatar: an uploaded file that is no image was logged as an error in the event log, the user gets the message as before
