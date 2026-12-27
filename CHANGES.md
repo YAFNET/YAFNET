@@ -50,6 +50,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Previews and covers of albums could be kept by a proxy or a CDN and be sent to users who are not allowed to see them
 * [FIXED] Text avatars, feeds and topic links (URL mode "Translit"): the last character of 41 Unicode blocks (e.g. U+02FF) was an error; a user with such a character in the name had no text avatar, the feed was not created, and the title in the link was not transliterated
 * [FIXED] Avatar: an uploaded file that is no image was logged as an error in the event log, the user gets the message as before
+* [CHANGES] Event log: a warning is logged if the number or the positions of the posts of a topic could not be updated after a post was deleted or restored (these errors were hidden)
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

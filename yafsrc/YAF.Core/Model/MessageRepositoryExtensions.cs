@@ -1638,9 +1638,13 @@ public static class MessageRepositoryExtensions
                         () => new Message { Position = -1 },
                         x => x.TopicID == topicId && x.Posted > message.Posted && x.ID != message.ID);
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    // ignore
+                    // the post is erased anyway
+                    BoardContext.Current.Get<ILoggerService>().Warn(
+                        ex,
+                        "The positions of the posts of the topic {0} could not be updated",
+                        topicId);
                 }
             }
 
@@ -1718,9 +1722,13 @@ public static class MessageRepositoryExtensions
                 repository.UpdateTopicPostCount(topicId);
             }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Ignore if Post count is wrong
+            // the post is deleted anyway
+            BoardContext.Current.Get<ILoggerService>().Warn(
+                ex,
+                "The number of posts of the topic {0} could not be updated",
+                topicId);
         }
     }
 
@@ -1770,9 +1778,13 @@ public static class MessageRepositoryExtensions
             // -- update topic Post Count (counted again, the post could be restored already)
             repository.UpdateTopicPostCount(topicId);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Ignore if Post count is wrong
+            // the post is restored anyway
+            BoardContext.Current.Get<ILoggerService>().Warn(
+                ex,
+                "The number of posts of the topic {0} could not be updated",
+                topicId);
         }
     }
 
