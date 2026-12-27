@@ -160,7 +160,7 @@ public class Footer : BaseControl
         {
             writer.Write(" {0} ", BoardInfo.AppVersionName);
 
-            if (Config.IsAnyPortal)
+            if (Config.IsDotNetNuke)
             {
                 writer.Write(" Under DNN ");
             }
