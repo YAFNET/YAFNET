@@ -28,6 +28,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Admin > Forums: if a forum was added to an empty category while the list was open, "Delete" deleted the category and the forum was lost in the lists (SQLite) or showed an error (the other databases), now the message that the category still has a forum
 * [CHANGES] The example of a BB code module (ExampleBBCodeModule) was removed, the wiki page "BBCode Extensions" explains how to write a BB code extension with and without a module
 * [FIXED] Albums: the placeholder of an empty title or caption (e.g. "Titel hinzufügen") was saved as the title if it was typed in again or only a space was added, in the languages where the text has an umlaut or an accent (e.g. German, French, Spanish)
+* [FIXED] Edit Profile and Admin > Edit User > Profile: "Get location" failed with an error 500 if the IP locator service could not be reached or does not know the address, the page is shown without a change now
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

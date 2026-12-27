@@ -363,6 +363,31 @@ public class ProfileTests : ForumTestBase
     }
 
     [Test]
+    [Description("Get location: the page is shown again without a change if the locator service can't be reached (it was an error)")]
+    public async Task Location_Service_Not_Reachable_Test()
+    {
+        await this.LoginAsAdminAsync();
+        await this.GotoAsync("Admin/HostSettings");
+        var address = await this.Control("IPLocatorUrlPath").EvaluateAsync<string>("e => e.value");
+
+        // nothing listens on this port
+        await this.SetIpLocatorAsync(true, "http://localhost:9/?ip={0}");
+
+        try
+        {
+            await this.GotoAsync("Profile/EditProfile");
+            await this.Control("ProfileEditor_City").FillAsync("Berlin");
+            await this.ClickAndWaitAsync(this.Control("ProfileEditor_GetLocation"));
+
+            (await this.Control("ProfileEditor_City").InputValueAsync()).Should().Be("Berlin");
+        }
+        finally
+        {
+            await this.SetIpLocatorAsync(false, address);
+        }
+    }
+
+    [Test]
     [Description("A javascript: address is no link of the profile: the Facebook profile refuses it, stored (e.g. imported) addresses are not shown")]
     public async Task Script_Links_Test()
     {
@@ -632,6 +657,17 @@ public class ProfileTests : ForumTestBase
     {
         await this.GotoAsync("Admin/Settings");
         await this.Control("NotificationOnUserRegisterEmailList").EvaluateAsync("(e, v) => e.value = v", emails);
+        await this.ClickAndWaitAsync(this.Control("Save"));
+    }
+
+    /// <summary>
+    /// Sets the service that finds the location of an ip address (host settings).
+    /// </summary>
+    private async Task SetIpLocatorAsync(bool enabled, string address)
+    {
+        await this.GotoAsync("Admin/HostSettings");
+        await this.Control("EnableIPInfoService").EvaluateAsync("(e, v) => e.checked = v", enabled);
+        await this.Control("IPLocatorUrlPath").EvaluateAsync("(e, v) => e.value = v", address);
         await this.ClickAndWaitAsync(this.Control("Save"));
     }
 

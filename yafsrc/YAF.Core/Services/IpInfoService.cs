@@ -86,7 +86,8 @@ public class IpInfoService : IIpInfoService, IHaveServiceLocator
             return null;
         }
 
-        if (userIpLocator.StatusCode.Equals("OK"))
+        // an answer without a status (e.g. the error of another service) is no location
+        if (userIpLocator.StatusCode == "OK")
         {
             return userIpLocator;
         }

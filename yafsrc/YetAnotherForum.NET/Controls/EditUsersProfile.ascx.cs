@@ -557,6 +557,12 @@ public partial class EditUsersProfile : BaseUserControl
                 ? this.User.Item1.IP
                 : this.Get<HttpRequestBase>().GetUserRealIPAddress());
 
+        // the service is not reachable or does not know the address
+        if (userIpLocator == null)
+        {
+            return;
+        }
+
         if (userIpLocator.CountryCode.IsSet() && !userIpLocator.CountryCode.Equals("-"))
         {
             var countryItem = this.Country.Items.FindByValue(userIpLocator.CountryCode);
