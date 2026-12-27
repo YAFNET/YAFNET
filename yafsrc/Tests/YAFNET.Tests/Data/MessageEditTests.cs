@@ -499,7 +499,7 @@ public class MessageEditTests
     {
         var other = this.db.AddTopic(this.forum, this.alice);
 
-        (await this.Messages.SplitAsync(this.Repository<Topic>().GetById(this.topic), [], other)).Should().Be(0);
+        (await this.Messages.SplitAsync(await this.Repository<Topic>().GetByIdAsync(this.topic), [], other)).Should().Be(0);
 
         await this.Messages.UpdateSearchIndexOfTopicAsync(9999);
 
