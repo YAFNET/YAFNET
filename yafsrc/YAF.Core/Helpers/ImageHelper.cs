@@ -23,6 +23,8 @@ namespace YAF.Core.Helpers;
 
 using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.IO;
 
 /// <summary>
@@ -47,6 +49,16 @@ public static class ImageHelper
     /// </returns>
     public static Stream GetResizedImageStreamFromImage(Image img, long x, long y)
     {
+        // photos of phones are saved turned, with the orientation in the file: it is lost in the resized image,
+        // that is why the resized image is turned
+        var rotation = GetRotation(img);
+
+        if (rotation is RotateFlipType.Rotate90FlipNone or RotateFlipType.Rotate270FlipNone
+            or RotateFlipType.Rotate90FlipX or RotateFlipType.Rotate270FlipX)
+        {
+            (x, y) = (y, x);
+        }
+
         double newWidth = img.Width;
         double newHeight = img.Height;
         if (newWidth > x)
@@ -61,10 +73,59 @@ public static class ImageHelper
             newHeight = y;
         }
 
-        using var bitmap = img.GetThumbnailImage((int)newWidth, (int)newHeight, null, IntPtr.Zero);
+        // a very flat (or narrow) image has at least one pixel
+        using var bitmap = new Bitmap(Math.Max((int)newWidth, 1), Math.Max((int)newHeight, 1));
+
+        using (var graphics = Graphics.FromImage(bitmap))
+        using (var attributes = new ImageAttributes())
+        {
+            graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            graphics.CompositingMode = CompositingMode.SourceCopy;
+            attributes.SetWrapMode(WrapMode.TileFlipXY);
+
+            graphics.DrawImage(
+                img,
+                new Rectangle(0, 0, bitmap.Width, bitmap.Height),
+                0,
+                0,
+                img.Width,
+                img.Height,
+                GraphicsUnit.Pixel,
+                attributes);
+        }
+
+        bitmap.RotateFlip(rotation);
 
         var resized = new MemoryStream();
         bitmap.Save(resized, img.RawFormat);
         return resized;
+    }
+
+    /// <summary>
+    /// Gets how the image must be turned to be shown upright (the orientation of the EXIF data).
+    /// </summary>
+    /// <param name="img">The image.</param>
+    /// <returns>The rotation.</returns>
+    private static RotateFlipType GetRotation(Image img)
+    {
+        const int OrientationId = 0x0112;
+
+        if (!img.PropertyIdList.Contains(OrientationId))
+        {
+            return RotateFlipType.RotateNoneFlipNone;
+        }
+
+        return img.GetPropertyItem(OrientationId).Value?.FirstOrDefault() switch
+            {
+                2 => RotateFlipType.RotateNoneFlipX,
+                3 => RotateFlipType.Rotate180FlipNone,
+                4 => RotateFlipType.Rotate180FlipX,
+                5 => RotateFlipType.Rotate90FlipX,
+                6 => RotateFlipType.Rotate90FlipNone,
+                7 => RotateFlipType.Rotate270FlipX,
+                8 => RotateFlipType.Rotate270FlipNone,
+                _ => RotateFlipType.RotateNoneFlipNone
+            };
     }
 }
