@@ -56,4 +56,16 @@ public class StringUtilsTests
     {
         input.Unidecode().Should().Be(expected);
     }
+
+    [Test]
+    [Description("Every character is transliterated (some blocks have no entry for their last character)")]
+    public void Unidecode_Every_Character_Test()
+    {
+        for (var i = 0; i <= char.MaxValue; i++)
+        {
+            var text = new string((char)i, 1);
+
+            text.Invoking(t => t.Unidecode()).Should().NotThrow($"character {i:X4}");
+        }
+    }
 }

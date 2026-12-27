@@ -62,7 +62,8 @@ public static partial class Unidecoder
             var h = c >> 8;
             var l = c & 0xff;
 
-            output.Append(characters.ContainsKey(h) ? characters[h][l] : string.Empty);
+            // some blocks have no entry for their last character
+            output.Append(characters.TryGetValue(h, out var row) && l < row.Length ? row[l] : string.Empty);
         }
 
         return output.ToString();
