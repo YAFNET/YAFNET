@@ -195,11 +195,15 @@ public class AvatarTests : ForumTestBase
         }
 
         // an invalid image
+        const string LoggedErrors = "SELECT COUNT(*) FROM [dbo].[yaf_EventLog] WHERE [Description] LIKE @name";
+        var errors = Scalar(LoggedErrors, "%ExceptionMessage%");
+
         await this.OpenEditUserAvatarAsync(member);
         await this.Control("AvatarEditControl_File").SetInputFilesAsync(
             new FilePayload { Name = "broken.png", MimeType = "image/png", Buffer = [65, 66, 67, 68] });
         await this.ClickAndWaitAsync(this.Control("AvatarEditControl_UpdateUpload"));
         (await this.Page.ContentAsync()).Should().Contain("toast-body");
+        Scalar(LoggedErrors, "%ExceptionMessage%").Should().Be(errors, "a file that is no image is no error of the forum");
 
         // in the database
         await this.SetUseFileTableAsync(true);

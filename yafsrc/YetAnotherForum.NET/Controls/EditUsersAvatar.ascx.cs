@@ -156,9 +156,23 @@ public partial class EditUsersAvatar : BaseUserControl
 
         Stream resized = null;
 
+        Image img;
+
         try
         {
-            using (var img = Image.FromStream(this.File.PostedFile.InputStream))
+            img = Image.FromStream(this.File.PostedFile.InputStream);
+        }
+        catch (ArgumentException)
+        {
+            // the file is no image (only its name is one), that is no error of the forum
+            this.PageBoardContext.Notify(this.GetText("EDIT_AVATAR", "INVALID_FILE"), MessageTypes.danger);
+            this.BindData();
+            return;
+        }
+
+        try
+        {
+            using (img)
             {
                 if (img.Width > x || img.Height > y)
                 {
