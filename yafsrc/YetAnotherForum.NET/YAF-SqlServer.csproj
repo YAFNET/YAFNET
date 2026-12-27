@@ -1080,18 +1080,34 @@
     <Content Include="Content\bootstrap\bootstrap.css">
       <DependentUpon>bootstrap.scss</DependentUpon>
     </Content>
+    <Content Include="Content\favicons\android-chrome-144x144.png" />
     <Content Include="Content\favicons\android-chrome-144x144.webp" />
+    <Content Include="Content\favicons\apple-touch-icon.png" />
     <Content Include="Content\favicons\apple-touch-icon.webp" />
     <Content Include="Content\favicons\browserconfig.xml" />
+    <Content Include="Content\favicons\favicon-16x16.png" />
     <Content Include="Content\favicons\favicon-16x16.webp" />
+    <Content Include="Content\favicons\favicon-32x32.png" />
     <Content Include="Content\favicons\favicon-32x32.webp" />
     <Content Include="Content\favicons\favicon.ico" />
+    <Content Include="Content\favicons\mstile-150x150.png" />
     <Content Include="Content\favicons\mstile-150x150.webp" />
     <Content Include="Content\favicons\safari-pinned-tab.svg" />
+    <Content Include="Content\bootstrap\helpers\_stacks.scss" />
+    <Content Include="Content\bootstrap\helpers\_vr.scss" />
+    <Content Include="Content\bootstrap\mixins\_backdrop.scss" />
+    <Content Include="Content\bootstrap\mixins\_color-scheme.scss" />
+    <Content Include="Content\bootstrap\_offcanvas.scss" />
+    <Content Include="Content\bootstrap\_placeholders.scss" />
+    <Content Include="Content\flag-icons\flag-icons.scss" />
+    <Content Include="Content\flag-icons\LICENSE.md" />
+    <Content Include="Content\flag-icons\_flag-icons-base.scss" />
+    <Content Include="Content\flag-icons\_flag-icons-list.scss" />
     <Content Include="Content\flags\1x1\ac.svg" />
     <Content Include="Content\flags\1x1\ad.svg" />
     <Content Include="Content\flags\1x1\ae.svg" />
     <Content Include="Content\flags\1x1\af.svg" />
+    <Content Include="Content\flags\1x1\afu.svg" />
     <Content Include="Content\flags\1x1\ag.svg" />
     <Content Include="Content\flags\1x1\ai.svg" />
     <Content Include="Content\flags\1x1\al.svg" />
@@ -1120,6 +1136,8 @@
     <Content Include="Content\flags\1x1\bm.svg" />
     <Content Include="Content\flags\1x1\bn.svg" />
     <Content Include="Content\flags\1x1\bo.svg" />
+    <Content Include="Content\flags\1x1\bq-bo.svg" />
+    <Content Include="Content\flags\1x1\bq-se.svg" />
     <Content Include="Content\flags\1x1\bq.svg" />
     <Content Include="Content\flags\1x1\br.svg" />
     <Content Include="Content\flags\1x1\bs.svg" />
@@ -1210,6 +1228,7 @@
     <Content Include="Content\flags\1x1\im.svg" />
     <Content Include="Content\flags\1x1\in.svg" />
     <Content Include="Content\flags\1x1\io.svg" />
+    <Content Include="Content\flags\1x1\iq-kr.svg" />
     <Content Include="Content\flags\1x1\iq.svg" />
     <Content Include="Content\flags\1x1\ir.svg" />
     <Content Include="Content\flags\1x1\is.svg" />
@@ -1264,6 +1283,7 @@
     <Content Include="Content\flags\1x1\my.svg" />
     <Content Include="Content\flags\1x1\mz.svg" />
     <Content Include="Content\flags\1x1\na.svg" />
+    <Content Include="Content\flags\1x1\nato.svg" />
     <Content Include="Content\flags\1x1\nc.svg" />
     <Content Include="Content\flags\1x1\ne.svg" />
     <Content Include="Content\flags\1x1\nf.svg" />
@@ -1288,6 +1308,8 @@
     <Content Include="Content\flags\1x1\pn.svg" />
     <Content Include="Content\flags\1x1\pr.svg" />
     <Content Include="Content\flags\1x1\ps.svg" />
+    <Content Include="Content\flags\1x1\pt-20.svg" />
+    <Content Include="Content\flags\1x1\pt-30.svg" />
     <Content Include="Content\flags\1x1\pt.svg" />
     <Content Include="Content\flags\1x1\pw.svg" />
     <Content Include="Content\flags\1x1\py.svg" />
@@ -1365,6 +1387,7 @@
     <Content Include="Content\flags\4x3\ad.svg" />
     <Content Include="Content\flags\4x3\ae.svg" />
     <Content Include="Content\flags\4x3\af.svg" />
+    <Content Include="Content\flags\4x3\afu.svg" />
     <Content Include="Content\flags\4x3\ag.svg" />
     <Content Include="Content\flags\4x3\ai.svg" />
     <Content Include="Content\flags\4x3\al.svg" />
@@ -1393,6 +1416,8 @@
     <Content Include="Content\flags\4x3\bm.svg" />
     <Content Include="Content\flags\4x3\bn.svg" />
     <Content Include="Content\flags\4x3\bo.svg" />
+    <Content Include="Content\flags\4x3\bq-bo.svg" />
+    <Content Include="Content\flags\4x3\bq-se.svg" />
     <Content Include="Content\flags\4x3\bq.svg" />
     <Content Include="Content\flags\4x3\br.svg" />
     <Content Include="Content\flags\4x3\bs.svg" />
@@ -1483,6 +1508,7 @@
     <Content Include="Content\flags\4x3\im.svg" />
     <Content Include="Content\flags\4x3\in.svg" />
     <Content Include="Content\flags\4x3\io.svg" />
+    <Content Include="Content\flags\4x3\iq-kr.svg" />
     <Content Include="Content\flags\4x3\iq.svg" />
     <Content Include="Content\flags\4x3\ir.svg" />
     <Content Include="Content\flags\4x3\is.svg" />
@@ -1537,6 +1563,7 @@
     <Content Include="Content\flags\4x3\my.svg" />
     <Content Include="Content\flags\4x3\mz.svg" />
     <Content Include="Content\flags\4x3\na.svg" />
+    <Content Include="Content\flags\4x3\nato.svg" />
     <Content Include="Content\flags\4x3\nc.svg" />
     <Content Include="Content\flags\4x3\ne.svg" />
     <Content Include="Content\flags\4x3\nf.svg" />
@@ -1561,6 +1588,8 @@
     <Content Include="Content\flags\4x3\pn.svg" />
     <Content Include="Content\flags\4x3\pr.svg" />
     <Content Include="Content\flags\4x3\ps.svg" />
+    <Content Include="Content\flags\4x3\pt-20.svg" />
+    <Content Include="Content\flags\4x3\pt-30.svg" />
     <Content Include="Content\flags\4x3\pt.svg" />
     <Content Include="Content\flags\4x3\pw.svg" />
     <Content Include="Content\flags\4x3\py.svg" />
@@ -1635,16 +1664,6 @@
     <Content Include="Content\flags\4x3\zm.svg" />
     <Content Include="Content\flags\4x3\zw.svg" />
     <Content Include="Content\flags\LICENSE.md" />
-    <Content Include="Content\bootstrap\helpers\_stacks.scss" />
-    <Content Include="Content\bootstrap\helpers\_vr.scss" />
-    <Content Include="Content\bootstrap\mixins\_backdrop.scss" />
-    <Content Include="Content\bootstrap\mixins\_color-scheme.scss" />
-    <Content Include="Content\bootstrap\_offcanvas.scss" />
-    <Content Include="Content\bootstrap\_placeholders.scss" />
-    <Content Include="Content\flag-icons\flag-icons.scss" />
-    <Content Include="Content\flag-icons\LICENSE.md" />
-    <Content Include="Content\flag-icons\_flag-icons-base.scss" />
-    <Content Include="Content\flag-icons\_flag-icons-list.scss" />
     <Content Include="Content\forum-admin.css">
       <DependentUpon>forum-admin.scss</DependentUpon>
     </Content>
@@ -2384,12 +2403,13 @@
     <Content Include="Resources\HelpMenuList.xml" />
     <Content Include="robots.txt" />
     <None Include="Content\forum-admin.scss" />
-    <Content Include="Scripts\choices\assets\scripts\.eslintrc.js" />
     <Content Include="Scripts\choices\assets\scripts\choices.js" />
     <Content Include="Scripts\codemirror.min.js" />
     <Content Include="Scripts\fileUploader.js" />
     <Content Include="Scripts\fileUploader.min.js" />
     <Content Include="Scripts\forum\bootstrap-touchspin.js" />
+    <Content Include="Scripts\forum\color-modes.js" />
+    <Content Include="Scripts\forum\yaf.Album.js" />
     <Content Include="Scripts\forum\yaf.hoverCard.js" />
     <Content Include="Scripts\forum\yaf.Notify.js" />
     <Content Include="Scripts\forum\yaf.contextMenu.js" />
@@ -2808,6 +2828,7 @@
     <Content Include="Content\forum\dropdowns.scss" />
     <Content Include="Content\forum\button-scroll.scss" />
     <Content Include="Content\InstallWizard.css.map" />
+    <Content Include="Content\forum\quotes.scss" />
     <None Include="Content\InstallWizard.scss" />
     <Content Include="Content\webfonts\fa-brands-400.woff2" />
     <Content Include="Content\webfonts\fa-regular-400.woff2" />
@@ -2917,6 +2938,8 @@
     <Content Include="Content\Themes\brite\bootstrap_email.json" />
     <Content Include="Content\Themes\brite\_bootswatch.scss" />
     <Content Include="Content\Themes\brite\_variables.scss" />
+    <Content Include="Content\Themes\versa\_bootswatch.scss" />
+    <Content Include="Content\Themes\versa\_variables.scss" />
     <None Include="package.json" />
     <Content Include="Resources\mimeTypes.json" />
     <Content Include="Scripts\codemirror.min.js.map" />
@@ -3025,7 +3048,7 @@ del *.xml</PostBuildEvent>
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties bundleconfig_1json__JSONSchema="" compilerconfig_1json__JSONSchema="" />
+      <UserProperties compilerconfig_1json__JSONSchema="" bundleconfig_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
 </Project>

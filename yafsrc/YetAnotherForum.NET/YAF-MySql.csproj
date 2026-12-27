@@ -1085,23 +1085,6 @@
     <Content Include="Content\favicons\favicon.ico" />
     <Content Include="Content\favicons\mstile-150x150.png" />
     <Content Include="Content\favicons\safari-pinned-tab.svg" />
-    <Content Include="Content\flags\1x1\ac.svg" />
-    <Content Include="Content\flags\1x1\cefta.svg" />
-    <Content Include="Content\flags\1x1\cp.svg" />
-    <Content Include="Content\flags\1x1\dg.svg" />
-    <Content Include="Content\flags\1x1\es-ga.svg" />
-    <Content Include="Content\flags\1x1\ic.svg" />
-    <Content Include="Content\flags\1x1\ta.svg" />
-    <Content Include="Content\flags\1x1\xx.svg" />
-    <Content Include="Content\flags\4x3\ac.svg" />
-    <Content Include="Content\flags\4x3\cefta.svg" />
-    <Content Include="Content\flags\4x3\cp.svg" />
-    <Content Include="Content\flags\4x3\dg.svg" />
-    <Content Include="Content\flags\4x3\ea.svg" />
-    <Content Include="Content\flags\4x3\es-ga.svg" />
-    <Content Include="Content\flags\4x3\ic.svg" />
-    <Content Include="Content\flags\4x3\ta.svg" />
-    <Content Include="Content\flags\4x3\xx.svg" />
     <Content Include="Content\bootstrap\helpers\_stacks.scss" />
     <Content Include="Content\bootstrap\helpers\_vr.scss" />
     <Content Include="Content\bootstrap\mixins\_backdrop.scss" />
@@ -1111,10 +1094,11 @@
     <Content Include="Content\flag-icons\_flag-icons-base.scss" />
     <Content Include="Content\flag-icons\_flag-icons-list.scss" />
     <Content Include="Content\flag-icons\flag-icons.scss" />
-    <Content Include="Content\flags\LICENSE.md" />
+    <Content Include="Content\flags\1x1\ac.svg" />
     <Content Include="Content\flags\1x1\ad.svg" />
     <Content Include="Content\flags\1x1\ae.svg" />
     <Content Include="Content\flags\1x1\af.svg" />
+    <Content Include="Content\flags\1x1\afu.svg" />
     <Content Include="Content\flags\1x1\ag.svg" />
     <Content Include="Content\flags\1x1\ai.svg" />
     <Content Include="Content\flags\1x1\al.svg" />
@@ -1122,7 +1106,9 @@
     <Content Include="Content\flags\1x1\ao.svg" />
     <Content Include="Content\flags\1x1\aq.svg" />
     <Content Include="Content\flags\1x1\ar.svg" />
+    <Content Include="Content\flags\1x1\arab.svg" />
     <Content Include="Content\flags\1x1\as.svg" />
+    <Content Include="Content\flags\1x1\asean.svg" />
     <Content Include="Content\flags\1x1\at.svg" />
     <Content Include="Content\flags\1x1\au.svg" />
     <Content Include="Content\flags\1x1\aw.svg" />
@@ -1141,6 +1127,8 @@
     <Content Include="Content\flags\1x1\bm.svg" />
     <Content Include="Content\flags\1x1\bn.svg" />
     <Content Include="Content\flags\1x1\bo.svg" />
+    <Content Include="Content\flags\1x1\bq-bo.svg" />
+    <Content Include="Content\flags\1x1\bq-se.svg" />
     <Content Include="Content\flags\1x1\bq.svg" />
     <Content Include="Content\flags\1x1\br.svg" />
     <Content Include="Content\flags\1x1\bs.svg" />
@@ -1152,6 +1140,7 @@
     <Content Include="Content\flags\1x1\ca.svg" />
     <Content Include="Content\flags\1x1\cc.svg" />
     <Content Include="Content\flags\1x1\cd.svg" />
+    <Content Include="Content\flags\1x1\cefta.svg" />
     <Content Include="Content\flags\1x1\cf.svg" />
     <Content Include="Content\flags\1x1\cg.svg" />
     <Content Include="Content\flags\1x1\ch.svg" />
@@ -1161,6 +1150,7 @@
     <Content Include="Content\flags\1x1\cm.svg" />
     <Content Include="Content\flags\1x1\cn.svg" />
     <Content Include="Content\flags\1x1\co.svg" />
+    <Content Include="Content\flags\1x1\cp.svg" />
     <Content Include="Content\flags\1x1\cr.svg" />
     <Content Include="Content\flags\1x1\cu.svg" />
     <Content Include="Content\flags\1x1\cv.svg" />
@@ -1169,17 +1159,21 @@
     <Content Include="Content\flags\1x1\cy.svg" />
     <Content Include="Content\flags\1x1\cz.svg" />
     <Content Include="Content\flags\1x1\de.svg" />
+    <Content Include="Content\flags\1x1\dg.svg" />
     <Content Include="Content\flags\1x1\dj.svg" />
     <Content Include="Content\flags\1x1\dk.svg" />
     <Content Include="Content\flags\1x1\dm.svg" />
     <Content Include="Content\flags\1x1\do.svg" />
     <Content Include="Content\flags\1x1\dz.svg" />
+    <Content Include="Content\flags\1x1\eac.svg" />
     <Content Include="Content\flags\1x1\ec.svg" />
     <Content Include="Content\flags\1x1\ee.svg" />
     <Content Include="Content\flags\1x1\eg.svg" />
     <Content Include="Content\flags\1x1\eh.svg" />
     <Content Include="Content\flags\1x1\er.svg" />
     <Content Include="Content\flags\1x1\es-ct.svg" />
+    <Content Include="Content\flags\1x1\es-ga.svg" />
+    <Content Include="Content\flags\1x1\es-pv.svg" />
     <Content Include="Content\flags\1x1\es.svg" />
     <Content Include="Content\flags\1x1\et.svg" />
     <Content Include="Content\flags\1x1\eu.svg" />
@@ -1218,12 +1212,14 @@
     <Content Include="Content\flags\1x1\hr.svg" />
     <Content Include="Content\flags\1x1\ht.svg" />
     <Content Include="Content\flags\1x1\hu.svg" />
+    <Content Include="Content\flags\1x1\ic.svg" />
     <Content Include="Content\flags\1x1\id.svg" />
     <Content Include="Content\flags\1x1\ie.svg" />
     <Content Include="Content\flags\1x1\il.svg" />
     <Content Include="Content\flags\1x1\im.svg" />
     <Content Include="Content\flags\1x1\in.svg" />
     <Content Include="Content\flags\1x1\io.svg" />
+    <Content Include="Content\flags\1x1\iq-kr.svg" />
     <Content Include="Content\flags\1x1\iq.svg" />
     <Content Include="Content\flags\1x1\ir.svg" />
     <Content Include="Content\flags\1x1\is.svg" />
@@ -1278,6 +1274,7 @@
     <Content Include="Content\flags\1x1\my.svg" />
     <Content Include="Content\flags\1x1\mz.svg" />
     <Content Include="Content\flags\1x1\na.svg" />
+    <Content Include="Content\flags\1x1\nato.svg" />
     <Content Include="Content\flags\1x1\nc.svg" />
     <Content Include="Content\flags\1x1\ne.svg" />
     <Content Include="Content\flags\1x1\nf.svg" />
@@ -1291,6 +1288,7 @@
     <Content Include="Content\flags\1x1\nz.svg" />
     <Content Include="Content\flags\1x1\om.svg" />
     <Content Include="Content\flags\1x1\pa.svg" />
+    <Content Include="Content\flags\1x1\pc.svg" />
     <Content Include="Content\flags\1x1\pe.svg" />
     <Content Include="Content\flags\1x1\pf.svg" />
     <Content Include="Content\flags\1x1\pg.svg" />
@@ -1301,6 +1299,8 @@
     <Content Include="Content\flags\1x1\pn.svg" />
     <Content Include="Content\flags\1x1\pr.svg" />
     <Content Include="Content\flags\1x1\ps.svg" />
+    <Content Include="Content\flags\1x1\pt-20.svg" />
+    <Content Include="Content\flags\1x1\pt-30.svg" />
     <Content Include="Content\flags\1x1\pt.svg" />
     <Content Include="Content\flags\1x1\pw.svg" />
     <Content Include="Content\flags\1x1\py.svg" />
@@ -1316,6 +1316,9 @@
     <Content Include="Content\flags\1x1\sd.svg" />
     <Content Include="Content\flags\1x1\se.svg" />
     <Content Include="Content\flags\1x1\sg.svg" />
+    <Content Include="Content\flags\1x1\sh-ac.svg" />
+    <Content Include="Content\flags\1x1\sh-hl.svg" />
+    <Content Include="Content\flags\1x1\sh-ta.svg" />
     <Content Include="Content\flags\1x1\sh.svg" />
     <Content Include="Content\flags\1x1\si.svg" />
     <Content Include="Content\flags\1x1\sj.svg" />
@@ -1331,6 +1334,7 @@
     <Content Include="Content\flags\1x1\sx.svg" />
     <Content Include="Content\flags\1x1\sy.svg" />
     <Content Include="Content\flags\1x1\sz.svg" />
+    <Content Include="Content\flags\1x1\ta.svg" />
     <Content Include="Content\flags\1x1\tc.svg" />
     <Content Include="Content\flags\1x1\td.svg" />
     <Content Include="Content\flags\1x1\tf.svg" />
@@ -1364,14 +1368,17 @@
     <Content Include="Content\flags\1x1\wf.svg" />
     <Content Include="Content\flags\1x1\ws.svg" />
     <Content Include="Content\flags\1x1\xk.svg" />
+    <Content Include="Content\flags\1x1\xx.svg" />
     <Content Include="Content\flags\1x1\ye.svg" />
     <Content Include="Content\flags\1x1\yt.svg" />
     <Content Include="Content\flags\1x1\za.svg" />
     <Content Include="Content\flags\1x1\zm.svg" />
     <Content Include="Content\flags\1x1\zw.svg" />
+    <Content Include="Content\flags\4x3\ac.svg" />
     <Content Include="Content\flags\4x3\ad.svg" />
     <Content Include="Content\flags\4x3\ae.svg" />
     <Content Include="Content\flags\4x3\af.svg" />
+    <Content Include="Content\flags\4x3\afu.svg" />
     <Content Include="Content\flags\4x3\ag.svg" />
     <Content Include="Content\flags\4x3\ai.svg" />
     <Content Include="Content\flags\4x3\al.svg" />
@@ -1379,7 +1386,9 @@
     <Content Include="Content\flags\4x3\ao.svg" />
     <Content Include="Content\flags\4x3\aq.svg" />
     <Content Include="Content\flags\4x3\ar.svg" />
+    <Content Include="Content\flags\4x3\arab.svg" />
     <Content Include="Content\flags\4x3\as.svg" />
+    <Content Include="Content\flags\4x3\asean.svg" />
     <Content Include="Content\flags\4x3\at.svg" />
     <Content Include="Content\flags\4x3\au.svg" />
     <Content Include="Content\flags\4x3\aw.svg" />
@@ -1398,6 +1407,8 @@
     <Content Include="Content\flags\4x3\bm.svg" />
     <Content Include="Content\flags\4x3\bn.svg" />
     <Content Include="Content\flags\4x3\bo.svg" />
+    <Content Include="Content\flags\4x3\bq-bo.svg" />
+    <Content Include="Content\flags\4x3\bq-se.svg" />
     <Content Include="Content\flags\4x3\bq.svg" />
     <Content Include="Content\flags\4x3\br.svg" />
     <Content Include="Content\flags\4x3\bs.svg" />
@@ -1409,6 +1420,7 @@
     <Content Include="Content\flags\4x3\ca.svg" />
     <Content Include="Content\flags\4x3\cc.svg" />
     <Content Include="Content\flags\4x3\cd.svg" />
+    <Content Include="Content\flags\4x3\cefta.svg" />
     <Content Include="Content\flags\4x3\cf.svg" />
     <Content Include="Content\flags\4x3\cg.svg" />
     <Content Include="Content\flags\4x3\ch.svg" />
@@ -1418,6 +1430,7 @@
     <Content Include="Content\flags\4x3\cm.svg" />
     <Content Include="Content\flags\4x3\cn.svg" />
     <Content Include="Content\flags\4x3\co.svg" />
+    <Content Include="Content\flags\4x3\cp.svg" />
     <Content Include="Content\flags\4x3\cr.svg" />
     <Content Include="Content\flags\4x3\cu.svg" />
     <Content Include="Content\flags\4x3\cv.svg" />
@@ -1426,17 +1439,22 @@
     <Content Include="Content\flags\4x3\cy.svg" />
     <Content Include="Content\flags\4x3\cz.svg" />
     <Content Include="Content\flags\4x3\de.svg" />
+    <Content Include="Content\flags\4x3\dg.svg" />
     <Content Include="Content\flags\4x3\dj.svg" />
     <Content Include="Content\flags\4x3\dk.svg" />
     <Content Include="Content\flags\4x3\dm.svg" />
     <Content Include="Content\flags\4x3\do.svg" />
     <Content Include="Content\flags\4x3\dz.svg" />
+    <Content Include="Content\flags\4x3\ea.svg" />
+    <Content Include="Content\flags\4x3\eac.svg" />
     <Content Include="Content\flags\4x3\ec.svg" />
     <Content Include="Content\flags\4x3\ee.svg" />
     <Content Include="Content\flags\4x3\eg.svg" />
     <Content Include="Content\flags\4x3\eh.svg" />
     <Content Include="Content\flags\4x3\er.svg" />
     <Content Include="Content\flags\4x3\es-ct.svg" />
+    <Content Include="Content\flags\4x3\es-ga.svg" />
+    <Content Include="Content\flags\4x3\es-pv.svg" />
     <Content Include="Content\flags\4x3\es.svg" />
     <Content Include="Content\flags\4x3\et.svg" />
     <Content Include="Content\flags\4x3\eu.svg" />
@@ -1475,12 +1493,14 @@
     <Content Include="Content\flags\4x3\hr.svg" />
     <Content Include="Content\flags\4x3\ht.svg" />
     <Content Include="Content\flags\4x3\hu.svg" />
+    <Content Include="Content\flags\4x3\ic.svg" />
     <Content Include="Content\flags\4x3\id.svg" />
     <Content Include="Content\flags\4x3\ie.svg" />
     <Content Include="Content\flags\4x3\il.svg" />
     <Content Include="Content\flags\4x3\im.svg" />
     <Content Include="Content\flags\4x3\in.svg" />
     <Content Include="Content\flags\4x3\io.svg" />
+    <Content Include="Content\flags\4x3\iq-kr.svg" />
     <Content Include="Content\flags\4x3\iq.svg" />
     <Content Include="Content\flags\4x3\ir.svg" />
     <Content Include="Content\flags\4x3\is.svg" />
@@ -1535,6 +1555,7 @@
     <Content Include="Content\flags\4x3\my.svg" />
     <Content Include="Content\flags\4x3\mz.svg" />
     <Content Include="Content\flags\4x3\na.svg" />
+    <Content Include="Content\flags\4x3\nato.svg" />
     <Content Include="Content\flags\4x3\nc.svg" />
     <Content Include="Content\flags\4x3\ne.svg" />
     <Content Include="Content\flags\4x3\nf.svg" />
@@ -1548,6 +1569,7 @@
     <Content Include="Content\flags\4x3\nz.svg" />
     <Content Include="Content\flags\4x3\om.svg" />
     <Content Include="Content\flags\4x3\pa.svg" />
+    <Content Include="Content\flags\4x3\pc.svg" />
     <Content Include="Content\flags\4x3\pe.svg" />
     <Content Include="Content\flags\4x3\pf.svg" />
     <Content Include="Content\flags\4x3\pg.svg" />
@@ -1558,6 +1580,8 @@
     <Content Include="Content\flags\4x3\pn.svg" />
     <Content Include="Content\flags\4x3\pr.svg" />
     <Content Include="Content\flags\4x3\ps.svg" />
+    <Content Include="Content\flags\4x3\pt-20.svg" />
+    <Content Include="Content\flags\4x3\pt-30.svg" />
     <Content Include="Content\flags\4x3\pt.svg" />
     <Content Include="Content\flags\4x3\pw.svg" />
     <Content Include="Content\flags\4x3\py.svg" />
@@ -1573,6 +1597,9 @@
     <Content Include="Content\flags\4x3\sd.svg" />
     <Content Include="Content\flags\4x3\se.svg" />
     <Content Include="Content\flags\4x3\sg.svg" />
+    <Content Include="Content\flags\4x3\sh-ac.svg" />
+    <Content Include="Content\flags\4x3\sh-hl.svg" />
+    <Content Include="Content\flags\4x3\sh-ta.svg" />
     <Content Include="Content\flags\4x3\sh.svg" />
     <Content Include="Content\flags\4x3\si.svg" />
     <Content Include="Content\flags\4x3\sj.svg" />
@@ -1588,6 +1615,7 @@
     <Content Include="Content\flags\4x3\sx.svg" />
     <Content Include="Content\flags\4x3\sy.svg" />
     <Content Include="Content\flags\4x3\sz.svg" />
+    <Content Include="Content\flags\4x3\ta.svg" />
     <Content Include="Content\flags\4x3\tc.svg" />
     <Content Include="Content\flags\4x3\td.svg" />
     <Content Include="Content\flags\4x3\tf.svg" />
@@ -1621,11 +1649,13 @@
     <Content Include="Content\flags\4x3\wf.svg" />
     <Content Include="Content\flags\4x3\ws.svg" />
     <Content Include="Content\flags\4x3\xk.svg" />
+    <Content Include="Content\flags\4x3\xx.svg" />
     <Content Include="Content\flags\4x3\ye.svg" />
     <Content Include="Content\flags\4x3\yt.svg" />
     <Content Include="Content\flags\4x3\za.svg" />
     <Content Include="Content\flags\4x3\zm.svg" />
     <Content Include="Content\flags\4x3\zw.svg" />
+    <Content Include="Content\flags\LICENSE.md" />
     <Content Include="Content\forum-admin.css">
       <DependentUpon>forum-admin.scss</DependentUpon>
     </Content>
@@ -1739,6 +1769,11 @@
     <Content Include="Content\forum-admin.css.map" />
     <Content Include="Content\forum.css.map" />
     <Content Include="Content\fontawesome-extensions.scss" />
+    <Content Include="Content\favicons\android-chrome-144x144.webp" />
+    <Content Include="Content\favicons\apple-touch-icon.webp" />
+    <Content Include="Content\favicons\favicon-16x16.webp" />
+    <Content Include="Content\favicons\favicon-32x32.webp" />
+    <Content Include="Content\favicons\mstile-150x150.webp" />
     <None Include="Content\forum\attachments-upload.scss" />
     <None Include="Content\forum\cookie-alert.scss" />
     <Content Include="Content\InstallWizard.css">
@@ -2365,7 +2400,6 @@
     <Content Include="Resources\HelpMenuList.xml" />
     <Content Include="robots.txt" />
     <None Include="Content\forum-admin.scss" />
-    <Content Include="Scripts\choices\assets\scripts\.eslintrc.js" />
     <Content Include="Scripts\choices\assets\scripts\choices.js" />
     <Content Include="Scripts\codemirror.min.js" />
     <Content Include="Scripts\fileUploader.js" />
@@ -2790,6 +2824,7 @@
     <Content Include="Content\forum\dropdowns.scss" />
     <Content Include="Content\forum\button-scroll.scss" />
     <Content Include="Content\InstallWizard.css.map" />
+    <Content Include="Content\forum\quotes.scss" />
     <None Include="Content\InstallWizard.scss" />
     <Content Include="Content\webfonts\fa-brands-400.woff2" />
     <Content Include="Content\webfonts\fa-regular-400.woff2" />
@@ -2899,6 +2934,8 @@
     <Content Include="Content\Themes\brite\bootstrap_email.json" />
     <Content Include="Content\Themes\brite\_bootswatch.scss" />
     <Content Include="Content\Themes\brite\_variables.scss" />
+    <Content Include="Content\Themes\versa\_bootswatch.scss" />
+    <Content Include="Content\Themes\versa\_variables.scss" />
     <None Include="package.json" />
     <Content Include="Resources\mimeTypes.json" />
     <Content Include="Scripts\codemirror.min.js.map" />
@@ -3005,7 +3042,7 @@ del *.xml</PostBuildEvent>
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties compilerconfig_1json__JSONSchema="" bundleconfig_1json__JSONSchema="" />
+      <UserProperties bundleconfig_1json__JSONSchema="" compilerconfig_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
 </Project>
