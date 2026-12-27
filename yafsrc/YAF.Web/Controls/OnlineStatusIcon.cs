@@ -69,7 +69,7 @@ public class OnlineStatusIcon : BaseControl
         {
             // suspended
             writer.WriteAttribute(nameof(HtmlTextWriterAttribute.Class), "align-middle text-warning user-suspended me-1");
-            writer.WriteAttribute(nameof(HtmlTextWriterAttribute.Title), this.GetTextFormatted("USERSUSPENDED", this.Suspended.Value));
+            writer.WriteAttribute(nameof(HtmlTextWriterAttribute.Title), this.GetTextFormatted("USERSUSPENDED", this.Get<IDateTimeService>().FormatDateTime(this.Suspended.Value)));
         }
         else
         {
