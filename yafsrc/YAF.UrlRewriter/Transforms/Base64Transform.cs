@@ -35,5 +35,5 @@ public sealed class Base64DecodeTransform : IRewriteTransform
     /// <summary>
     /// The name of the action.
     /// </summary>
-    public string Name => Constants.TransformBase64;
+    public string Name => Constants.TransformBase64Decode;
 }
