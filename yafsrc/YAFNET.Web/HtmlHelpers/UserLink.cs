@@ -281,7 +281,9 @@ public static class UserLinkHtmlHelper
             // suspended
             status.AddCssClass("position-absolute top-0 start-100 translate-middle p-1 bg-warning border border-light rounded-circle");
 
-            var text = localization.GetTextFormatted("USERSUSPENDED", suspended.Value);
+            var text = localization.GetTextFormatted(
+                "USERSUSPENDED",
+                context.Get<IDateTimeService>().FormatDateTime(suspended.Value));
 
             status.MergeAttribute(
                 HtmlAttribute.Title,

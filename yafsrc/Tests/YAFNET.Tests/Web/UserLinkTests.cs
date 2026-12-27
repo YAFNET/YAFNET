@@ -32,6 +32,7 @@ using NSubstitute;
 
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Interfaces;
+using YAF.Types.Interfaces.Services;
 using YAF.Web.HtmlHelpers;
 
 /// <summary>
@@ -44,13 +45,19 @@ public class UserLinkTests
 {
     private TestBoardContext board;
 
+    private readonly IDateTimeService dates = Substitute.For<IDateTimeService>();
+
     private readonly IHtmlHelper html = Substitute.For<IHtmlHelper>();
 
     [SetUp]
     public void SetUp()
     {
         this.board = new TestBoardContext(
-            b => b.RegisterInstance(Substitute.For<IPermissions>()).As<IPermissions>());
+            b =>
+            {
+                b.RegisterInstance(Substitute.For<IPermissions>()).As<IPermissions>();
+                b.RegisterInstance(this.dates).As<IDateTimeService>();
+            });
 
         this.board.BoardSettings.ShowUserOnlineStatus = false;
         this.board.Localization.Add("COMMON", "VIEW_USRPROFILE", "View profile");
@@ -88,6 +95,18 @@ public class UserLinkTests
         link.Should().Contain("class=\"btn btn-sm btn-outline-secondary position-relative fw-bold\"");
         link.Should().Contain("title=\"View profile\"", "without the permission to view profiles there is no hover card")
             .And.NotContain("data-hovercard");
+    }
+
+    [Test]
+    public void The_End_Of_A_Suspension_Has_The_Date_Format_And_Time_Zone_Of_The_Reader()
+    {
+        var suspended = new DateTime(2026, 5, 6, 7, 8, 9, DateTimeKind.Utc);
+        this.board.BoardSettings.ShowUserOnlineStatus = true;
+        this.board.Localization.Add("COMMON", "USERSUSPENDED", "Suspended until {0}");
+        this.board.Cache.Set(YAF.Types.Constants.Constants.Cache.UsersOnlineStatus, new List<YAF.Types.Objects.Model.ActiveUser>());
+        this.dates.FormatDateTime(suspended).Returns("date of the reader");
+
+        Render(this.html.UserLink(7, "Alice", suspended, string.Empty)).Should().Contain("title=\"Suspended until date of the reader\"");
     }
 
     private static string Render(IHtmlContent content)
