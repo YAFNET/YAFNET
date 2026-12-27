@@ -2,14 +2,6 @@ YetAnotherForum.NET Changelog
 ====================
 
 # YetAnotherForum.NET v4.2.4
-## 🛠️ Improvements
-* For developers: members nothing in the forum used were removed: IDbAccess.GetCommand (with DbAccessBase.MapParameters and DbCommand.ReplaceCommandText), IDbAccess.CreateConnection (CreateConnectionOpen stays), IRepository.DeleteByIdsAsync, and Delete(userId) of the read tracking repositories (TopicReadTracking, ForumReadTracking)
-* For developers: the example module ExampleBBCodeModule was removed, the new wiki page "BB code extensions" explains how to write a BB code with and without a module (also as a plugin)
-* For developers: more classes and members of YAFNET.Types and YAFNET.Core that nothing used were removed: ILocatablePageExtensions, INavigatablePage, IRequireStartupServices, IAuthBase, SimpleEvent, MailRequest, UpdateDBFailureType, QueryCollectionExtensions, StreamExtensions, BackgroundTaskExtensions, IObjectStore.CountOf, and the attribute show-attachments of the message tag helpers (it had no effect)
-* For developers: helpers that only the tests called were removed: the api AccessMask/SetGroupMask (AccessMaskController) with JavaScriptBlocks.SetGroupMaskJs (the edit role page saves the access masks itself), DateTimeHelper.DateDiffDay, HtmlTagHelper.IsValidTag, IPHelper.IsRoutable, ValidationHelper.IsValidInt, PostDataHelper.CanAttach, UnicodeEncoder.EncodeWithoutUnicode, AdminPage.GetItemColor, TypeDictionary.AsInt, FlagsBase.EnumToIndex, HasInterface, GetFirstOrDefault (NameValueCollection), SystemInitializeExecuteScripts, and the repository methods IsParentsChecker, GetTopic (use GetById) and MessageReporterAsync
-* Forum list: the link of a sub forum with a remote url opens the other website directly, not the forum page that redirects to it
-* For developers: more members nothing in the forum used were removed: RuleDescription of the BB code rules (IReplaceRule, BaseReplaceRule), IAspNetUsersHelper.Users, AchievementDefaults.Keys, BoardFolders.Images, NotificationHub.SendNewActivityAsync
-
 ## 🐞 Bug fixes
 * Ranks: a user whose rank belongs to another board was promoted to a ladder rank of that other board, now to the highest ladder rank of the own board the number of posts allows
 * Upgrade from YAF.NET 3.0.0 - 3.1.2 (SQLite): the upgrade stopped with "index idx_topictag_topicid already exists" (migration 84) or "SQLite can't change a column of an existing table" (migration 86); the table of the topic tags is created again with its rows, a tag that is there twice for a topic is kept once, and the text columns stay as they are (SQLite does not limit their length)
