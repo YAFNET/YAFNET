@@ -355,21 +355,18 @@ public class BBCodeEditor : TextEditor
                 customBbCodesWithToolbar.ForEach(
                     row =>
                         {
-                            var name = row.Name;
-
                             var onclickJs = row.OnClickJS.IsSet()
                                                 ? row.OnClickJS
                                                 : $"setStyle('{row.Name.Trim()}','')";
 
                             writer.WriteLine(
                                 """
-                                <button type="button" class="btn btn-primary" onclick="{2}" title="{1}"{3}>
+                                <button type="button" class="btn btn-primary" onclick="{2}" title="{1}">
                                               <i class="fab fa-{0}"></i></button>
                                 """,
                                 row.Name.ToLower(),
                                 this.Get<IBBCode>().LocalizeCustomBBCodeElement(row.Description.Trim()),
-                                onclickJs,
-                                name);
+                                onclickJs);
                         });
             }
 
