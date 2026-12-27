@@ -59,7 +59,7 @@ public class UserLinkBBCodeModule : BBCodeControl
                 return;
             }
 
-            var badgeColor = boardUser == BoardContext.Current.PageUser ? "text-bg-primary" : "text-bg-secondary";
+            var badgeColor = boardUser.ID == BoardContext.Current.PageUserID ? "text-bg-primary" : "text-bg-secondary";
 
             stringBuilder.Append("<!-- BEGIN user link -->");
             stringBuilder.Append("<span class=\"badge rounded-pill ");

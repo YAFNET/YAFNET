@@ -283,7 +283,7 @@ public class BBCodeModulesTests
     {
         this.AddCode("USERLINK", @"\[userlink\](?<inner>.+?)\[\/userlink\]", typeof(UserLinkBBCodeModule));
 
-        this.db.AddUser("Known", u => u.ProviderUserKey = "key-known");
+        var known = this.db.AddUser("Known", u => u.ProviderUserKey = "key-known");
         this.users.GetUserByNameAsync("Known").Returns(new AspNetUsers { Id = "key-known", UserName = "Known" });
         this.users.GetUserByNameAsync("Orphan").Returns(new AspNetUsers { Id = "key-orphan", UserName = "Orphan" });
         this.board.LinkBuilder.GetUserProfileLink(Arg.Any<int>(), "Known").Returns("/profile/known");
@@ -291,6 +291,10 @@ public class BBCodeModulesTests
         var html = await this.FormatAsync("[userlink]@Known[/userlink]");
 
         html.Should().Contain("href=\"/profile/known\"").And.Contain("@Known").And.Contain("text-bg-secondary", "another user");
+
+        // the own name is highlighted
+        this.board.LoginAs(known);
+        (await this.FormatAsync("[userlink]Known[/userlink]")).Should().Contain("text-bg-primary");
 
         (await this.FormatAsync("[userlink]Orphan[/userlink]")).Should().Be("Orphan", "an account without a forum user is a name");
         (await this.FormatAsync($"[userlink]{new string('x', 51)}[/userlink]")).Should().BeEmpty("a name is at most 50 characters");
