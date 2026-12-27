@@ -161,27 +161,35 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
     /// <summary>
     /// An image of the album opens in the lightbox: the position, the previews, the labels and the keys.
     /// </summary>
-    [Test, DependsOnTest(nameof(AddAdditionalImageTest))]
+    [Test, DependsOnTest(nameof(AddNewUserAlbumTest))]
     public async Task OpenImageInLightboxTest()
     {
         await this.Fixture.Context.GotoPageAsync(
             this.TestSettings.TestForumUrl,
             async page =>
                 {
-                    // Log user in first!
-                    Assert.That(
-                        await page.LoginUserAsync(
-                            this.TestSettings,
-                            this.TestSettings.TestUserName,
-                            this.TestSettings.TestUserPassword), Is.True,
-                        "Login failed");
+                    // a new user without albums
+                    await page.RegisterNewTestUserAsync(this.TestSettings, this.Fixture.SmtpServer);
 
-                    await page.GotoAsync($"{this.TestSettings.TestForumUrl}MyAccount");
+                    await page.GotoAsync($"{this.TestSettings.TestForumUrl}EditAlbumImages/new");
 
-                    await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
+                    await page.Locator("#AlbumTitle").FillAsync("Lightbox");
+                    await page.Locator("#ImageFiles").SetInputFilesAsync(
+                        [
+                            Path.GetFullPath(@"..\..\..\..\testfiles\avatar.png"),
+                            Path.GetFullPath(@"..\..\..\..\testfiles\testImage.jpg")
+                        ]);
+                    await page.SubmitAndWaitAsync(page.Locator("//button[contains(@formaction,'Upload')]"));
+
+                    var albumUrl = new Uri(
+                        new Uri(page.Url),
+                        await page.Locator(".edit-album-actions a").First.GetAttributeAsync("href")).ToString();
+
+                    // the first album unlocks an achievement, its dialog would cover the images
+                    await page.DismissAchievementsAsync(this.TestSettings);
 
                     // View Album
-                    await page.SubmitAndWaitAsync(page.Locator(".album-card .album-cover-link").First);
+                    await page.GotoAsync(albumUrl);
 
                     await page.Locator(".album-image-grid .album-cover-link").First.ClickAsync();
 
