@@ -6659,172 +6659,418 @@ var lightbox = function(e) {
         value: e,
         enumerable: !0
     }), e)))(e, 1);
-    var c = class t {
-        hash;
+    var c = e => `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${e}</svg>`, l = {
+        close: c(`<path d="M6 6l12 12M18 6L6 18"/>`),
+        previous: c(`<path d="M15 5l-7 7 7 7"/>`),
+        next: c(`<path d="M9 5l7 7-7 7"/>`),
+        zoom: c(`<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/>`),
+        original: c(`<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>`),
+        download: c(`<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>`),
+        error: c(`<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>`)
+    }, u = {
+        title: `Image viewer`,
+        close: `Close`,
+        previous: `Previous`,
+        next: `Next`,
+        zoom: `Zoom`,
+        original: `Open original`,
+        download: `Download`,
+        item: `Image {0} of {1}`,
+        error: `The image could not be loaded.`
+    }, d = /\.(png|jpe?g|jfif|gif|svg|webp|avif|bmp|ico)$/i, f = class t {
         settings;
-        modalOptions;
-        carouselOptions;
+        labels;
+        icons;
         el;
-        src;
-        sources;
-        type;
-        carouselElement;
+        items;
+        index;
         modalElement;
+        carouselElement;
         modal;
+        isOpening = !1;
+        isClosedWhileOpening = !1;
         carousel;
         static allowedEmbedTypes = [ `embed`, `youtube`, `vimeo`, `instagram`, `url` ];
         static allowedMediaTypes = [ ...t.allowedEmbedTypes, `image`, `html` ];
         static defaultSelector = `[data-toggle="lightbox"]`;
-        constructor(t, n = {}) {
-            this.hash = this.randomHash(), this.settings = Object.assign({}, e.Modal.Default, e.Carousel.Default, {
+        static defaults = {};
+        constructor(n, r = {}) {
+            this.settings = {
+                ...e.Modal.Default,
+                ...e.Carousel.Default,
                 interval: !1,
-                target: `[data-toggle="lightbox"]`,
+                target: t.defaultSelector,
                 gallery: ``,
-                size: `xl`,
-                constrain: !0
-            }, n), this.modalOptions = this.setOptionsFromSettings(e.Modal.Default), 
-            this.carouselOptions = this.setOptionsFromSettings(e.Carousel.Default), 
-            typeof t == `string` && (this.settings.target = t, t = document.querySelector(t)), 
-            this.el = t, this.type = t.dataset.type || ``, t.dataset.size && (this.settings.size = t.dataset.size), 
-            this.src = this.getSrc(t), this.sources = this.getGalleryItems(), this.createCarousel(), 
-            this.createModal();
+                size: `fullscreen`,
+                constrain: !0,
+                thumbnails: !0,
+                ...t.defaults,
+                ...r
+            }, this.labels = {
+                ...u,
+                ...t.defaults.labels,
+                ...r.labels
+            }, this.icons = {
+                ...l,
+                ...t.defaults.icons,
+                ...r.icons
+            }, typeof n == `string` && (this.settings.target = n, n = document.querySelector(n)), 
+            this.el = n, n.dataset.size && (this.settings.size = n.dataset.size);
+            let i = this.getItem(n);
+            this.items = this.getGalleryItems(i), this.index = Math.max(this.items.findIndex(e => this.isSame(e, i)), 0);
         }
         show() {
-            document.body.appendChild(this.modalElement), this.modal.show();
+            this.modalElement || (this.create(), this.isOpening = !0, this.isClosedWhileOpening = !1), 
+            document.body.appendChild(this.modalElement), this.modal.show(), this.isOpening && this.settings.focus && this.modalElement.focus();
         }
         hide() {
-            this.modal.hide();
+            this.isOpening ? this.isClosedWhileOpening = !0 : this.modalElement && this.modal.hide();
         }
-        setOptionsFromSettings(e) {
-            return Object.keys(e).reduce((e, t) => Object.assign(e, {
-                [t]: this.settings[t]
-            }), {});
+        getItem(e) {
+            let t = e.dataset.type || ``, n = e.dataset.src || e.dataset.remote || e.href || `https://placehold.co/1600x900`, r = e.title || e.dataset.bsOriginalTitle || e.dataset.title || ``, i = e.dataset.caption || e.dataset.footer || ``, a = e instanceof HTMLImageElement ? e : e.querySelector(`img`), o = d.test(r);
+            return {
+                ...this.getMedia(t, n),
+                caption: i || (o ? `` : r),
+                fileName: o ? r : ``,
+                thumbnail: a ? a.currentSrc || a.src : ``
+            };
         }
-        getSrc(e) {
-            let t = e.dataset.src || e.dataset.remote || e.href || `https://placehold.co/1600x900`;
-            if (e.dataset.type === `html` || e.dataset.type === `image`) return t;
-            /https?:\/\//.test(t) || (t = window.location.origin + t);
-            let n = new URL(t);
-            return (e.dataset.footer || e.dataset.caption) && n.searchParams.set(`caption`, e.dataset.footer || e.dataset.caption || ``), 
-            n.toString();
+        getItemOfSource(e) {
+            let n = t.allowedMediaTypes.find(t => e.startsWith(t) && (t === `html` || /^(https?:|\/|data:)/i.test(e.slice(t.length)))) || ``, r = e.slice(n.length), i = ``;
+            if (n !== `html` && /[?&]caption=/.test(r)) try {
+                let e = new URL(r, document.baseURI);
+                i = e.searchParams.get(`caption`) || ``, e.searchParams.delete(`caption`), 
+                r = e.toString();
+            } catch {}
+            return {
+                ...this.getMedia(n, r),
+                caption: i,
+                fileName: ``,
+                thumbnail: ``
+            };
         }
-        getGalleryItems() {
-            let e;
-            if (this.settings.gallery) {
-                if (Array.isArray(this.settings.gallery)) return this.settings.gallery;
-                e = this.settings.gallery;
-            } else this.el.dataset.gallery && (e = this.el.dataset.gallery);
-            return e ? [ ...new Set(Array.from(document.querySelectorAll(`[data-gallery="${e}"]`), e => {
-                let t = e;
-                return `${t.dataset.type || ``}${this.getSrc(t)}`;
-            })) ] : [ `${this.type || ``}${this.src}` ];
+        getGalleryItems(e) {
+            let {
+                gallery: t
+            } = this.settings, n = [];
+            if (Array.isArray(t)) n = t.map(e => this.getItemOfSource(e)); else {
+                let e = t || this.el.dataset.gallery;
+                e && (n = Array.from(document.querySelectorAll(`[data-gallery]`)).filter(t => t.dataset.gallery === e).map(e => this.getItem(e)));
+            }
+            return (n = n.filter((e, t) => n.findIndex(t => this.isSame(e, t)) === t)).length ? n : [ e ];
         }
-        escapeHtml(e) {
-            return e.replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`).replace(/"/g, `&quot;`).replace(/'/g, `&#39;`);
+        isSame(e, t) {
+            return e.kind === t.kind && e.src === t.src;
         }
-        getYoutubeId(e) {
-            let t = e.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
-            return t && t[2].length === 11 ? t[2] : !1;
+        getMedia(e, t) {
+            if (e === `html`) return {
+                kind: `html`,
+                src: t
+            };
+            let n = this.parse(t);
+            if (!n) return {
+                kind: `image`,
+                src: t
+            };
+            if (e !== `image`) {
+                let t = this.getEmbedUrl(n);
+                if (t) return {
+                    kind: `embed`,
+                    src: t
+                };
+                if ((e === `embed` || e === `url`) && this.isWebAddress(n)) return {
+                    kind: `embed`,
+                    src: n.toString()
+                };
+            }
+            return {
+                kind: `image`,
+                src: n.toString()
+            };
         }
-        getYoutubeLink(e) {
-            let t = this.getYoutubeId(e);
-            if (!t) return !1;
-            let n = e.split(`?`);
-            return `https://www.youtube.com/embed/${t}${n.length > 1 ? `?${n[1]}` : ``}`;
+        parse(e) {
+            try {
+                return new URL(e, document.baseURI);
+            } catch {}
         }
-        getInstagramEmbed(e) {
-            if (/instagram/.test(e)) return e += /\/embed$/.test(e) ? `` : `/embed`, 
-            `<iframe src="${this.escapeHtml(e)}" class="start-50 translate-middle-x" style="max-width: 500px" frameborder="0" scrolling="no" allowtransparency="true"></iframe>`;
+        isWebAddress(e) {
+            return e.protocol === `https:` || e.protocol === `http:`;
         }
-        isEmbed(e) {
-            let n = RegExp(`(${t.allowedEmbedTypes.join(`|`)})`).test(e), r = /\.(png|jpe?g|gif|svg|webp)/i.test(e) || this.el.dataset.type === `image`;
-            return n || !r;
+        getEmbedUrl(e) {
+            if (!this.isWebAddress(e)) return;
+            let t = e.hostname.replace(/^(www|m)\./, ``), n = new URLSearchParams(e.search);
+            n.delete(`v`), n.delete(`caption`);
+            let r = n.toString() ? `?${n}` : ``;
+            if (t === `youtu.be` || /^youtube(-nocookie)?\.com$/.test(t)) {
+                let n = t === `youtu.be` ? e.pathname.slice(1) : e.searchParams.get(`v`) || /^\/(?:embed|shorts|live|v)\/([^/]+)/.exec(e.pathname)?.[1];
+                return n && /^[\w-]{11}$/.test(n) ? `https://www.youtube.com/embed/${n}${r}` : void 0;
+            }
+            if (t === `vimeo.com` || t === `player.vimeo.com`) {
+                let t = /^\/(?:video\/)?(\d+)/.exec(e.pathname)?.[1];
+                return t ? `https://player.vimeo.com/video/${t}${r}` : void 0;
+            }
+            if (t === `instagram.com`) {
+                let t = /^\/(?:p|reel|tv)\/[\w-]+/.exec(e.pathname)?.[0];
+                return t ? `https://www.instagram.com${t}/embed` : void 0;
+            }
+        }
+        element(e, t, n = {}) {
+            let r = document.createElement(e);
+            return r.className = t, Object.entries(n).forEach(([ e, t ]) => r.setAttribute(e, t)), 
+            r;
+        }
+        button(e, t, n = ``) {
+            let r = this.element(e, `lightbox-btn lightbox-${t} ${n}`.trim(), {
+                title: this.labels[t],
+                "aria-label": this.labels[t]
+            });
+            return e === `button` && r.setAttribute(`type`, `button`), r.append(this.icon(t)), 
+            r;
+        }
+        icon(e) {
+            let t = this.element(`span`, `lightbox-icon`, {
+                "aria-hidden": `true`
+            });
+            return t.innerHTML = this.icons[e], t;
+        }
+        itemLabel(e) {
+            return this.labels.item.replace(`{0}`, `${e + 1}`).replace(`{1}`, `${this.items.length}`);
+        }
+        create() {
+            this.modalElement = this.element(`div`, `modal lightbox fade`, {
+                tabindex: `-1`,
+                "aria-label": this.labels.title
+            });
+            let t = this.element(`div`, `modal-dialog modal-dialog-centered modal-${this.settings.size}`), n = this.element(`div`, `modal-content lightbox-content`), r = this.element(`div`, `lightbox-stage`);
+            if (r.append(this.createCarousel()), this.items.length > 1) {
+                let e = this.button(`button`, `previous`, `lightbox-arrow`), t = this.button(`button`, `next`, `lightbox-arrow`);
+                e.addEventListener(`click`, () => this.carousel.prev()), t.addEventListener(`click`, () => this.carousel.next()), 
+                r.append(e, t);
+            }
+            n.append(this.createToolbar(), r, this.createFooter()), t.append(n), 
+            this.modalElement.append(t), this.initEvents(), this.carousel = new e.Carousel(this.carouselElement, {
+                ...this.pickOptions(e.Carousel.Default),
+                ride: this.settings.interval ? `carousel` : !1,
+                keyboard: !1
+            }), this.modal = new e.Modal(this.modalElement, {
+                ...this.pickOptions(e.Modal.Default),
+                backdrop: !1
+            }), this.update(this.index);
+        }
+        pickOptions(e) {
+            return Object.fromEntries(Object.keys(e).map(e => [ e, this.settings[e] ]));
+        }
+        createToolbar() {
+            let e = this.element(`div`, `lightbox-toolbar`), t = this.element(`div`, `lightbox-actions`), n = this.button(`button`, `zoom`);
+            n.addEventListener(`click`, () => this.toggleZoom());
+            let r = this.button(`a`, `original`);
+            r.target = `_blank`, r.rel = `noopener noreferrer`;
+            let i = this.button(`button`, `close`);
+            return i.addEventListener(`click`, () => this.hide()), t.append(n, r, this.button(`a`, `download`), i), 
+            e.append(this.element(`span`, `lightbox-counter`), this.element(`span`, `lightbox-title`), t), 
+            e;
+        }
+        createFooter() {
+            let e = this.element(`div`, `lightbox-footer`);
+            if (e.append(this.element(`div`, `lightbox-caption`, {
+                "aria-live": `polite`
+            })), this.items.length > 1 && this.settings.thumbnails) {
+                let t = this.element(`div`, `lightbox-thumbnails`);
+                this.items.forEach((e, n) => {
+                    let r = this.element(`button`, `lightbox-thumbnail`, {
+                        type: `button`,
+                        "aria-label": [ this.itemLabel(n), e.caption || e.fileName ].filter(Boolean).join(`: `)
+                    });
+                    if (e.thumbnail) {
+                        let t = this.element(`img`, ``, {
+                            alt: ``
+                        });
+                        t.addEventListener(`error`, () => t.replaceWith(`${n + 1}`)), 
+                        t.src = e.thumbnail, r.append(t);
+                    } else r.textContent = `${n + 1}`;
+                    r.addEventListener(`click`, () => this.carousel.to(n)), t.append(r);
+                }), e.append(t);
+            }
+            return e;
         }
         createCarousel() {
-            let n = document.createElement(`template`), r = t.allowedMediaTypes.join(`|`), i = this.sources.map((e, t) => {
-                e = e.replace(/\/$/, ``);
-                let n = RegExp(`^(${r})`, `i`), i = /^html/.test(e), a = /^image/.test(e);
-                n.test(e) && (e = e.replace(n, ``));
-                let o = this.settings.constrain ? `mw-100 mh-100 h-auto w-auto m-auto top-0 end-0 bottom-0 start-0` : `h-100 w-100`, s = new URLSearchParams(e.split(`?`)[1]), c = ``, l = e;
-                if (s.get(`caption`)) try {
-                    let t = new URL(e);
-                    t.searchParams.delete(`caption`), l = t.toString(), c = `<div class="d-none d-md-block" style="z-index:2"><p class="text-bg-dark text-center p-1">${this.escapeHtml(s.get(`caption`) || ``)}</p></div>`;
-                } catch {
-                    l = e;
+            let e = this.element(`div`, `carousel-inner`);
+            return this.items.forEach((t, n) => {
+                let r = this.element(`div`, `carousel-item lightbox-slide${n === this.index ? ` active` : ``}`, {
+                    "data-state": t.kind === `html` ? `loaded` : `waiting`
+                });
+                if (t.kind === `html`) {
+                    let e = this.element(`div`, `lightbox-html`);
+                    e.innerHTML = t.src, r.append(e);
                 }
-                let u = `<img src="${this.escapeHtml(l)}" class="d-block ${o} img-fluid" style="z-index: 1; object-fit: contain;" />`, d = ``, f = this.getInstagramEmbed(e), p = this.getYoutubeLink(e);
-                return this.isEmbed(e) && !a && (p && (e = p, d = `title="YouTube video player" frameborder="0" allow="accelerometer autoplay clipboard-write encrypted-media gyroscope picture-in-picture"`), 
-                u = f || `<img src="${this.escapeHtml(e)}" ${d} class="d-block mw-100 mh-100 h-auto w-auto m-auto top-0 end-0 bottom-0 start-0 img-fluid" style="z-index: 1; object-fit: contain;" />`), 
-                i && (u = e), `
-          <div class="carousel-item ${t ? `` : `active`}" style="min-height: 100px">
-            <div class="position-absolute top-50 start-50 translate-middle text-white"><div class="spinner-border" style="width: 3rem; height: 3rem" role="status"></div></div>
-            <div class="ratio ratio-16x9" style="background-color: #000;">${u}</div>
-            ${c}
-          </div>`;
-            }).join(``), a = this.sources.length < 2 ? `` : `
-        <button id="#lightboxCarousel-${this.hash}-prev" class="carousel-control-prev" type="button" data-bs-target="#lightboxCarousel-${this.hash}" data-bs-slide="prev">
-          <span class="btn btn-primary carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button id="#lightboxCarousel-${this.hash}-next" class="carousel-control-next" type="button" data-bs-target="#lightboxCarousel-${this.hash}" data-bs-slide="next">
-          <span class="btn btn-primary carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>`, o = `
-      <div class="carousel-indicators" style="bottom: -40px">
-        ${this.sources.map((e, t) => `
-            <button type="button" data-bs-target="#lightboxCarousel-${this.hash}" data-bs-slide-to="${t}" class="${t === 0 ? `active` : ``}" aria-current="${t === 0 ? `true` : `false`}" aria-label="Slide ${t + 1}"></button>`).join(``)}
-      </div>`;
-            n.innerHTML = `
-      <div id="lightboxCarousel-${this.hash}" class="lightbox-carousel carousel slide" data-bs-ride="carousel" data-bs-interval="${this.carouselOptions.interval}">
-        <div class="carousel-inner">${i}</div>
-        ${o}
-        ${a}
-      </div>`.trim(), this.carouselElement = n.content.firstChild;
-            let s = {
-                ...this.carouselOptions,
-                keyboard: !1
+                e.append(r);
+            }), this.carouselElement = this.element(`div`, `carousel slide lightbox-carousel${this.settings.constrain ? `` : ` lightbox-stretch`}`), 
+            this.carouselElement.append(e), this.carouselElement;
+        }
+        slide(e = this.index) {
+            return this.carouselElement.firstElementChild.children[e];
+        }
+        find(e) {
+            return this.modalElement.querySelector(`.lightbox-${e}`);
+        }
+        update(e) {
+            let t = this.items.length, n = this.items[e];
+            this.setZoom(!1), this.index = e, this.items.forEach((t, n) => {
+                t.kind === `embed` && n !== e && (this.slide(n).replaceChildren(), 
+                this.slide(n).dataset.state = `waiting`);
+            }), this.load(e), [ e + 1, e - 1 ].forEach(e => {
+                let n = (e + t) % t;
+                this.items[n].kind === `image` && this.load(n);
+            }), this.find(`counter`).textContent = t > 1 ? `${e + 1} / ${t}` : ``, 
+            this.find(`title`).textContent = n.caption ? n.fileName : ``, this.find(`caption`).textContent = n.caption || n.fileName, 
+            this.updateLinks(n), this.modalElement.querySelectorAll(`.lightbox-thumbnail`).forEach((t, n) => {
+                t.classList.toggle(`active`, n === e), n === e ? t.setAttribute(`aria-current`, `true`) : t.removeAttribute(`aria-current`);
+            }), this.scrollToThumbnail(), this.updateZoomButton();
+        }
+        updateLinks(e) {
+            let t = this.find(`original`), n = this.find(`download`), r = e.kind === `image` ? this.parse(e.src) : void 0;
+            t.hidden = !r || !this.isWebAddress(r), n.hidden = t.hidden || r.origin !== location.origin, 
+            n.download = e.fileName, [ t, n ].forEach(t => {
+                t.hidden ? t.removeAttribute(`href`) : t.href = e.src;
+            });
+        }
+        scrollToThumbnail() {
+            let e = this.modalElement?.querySelector(`.lightbox-thumbnail.active`), t = e?.parentElement;
+            if (!e || !t) return;
+            let n = t.getBoundingClientRect(), r = e.getBoundingClientRect();
+            t.scrollLeft += r.left + r.width / 2 - (n.left + n.width / 2);
+        }
+        load(e) {
+            let t = this.items[e], n = this.slide(e);
+            if (n.dataset.state !== `waiting`) return;
+            n.dataset.state = `loading`;
+            let r = this.element(`div`, `spinner-border lightbox-spinner`, {
+                role: `status`
+            }), i = t.kind === `embed` ? this.element(`iframe`, `lightbox-embed`, {
+                title: t.caption || this.labels.title,
+                allow: `accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture`,
+                allowfullscreen: ``
+            }) : this.element(`img`, `lightbox-image`, {
+                alt: t.caption || t.fileName || this.itemLabel(e),
+                draggable: `false`
+            });
+            i.addEventListener(`load`, () => {
+                n.dataset.state = `loaded`, r.remove(), this.updateZoomButton();
+            }), i.addEventListener(`error`, () => {
+                let e = this.element(`div`, `lightbox-message`, {
+                    role: `alert`
+                }), t = this.element(`span`, ``);
+                t.textContent = this.labels.error, e.append(this.icon(`error`), t), 
+                n.dataset.state = `error`, n.replaceChildren(e);
+            }), n.append(r, i), i.src = t.src;
+        }
+        image() {
+            let e = this.slide();
+            return e.dataset.state === `loaded` ? e.querySelector(`.lightbox-image`) : null;
+        }
+        isZoomed() {
+            return this.slide().classList.contains(`lightbox-zoomed`);
+        }
+        canZoom() {
+            let e = this.image();
+            return !!e && e.clientWidth > 0 && (this.isZoomed() || e.naturalWidth > e.clientWidth + 1);
+        }
+        updateZoomButton() {
+            if (!this.modalElement) return;
+            let e = this.find(`zoom`), t = this.canZoom();
+            e.hidden = this.items[this.index].kind !== `image`, e.disabled = !t, 
+            e.setAttribute(`aria-pressed`, `${this.isZoomed()}`), this.image()?.classList.toggle(`lightbox-zoomable`, t);
+        }
+        toggleZoom(e, t) {
+            this.canZoom() && this.setZoom(!this.isZoomed(), e, t);
+        }
+        setZoom(e, t, n) {
+            let r = this.slide(), i = this.image();
+            if (!i) return;
+            let a = i.getBoundingClientRect(), o = t === void 0 ? .5 : (t - a.left) / a.width, s = n === void 0 ? .5 : (n - a.top) / a.height;
+            r.classList.toggle(`lightbox-zoomed`, e), e && (r.scrollLeft = i.offsetLeft + o * i.offsetWidth - r.clientWidth / 2, 
+            r.scrollTop = i.offsetTop + s * i.offsetHeight - r.clientHeight / 2), 
+            this.updateZoomButton();
+        }
+        initEvents() {
+            let e = this.modalElement, t = () => {
+                this.updateZoomButton(), this.scrollToThumbnail();
             };
-            this.carousel = new e.Carousel(this.carouselElement, s);
-            let c = this.type && this.type !== `image` ? this.type + this.src : this.src;
-            return this.carousel.to(this.findGalleryItemIndex(this.sources, c)), 
-            this.carouselOptions.keyboard === !0 && document.addEventListener(`keydown`, e => {
-                if (e.code === `ArrowLeft`) return document.getElementById(`#lightboxCarousel-${this.hash}-prev`)?.click(), 
-                !1;
-                if (e.code === `ArrowRight`) return document.getElementById(`#lightboxCarousel-${this.hash}-next`)?.click(), 
-                !1;
-            }), this.carousel;
+            this.carouselElement.addEventListener(`slide.bs.carousel`, e => {
+                e.target === this.carouselElement && this.update(e.to);
+            }), this.carouselElement.addEventListener(`slid.bs.carousel`, () => this.updateZoomButton()), 
+            e.addEventListener(`shown.bs.modal`, n => {
+                n.target === e && (this.isOpening = !1, t(), this.isClosedWhileOpening && this.hide());
+            }), window.addEventListener(`resize`, t), e.addEventListener(`hidden.bs.modal`, n => {
+                n.target === e && (window.removeEventListener(`resize`, t), this.carousel.dispose(), 
+                this.modal.dispose(), e.remove(), this.modalElement = void 0, this.el.focus({
+                    preventScroll: !0
+                }));
+            }), this.settings.keyboard && e.addEventListener(`keydown`, e => this.onKeydown(e)), 
+            this.initPointer();
         }
-        findGalleryItemIndex(e, t) {
-            return e.findIndex(e => e.includes(t)) || 0;
+        onKeydown(e) {
+            if (e.key === `Escape` && this.isOpening) {
+                this.hide();
+                return;
+            }
+            if (this.items.length < 2 || e.altKey || e.ctrlKey || e.metaKey || e.target.closest(`.lightbox-html`)) return;
+            let t = document.documentElement.dir === `rtl`;
+            switch (e.key) {
+              case `ArrowLeft`:
+                this.carousel[t ? `next` : `prev`]();
+                break;
+
+              case `ArrowRight`:
+                this.carousel[t ? `prev` : `next`]();
+                break;
+
+              case `Home`:
+                this.carousel.to(0);
+                break;
+
+              case `End`:
+                this.carousel.to(this.items.length - 1);
+                break;
+
+              default:
+                return;
+            }
+            e.preventDefault();
         }
-        createModal() {
-            let t = document.createElement(`template`);
-            return t.innerHTML = `
-      <div class="modal lightbox fade" id="lightboxModal-${this.hash}" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered modal-${this.settings.size}">
-          <div class="modal-content border-0 bg-transparent">
-            <div class="modal-body p-0">
-              <button type="button" class="btn-close position-absolute p-3" data-bs-dismiss="modal" aria-label="Close" style="top: -15px;right:-40px"></button>
-            </div>
-          </div>
-        </div>
-      </div>`.trim(), this.modalElement = t.content.firstChild, this.modalElement.querySelector(`.modal-body`)?.appendChild(this.carouselElement), 
-            this.modalElement.addEventListener(`hidden.bs.modal`, () => this.modalElement.remove()), 
-            this.modalElement.querySelector(`[data-bs-dismiss]`)?.addEventListener(`click`, () => this.modal.hide()), 
-            this.modal = new e.Modal(this.modalElement, this.modalOptions), this.modal;
-        }
-        randomHash(e = 8) {
-            return Array.from({
-                length: e
-            }, () => Math.floor(Math.random() * 36).toString(36)).join(``);
+        initPointer() {
+            let e = this.carouselElement.firstElementChild, t, n = !1;
+            [ `pointerdown`, `pointermove`, `pointerup` ].forEach(r => e.addEventListener(r, e => {
+                if (r === `pointerdown` && (n = !1), !this.isZoomed() || (e.stopPropagation(), 
+                e.pointerType !== `mouse`)) return;
+                let i = this.slide();
+                if (r === `pointerdown` && e.button === 0) t = {
+                    x: e.clientX,
+                    y: e.clientY,
+                    left: i.scrollLeft,
+                    top: i.scrollTop
+                }; else if (r === `pointermove` && t && e.buttons & 1) {
+                    let r = e.clientX - t.x, a = e.clientY - t.y;
+                    n ||= Math.abs(r) + Math.abs(a) > 4, i.scrollLeft = t.left - r, 
+                    i.scrollTop = t.top - a;
+                } else t = void 0;
+            })), this.modalElement.addEventListener(`click`, e => {
+                let t = e.target;
+                n ? n = !1 : t.matches(`.lightbox-image`) ? this.toggleZoom(e.clientX, e.clientY) : this.settings.backdrop === !0 && t.matches(`.lightbox, .modal-dialog, .lightbox-slide`) && this.hide();
+            });
         }
         static initialize(e) {
-            e.preventDefault(), new t(this).show();
+            let {
+                ctrlKey: n,
+                metaKey: r,
+                shiftKey: i
+            } = e;
+            n || r || i || (e.preventDefault(), new t(this).show());
         }
     };
-    return document.querySelectorAll(c.defaultSelector).forEach(e => e.addEventListener(`click`, c.initialize)), 
-    typeof window < `u` && window.bootstrap && (window.bootstrap.Lightbox = c), 
-    c;
+    return document.querySelectorAll(f.defaultSelector).forEach(e => e.addEventListener(`click`, f.initialize)), 
+    typeof window < `u` && window.bootstrap && (window.bootstrap.Lightbox = f), 
+    f;
 }(bootstrap);
 
 function userCardContent(pop, delay) {

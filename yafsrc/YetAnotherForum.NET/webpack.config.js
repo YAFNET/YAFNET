@@ -39,8 +39,7 @@ module.exports = [
 				},
 				{
 					test: /\.ts$/i,
-					// TypeScript 7 (native) has no JS compiler API, ts-loader needs TypeScript 6
-					use: [{ loader: 'ts-loader', options: { compiler: 'typescript6' } }],
+					use: [{ loader: 'ts-loader', options: {  } }],
 					exclude: /node_modules/
 				}
 			]

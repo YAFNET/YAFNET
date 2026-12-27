@@ -18,14 +18,13 @@
 		"grunt-shell": "^4.0.0",
 		"grunt-webpack": "^8.0.0",
 		"postcss": "^8.5.35",
-		"sass": "^1.109.0",
+		"sass": "npm:sass@^1.109.0",
 		"simple-webp-converter": "^1.2.0",
 		"terser-webpack-plugin": "^5.6.1",
 		"ts-loader": "^10.0.0",
 		"typescript": "^7.1.2",
-		"typescript6": "npm:typescript@^6.0.3",
-		"webpack": "^5.114.3",
-		"webpack-cli": "^7.3.3"
+		"webpack": "^5.114.4",
+		"webpack-cli": "^8.0.0"
 	},
 	"dependencies": {
 		"@codemirror/lang-sql": "^6.10.0",
@@ -35,13 +34,13 @@
 		"@w8tcha/bootbox": "^6.0.8",
 		"@w8tcha/bootstrap-notify": "^5.0.2",
 		"@w8tcha/bootswatch": "^5.3.9",
-		"@w8tcha/bs5-lightbox": "^1.8.8",
+		"@w8tcha/bs5-lightbox": "npm:@w8tcha/bs5-lightbox@^1.8.8",
 		"@w8tcha/dark-editable": "^2.1.7",
 		"@yafnet/sceditor": "^3.2.26",
 		"bootstrap": "^5.3.9",
 		"choices.js": "^11.2.4",
 		"codemirror": "^6.0.2",
-		"flag-icons": "^7.9.0",
+		"flag-icons": "^7.10.0",
 		"long-press-event": "^2.5.2",
 		"prismjs": "^1.30.0",
 		"scss": "^0.2.4"
@@ -50,7 +49,7 @@
 		"build": "grunt",
 		"build-codemirror": "webpack",
 		"webp": "simple-webp-converter",
-		"updatePackages": "set npm_config_allow_scripts=&& npm-check -y -ignore ['sass']",
+		"updatePackages": "set npm_config_allow_scripts=&& npm-check -y",
 		"syncLanguages": "@echo off && yaf-langmgr %CD%\\languages\\ -sync"
 	},
 	"simple-webp-converter": {
