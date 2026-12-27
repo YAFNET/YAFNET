@@ -99,6 +99,20 @@ public class StringUtilsTests
     }
 
     [Test]
+    [Description("Unidecode has an answer for every character, the links of the topics depend on it")]
+    public void Unidecode_Every_Character_Test()
+    {
+        for (int i = char.MinValue; i <= char.MaxValue; i++)
+        {
+            var character = (char)i;
+
+            FluentActions.Invoking(() => character.ToString().Unidecode()).Should().NotThrow($"of the character {i:X4}");
+        }
+
+        $"Äpfel{(char)0x02FF}".Unidecode().Should().Be("Apfel", "a character without a replacement is left out");
+    }
+
+    [Test]
     [Description("JsMinify removes comments and needless whitespace")]
     public void JsMinify_Test()
     {

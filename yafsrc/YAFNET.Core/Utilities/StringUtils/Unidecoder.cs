@@ -60,7 +60,8 @@ public static partial class Unidecoder
             var h = c >> 8;
             var l = c & 0xff;
 
-            output.Append(characters.TryGetValue(h, out var character) ? character[l] : string.Empty);
+            // some rows of the table are shorter than 256 characters
+            output.Append(characters.TryGetValue(h, out var row) && l < row.Length ? row[l] : string.Empty);
         }
 
         return output.ToString();
