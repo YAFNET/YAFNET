@@ -2,6 +2,10 @@ YetAnotherForum.NET Changelog
 ====================
 
 # YetAnotherForum.NET v3.2.23
+* [CHANGES] The example of a BB code module (ExampleBBCodeModule) was removed, the wiki page "BBCode Extensions" explains how to write a BB code extension with and without a module
+* [CHANGES] For developers: types and members nothing in the forum used were removed: SimpleEvent, SettingsPropertyColumn, ViewStateExtensions, INavigatablePage, IAuthBase, IObjectStore.CountOf, StreamExtensions.AsString, and IDbAccess.BeginTransaction and CreateConnection (CreateConnectionOpen stays)
+* [CHANGES] Event log: a warning is logged if the number or the positions of the posts of a topic could not be updated after a post was deleted or restored (these errors were hidden)
+* [CHANGES] Exceptions are no longer used for expected cases (e.g. an unknown page size, a quote of a deleted post, a wrong value in a cookie or the first category), they are checked instead
 * [FIXED] Upgrade from YAF.NET 3.0.0 - 3.1.2 (SQLite): the upgrade stopped with "index idx_topictag_topicid already exists" (migration 84) or "SQLite can't change a column of an existing table" (migration 86); the table of the topic tags is created again with its rows, a tag that is there twice for a topic is kept once, and the text columns stay as they are (SQLite does not limit their length)
 * [FIXED] Upgrade from older 3.x versions: the old column DarkMode of the users was only removed on SQL Server, now on all databases
 * [FIXED] Upgrade from YAF.NET 3.0.0 - 3.1.1: the upgrade stopped with "Object reference not set to an instance of an object" if the forum had a login without a forum user (or a user of another board); such a user of another board without roles gets the roles of its own board now
@@ -26,10 +30,8 @@ YetAnotherForum.NET Changelog
 * [FIXED] Admin > Host Settings: the maximum height of the images in posts, "Open links in a new window" and the enter mode of the editor were only used after a restart of the application
 * [FIXED] BBCode Extensions: "inner" or a duplicate name in the variables of a module was an error on every page with the code; a module class that does not exist (e.g. of a removed extension) or an invalid search expression was still an error in the posts and signatures, the code is skipped now
 * [FIXED] Admin > Forums: if a forum was added to an empty category while the list was open, "Delete" deleted the category and the forum was lost in the lists (SQLite) or showed an error (the other databases), now the message that the category still has a forum
-* [CHANGES] The example of a BB code module (ExampleBBCodeModule) was removed, the wiki page "BBCode Extensions" explains how to write a BB code extension with and without a module
 * [FIXED] Albums: the placeholder of an empty title or caption (e.g. "Titel hinzufügen") was saved as the title if it was typed in again or only a space was added, in the languages where the text has an umlaut or an accent (e.g. German, French, Spanish)
 * [FIXED] Edit Profile and Admin > Edit User > Profile: "Get location" failed with an error 500 if the IP locator service could not be reached or does not know the address, the page is shown without a change now
-* [CHANGES] For developers: types and members nothing in the forum used were removed: SimpleEvent, SettingsPropertyColumn, ViewStateExtensions, INavigatablePage, IAuthBase, IObjectStore.CountOf, StreamExtensions.AsString, and IDbAccess.BeginTransaction and CreateConnection (CreateConnectionOpen stays)
 * [FIXED] URL rewriting: additional parameters in the address of a forum, topic, post, category or profile (e.g. "/posts/t5-name?x=1") were lost, on the other pages of a forum the first one had the wrong name ("?x"); a changed UrlRewriter.config needs the new rules
 * [FIXED] URL rewriting: own rules in the UrlRewriter.config with a range of IP addresses (address="10.0.0.*" or "10.0.0.0-10.0.0.255") never matched
 * [FIXED] URL rewriting: the functions base64 and base64decode of own rules in the UrlRewriter.config were swapped
@@ -50,8 +52,6 @@ YetAnotherForum.NET Changelog
 * [FIXED] Previews and covers of albums could be kept by a proxy or a CDN and be sent to users who are not allowed to see them
 * [FIXED] Text avatars, feeds and topic links (URL mode "Translit"): the last character of 41 Unicode blocks (e.g. U+02FF) was an error; a user with such a character in the name had no text avatar, the feed was not created, and the title in the link was not transliterated
 * [FIXED] Avatar: an uploaded file that is no image was logged as an error in the event log, the user gets the message as before
-* [CHANGES] Event log: a warning is logged if the number or the positions of the posts of a topic could not be updated after a post was deleted or restored (these errors were hidden)
-* [CHANGES] Exceptions are no longer used for expected cases (e.g. an unknown page size, a quote of a deleted post, a wrong value in a cookie or the first category), they are checked instead
 * [FIXED] Admin > Roles: a new role had no access entries if the board has no start role, no forum was listed on the page of the role to set the access; it gets the access mask without rights ("No Access") in every forum now
 
 # YetAnotherForum.NET v3.2.22
