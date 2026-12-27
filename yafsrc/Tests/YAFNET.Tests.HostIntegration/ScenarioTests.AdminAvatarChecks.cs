@@ -54,9 +54,6 @@ public partial class ScenarioTests
         this.Value($"select Avatar from yaf_User where UserID = {userId}").Should().BeOfType<DBNull>();
         this.Value($"select AvatarImage from yaf_User where UserID = {userId}").Should().BeOfType<DBNull>();
 
-        // the broken image is logged as an error (the TearDown expects none)
-        this.Scalar("delete from yaf_EventLog where Description like '%Invalid image file.%'; select 1");
-
         // saved in the table
         await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.UseFileTable"] = "true" });
 

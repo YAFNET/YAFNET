@@ -185,7 +185,9 @@ public class EditAvatarModel : ProfilePage
 
             if (image is null)
             {
-                throw new InvalidOperationException("Invalid image file.");
+                this.PageBoardContext.Notify(this.GetText("EDIT_AVATAR", "INVALID_FILE"), MessageTypes.danger);
+
+                return this.LoadPage();
             }
 
             if (image.Width > x || image.Height > y)

@@ -195,7 +195,9 @@ public class UsersAvatarModel : AdminPage
 
             if (image is null)
             {
-                throw new InvalidOperationException("Invalid image file.");
+                this.PageBoardContext.SessionNotify(this.GetText("EDIT_AVATAR", "INVALID_FILE"), MessageTypes.danger);
+
+                return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View4" });
             }
 
             if (image.Width > x || image.Height > y)

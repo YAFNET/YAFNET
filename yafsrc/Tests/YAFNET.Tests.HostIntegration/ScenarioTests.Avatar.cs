@@ -152,9 +152,6 @@ public partial class ScenarioTests
             (await UploadAsync(new HtmlForms.FormFile("me.txt", Image(20, 20), "text/plain"))).Should().Contain("not a proper image file");
             (await UploadAsync(new HtmlForms.FormFile("me.png", [1, 2, 3, 4], "image/png"))).Should().Contain("not a proper image file");
 
-            // the broken image is logged as an error (the TearDown expects none)
-            this.Scalar("delete from yaf_EventLog where Description like '%Invalid image file.%'; select 1");
-
             // a small file that is too big
             await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AvatarSize"] = "10" });
 
