@@ -290,7 +290,7 @@ public static class StaticDataHelper
             {
                 list.AddRange(
                     from tag in tags
-                    where !ci.IsNeutralCulture && tag.Value.ToLower().Substring(0, 2)
+                    where !ci.IsNeutralCulture && tag.Value.ToLower()[..2]
                               .Contains(ci.TwoLetterISOLanguageName.ToLower())
                     select new Culture {
                                            CultureTag = ci.IetfLanguageTag,
@@ -340,7 +340,7 @@ public static class StaticDataHelper
             {
                 list.AddRange(
                     from tag in tags
-                    where tag.Value.ToLower().Substring(0, 2)
+                    where tag.Value.ToLower()[..2]
                               .Contains(ci.TwoLetterISOLanguageName.ToLower())
                     select new Culture
                            {
@@ -395,7 +395,7 @@ public static class StaticDataHelper
 
         var tag = cultures.Find(
             ci => !ci.IsNeutralCulture
-                  && rawTag.ToLower().Substring(0, 2).Contains(ci.TwoLetterISOLanguageName.ToLower())
+                  && rawTag.ToLower()[..2].Contains(ci.TwoLetterISOLanguageName.ToLower())
                   && ci.IetfLanguageTag.Length == 5)?.IetfLanguageTag;
 
         return tag ?? "en-US";

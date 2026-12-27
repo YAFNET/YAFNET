@@ -157,8 +157,11 @@ public partial class Attachments : ProfilePage
             // only the own attachments (the ids are sent by the client)
             var userId = this.PageBoardContext.PageUserID;
 
-            deleteIds = this.GetRepository<Attachment>().Get(a => a.UserID == userId && deleteIds.Contains(a.ID))
-                .Select(a => a.ID).ToList();
+            deleteIds =
+            [
+                .. this.GetRepository<Attachment>().Get(a => a.UserID == userId && deleteIds.Contains(a.ID))
+                    .Select(a => a.ID)
+            ];
 
             // with the files of the attachments
             this.GetRepository<Attachment>().DeleteWithFiles(a => deleteIds.Contains(a.ID));

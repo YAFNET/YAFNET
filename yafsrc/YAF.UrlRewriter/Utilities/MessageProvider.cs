@@ -19,7 +19,7 @@ using System.Resources;
 /// <summary>
 /// Message provider.
 /// </summary>
-internal static class MessageProvider
+static internal class MessageProvider
 {
     /// <summary>
     /// The message cache.

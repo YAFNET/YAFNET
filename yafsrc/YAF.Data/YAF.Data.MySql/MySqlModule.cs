@@ -34,7 +34,7 @@ public class MySqlModule : Module
     /// <param name="builder">
     /// The builder.
     /// </param>
-    protected override void Load(ContainerBuilder builder)
+    override protected void Load(ContainerBuilder builder)
     {
         builder.RegisterInstance<DbProviderFactory>(MySqlConnectorFactory.Instance);
 

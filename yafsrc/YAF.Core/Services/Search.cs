@@ -323,23 +323,23 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         var description = message.Description ?? message.Topic ?? string.Empty;
 
         // the same fields for a new and an updated item (an update lost the tags of the topic)
-        return new Document
-                   {
-                       new StringField("MessageId", message.MessageId.ToString(), Field.Store.YES),
-                       new TextField("Message", text ?? string.Empty, Field.Store.YES),
-                       new StoredField("Flags", message.Flags.ToString()),
-                       new StoredField("Posted", message.Posted ?? string.Empty),
-                       new StringField("UserId", message.UserId.ToString(), Field.Store.YES),
-                       new StringField("TopicId", message.TopicId.ToString(), Field.Store.YES),
-                       new TextField("Topic", message.Topic ?? string.Empty, Field.Store.YES),
-                       new TextField("TopicTags", message.TopicTags ?? string.Empty, Field.Store.YES),
-                       new StringField("ForumName", message.ForumName ?? string.Empty, Field.Store.YES),
-                       new StringField("ForumId", message.ForumId.ToString(), Field.Store.YES),
-                       new TextField("Author", name, Field.Store.YES),
-                       new TextField("AuthorDisplay", userDisplayName, Field.Store.YES),
-                       new StoredField("AuthorStyle", userStyle),
-                       new TextField("Description", description, Field.Store.YES)
-                   };
+        return
+        [
+            new StringField("MessageId", message.MessageId.ToString(), Field.Store.YES),
+            new TextField("Message", text ?? string.Empty, Field.Store.YES),
+            new StoredField("Flags", message.Flags.ToString()),
+            new StoredField("Posted", message.Posted ?? string.Empty),
+            new StringField("UserId", message.UserId.ToString(), Field.Store.YES),
+            new StringField("TopicId", message.TopicId.ToString(), Field.Store.YES),
+            new TextField("Topic", message.Topic ?? string.Empty, Field.Store.YES),
+            new TextField("TopicTags", message.TopicTags ?? string.Empty, Field.Store.YES),
+            new StringField("ForumName", message.ForumName ?? string.Empty, Field.Store.YES),
+            new StringField("ForumId", message.ForumId.ToString(), Field.Store.YES),
+            new TextField("Author", name, Field.Store.YES),
+            new TextField("AuthorDisplay", userDisplayName, Field.Store.YES),
+            new StoredField("AuthorStyle", userStyle),
+            new TextField("Description", description, Field.Store.YES)
+        ];
     }
 
     /// <summary>
@@ -513,7 +513,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </summary>
     public void Dispose()
     {
-        Dispose(true);
+        this.Dispose(true);
         GC.SuppressFinalize(this);
     }
 
@@ -878,7 +878,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         var results = hits.Select(hit => this.MapSearchDocumentToData(searcher.Doc(hit.Doc), userAccessList))
             .ToList();
 
-        return results.Where(item => item != null).GroupBy(x => x.Topic).Select(y => y.FirstOrDefault()).ToList();
+        return [.. results.Where(item => item != null).GroupBy(x => x.Topic).Select(y => y.FirstOrDefault())];
     }
 
     /// <summary>
@@ -913,9 +913,12 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         totalVisible = visible.Count;
 
-        return visible.Skip(skip).Take(pageSize)
-            .Select(doc => this.MapSearchDocumentToData(highlighter, analyzer, doc, userAccessList))
-            .Where(item => item != null).ToList();
+        return
+        [
+            .. visible.Skip(skip).Take(pageSize)
+                .Select(doc => this.MapSearchDocumentToData(highlighter, analyzer, doc, userAccessList))
+                .Where(item => item != null)
+        ];
     }
 
     /// <summary>

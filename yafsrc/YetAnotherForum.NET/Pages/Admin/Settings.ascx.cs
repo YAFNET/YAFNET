@@ -305,10 +305,7 @@ public partial class Settings : AdminPage
 
         var item = this.BoardLogo.Items.FindByText(boardSettings.ForumLogo);
 
-        if (item != null)
-        {
-            item.Selected = true;
-        }
+        item?.Selected = true;
 
         this.DigestSendEveryXHours.Text = boardSettings.DigestSendEveryXHours.ToString();
     }

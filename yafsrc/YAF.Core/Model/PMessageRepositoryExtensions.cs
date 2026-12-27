@@ -407,9 +407,7 @@ public static class PMessageRepositoryExtensions
                                                     FromStyle = Sql.Alias(d.UserStyle, "d"),
                                                     FromSuspended = Sql.Alias(d.Suspended, "d"),
                                                     FromAvatar = Sql.Alias(d.Avatar, "d"),
-#pragma warning disable S1125 // the boolean literal is needed by the query
-                                                    FromHasAvatarImage = Sql.Alias(d.AvatarImage, "d") != null ? true : false,
-#pragma warning restore S1125
+                                                    FromHasAvatarImage = Sql.Alias(d.AvatarImage, "d") != null,
                                                     ToUserID = b.UserID,
                                                     ToUser = Sql.Alias(c.Name, "c"),
                                                     ToUserDisplayName = Sql.Alias(c.DisplayName, "c"),
@@ -505,7 +503,7 @@ public static class PMessageRepositoryExtensions
             }
         }
 
-        return messages.GroupBy(m => m.PMessageID).Select(m => m.First()).ToList();
+        return [.. messages.GroupBy(m => m.PMessageID).Select(m => m.First())];
     }
 
     /// <summary>
@@ -547,9 +545,7 @@ public static class PMessageRepositoryExtensions
                                                     FromStyle = Sql.Alias(d.UserStyle, "d"),
                                                     FromSuspended = Sql.Alias(d.Suspended, "d"),
                                                     FromAvatar = Sql.Alias(d.Avatar, "d"),
-#pragma warning disable S1125 // the boolean literal is needed by the query
-                                                    FromHasAvatarImage = Sql.Alias(d.AvatarImage, "d") != null ? true : false,
-#pragma warning restore S1125
+                                                    FromHasAvatarImage = Sql.Alias(d.AvatarImage, "d") != null,
                                                     ToUserID = b.UserID,
                                                     ToUser = Sql.Alias(c.Name, "c"),
                                                     ToUserDisplayName = Sql.Alias(c.DisplayName, "c"),

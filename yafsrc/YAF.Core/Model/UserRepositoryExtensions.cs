@@ -752,9 +752,11 @@ public static class UserRepositoryExtensions
                 (a, b, c) => b.ID != userId && b.NotificationType != 10  &&
                              c.ID == topicId && (b.Flags & 2) == 2 && (b.Flags & 4) != 4 && (b.Flags & 32) != 32).Select<User>(x => x);
 
-        return repository.DbAccess.Execute(
-                db => db.Select<User>(expression.UnionAll(expression2)))
-            .DistinctBy(x => x.ID).ToList();
+        return
+        [
+            .. repository.DbAccess.Execute(db => db.Select<User>(expression.UnionAll(expression2)))
+                .DistinctBy(x => x.ID)
+        ];
     }
 
     /// <summary>
@@ -892,7 +894,7 @@ public static class UserRepositoryExtensions
         data.UsrSigBBCodes = string.Join(
             ",",
             limits.Where(x => x.usrSigBBCodes.IsSet())
-                .SelectMany(x => x.usrSigBBCodes.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                .SelectMany(x => x.usrSigBBCodes.Split([','], StringSplitOptions.RemoveEmptyEntries))
                 .Select(x => x.Trim())
                 .Where(x => x.Length > 0)
                 .Distinct(StringComparer.OrdinalIgnoreCase));
@@ -1043,9 +1045,7 @@ public static class UserRepositoryExtensions
                     // -- count Buddies
                     var countBuddiesExpression = repository.DbAccess.From<Buddy>();
 
-#pragma warning disable S1125 // the boolean literal is needed by the query
-                    countBuddiesExpression.Where(x => x.ToUserID == userId && x.Approved == false);
-#pragma warning restore S1125
+                    countBuddiesExpression.Where(x => x.ToUserID == userId && !x.Approved);
 
                     countBuddiesSql = countBuddiesExpression.SelectCount()
                         .ToInlineSql();
@@ -1054,9 +1054,7 @@ public static class UserRepositoryExtensions
                     var lastBuddyExpression = repository.DbAccess.From<Buddy>()
                         .OrderByDescending<Buddy>(x => x.Requested).Limit(1);
 
-#pragma warning disable S1125 // the boolean literal is needed by the query
-                    lastBuddyExpression.Where(x => x.ToUserID == userId && x.Approved == false);
-#pragma warning restore S1125
+                    lastBuddyExpression.Where(x => x.ToUserID == userId && !x.Approved);
 
                     lastBuddySql = lastBuddyExpression
                         .Select(lastBuddyExpression.Column<Buddy>(x => x.Requested))

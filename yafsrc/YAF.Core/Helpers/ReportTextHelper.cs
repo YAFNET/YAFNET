@@ -60,12 +60,12 @@ public static class ReportTextHelper
             var separator = report.IndexOf("??", StringComparison.Ordinal);
 
             if (separator >= 0 && DateTime.TryParse(
-                    report.Substring(0, separator),
+                    report[..separator],
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal,
                     out var date))
             {
-                reports.Add((date, report.Substring(separator + 2)));
+                reports.Add((date, report[(separator + 2)..]));
             }
             else
             {

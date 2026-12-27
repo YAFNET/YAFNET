@@ -116,7 +116,7 @@ public partial class AdminMenu : BaseUserControl
             () => this.GetRepository<AdminPageUserAccess>().List(this.PageBoardContext.PageUserID).ToList());
 
         // the host pages can't be granted (also not by an access stored before)
-        pagesAccess = pagesAccess.Where(x => !ForumPagesExtensions.HostAdminPages.Contains(x.PageName)).ToList();
+        pagesAccess = [.. pagesAccess.Where(x => !ForumPagesExtensions.HostAdminPages.Contains(x.PageName))];
 
         // Admin Admin
         RenderMenuItem(

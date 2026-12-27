@@ -308,11 +308,8 @@ public partial class EditMedal : AdminPage
         // try to find item in a list
         var item = list.Items.FindByText(imageUrl);
 
-        if (item != null)
-        {
-            // select found item
-            item.Selected = true;
-        }
+        // select found item
+        item?.Selected = true;
     }
 
     /// <summary>

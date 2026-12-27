@@ -404,10 +404,7 @@ public partial class EditGroup : AdminPage
         var foundItem = list.Items.FindByValue(item.AccessMaskID.ToString());
 
         // verify something was found...
-        if (foundItem != null)
-        {
-            foundItem.Selected = true;
-        }
+        foundItem?.Selected = true;
     }
 
     /// <summary>

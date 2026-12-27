@@ -65,7 +65,7 @@ public partial class Register : AccountPage
     /// <param name="e">
     /// the Event Arguments
     /// </param>
-    protected override void OnPreRender(EventArgs e)
+    override protected void OnPreRender(EventArgs e)
     {
         this.PageBoardContext.PageElements.RegisterJsBlockStartup(
             "passwordStrengthCheckJs",
@@ -510,13 +510,16 @@ public partial class Register : AccountPage
     /// <returns>The posted values.</returns>
     private List<ProfileDefinition> GetPostedCustomProfile()
     {
-        return this.CustomProfile.Items.Cast<RepeaterItem>()
-            .Where(x => x.ItemType is ListItemType.Item or ListItemType.AlternatingItem).Select(
-                item => new ProfileDefinition
-                            {
-                                ID = item.FindControlAs<HiddenField>("DefID").Value.ToType<int>(),
-                                Value = item.FindControlAs<TextBox>("DefText").Text
-                            }).ToList();
+        return
+        [
+            .. this.CustomProfile.Items.Cast<RepeaterItem>()
+                .Where(x => x.ItemType is ListItemType.Item or ListItemType.AlternatingItem).Select(item =>
+                    new ProfileDefinition
+                    {
+                        ID = item.FindControlAs<HiddenField>("DefID").Value.ToType<int>(),
+                        Value = item.FindControlAs<TextBox>("DefText").Text
+                    })
+        ];
     }
 
     /// <summary>

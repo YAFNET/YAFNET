@@ -97,11 +97,11 @@ public class LanguageKeysTests
                     checkedTexts++;
 
                     // the forum falls back to the same tag on any page
-                    var tag = text.Substring(text.IndexOf('.') + 1).ToUpperInvariant();
+                    var tag = text[(text.IndexOf('.') + 1)..].ToUpperInvariant();
 
                     if (!tags.Contains(tag))
                     {
-                        missing.Add($"{text} ({file.Substring(root.Length + 1)})");
+                        missing.Add($"{text} ({file[(root.Length + 1)..]})");
                     }
                 }
             }

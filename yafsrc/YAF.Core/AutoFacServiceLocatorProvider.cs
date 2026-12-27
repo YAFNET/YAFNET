@@ -237,12 +237,13 @@ public class AutoFacServiceLocatorProvider : IScopeServiceLocator, IInjectServic
         {
             // find them...
             properties =
-                type.GetProperties(DefaultFlags)
+            [
+                .. type.GetProperties(DefaultFlags)
                     .Where(p => p.GetSetMethod(false) != null && !p.GetIndexParameters().Any() &&
                                 p.IsDefined(attributeType, true))
                     .Select(p => Tuple.Create(p.PropertyType, p.DeclaringType,
                         new Action<object, object>((i, v) => p.SetValue(i, v, null))))
-                    .ToList();
+            ];
 
             InjectionCache.AddOrUpdate(keyPair, k => properties, (k, v) => properties);
         }

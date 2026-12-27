@@ -43,7 +43,7 @@ public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
     /// <summary>
     /// The lock object.
     /// </summary>
-    protected readonly object lockObject = new();
+    readonly protected object lockObject = new();
 
     /// <summary>
     /// The started.

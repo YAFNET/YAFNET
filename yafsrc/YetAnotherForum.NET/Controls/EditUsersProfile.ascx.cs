@@ -87,13 +87,16 @@ public partial class EditUsersProfile : BaseUserControl
     /// <returns>The posted values.</returns>
     private List<ProfileDefinition> GetPostedCustomProfile()
     {
-        return this.CustomProfile.Items.Cast<RepeaterItem>()
-            .Where(x => x.ItemType is ListItemType.Item or ListItemType.AlternatingItem).Select(
-                item => new ProfileDefinition
-                            {
-                                ID = item.FindControlAs<HiddenField>("DefID").Value.ToType<int>(),
-                                Value = item.FindControlAs<TextBox>("DefText").Text
-                            }).ToList();
+        return
+        [
+            .. this.CustomProfile.Items.Cast<RepeaterItem>()
+                .Where(x => x.ItemType is ListItemType.Item or ListItemType.AlternatingItem).Select(item =>
+                    new ProfileDefinition
+                    {
+                        ID = item.FindControlAs<HiddenField>("DefID").Value.ToType<int>(),
+                        Value = item.FindControlAs<TextBox>("DefText").Text
+                    })
+        ];
     }
 
     /// <summary>
@@ -628,19 +631,13 @@ public partial class EditUsersProfile : BaseUserControl
         if (this.User.Item2.Profile_Country.IsSet())
         {
             var countryItem = this.Country.Items.FindByValue(this.User.Item2.Profile_Country.Trim());
-            if (countryItem != null)
-            {
-                countryItem.Selected = true;
-            }
+            countryItem?.Selected = true;
         }
 
         if (this.User.Item2.Profile_Region.IsSet())
         {
             var regionItem = this.Region.Items.FindByValue(this.User.Item2.Profile_Region.Trim());
-            if (regionItem != null)
-            {
-                regionItem.Selected = true;
-            }
+            regionItem?.Selected = true;
         }
 
         if (!this.ProfileDefinitions.Any())

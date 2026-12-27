@@ -69,9 +69,9 @@ public class SQLPasswordHasher : PasswordHasher
             return base.VerifyHashedPassword(hashedPassword, providedPassword);
         }
 
-        var passwordHash = hashedPassword.Substring(0, formatSeparator);
+        var passwordHash = hashedPassword[..formatSeparator];
         var format = hashedPassword.Substring(formatSeparator + 1, lastSeparator - formatSeparator - 1);
-        var salt = hashedPassword.Substring(lastSeparator + 1);
+        var salt = hashedPassword[(lastSeparator + 1)..];
 
         // unknown formats fail, they must never be compared as clear text
         if (!Enum.TryParse<MembershipPasswordFormat>(format, out var passwordFormat)

@@ -61,7 +61,7 @@ public static class SendLimitHelper
         {
             var now = DateTime.UtcNow;
 
-            var times = cache.Get(key) as List<DateTime> ?? new List<DateTime>();
+            var times = cache.Get(key) as List<DateTime> ?? [];
 
             times.RemoveAll(time => time <= now - window);
 

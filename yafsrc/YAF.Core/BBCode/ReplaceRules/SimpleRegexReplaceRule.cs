@@ -31,12 +31,12 @@ public class SimpleRegexReplaceRule : BaseReplaceRule
     /// <summary>
     ///   The replace regex.
     /// </summary>
-    protected readonly string RegExReplace;
+    readonly protected string RegExReplace;
 
     /// <summary>
     ///   The search regex.
     /// </summary>
-    protected readonly Regex RegExSearch;
+    readonly protected Regex RegExSearch;
 
     /// <summary>
     ///   The parsed replace text, created when the rule is used.

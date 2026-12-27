@@ -164,11 +164,7 @@ public static class RewriterConfigurationReader
         if (typeNode != null)
         {
             // <error-handler code="500" url="/oops.aspx" />
-            handler = TypeHelper.Activate(typeNode.Value, null) as IRewriteErrorHandler;
-            if (handler == null)
-            {
-                throw new ConfigurationErrorsException(MessageProvider.FormatString(Message.InvalidTypeSpecified, typeNode.Value, typeof(IRewriteErrorHandler)), node);
-            }
+            handler = TypeHelper.Activate(typeNode.Value, null) as IRewriteErrorHandler ?? throw new ConfigurationErrorsException(MessageProvider.FormatString(Message.InvalidTypeSpecified, typeNode.Value, typeof(IRewriteErrorHandler)), node);
         }
         else
         {

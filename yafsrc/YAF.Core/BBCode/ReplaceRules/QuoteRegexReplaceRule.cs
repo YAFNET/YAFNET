@@ -103,17 +103,11 @@ public class QuoteRegexReplaceRule : VariableRegexReplaceRule
                 // [quote=name;post id] is the quote of a post: the name links to it
                 try
                 {
-                    var postId = author.Substring(author.LastIndexOf(";", StringComparison.Ordinal) + 1);
-                    author = author.Remove(author.LastIndexOf(";", StringComparison.Ordinal));
+                    var postId = author[(author.LastIndexOf(";", StringComparison.Ordinal) + 1)..];
+                    author = author[..author.LastIndexOf(";", StringComparison.Ordinal)];
 
-                    var topic = BoardContext.Current.GetRepository<Topic>().GetTopicFromMessage(postId.ToType<int>());
-
-                    if (topic == null)
-                    {
-                        // the quoted post does not exist (anymore)
-                        throw new InvalidOperationException($"The quoted post {postId} was not found");
-                    }
-
+                    // the quoted post does not exist (anymore)
+                    var topic = BoardContext.Current.GetRepository<Topic>().GetTopicFromMessage(postId.ToType<int>()) ?? throw new InvalidOperationException($"The quoted post {postId} was not found");
                     topicLink = BoardContext.Current.Get<LinkBuilder>().GetLink(
                         ForumPages.Posts,
                         new { m = postId, name = topic.TopicName });
@@ -222,7 +216,7 @@ public class QuoteRegexReplaceRule : VariableRegexReplaceRule
     /// <returns>
     /// The get inner value.
     /// </returns>
-    protected override string GetInnerValue(string innerValue)
+    override protected string GetInnerValue(string innerValue)
     {
         return innerValue;
     }

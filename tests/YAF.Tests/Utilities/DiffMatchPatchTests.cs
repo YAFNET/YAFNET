@@ -330,7 +330,7 @@ public class DiffMatchPatchTests
 
     private static string RandomText(Random random, string alphabet, int length)
     {
-        return new string(Enumerable.Range(0, length).Select(_ => alphabet[random.Next(alphabet.Length)]).ToArray());
+        return new string([.. Enumerable.Range(0, length).Select(_ => alphabet[random.Next(alphabet.Length)])]);
     }
 
     /// <summary>

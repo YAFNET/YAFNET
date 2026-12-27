@@ -251,7 +251,7 @@ public class FileUploader : IHttpHandler, IReadOnlySessionState, IHaveServiceLoc
                             fileName,
                             fileData.Length.ToType<int>(),
                             file.ContentType,
-                            fileData.ToArray());
+                            [.. fileData]);
                     }
                     else
                     {

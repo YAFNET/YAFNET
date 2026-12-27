@@ -101,7 +101,7 @@ public class Localizer
 
         if (cultureUser is { Length: > 5 })
         {
-            cultureUser = cultureUser.Substring(0, 2);
+            cultureUser = cultureUser[..2];
         }
 
         return this.GetCultureOfLanguage(cultureUser)
@@ -259,7 +259,7 @@ public class Localizer
 
         // a culture without language code (saved by older versions without check) is ignored (Substring failed)
         if (name is not { Length: >= 2 }
-            || !name.Substring(0, 2).Equals(this.CurrentCulture.TwoLetterISOLanguageName))
+            || !name[..2].Equals(this.CurrentCulture.TwoLetterISOLanguageName))
         {
             return null;
         }
@@ -294,7 +294,7 @@ public class Localizer
 
         if (userLanguageCode.Length > 5)
         {
-            userLanguageCode = this.localizationLanguageResources.Resources.Code.Trim().Substring(0, 2);
+            userLanguageCode = this.localizationLanguageResources.Resources.Code.Trim()[..2];
         }
 
         this.CurrentCulture = new CultureInfo(userLanguageCode);

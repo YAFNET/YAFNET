@@ -46,7 +46,7 @@ public static class BBCodeHelper
             RegexOptions.Singleline,
             RegexHelper.Timeout);
 
-        return (from Match match in mentions select match.Groups["user"].Value).ToList();
+        return [.. from Match match in mentions select match.Groups["user"].Value];
     }
 
     /// <summary>
@@ -62,7 +62,7 @@ public static class BBCodeHelper
     {
         var mentions = Regex.Matches(text, @"@\[userlink\](?<inner>.+?)\[\/userlink\]", RegexOptions.IgnoreCase, RegexHelper.Timeout);
 
-        return (from Match match in mentions select match.Groups["inner"].Value).ToList();
+        return [.. from Match match in mentions select match.Groups["inner"].Value];
     }
 
     /// <summary>

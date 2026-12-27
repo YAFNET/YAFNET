@@ -47,7 +47,7 @@ public partial class MyMessages : ForumPageRegistered
     /// <param name="e">
     /// the Event Arguments
     /// </param>
-    protected override void OnPreRender(EventArgs e)
+    override protected void OnPreRender(EventArgs e)
     {
         this.PageBoardContext.PageElements.RegisterJsBlock(
             "yafPmTabsJs",

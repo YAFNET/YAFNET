@@ -101,7 +101,7 @@ public class GroupsRanksMessagesTests
         ranks.Save(null, TestDatabase.BoardId, "New start", new RankFlags { IsStart = true }, null, 0, null, 2, "d", 100, "b", 1, 2);
 
         var startRanks = ranks.Get(r => r.BoardID == TestDatabase.BoardId && (r.Flags & 1) == 1);
-        startRanks.Select(r => r.Name).Should().Equal(new[] { "New start" }, "the new users get one start rank");
+        startRanks.Select(r => r.Name).Should().Equal(["New start"], "the new users get one start rank");
 
         // the other flags are kept
         ranks.GetById(oldStart).RankFlags.IsLadder.Should().BeTrue();

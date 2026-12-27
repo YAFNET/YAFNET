@@ -16,7 +16,7 @@ using YAF.UrlRewriter.Utilities;
 /// <summary>
 /// Extension methods for the XmlNode class.
 /// </summary>
-internal static class XmlNodeExtensions
+static internal class XmlNodeExtensions
 {
     /// <summary>
     /// Gets a required attribute from an XML node.
@@ -46,12 +46,7 @@ internal static class XmlNodeExtensions
             throw new ArgumentNullException(nameof(node));
         }
 
-        var attribute = node.Attributes.GetNamedItem(attributeName);
-        if (attribute == null)
-        {
-            throw new ConfigurationErrorsException(MessageProvider.FormatString(Message.AttributeRequired, attributeName), node);
-        }
-
+        var attribute = node.Attributes.GetNamedItem(attributeName) ?? throw new ConfigurationErrorsException(MessageProvider.FormatString(Message.AttributeRequired, attributeName), node);
         if (attribute.Value.Length == 0 && !allowBlank)
         {
             throw new ConfigurationErrorsException(MessageProvider.FormatString(Message.AttributeCannotBeBlank, attributeName), node);

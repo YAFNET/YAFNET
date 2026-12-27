@@ -266,7 +266,7 @@ public class RepositoryTests
         repository.DeleteLegacy();
 
         repository.Get(r => true).Select(r => r.Name).Should().Contain("keepme").And
-            .NotContain(new[] { "EnableTopicDescription", "smtpserver" });
+            .NotContain(["EnableTopicDescription", "smtpserver"]);
     }
 
     [Test]

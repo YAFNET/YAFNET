@@ -29,7 +29,7 @@ public class RssFeedLink : BaseControl
     /// Renders the specified output.
     /// </summary>
     /// <param name="writer">The output.</param>
-    protected override void Render(HtmlTextWriter writer)
+    override protected void Render(HtmlTextWriter writer)
     {
         if (!this.Visible)
         {

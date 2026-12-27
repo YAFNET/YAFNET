@@ -60,7 +60,7 @@ public class ActiveLocationTextsTests
 
         var missing = Enum.GetValues(typeof(ForumPages)).Cast<ForumPages>().Except(ownTexts)
             .Select(p => $"{p}: {ActiveLocation.LocationTag(p.ToString())}")
-            .Where(p => !tags.Contains(p.Substring(p.IndexOf(": ", StringComparison.Ordinal) + 2))).ToList();
+            .Where(p => !tags.Contains(p[(p.IndexOf(": ", StringComparison.Ordinal) + 2)..])).ToList();
 
         missing.Should().BeEmpty();
         ActiveLocation.LocationTag("Profile_EditProfile").Should().Be("EDIT_PROFILE");

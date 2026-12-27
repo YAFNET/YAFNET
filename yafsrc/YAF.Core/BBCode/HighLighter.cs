@@ -66,8 +66,8 @@ public class HighLighter
         // extract highlight (e.g. "cs;2-3"), before the language names are mapped
         if (language.Contains(";"))
         {
-            highlight = language.Substring(language.IndexOf(";", StringComparison.Ordinal) + 1);
-            language = language.Remove(language.IndexOf(";", StringComparison.Ordinal));
+            highlight = language[(language.IndexOf(";", StringComparison.Ordinal) + 1)..];
+            language = language[..language.IndexOf(";", StringComparison.Ordinal)];
         }
 
         // only characters of language names and line numbers, they are used in html attributes

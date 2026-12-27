@@ -88,8 +88,8 @@ public class SimpleReplaceRule : BaseReplaceRule
 
             // replace it...
             var replaceIndex = replacement.Add(this.replace);
-            text = text.Substring(0, index) + replacement.Get(replaceIndex) +
-                   text.Substring(index + this.find.Length);
+            text = text[..index] + replacement.Get(replaceIndex) +
+                   text[(index + this.find.Length)..];
         }
         while (index >= 0);
     }

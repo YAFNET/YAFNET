@@ -223,8 +223,11 @@ public class Friends : IFriends, IHaveServiceLocator
     /// </returns>
     private List<BuddyUser> ReceivedRequests()
     {
-        return this.GetRepository<Buddy>().ListAll(BoardContext.Current.PageUserID)
-            .Where(x => !x.Approved && x.FromUserID != BoardContext.Current.PageUserID).ToList();
+        return
+        [
+            .. this.GetRepository<Buddy>().ListAll(BoardContext.Current.PageUserID)
+                .Where(x => !x.Approved && x.FromUserID != BoardContext.Current.PageUserID)
+        ];
     }
 
     /// <summary>

@@ -62,7 +62,7 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// <summary>
     /// A BB code tag: an opening tag with or without a value, or a closing tag.
     /// </summary>
-    private static readonly Regex BBCodeTagRegex = new(
+    private readonly static Regex BBCodeTagRegex = new(
         @"\[/?(?<name>\*|[a-z][a-z0-9_-]*)(?:=[^\]\r\n]*)?\]",
         RegexOptions.IgnoreCase | RegexOptions.Compiled,
         TimeSpan.FromSeconds(1));
@@ -302,7 +302,7 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
                     // If tag contains attributes kill them for checking
                     if (code.Contains("=\""))
                     {
-                        code = code.Remove(code.IndexOf(" ", StringComparison.Ordinal));
+                        code = code[..code.IndexOf(" ", StringComparison.Ordinal)];
                     }
 
                     if (codes.Exists(allowedTag => code.ToLower().Equals(allowedTag.ToLower())))

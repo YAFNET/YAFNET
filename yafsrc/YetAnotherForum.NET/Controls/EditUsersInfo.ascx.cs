@@ -116,10 +116,7 @@ public partial class EditUsersInfo : BaseUserControl
         this.LastVisit.Text = this.User.Item1.LastVisit.ToString(CultureInfo.InvariantCulture);
         var item = this.RankID.Items.FindByValue(this.User.Item1.RankID.ToString());
 
-        if (item != null)
-        {
-            item.Selected = true;
-        }
+        item?.Selected = true;
 
         if (!this.User.Item1.UserFlags.IsApproved && !this.User.Item1.UserFlags.IsDeleted)
         {

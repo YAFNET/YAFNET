@@ -57,7 +57,7 @@ public class BBCode : IBBCode, IHaveServiceLocator
     /// <summary>
     ///   An image of a post whose alternative text is its address (<c>[img=url]url[/img]</c>).
     /// </summary>
-    private static readonly Regex ImageAddressAsAltRegex = new(
+    private readonly static Regex ImageAddressAsAltRegex = new(
         @"(?<img><img src=""(?<src>[^""]*)"" )alt=""\k<src>""",
         RegexOptions.Compiled,
         TimeSpan.FromSeconds(1));
@@ -186,7 +186,7 @@ public class BBCode : IBBCode, IHaveServiceLocator
                             paramDic[name] = match.Groups[name].Value;
                         }
 
-                        sb.Append(workingMessage.Substring(0, match.Groups[0].Index));
+                        sb.Append(workingMessage[..match.Groups[0].Index]);
 
                         // create/render the control...
                         var customModule = (BBCodeControl)Activator.CreateInstance(module);
@@ -200,7 +200,7 @@ public class BBCode : IBBCode, IHaveServiceLocator
                         // render this control...
                         sb.Append(customModule.RenderToString());
 
-                        sb.Append(workingMessage.Substring(match.Groups[0].Index + match.Groups[0].Length));
+                        sb.Append(workingMessage[(match.Groups[0].Index + match.Groups[0].Length)..]);
 
                         workingMessage = sb.ToString();
                     }

@@ -75,10 +75,7 @@ public partial class Subscriptions : ProfilePage
                 this.PageBoardContext.PageUser.NotificationSetting.ToInt().ToString())
             ?? this.rblNotificationType.Items.FindByValue(0.ToString());
 
-        if (setting != null)
-        {
-            setting.Selected = true;
-        }
+        setting?.Selected = true;
 
         // update the ui...
         this.UpdateSubscribeUi(this.PageBoardContext.PageUser.NotificationSetting);

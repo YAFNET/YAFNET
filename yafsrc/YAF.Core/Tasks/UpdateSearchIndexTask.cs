@@ -37,12 +37,12 @@ public class UpdateSearchIndexTask : LongBackgroundTask
     /// <summary>
     /// How long the task waits after an update that failed (e.g. the folder is not writable), before it is done again.
     /// </summary>
-    private static readonly TimeSpan RetryDelay = TimeSpan.FromMinutes(10);
+    private readonly static TimeSpan RetryDelay = TimeSpan.FromMinutes(10);
 
     /// <summary>
     /// The time (utc) of the next update of a board after one that failed (every run is a new instance of the task).
     /// </summary>
-    private static readonly ConcurrentDictionary<int, DateTime> Retries = new();
+    private readonly static ConcurrentDictionary<int, DateTime> Retries = new();
 
     /// <summary>
     ///   Initializes a new instance of the <see cref = "UpdateSearchIndexTask" /> class.

@@ -100,7 +100,7 @@ public class HelpLabel : BaseControl, ILocalizationSupport
     /// Shows the localized text string (if available)
     /// </summary>
     /// <param name="writer">The output.</param>
-    protected override void Render(HtmlTextWriter writer)
+    override protected void Render(HtmlTextWriter writer)
     {
         writer.BeginRender();
 
@@ -108,7 +108,7 @@ public class HelpLabel : BaseControl, ILocalizationSupport
 
         if (text.IsSet() && text.EndsWith(":"))
         {
-            text = text.Remove(text.Length - 1, 1);
+            text = text[..^1];
         }
 
         string associatedControlID;

@@ -63,7 +63,7 @@ public class AdvancedUrlBuilder : BaseUrlBuilder
 
         if (scriptName.EndsWith(scriptFile))
         {
-            var before = scriptName.Remove(scriptName.LastIndexOf(scriptFile, StringComparison.Ordinal));
+            var before = scriptName[..scriptName.LastIndexOf(scriptFile, StringComparison.Ordinal)];
 
             var parser = new SimpleURLParameterParser(url);
 
@@ -242,7 +242,7 @@ public class AdvancedUrlBuilder : BaseUrlBuilder
             {
                 if (description.EndsWith("-"))
                 {
-                    description = description.Remove(description.Length - 1, 1);
+                    description = description[..^1];
                 }
 
                 newUrl.AppendFormat("-{0}", description);

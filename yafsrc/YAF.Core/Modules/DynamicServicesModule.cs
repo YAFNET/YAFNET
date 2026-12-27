@@ -44,7 +44,7 @@ public class DynamicServicesModule : BaseModule
     /// <param name="builder">
     /// The container builder.
     /// </param>
-    protected override void Load(ContainerBuilder builder)
+    override protected void Load(ContainerBuilder builder)
     {
         // external first...
         RegisterDynamicServices(builder, ExtensionAssemblies);
@@ -94,7 +94,7 @@ public class DynamicServicesModule : BaseModule
                     else
                     {
                         // register all associated interfaces including inherited interfaces
-                        typesToRegister = c.GetInterfaces().Where(i => !exclude.Contains(i)).ToArray();
+                        typesToRegister = [.. c.GetInterfaces().Where(i => !exclude.Contains(i))];
                     }
 
                     built = exportAttribute.Named.IsSet()

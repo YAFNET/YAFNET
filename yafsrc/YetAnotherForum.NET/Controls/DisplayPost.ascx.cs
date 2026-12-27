@@ -74,7 +74,7 @@ public partial class DisplayPost : BaseUserControl
     /// <param name="e">
     /// The e.
     /// </param>
-    protected override void OnPreRender(EventArgs e)
+    override protected void OnPreRender(EventArgs e)
     {
         if (this.PageBoardContext.IsGuest)
         {

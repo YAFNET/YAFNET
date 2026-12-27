@@ -158,7 +158,7 @@ namespace YAF.Pages.Admin
         /// <param name="e">
         /// the Event Arguments
         /// </param>
-        protected override void OnPreRender(EventArgs e)
+        override protected void OnPreRender(EventArgs e)
         {
             // setup Tabs js.
             this.PageBoardContext.PageElements.RegisterJsBlock(

@@ -394,8 +394,8 @@ public static class MessageRepositoryExtensions
                                                       m.DeleteReason,
                                                       m.ExternalMessageId,
                                                       m.ReferenceMessageId,
-                                                      UserName = m.UserName != null ? m.UserName : b.Name,
-                                                      DisplayName = m.UserDisplayName != null ? m.UserDisplayName : b.DisplayName,
+                                                      UserName = m.UserName ?? b.Name,
+                                                      DisplayName = m.UserDisplayName ?? b.DisplayName,
                                                       b.BlockFlags,
                                                       b.Suspended,
                                                       b.Joined,
@@ -414,10 +414,8 @@ public static class MessageRepositoryExtensions
                                                       RankName = c.Name,
                                                       RankStyle = c.Style,
                                                       Style = b.UserStyle,
-                                                      Edited = m.Edited != null ? m.Edited : m.Posted,
-#pragma warning disable S1125 // the boolean literal is needed by the query
-                                                      HasAvatarImage = b.AvatarImage != null ? true : false,
-#pragma warning restore S1125
+                                                      Edited = m.Edited ?? m.Posted,
+                                                      HasAvatarImage = b.AvatarImage != null,
                                                       IsThankedByUser = Sql.Raw<bool>($"({isThankByUserSql})"),
                                                       ThanksNumber = Sql.Raw<int>($"({thanksCountSql})"),
                                                       PageIndex = pageIndex,
@@ -630,7 +628,7 @@ public static class MessageRepositoryExtensions
             x => x.ID == message.TopicID);
 
         // the search index has the flags of the post (not approved posts are only found by moderators)
-        repository.UpdateSearchIndex(message, forumId, flags.BitValue);
+        UpdateSearchIndex(message, forumId, flags.BitValue);
 
         BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateForumStatsEvent(forumId));
 
@@ -1511,7 +1509,7 @@ public static class MessageRepositoryExtensions
         bool restoreLinked)
     {
         // Restore replies
-        var replies = restoreLinked ? repository.Get(m => m.ReplyTo == message.ID).ToList() : new List<Message>();
+        var replies = restoreLinked ? [.. repository.Get(m => m.ReplyTo == message.ID)] : new List<Message>();
 
         if (replies.Any())
         {
@@ -1527,7 +1525,7 @@ public static class MessageRepositoryExtensions
 
         if (restored != null)
         {
-            repository.UpdateSearchIndex(restored, forumId, restored.Flags);
+            UpdateSearchIndex(restored, forumId, restored.Flags);
         }
     }
 
@@ -1795,9 +1793,7 @@ public static class MessageRepositoryExtensions
         Message message,
         int moveToTopicId)
     {
-        
-
-        int? replyToId = repository.GetSingle(x => x.Position == 0 && x.TopicID == moveToTopicId)?.ID;
+        var replyToId = repository.GetSingle(x => x.Position == 0 && x.TopicID == moveToTopicId)?.ID;
 
         int position;
 
@@ -1874,9 +1870,6 @@ public static class MessageRepositoryExtensions
     /// <summary>
     /// Updates the search index item of the message.
     /// </summary>
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
     /// <param name="message">
     /// The message.
     /// </param>
@@ -1886,7 +1879,7 @@ public static class MessageRepositoryExtensions
     /// <param name="flags">
     /// The flags of the message.
     /// </param>
-    private static void UpdateSearchIndex(this IRepository<Message> repository, Message message, int forumId, int flags)
+    private static void UpdateSearchIndex(Message message, int forumId, int flags)
     {
         var topic = BoardContext.Current.GetRepository<Topic>().GetById(message.TopicID);
         var forum = BoardContext.Current.GetRepository<Forum>().GetById(forumId);

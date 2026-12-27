@@ -73,12 +73,9 @@ public partial class EditLanguage : AdminPage
             .Select(item => item.FindControlAs<TextBox>("txtLocalized"))
             .FirstOrDefault(tbx => args.Value.Equals(tbx.Text));
 
-        if (textBox != null)
-        {
-            textBox.CssClass = textBox.Text.Equals(textBox.ToolTip, StringComparison.OrdinalIgnoreCase)
-                ? "form-control is-invalid"
-                : "form-control is-valid";
-        }
+        textBox?.CssClass = textBox.Text.Equals(textBox.ToolTip, StringComparison.OrdinalIgnoreCase)
+            ? "form-control is-invalid"
+            : "form-control is-valid";
 
         args.IsValid = true;
     }
@@ -288,10 +285,7 @@ public partial class EditLanguage : AdminPage
                         check => check.PageName.Equals(this.LoadedPage) &&
                                  check.ResourceName.Equals(lblResourceName.Text));
 
-                    if (translation != null)
-                    {
-                        translation.LocalizedResourceText = txtLocalized.Text;
-                    }
+                    translation?.LocalizedResourceText = txtLocalized.Text;
 
                     txtLocalized.CssClass = txtLocalized.Text.Equals(txtResource.Text, StringComparison.OrdinalIgnoreCase)
                                                 ? "form-control is-invalid"

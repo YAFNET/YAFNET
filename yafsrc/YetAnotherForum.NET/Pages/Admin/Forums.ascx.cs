@@ -178,7 +178,7 @@ public partial class Forums : AdminPage
         var category = (Category)e.Item.DataItem;
 
         // a forum is followed by its sub forums (a sub forum with a lower sort order was shown above its parent)
-        var forums = this.OrderAsTree(this.ListAll.Select(x => x.Item2).Where(x => x.CategoryID == category.ID).ToList());
+        var forums = this.OrderAsTree([.. this.ListAll.Select(x => x.Item2).Where(x => x.CategoryID == category.ID)]);
 
         var themeButtonDelete = e.Item.FindControlAs<ThemeButton>("ThemeButtonDelete");
         var themeButton2 = e.Item.FindControlAs<ThemeButton>("ThemeButton2");
@@ -416,7 +416,7 @@ public partial class Forums : AdminPage
         var categories = listAll.Select(x => x.Item1).DistinctBy(x => x.ID).ToList().GetPaged(this.PagerTop);
         var categoryIds = new HashSet<int>(categories.Select(c => c.ID));
 
-        this.ListAll = listAll.Where(x => categoryIds.Contains(x.Item1.ID)).ToList();
+        this.ListAll = [.. listAll.Where(x => categoryIds.Contains(x.Item1.ID))];
 
         this.CategoryList.DataSource = categories;
 

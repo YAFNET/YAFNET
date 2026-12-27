@@ -80,9 +80,11 @@ public class FakeLocalization : ILocalization
     {
         var prefix = $"{page}.".ToUpperInvariant();
 
-        return this.resources.Where(r => r.Key.StartsWith(prefix, StringComparison.Ordinal))
-            .Select(r => new Resource { Tag = r.Key.Substring(prefix.Length), Text = r.Value }).Where(predicate)
-            .ToList();
+        return
+        [
+            .. this.resources.Where(r => r.Key.StartsWith(prefix, StringComparison.Ordinal))
+                .Select(r => new Resource { Tag = r.Key[prefix.Length..], Text = r.Value }).Where(predicate)
+        ];
     }
 
     public string GetText(string text)

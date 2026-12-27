@@ -44,7 +44,7 @@ public class StandardModuleManager<TModule> : IModuleManager<TModule>
     /// </param>
     public StandardModuleManager(IEnumerable<TModule> modules)
     {
-        this.modules = modules.ToList();
+        this.modules = [.. modules];
     }
 
     /// <summary>

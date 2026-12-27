@@ -110,9 +110,11 @@ public class ServiceLocatorEventRaiser : IRaiseEvent
     /// </returns>
     private IList<IHandleEvent<T>> GetAggregatedAndOrderedEventHandlers<T>() where T : IAmEvent
     {
-        return this._serviceLocator.Get<IEnumerable<IHandleEvent<T>>>()
-            .Concat(this._serviceLocator.Get<IEnumerable<IFireEvent<T>>>())
-            .OrderBy(x => x.Order)
-            .ToList();
+        return
+        [
+            .. this._serviceLocator.Get<IEnumerable<IHandleEvent<T>>>()
+                .Concat(this._serviceLocator.Get<IEnumerable<IFireEvent<T>>>())
+                .OrderBy(x => x.Order)
+        ];
     }
 }

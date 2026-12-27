@@ -33,7 +33,7 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     /// <summary>
     /// The task manager.
     /// </summary>
-    protected readonly static ConcurrentDictionary<string, IBackgroundTask> taskManager = new();
+    readonly static protected ConcurrentDictionary<string, IBackgroundTask> taskManager = new();
 
     /// <summary>
     ///     Gets TaskCount.
@@ -44,7 +44,7 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     ///     All the names of tasks running.
     /// </summary>
 #pragma warning disable S2365 // public API of the task manager (returns a snapshot of the names)
-    public virtual IList<string> TaskManagerInstances => taskManager.Keys.ToList();
+    public virtual IList<string> TaskManagerInstances => [.. taskManager.Keys];
 #pragma warning restore S2365
 
     /// <summary>
@@ -131,7 +131,10 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    public virtual bool TryGetTask(string instanceName, out IBackgroundTask task) => taskManager.TryGetValue(instanceName, out task);
+    public virtual bool TryGetTask(string instanceName, out IBackgroundTask task)
+    {
+        return taskManager.TryGetValue(instanceName, out task);
+    }
 
     /// <summary>
     /// The try remove task.

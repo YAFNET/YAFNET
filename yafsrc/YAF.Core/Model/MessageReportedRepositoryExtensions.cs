@@ -73,8 +73,8 @@ public static class MessageReportedRepositoryExtensions
                         OriginalMessage = m.MessageText,
                         m.Flags,
                         m.IsModeratorChanged,
-                        UserName = m.UserName == null ? u.Name : m.UserName,
-                        UserDisplayName = m.UserDisplayName == null ? u.DisplayName : m.UserDisplayName,
+                        UserName = m.UserName ?? u.Name,
+                        UserDisplayName = m.UserDisplayName ?? u.DisplayName,
                         m.UserID,
                         u.Suspended,
                         u.UserStyle,
@@ -175,10 +175,10 @@ public static class MessageReportedRepositoryExtensions
 
         while (reportText.Length > MaxLength && reportText.IndexOf('|') >= 0)
         {
-            reportText = reportText.Substring(reportText.IndexOf('|') + 1);
+            reportText = reportText[(reportText.IndexOf('|') + 1)..];
         }
 
-        return reportText.Length > MaxLength ? reportText.Substring(0, MaxLength) : reportText;
+        return reportText.Length > MaxLength ? reportText[..MaxLength] : reportText;
     }
 
     /// <summary>

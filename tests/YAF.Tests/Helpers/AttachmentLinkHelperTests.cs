@@ -67,7 +67,7 @@ public class AttachmentLinkHelperTests
 
         AttachmentLinkHelper.IsValid(5, signature).Should().BeTrue();
         AttachmentLinkHelper.IsValid(6, signature).Should().BeFalse();
-        AttachmentLinkHelper.IsValid(5, signature.Substring(1)).Should().BeFalse();
+        AttachmentLinkHelper.IsValid(5, signature[1..]).Should().BeFalse();
         AttachmentLinkHelper.IsValid(5, null).Should().BeFalse();
         AttachmentLinkHelper.IsValid(5, new string('a', 100)).Should().BeFalse();
     }

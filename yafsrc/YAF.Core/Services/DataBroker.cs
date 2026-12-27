@@ -693,7 +693,7 @@ public class DataBroker : IHaveServiceLocator
                         false);
 
                 // filter first...
-                topics.AddRange(forumTopics.Where(x => x.LastPosted >= timeFrame).ToList());
+                topics.AddRange([.. forumTopics.Where(x => x.LastPosted >= timeFrame)]);
             });
 
         return topics;
@@ -719,6 +719,6 @@ public class DataBroker : IHaveServiceLocator
     /// <returns>Returns the text.</returns>
     private static string Cut(string text, int maxLength)
     {
-        return text != null && text.Length > maxLength ? text.Substring(0, maxLength) : text;
+        return text != null && text.Length > maxLength ? text[..maxLength] : text;
     }
 }

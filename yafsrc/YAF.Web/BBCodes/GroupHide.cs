@@ -32,7 +32,7 @@ public class GroupHide : BBCodeControl
     /// <param name="writer">
     /// The writer.
     /// </param>
-    protected override void Render(HtmlTextWriter writer)
+    override protected void Render(HtmlTextWriter writer)
     {
         var hiddenContent = this.Parameters["inner"];
         var groupString = this.Parameters["group"];

@@ -320,9 +320,9 @@ public class Resources : IResources, IHaveServiceLocator
             {
                 backgroundColor = "#0c7333";
             }
-            else if (user.ProviderUserKey is { Length: >= 6 } key && key.Substring(0, 6).All(Uri.IsHexDigit))
+            else if (user.ProviderUserKey is { Length: >= 6 } key && key[..6].All(Uri.IsHexDigit))
             {
-                backgroundColor = $"#{key.Substring(0, 6)}";
+                backgroundColor = $"#{key[..6]}";
             }
             else
             {

@@ -84,7 +84,7 @@ public static class TopicTagRepositoryExtensions
                 // MySQL creates the column with 255 characters
                 if (tag.Length > 255)
                 {
-                    tag = tag.Substring(0, 255).Trim();
+                    tag = tag[..255].Trim();
                 }
 
                 if (tag.IsNotSet() || !added.Add(tag))
@@ -180,7 +180,10 @@ public static class TopicTagRepositoryExtensions
 
         var topicTags = tags.ToList();
 
-        return topicTags.Select(topicTag => new Tag
-            { ID = topicTag.Key, TagName = topicTag.Select(t => t.TagName).ToDelimitedString(",") }).ToList();
+        return
+        [
+            .. topicTags.Select(topicTag => new Tag
+                { ID = topicTag.Key, TagName = topicTag.Select(t => t.TagName).ToDelimitedString(",") })
+        ];
     }
 }

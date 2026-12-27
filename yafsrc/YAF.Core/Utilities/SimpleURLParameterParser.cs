@@ -81,7 +81,7 @@ public class SimpleURLParameterParser
     /// The this.
     /// </summary>
     /// <value>
-    /// The <see cref="System.String"/>.
+    /// The <see cref="string"/>.
     /// </value>
     /// <param name="index">The index.</param>
     public string this[int index] => this.Parameters[index];
@@ -127,10 +127,10 @@ public class SimpleURLParameterParser
         if (index > 0)
         {
             // there's an anchor
-            this.Anchor = urlTemp.Substring(index + 1);
+            this.Anchor = urlTemp[(index + 1)..];
 
             // remove the anchor from the URL...
-            urlTemp = urlTemp.Remove(index);
+            urlTemp = urlTemp[..index];
         }
 
         this.Parameters.Clear();

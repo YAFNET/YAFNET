@@ -58,7 +58,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     /// <summary>
     ///     Only one request upgrades the database.
     /// </summary>
-    private static readonly object UpgradeLock = new();
+    private readonly static object UpgradeLock = new();
 
     /// <summary>
     ///     The BBCode extensions import xml file.

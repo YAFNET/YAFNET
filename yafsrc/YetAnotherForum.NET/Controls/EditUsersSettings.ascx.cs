@@ -310,10 +310,7 @@ public partial class EditUsersSettings : BaseUserControl
 
         var timeZoneItem = this.TimeZones.Items.FindByValue(this.User.TimeZoneInfo.Id);
 
-        if (timeZoneItem != null)
-        {
-            timeZoneItem.Selected = true;
-        }
+        timeZoneItem?.Selected = true;
 
         if (this.PageBoardContext.BoardSettings.AllowUserTheme && this.Theme.Items.Count > 0)
         {
@@ -336,10 +333,7 @@ public partial class EditUsersSettings : BaseUserControl
             {
                 themeItem = this.Theme.Items.FindByValue("yaf");
 
-                if (themeItem != null)
-                {
-                    themeItem.Selected = true;
-                }
+                themeItem?.Selected = true;
             }
         }
 
@@ -356,10 +350,7 @@ public partial class EditUsersSettings : BaseUserControl
         // If 2-letter language code is the same we return Culture, else we return a default full culture from language file
         var foundCultItem = this.Culture.Items.FindByValue(this.GetCulture(true));
 
-        if (foundCultItem != null)
-        {
-            foundCultItem.Selected = true;
-        }
+        foundCultItem?.Selected = true;
     }
 
     /// <summary>

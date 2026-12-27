@@ -64,8 +64,8 @@ public class HashHelperTests
     [Description("Salted hashes are deterministic and depend on the salt")]
     public void Hash_With_Salt_Test()
     {
-        var saltA = Convert.ToBase64String("salt-a"u8.ToArray());
-        var saltB = Convert.ToBase64String("salt-b"u8.ToArray());
+        var saltA = Convert.ToBase64String([.. "salt-a"u8]);
+        var saltB = Convert.ToBase64String([.. "salt-b"u8]);
 
         var hashA = HashHelper.Hash("password", HashAlgorithmType.SHA256, saltA);
 

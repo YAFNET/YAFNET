@@ -221,11 +221,6 @@ public partial class EditCategory : AdminPage
 
         var item = this.CategoryImages.Items.FindByText(category.CategoryImage);
 
-        if (item == null)
-        {
-            return;
-        }
-
-        item.Selected = true;
+        item?.Selected = true;
     }
 }

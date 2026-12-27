@@ -183,7 +183,7 @@ public partial class Attachments : AdminPage
     {
         return this.Usages.TryGetValue(attachmentId, out var posts)
                    ? posts
-                   : new List<(int MessageId, int TopicId, string TopicName)>();
+                   : [];
     }
 
     /// <summary>
@@ -267,7 +267,7 @@ public partial class Attachments : AdminPage
         // the posts with the attachments (the search index found the number in any post, and only after an update)
         this.Usages = list.NullOrEmpty()
                           ? new Dictionary<int, List<(int MessageId, int TopicId, string TopicName)>>()
-                          : this.GetRepository<Attachment>().GetUsages(list.Select(x => x.Item2.ID).ToList());
+                          : this.GetRepository<Attachment>().GetUsages([.. list.Select(x => x.Item2.ID)]);
 
         this.PagerTop.Count = !list.NullOrEmpty() ? count : 0;
 

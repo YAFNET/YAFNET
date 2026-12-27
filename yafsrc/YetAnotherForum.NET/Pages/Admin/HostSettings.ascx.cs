@@ -126,7 +126,7 @@ public partial class HostSettings : AdminPage
     /// Registers the needed Java Scripts
     /// </summary>
     /// <param name="e">An <see cref="T:System.EventArgs"/> object that contains the event data.</param>
-    protected override void OnPreRender(EventArgs e)
+    override protected void OnPreRender(EventArgs e)
     {
         // setup YAF JS...
         this.PageBoardContext.PageElements.RegisterJsBlock(
@@ -380,10 +380,7 @@ public partial class HostSettings : AdminPage
                                         this.PageBoardContext.BoardSettings,
                                         null).ToString());
 
-                                if (listItem != null)
-                                {
-                                    listItem.Selected = true;
-                                }
+                                listItem?.Selected = true;
 
                                 break;
                             }
@@ -417,10 +414,7 @@ public partial class HostSettings : AdminPage
                                     settingCollection.SettingsInt[name].GetValue(this.PageBoardContext.BoardSettings, null)
                                         .ToString());
 
-                                if (listItem != null)
-                                {
-                                    listItem.Selected = true;
-                                }
+                                listItem?.Selected = true;
 
                                 break;
                             }

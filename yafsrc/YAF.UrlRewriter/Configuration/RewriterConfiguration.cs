@@ -140,12 +140,7 @@ public class RewriterConfiguration : IRewriterConfiguration
     /// </summary>
     private void LoadFromConfig()
     {
-        var section = this.ConfigurationManager.GetSection(Constants.RewriterNode) as XmlNode;
-        if (section == null)
-        {
-            throw new ConfigurationErrorsException(MessageProvider.FormatString(Message.MissingConfigFileSection, Constants.RewriterNode), (XmlNode)null);
-        }
-
+        var section = this.ConfigurationManager.GetSection(Constants.RewriterNode) as XmlNode ?? throw new ConfigurationErrorsException(MessageProvider.FormatString(Message.MissingConfigFileSection, Constants.RewriterNode), (XmlNode)null);
         RewriterConfigurationReader.Read(this, section);
     }
 }

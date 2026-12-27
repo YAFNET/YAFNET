@@ -410,8 +410,11 @@ public class SocialServicesTests
     /// </summary>
     private List<int> FriendsOf(int userId)
     {
-        return this.board.Current.GetRepository<Buddy>().ListAll(userId)
-            .Where(b => b.Approved && b.FromUserID == userId).Select(b => b.UserID).ToList();
+        return
+        [
+            .. this.board.Current.GetRepository<Buddy>().ListAll(userId)
+                .Where(b => b.Approved && b.FromUserID == userId).Select(b => b.UserID)
+        ];
     }
 
     /// <summary>
@@ -419,7 +422,10 @@ public class SocialServicesTests
     /// </summary>
     private List<int> ReceivedRequests(int userId)
     {
-        return this.board.Current.GetRepository<Buddy>().ListAll(userId)
-            .Where(b => !b.Approved && b.FromUserID != userId).Select(b => b.FromUserID).ToList();
+        return
+        [
+            .. this.board.Current.GetRepository<Buddy>().ListAll(userId)
+                .Where(b => !b.Approved && b.FromUserID != userId).Select(b => b.FromUserID)
+        ];
     }
 }

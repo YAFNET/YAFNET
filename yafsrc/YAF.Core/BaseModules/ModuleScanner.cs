@@ -45,7 +45,7 @@ public class ModuleScanner
     {
         var files = GetMatchingFiles(pattern).ToList();
 
-        return GetValidateAssemblies(files).ToList();
+        return [.. GetValidateAssemblies(files)];
     }
 
     /// <summary>

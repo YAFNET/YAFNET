@@ -105,12 +105,12 @@ public static class HtmlTagHelper
         var pos = tag.IndexOfAny(endChars, 1);
         if (pos > 0)
         {
-            tag = tag.Substring(0, pos);
+            tag = tag[..pos];
         }
 
         if (tag[0] == '/')
         {
-            tag = tag.Substring(1);
+            tag = tag[1..];
         }
 
         // check if it's a valid tag

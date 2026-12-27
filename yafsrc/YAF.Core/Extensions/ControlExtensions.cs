@@ -42,8 +42,8 @@ public static class ControlExtensions
     public static string GetUniqueID(this Control currentControl, string prefix)
     {
         return prefix.IsSet()
-                   ? $"{prefix}{Guid.NewGuid().ToString().Substring(0, 5)}"
-                   : Guid.NewGuid().ToString().Substring(0, 10);
+                   ? $"{prefix}{Guid.NewGuid().ToString()[..5]}"
+                   : Guid.NewGuid().ToString()[..10];
     }
 
     /// <summary>
@@ -101,14 +101,8 @@ public static class ControlExtensions
         }
 
         // Get the constructor that matches our signature
-        var constructor = control.GetType().BaseType.GetConstructor(paramTypes);
-
         // Call the constructor if we found it, otherwise throw
-        if (constructor is null)
-        {
-            throw new ArgumentException("Required constructor signature not found.");
-        }
-
+        var constructor = control.GetType().BaseType.GetConstructor(paramTypes) ?? throw new ArgumentException("Required constructor signature not found.");
         constructor.Invoke(control, constructorParams);
 
         return control;

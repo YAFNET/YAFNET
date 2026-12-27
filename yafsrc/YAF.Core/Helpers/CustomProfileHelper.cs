@@ -51,7 +51,7 @@ public static class CustomProfileHelper
     {
         isNumberError = false;
 
-        var posted = values?.ToList() ?? new List<ProfileDefinition>();
+        var posted = values?.ToList() ?? [];
 
         foreach (var definition in definitions)
         {

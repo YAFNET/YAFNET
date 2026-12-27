@@ -60,7 +60,7 @@ public class ReplaceTemplate
 
         foreach (Match match in Placeholder.Matches(template))
         {
-            var text = template.Substring(position, match.Index - position);
+            var text = template[position..match.Index];
 
             foreach (var c in text)
             {
@@ -71,7 +71,7 @@ public class ReplaceTemplate
             position = match.Index + match.Length;
         }
 
-        this.parts.Add((template.Substring(position), null, false));
+        this.parts.Add((template[position..], null, false));
     }
 
     /// <summary>

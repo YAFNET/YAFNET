@@ -33,7 +33,7 @@ using YAF.Types.Models.Identity;
 [TestFixture]
 public class SqlServerNamingStrategyTests
 {
-    private readonly static SqlServerDialect Dialect = new(new DialectOptions { Naming = new SqlServerNamingStrategy() });
+    private static readonly SqlServerDialect Dialect = new(new DialectOptions { Naming = new SqlServerNamingStrategy() });
 
     [Test]
     [Description("The models of the DNN module for the roles of DNN use the tables of DNN, not tables of the forum")]

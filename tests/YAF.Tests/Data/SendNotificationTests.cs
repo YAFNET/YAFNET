@@ -82,7 +82,7 @@ public class SendNotificationTests
 
         // the members of the moderator groups are found in the identity
         var roles = Substitute.For<IAspNetRolesHelper>();
-        roles.GetUsersInRole(Arg.Any<string>()).Returns(new List<AspNetUsers>());
+        roles.GetUsersInRole(Arg.Any<string>()).Returns([]);
 
         this.mail = new RecordingMailService();
         this.aspNetUsers = Substitute.For<IAspNetUsersHelper>();

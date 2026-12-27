@@ -54,12 +54,7 @@ public class BoardSettingsService : IHaveServiceLocator
     {
         if (board == null)
         {
-            board = this.GetRepository<Board>().GetById(boardId);
-
-            if (board == null)
-            {
-                throw new EmptyBoardSettingException($"No data for board ID: {boardId}");
-            }
+            board = this.GetRepository<Board>().GetById(boardId) ?? throw new EmptyBoardSettingException($"No data for board ID: {boardId}");
         }
 
         var registry = new RegistryDictionaryOverride();

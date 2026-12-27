@@ -54,12 +54,10 @@ public static class MedalRepositoryExtensions
                               {
                                   MedalID = a.ID,
                                   a.Name,
-                                  Message = b.Message != null ? b.Message : a.Message,
+                                  Message = b.Message ?? a.Message,
                                   a.MedalURL,
                                   b.SortOrder,
-#pragma warning disable S1125 // the boolean literal is needed by the query
-                                  Hide = (a.Flags & 4) == 0 ? false : b.Hide,
-#pragma warning restore S1125
+                                  Hide = (a.Flags & 4) != 0 && b.Hide,
                                   a.Flags,
                                   b.DateAwarded
                               });
@@ -78,12 +76,10 @@ public static class MedalRepositoryExtensions
                               {
                                   MedalID = a.ID,
                                   a.Name,
-                                  Message = b.Message != null ? b.Message : a.Message,
+                                  Message = b.Message ?? a.Message,
                                   a.MedalURL,
                                   b.SortOrder,
-#pragma warning disable S1125 // the boolean literal is needed by the query
-                                  Hide = (a.Flags & 4) == 0 ? false : b.Hide,
-#pragma warning restore S1125
+                                  Hide = (a.Flags & 4) != 0 && b.Hide,
                                   a.Flags
                               });
 
@@ -97,15 +93,17 @@ public static class MedalRepositoryExtensions
 
         // one entry per medal (the award of the user first): a medal of several groups was listed more than once, and a
         // medal hidden in one award was still shown when the user had it from another award
-        return userMedals.Concat(userGroupMedals).GroupBy(medal => medal.MedalID).Select(
-            awards =>
-                {
-                    var medal = awards.First();
+        return
+        [
+            .. userMedals.Concat(userGroupMedals).GroupBy(medal => medal.MedalID).Select(awards =>
+            {
+                var medal = awards.First();
 
-                    medal.Hide = awards.Any(award => award.Hide);
+                medal.Hide = awards.Any(award => award.Hide);
 
-                    return medal;
-                }).ToList();
+                return medal;
+            })
+        ];
     }
 
     /// <summary>

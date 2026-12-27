@@ -982,17 +982,19 @@ public static class ForumRepositoryExtensions
     {
         
 
-        return listSource.Select(
-            forum => new ForumSorted
-                         {
-                             Category = forum.CategoryName,
-                             Forum = forum.ParentID.HasValue
-                                         ? $" - {HttpUtility.HtmlEncode(forum.ForumName)}"
-                                         : HttpUtility.HtmlEncode(forum.ForumName),
-                             ForumID = forum.ForumID,
-                             Icon = "comments",
-                             ForumLink = BoardContext.Current.Get<LinkBuilder>().GetForumLink(forum.ForumID, forum.ForumName)
-                         }).ToList();
+        return
+        [
+            .. listSource.Select(forum => new ForumSorted
+            {
+                Category = forum.CategoryName,
+                Forum = forum.ParentID.HasValue
+                    ? $" - {HttpUtility.HtmlEncode(forum.ForumName)}"
+                    : HttpUtility.HtmlEncode(forum.ForumName),
+                ForumID = forum.ForumID,
+                Icon = "comments",
+                ForumLink = BoardContext.Current.Get<LinkBuilder>().GetForumLink(forum.ForumID, forum.ForumName)
+            })
+        ];
     }
 
     /// <summary>
@@ -1026,17 +1028,20 @@ public static class ForumRepositoryExtensions
                                           {
                                               id = -category.ID,
                                               text = HttpUtility.HtmlEncode(category.Name),
-                                              children = forumsByCategory.Select(
-                                                  x => new SelectOptions
-                                                               {
-                                                                   id = x.Item.Item1.ID.ToString(),
+                                              children =
+                                              [
+                                                  .. forumsByCategory.Select(x => new SelectOptions
+                                                  {
+                                                      id = x.Item.Item1.ID.ToString(),
 
-                                                                   // a sub forum is indented below its parent (per level)
-                                                                   text = x.Depth > 0
-                                                                              ? $"{string.Concat(Enumerable.Repeat("&nbsp;&nbsp;&nbsp;", x.Depth - 1))} - {HttpUtility.HtmlEncode(x.Item.Item1.Name)}"
-                                                                              : HttpUtility.HtmlEncode(x.Item.Item1.Name),
-                                                                   url = BoardContext.Current.Get<LinkBuilder>().GetForumLink(x.Item.Item1)
-                                                               }).ToList()
+                                                      // a sub forum is indented below its parent (per level)
+                                                      text = x.Depth > 0
+                                                          ? $"{string.Concat(Enumerable.Repeat("&nbsp;&nbsp;&nbsp;", x.Depth - 1))} - {HttpUtility.HtmlEncode(x.Item.Item1.Name)}"
+                                                          : HttpUtility.HtmlEncode(x.Item.Item1.Name),
+                                                      url = BoardContext.Current.Get<LinkBuilder>()
+                                                          .GetForumLink(x.Item.Item1)
+                                                  })
+                                              ]
                                           };
 
                     listDestination.Add(selectGroup);

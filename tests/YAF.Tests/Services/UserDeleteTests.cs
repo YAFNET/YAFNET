@@ -278,10 +278,13 @@ public class UserDeleteTests
     /// </summary>
     private List<(int?, string)> LoggedDeletions()
     {
-        return this.board.Logger.ReceivedCalls().Where(c => c.GetMethodInfo().Name == nameof(ILoggerService.Log))
-            .Select(c => c.GetArguments())
-            .Where(a => (EventLogTypes)a[1] == EventLogTypes.UserDeleted)
-            .Select(a => ((int?)a[2], (string)a[0])).ToList();
+        return
+        [
+            .. this.board.Logger.ReceivedCalls().Where(c => c.GetMethodInfo().Name == nameof(ILoggerService.Log))
+                .Select(c => c.GetArguments())
+                .Where(a => (EventLogTypes)a[1] == EventLogTypes.UserDeleted)
+                .Select(a => ((int?)a[2], (string)a[0]))
+        ];
     }
 
     private (int UserId, AspNetUsers AspNetUser) AddIdentityUser(string name)

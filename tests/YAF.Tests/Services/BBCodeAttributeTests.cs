@@ -55,7 +55,7 @@ public class BBCodeAttributeTests
     /// <summary>
     /// The BB codes, {0} is the place of the text (or of a nested BB code).
     /// </summary>
-    private readonly static string[] Codes =
+    private static readonly string[] Codes =
     [
         "{0}", "[url]{0}[/url]", "[url]http://a.example/{0}[/url]", "[url={0}]t[/url]", "[url=http://a.example]{0}[/url]",
         "[email]{0}[/email]", "[email={0}]t[/email]", "[email=a@b.example]{0}[/email]",
@@ -69,7 +69,7 @@ public class BBCodeAttributeTests
         "[note={0}]t[/note]", "[b]{0}[/b]", "[list]\r\n[*]{0}\r\n[/list]", "[custom={0}]t[/custom]", "[custom=a]{0}[/custom]"
     ];
 
-    private readonly static string[] Texts =
+    private static readonly string[] Texts =
     [
         $"x on{Marker}=1 y", $"x\n\ron{Marker}=1 y=", $"https://www.youtube.com/on{Marker}=1//", $"\" on{Marker}=1 '",
         $"http://dailymotion.com/video/x on{Marker}=1 y", $"http://a.example/ https://b.example/on{Marker}=1//",
@@ -276,7 +276,7 @@ public class BBCodeAttributeTests
                     i++;
                 }
 
-                var name = html.Substring(start, i - start);
+                var name = html[start..i];
 
                 if (name.Contains(Marker))
                 {

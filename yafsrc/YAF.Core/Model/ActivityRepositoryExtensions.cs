@@ -80,9 +80,11 @@ public static class ActivityRepositoryExtensions
     /// </returns>
     public static HashSet<int> ReadableForums(this IRepository<Activity> repository, int userId)
     {
-        return new HashSet<int>(
-            BoardContext.Current.GetRepository<VAccess>().Get(v => v.UserID == userId && v.ReadAccess > 0)
-                .Select(v => v.ForumID));
+        return
+        [
+            .. BoardContext.Current.GetRepository<VAccess>().Get(v => v.UserID == userId && v.ReadAccess > 0)
+                .Select(v => v.ForumID)
+        ];
     }
 
     /// <summary>

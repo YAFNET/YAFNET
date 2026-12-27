@@ -293,10 +293,7 @@ public partial class install : BasePage, IHaveServiceLocator
                 // disable the next button...
                 var btnNext =
                     this.InstallWizard.FindControlAs<Button>("StepNavigationTemplateContainerID$StepNextButton");
-                if (btnNext != null)
-                {
-                    btnNext.Enabled = false;
-                }
+                btnNext?.Enabled = false;
 
                 break;
         }
@@ -304,10 +301,7 @@ public partial class install : BasePage, IHaveServiceLocator
         var btnPrevious =
             this.InstallWizard.FindControlAs<Button>("StepNavigationTemplateContainerID$StepPreviousButton");
 
-        if (btnPrevious != null)
-        {
-            btnPrevious.Visible = previousVisible;
-        }
+        btnPrevious?.Visible = previousVisible;
     }
 
     /// <summary>
@@ -630,10 +624,7 @@ public partial class install : BasePage, IHaveServiceLocator
 
         var item = this.lbConnections.Items.FindByText("yafnet");
 
-        if (item != null)
-        {
-            item.Selected = true;
-        }
+        item?.Selected = true;
     }
 
     /// <summary>
@@ -691,10 +682,7 @@ public partial class install : BasePage, IHaveServiceLocator
 
         var languages = this.InstallWizard.FindControlAs<DropDownList>("Languages");
 
-        if (languages.Items.FindByValue(CultureInfo.CurrentCulture.Name) != null)
-        {
-            languages.Items.FindByValue(CultureInfo.CurrentCulture.Name).Selected = true;
-        }
+        languages.Items.FindByValue(CultureInfo.CurrentCulture.Name)?.Selected = true;
 
         if (this.Session["InstallWizardFinal"] != null)
         {
@@ -734,10 +722,7 @@ public partial class install : BasePage, IHaveServiceLocator
                             p => p.ID == paramNumber);
 
                         var label = this.FindControlRecursiveAs<Label>($"Parameter{paramNumber}_Name");
-                        if (label != null)
-                        {
-                            label.Text = param != null ? param.Name : string.Empty;
-                        }
+                        label?.Text = param != null ? param.Name : string.Empty;
 
                         var control = this.FindControlRecursive($"Parameter{paramNumber}_Value");
 
