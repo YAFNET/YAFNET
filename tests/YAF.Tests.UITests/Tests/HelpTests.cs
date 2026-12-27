@@ -49,10 +49,11 @@ public class HelpTests : ForumTestBase
     }
 
     [Test]
-    [Description("The search needs at least 3 letters, a word without results stays on the index, found words are marked")]
+    [Description("The search needs at least 3 letters, a word without results (or only in an html tag) stays on the index, found words are marked")]
     public async Task Help_Search_Test()
     {
-        foreach (var word in new[] { "bb", "nothingtofindhere" })
+        // "bbc" is only in the id of an example (html tag), not in the text of the help
+        foreach (var word in new[] { "bb", "nothingtofindhere", "bbc" })
         {
             await this.GotoAsync("Help");
             await this.Control("search").FillAsync(word);
@@ -64,7 +65,7 @@ public class HelpTests : ForumTestBase
 
         // a word of 3 letters is searched
         await this.GotoAsync("Help");
-        await this.Control("search").FillAsync("bbc");
+        await this.Control("search").FillAsync("rss");
         await this.ClickAndWaitAsync(this.Control("DoSearch"));
 
         await this.AssertNoServerErrorAsync();
