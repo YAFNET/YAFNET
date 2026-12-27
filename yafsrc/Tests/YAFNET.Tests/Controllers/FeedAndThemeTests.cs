@@ -30,6 +30,7 @@ using Autofac;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Routing;
+using Microsoft.Extensions.Logging;
 
 using NSubstitute;
 
@@ -55,6 +56,8 @@ public class FeedAndThemeTests
     private TestDatabase db;
 
     private IPermissions permissions;
+
+    private ILogger<Feed> logger;
 
     private string webRoot;
 
@@ -88,9 +91,13 @@ public class FeedAndThemeTests
         var urlHelper = Substitute.For<IUrlHelper>();
         urlHelper.Action(Arg.Any<UrlActionContext>()).Returns("/api/Feed/GetLatestPosts");
 
+        this.logger = Substitute.For<ILogger<Feed>>();
+        this.logger.IsEnabled(Arg.Any<LogLevel>()).Returns(true);
+
         this.board = new TestBoardContext(
             b =>
             {
+                b.RegisterInstance(this.logger).As<ILogger<Feed>>();
                 b.RegisterInstance(environment).As<IWebHostEnvironment>();
                 b.RegisterType<BoardInfo>().AsSelf();
                 b.RegisterType<BoardFolders>().AsSelf();
@@ -138,6 +145,18 @@ public class FeedAndThemeTests
         this.board.SetPage(this.forum, this.topic);
         this.board.PageLoad.ReadAccess = true;
         (await ReadAsync(await this.Feed().GetPostsFeed(this.topic))).Should().Contain("text");
+    }
+
+    [Test]
+    [Description("A feed that can't be created is not found, the reason is in the event log")]
+    public async Task Feed_Failed_Test()
+    {
+        this.board.LinkBuilder.GetAbsoluteLink(Arg.Any<ForumPages>(), Arg.Any<object>())
+            .Returns(_ => throw new InvalidOperationException("broken link"));
+
+        (await this.Feed().GetTopicsFeed(this.forum)).Should().BeOfType<NotFoundResult>();
+
+        this.logger.ReceivedCalls().Count(c => c.GetMethodInfo().Name == nameof(ILogger.Log)).Should().Be(1);
     }
 
     [Test]

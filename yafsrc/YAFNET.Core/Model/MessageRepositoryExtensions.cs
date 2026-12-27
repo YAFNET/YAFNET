@@ -26,6 +26,9 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
+using Microsoft.Extensions.Logging;
+
+using YAF.Core.Logger;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
@@ -1700,9 +1703,10 @@ public static class MessageRepositoryExtensions
                             () => new Message { Position = -1 },
                             x => x.TopicID == topicId && x.Posted > message.Posted && x.ID != message.ID);
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
-                        // ignore
+                        // the post is erased anyway
+                        BoardContext.Current.Get<ILogger<Message>>().PostPositionsFailed(ex, topicId);
                     }
                 }
 
@@ -1782,9 +1786,10 @@ public static class MessageRepositoryExtensions
                     await repository.UpdateTopicPostCountAsync(topicId);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // Ignore if Post count is wrong
+                // the post is deleted or restored anyway
+                BoardContext.Current.Get<ILogger<Message>>().TopicPostCountFailed(ex, topicId);
             }
         }
 
@@ -1844,9 +1849,10 @@ public static class MessageRepositoryExtensions
                 // -- update topic Post Count
                 await repository.UpdateTopicPostCountAsync(topicId);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // Ignore if Post count is wrong
+                // the post is deleted or restored anyway
+                BoardContext.Current.Get<ILogger<Message>>().TopicPostCountFailed(ex, topicId);
             }
         }
 

@@ -568,4 +568,30 @@ public static partial class ForumLog
     /// <param name="count">The value of <c>{Count}</c>.</param>
     [LoggerMessage(EventId = 10061, Level = LogLevel.Information, Message = "Event log digest with {Entries} error(s) and warning(s) queued for {Count} administrator(s)")]
     public static partial void EventLogDigestQueued(this ILogger logger, int entries, int count);
+
+    /// <summary>
+    /// Logs that a feed could not be created, the feed reader gets "not found".
+    /// </summary>
+    /// <param name="logger">The logger.</param>
+    /// <param name="exception">The exception.</param>
+    [LoggerMessage(EventId = 10062, Level = LogLevel.Error, Message = "The feed could not be created")]
+    public static partial void FeedFailed(this ILogger logger, Exception exception);
+
+    /// <summary>
+    /// Logs that the number of posts of a topic is wrong after a post was deleted or restored.
+    /// </summary>
+    /// <param name="logger">The logger.</param>
+    /// <param name="exception">The exception.</param>
+    /// <param name="topicId">The topic id.</param>
+    [LoggerMessage(EventId = 10063, Level = LogLevel.Warning, Message = "The number of posts of the topic {TopicId} could not be updated")]
+    public static partial void TopicPostCountFailed(this ILogger logger, Exception exception, int topicId);
+
+    /// <summary>
+    /// Logs that the positions of the posts of a topic are wrong after a post was erased.
+    /// </summary>
+    /// <param name="logger">The logger.</param>
+    /// <param name="exception">The exception.</param>
+    /// <param name="topicId">The topic id.</param>
+    [LoggerMessage(EventId = 10064, Level = LogLevel.Warning, Message = "The positions of the posts of the topic {TopicId} could not be updated")]
+    public static partial void PostPositionsFailed(this ILogger logger, Exception exception, int topicId);
 }

@@ -27,7 +27,11 @@ using System.ServiceModel.Syndication;
 using System.Threading.Tasks;
 using System.Xml;
 
+using Microsoft.Extensions.Logging;
+
 using YAF.Core.BasePages;
+using YAF.Core.Logger;
+using YAF.Core.Services.Syndication;
 
 /// <summary>
 /// The Atom feeds of the forum: the latest posts, the topics of a forum and the posts of a topic.
@@ -55,26 +59,7 @@ public class Feed : ForumBaseController
         }
 
 
-        try
-        {
-            var feed = await this.Get<SyndicationFeeds>().GetPostLatestFeedAsync();
-
-            var settings = new XmlWriterSettings { Encoding = Encoding.UTF8, Async = true };
-
-            using var stream = new MemoryStream();
-            await using (var xmlWriter = XmlWriter.Create(stream, settings))
-            {
-                var formatter = new Atom10FeedFormatter(feed);
-                formatter.WriteTo(xmlWriter);
-                await xmlWriter.FlushAsync();
-            }
-
-            return this.File(stream.ToArray(), "application/atom+xml; charset=utf-8");
-        }
-        catch (Exception)
-        {
-            return this.NotFound();
-        }
+        return await this.CreateFeedAsync(() => this.Get<SyndicationFeeds>().GetPostLatestFeedAsync());
     }
 
     /// <summary>
@@ -97,26 +82,7 @@ public class Feed : ForumBaseController
             return this.NotFound();
         }
 
-        try
-        {
-            var feed = await this.Get<SyndicationFeeds>().GetTopicsFeedAsync(f);
-
-            var settings = new XmlWriterSettings { Encoding = Encoding.UTF8, Async = true };
-
-            using var stream = new MemoryStream();
-            await using (var xmlWriter = XmlWriter.Create(stream, settings))
-            {
-                var formatter = new Atom10FeedFormatter(feed);
-                formatter.WriteTo(xmlWriter);
-                await xmlWriter.FlushAsync();
-            }
-
-            return this.File(stream.ToArray(), "application/atom+xml; charset=utf-8");
-        }
-        catch (Exception)
-        {
-            return this.NotFound();
-        }
+        return await this.CreateFeedAsync(() => this.Get<SyndicationFeeds>().GetTopicsFeedAsync(f));
     }
 
     /// <summary>
@@ -146,9 +112,19 @@ public class Feed : ForumBaseController
             return this.NotFound();
         }
 
+        return await this.CreateFeedAsync(() => this.Get<SyndicationFeeds>().GetPostsFeedAsync(t));
+    }
+
+    /// <summary>
+    /// Creates the feed as atom xml.
+    /// </summary>
+    /// <param name="getFeed">Gets the feed.</param>
+    /// <returns>The feed, or not found (with an entry in the event log) when it could not be created.</returns>
+    private async Task<ActionResult> CreateFeedAsync(Func<Task<FeedItem>> getFeed)
+    {
         try
         {
-            var feed = await this.Get<SyndicationFeeds>().GetPostsFeedAsync(t);
+            var feed = await getFeed();
 
             var settings = new XmlWriterSettings { Encoding = Encoding.UTF8, Async = true };
 
@@ -162,8 +138,10 @@ public class Feed : ForumBaseController
 
             return this.File(stream.ToArray(), "application/atom+xml; charset=utf-8");
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            this.Get<ILogger<Feed>>().FeedFailed(ex);
+
             return this.NotFound();
         }
     }
