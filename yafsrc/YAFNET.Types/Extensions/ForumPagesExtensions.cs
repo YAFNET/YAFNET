@@ -66,17 +66,18 @@ public static class ForumPagesExtensions
     }
 
     /// <summary>
-    /// Gets the forum page of a page name, the reverse of <c>GetPageName</c> (e.g. <c>/Admin/Users</c> is <see cref="ForumPages.Admin_Users"/>).
+    /// Gets the page of a page name like "/Admin/Forums".
     /// </summary>
-    /// <param name="pageName">The page name, with or without the leading slash.</param>
-    /// <returns>The forum page.</returns>
-    public static ForumPages ToPageName(this string pageName)
+    /// <param name="pageName">The page name, with or without the slash at the start.</param>
+    /// <param name="page">The page.</param>
+    /// <returns>True if there is a page with this name.</returns>
+    public static bool TryGetPageName(this string pageName, out ForumPages page)
     {
         if (pageName.StartsWith('/'))
         {
             pageName = pageName[1..];
         }
 
-        return pageName.Replace("/", "_").ToEnum<ForumPages>();
+        return Enum.TryParse(pageName.Replace("/", "_"), out page);
     }
 }

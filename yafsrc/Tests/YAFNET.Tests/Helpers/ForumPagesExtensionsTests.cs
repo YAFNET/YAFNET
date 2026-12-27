@@ -29,17 +29,22 @@ namespace YAF.Tests.Helpers;
 [TestFixture]
 public class ForumPagesExtensionsTests
 {
-    /// <summary>
-    /// path to Enum ForumPages Test
-    /// </summary>
-    [Test]
-    [Description("path to Enum ForumPages Test.")]
-    public void ToEnum_Test()
+    [TestCase("/Admin/Admin", ForumPages.Admin_Admin)]
+    [TestCase("Admin/Admin", ForumPages.Admin_Admin)]
+    [TestCase("/Post", ForumPages.Post)]
+    [Description("The page of a page name")]
+    public void TryGetPageName_Test(string path, ForumPages expected)
     {
-        const string path = "/Admin/Admin";
+        path.TryGetPageName(out var page).Should().BeTrue();
 
-        var forumPage = path.ToPageName();
+        page.Should().Be(expected);
+    }
 
-        forumPage.Should().Be(ForumPages.Admin_Admin);
+    [TestCase("/")]
+    [TestCase("/Reputation/AddReputation/5")]
+    [Description("The url of a controller is no page")]
+    public void TryGetPageName_Unknown_Test(string path)
+    {
+        path.TryGetPageName(out _).Should().BeFalse();
     }
 }

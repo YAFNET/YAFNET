@@ -234,20 +234,12 @@ public class EditForumModel : AdminPage
         {
             this.BindLists(null);
 
-            var sortOrder = 1;
+            // Currently creating a New Forum, and autofill the Forum Sort Order + 1
+            var lastForum = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
+                .MaxBy(a => a.Item2.SortOrder);
 
-            try
-            {
-                // Currently creating a New Forum, and autofill the Forum Sort Order + 1
-                var forumCheck = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
-                    .MaxBy(a => a.Item2.SortOrder);
-
-                sortOrder = forumCheck.Item2.SortOrder + sortOrder;
-            }
-            catch
-            {
-                sortOrder = 1;
-            }
+            // no row in a board without categories
+            var sortOrder = (lastForum?.Item2.SortOrder ?? 0) + 1;
 
             this.Input.SortOrder = sortOrder;
 

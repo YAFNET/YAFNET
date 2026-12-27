@@ -156,19 +156,12 @@ public class ReportPostModel : ForumPage
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
 
-        try
+        if (this.PageBoardContext.PageMessage.IsNullOrEmptyField())
         {
-            if (this.PageBoardContext.PageMessage.IsNullOrEmptyField())
-            {
-                return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
-            }
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
 
-            this.MessageAuthor = this.GetRepository<User>().GetById(this.PageBoardContext.PageMessage.UserID);
-        }
-        catch (Exception)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Moderated);
-        }
+        this.MessageAuthor = this.GetRepository<User>().GetById(this.PageBoardContext.PageMessage.UserID);
 
         // We check here if the user have access to the option
         return !this.Get<IPermissions>().Check(this.PageBoardContext.BoardSettings.ReportPostPermissions)

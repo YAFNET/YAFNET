@@ -175,16 +175,7 @@ public class EditCategoryModel : AdminPage
     private PageResult BindNew()
     {
         // Currently creating a New Category, and autofill the Category Sort Order + 1
-        var sortOrder = 1;
-
-        try
-        {
-            sortOrder = this.GetRepository<Category>().GetHighestSortOrder() + sortOrder;
-        }
-        catch
-        {
-            sortOrder = 1;
-        }
+        var sortOrder = this.GetRepository<Category>().GetHighestSortOrder() + 1;
 
         this.Input.SortOrder = sortOrder;
         this.Input.Active = true;

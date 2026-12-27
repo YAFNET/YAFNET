@@ -255,23 +255,16 @@ public class MessageHistoryModel : ForumPageRegistered
     /// </summary>
     /// <param name="older">The older text.</param>
     /// <param name="newer">The newer text.</param>
-    /// <returns>The changes as html, empty if they could not be computed.</returns>
+    /// <returns>The changes as html.</returns>
     private static string CreateDiff(string older, string newer)
     {
-        try
-        {
-            var dmp = new DiffMatchPatch();
+        var dmp = new DiffMatchPatch();
 
-            var diff = dmp.DiffMain(older ?? string.Empty, newer ?? string.Empty, true);
+        var diff = dmp.DiffMain(older ?? string.Empty, newer ?? string.Empty, true);
 
-            dmp.CleanupSemantic(diff);
+        dmp.CleanupSemantic(diff);
 
-            return DiffMatchPatch.PrettyHtml(diff);
-        }
-        catch (Exception)
-        {
-            return string.Empty;
-        }
+        return DiffMatchPatch.PrettyHtml(diff);
     }
 
     /// <summary>

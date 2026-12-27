@@ -120,36 +120,20 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
 
             var path = context!.Request.Path.ToString();
 
-            string forumPage;
+            var forumPage = string.Empty;
 
-            try
+            if (!path.Equals("/"))
             {
-                if (!path.Equals("/"))
+                // the url of a page can differ from its name (e.g. /topic/1/name is the page Posts)
+                var routedPage = context.GetEndpoint()?.Metadata.GetMetadata<PageActionDescriptor>()?.ViewEnginePath;
+
+                var pageSource = this.EndpointSources.FirstOrDefault(path.Contains) ?? path;
+
+                // the url of a controller is no page
+                if ((routedPage.IsSet() ? routedPage : pageSource).TryGetPageName(out var pageName))
                 {
-                    // the url of a page can differ from its name (e.g. /topic/1/name is the page Posts)
-                    var routedPage = context.GetEndpoint()?.Metadata.GetMetadata<PageActionDescriptor>()?.ViewEnginePath;
-
-                    var endpointPath = this.EndpointSources.Where(path.Contains).ToList();
-
-                    try
-                    {
-                        var pageSource = endpointPath.Count != 0 ? endpointPath[0] : path;
-
-                        forumPage = (routedPage.IsSet() ? routedPage : pageSource).ToPageName().ToString();
-                    }
-                    catch (Exception)
-                    {
-                        forumPage = string.Empty;
-                    }
+                    forumPage = pageName.ToString();
                 }
-                else
-                {
-                    forumPage = string.Empty;
-                }
-            }
-            catch (Exception)
-            {
-                forumPage = string.Empty;
             }
 
             var referer = context!.Request.Headers.Referer.ToString();

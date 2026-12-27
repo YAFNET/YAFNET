@@ -413,14 +413,8 @@ public class UsersProfileModel : AdminPage
     {
         var genders = StaticDataHelper.Gender().ToList();
 
-        try
-        {
-            genders[genderSelectedItem].Selected = true;
-        }
-        catch (Exception)
-        {
-            genders[0].Selected = true;
-        }
+        // an unknown value is shown as the first one
+        genders[genderSelectedItem >= 0 && genderSelectedItem < genders.Count ? genderSelectedItem : 0].Selected = true;
 
         this.Genders = genders;
     }

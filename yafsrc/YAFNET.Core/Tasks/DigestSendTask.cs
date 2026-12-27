@@ -92,20 +92,10 @@ public class DigestSendTask : IntermittentBackgroundTask
         }
 
         var now = this.TimeProvider.GetLocalNow().DateTime;
-        var lastSend = DateTime.MinValue;
         var sendEveryXHours = boardSettings.DigestSendEveryXHours;
 
-        if (boardSettings.LastDigestSend.IsSet())
-        {
-            try
-            {
-                lastSend = Convert.ToDateTime(boardSettings.LastDigestSend, CultureInfo.InvariantCulture);
-            }
-            catch (Exception)
-            {
-                lastSend = DateTime.MinValue;
-            }
-        }
+        // never sent, or not a date: DateTime.MinValue
+        _ = DateTime.TryParse(boardSettings.LastDigestSend, CultureInfo.InvariantCulture, out var lastSend);
 
 #if (DEBUG)
         // haven't sent in X hours or more and it's 12 to 5 am.

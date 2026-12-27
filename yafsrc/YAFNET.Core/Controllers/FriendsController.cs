@@ -50,41 +50,35 @@ public class FriendsController : ForumBaseController
     [Route("AddFriend/{m:int}")]
     public IActionResult AddFriend(int m)
     {
-        try
+        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
+
+        // no page data: the session is expired
+        var source = messages?.Find(message => message.MessageID == m);
+
+        if (source == null)
         {
-            var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-            var source = messages.Find(message => message.MessageID == m);
-
-            if (source == null)
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
-            }
-
-            // the same rules as for showing the button
-            if (!this.CanSendFriendRequest(this.GetRepository<User>().GetById(source.UserID)))
-            {
-                return this.Get<ILinkBuilder>().AccessDenied();
-            }
-
-            var userName = this.PageBoardContext.BoardSettings.EnableDisplayName ? source.DisplayName : source.UserName;
-
-            this.PageBoardContext.SessionNotify(
-                this.Get<IFriends>().AddRequest(source.UserID)
-                    ? this.GetTextFormatted(
-                        "NOTIFICATION_BUDDYAPPROVED_MUTUAL",
-                        this.HtmlEncode(userName))
-                    : this.GetText("NOTIFICATION_BUDDYREQUEST"),
-                MessageTypes.success);
-
-            return this.Get<ILinkBuilder>().Redirect(
-                ForumPages.Post,
-                new {m, name = source.Topic});
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
-        catch (Exception)
+
+        // the same rules as for showing the button
+        if (!this.CanSendFriendRequest(this.GetRepository<User>().GetById(source.UserID)))
         {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new {m, name = "Topic" });
+            return this.Get<ILinkBuilder>().AccessDenied();
         }
+
+        var userName = this.PageBoardContext.BoardSettings.EnableDisplayName ? source.DisplayName : source.UserName;
+
+        this.PageBoardContext.SessionNotify(
+            this.Get<IFriends>().AddRequest(source.UserID)
+                ? this.GetTextFormatted(
+                    "NOTIFICATION_BUDDYAPPROVED_MUTUAL",
+                    this.HtmlEncode(userName))
+                : this.GetText("NOTIFICATION_BUDDYREQUEST"),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.Post,
+            new {m, name = source.Topic});
     }
 
     /// <summary>
@@ -99,41 +93,32 @@ public class FriendsController : ForumBaseController
     [Route("AddFriendRequest/{u:int}")]
     public IActionResult AddFriendRequest(int u)
     {
-        try
-        {
-            var user = this.GetRepository<User>().GetById(u);
+        var user = this.GetRepository<User>().GetById(u);
 
-            if (user == null)
-            {
-                return this.Get<ILinkBuilder>().Redirect(
-                    ForumPages.Info,
-                    new { info = InfoMessage.Invalid.ToType<int>() });
-            }
-
-            // the same rules as for showing the button
-            if (!this.CanSendFriendRequest(user))
-            {
-                return this.Get<ILinkBuilder>().AccessDenied();
-            }
-
-            this.PageBoardContext.SessionNotify(
-                this.Get<IFriends>().AddRequest(user.ID)
-                    ? this.GetTextFormatted(
-                        "NOTIFICATION_BUDDYAPPROVED_MUTUAL",
-                        this.HtmlEncode(user.DisplayOrUserName()))
-                    : this.GetText("NOTIFICATION_BUDDYREQUEST"),
-                MessageTypes.success);
-
-            return this.Get<ILinkBuilder>().Redirect(
-                ForumPages.UserProfile,
-                new { u, name = user.DisplayOrUserName() });
-        }
-        catch (Exception)
+        if (user == null)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Info,
                 new { info = InfoMessage.Invalid.ToType<int>() });
         }
+
+        // the same rules as for showing the button
+        if (!this.CanSendFriendRequest(user))
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        this.PageBoardContext.SessionNotify(
+            this.Get<IFriends>().AddRequest(user.ID)
+                ? this.GetTextFormatted(
+                    "NOTIFICATION_BUDDYAPPROVED_MUTUAL",
+                    this.HtmlEncode(user.DisplayOrUserName()))
+                : this.GetText("NOTIFICATION_BUDDYREQUEST"),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.UserProfile,
+            new { u, name = user.DisplayOrUserName() });
     }
 
     /// <summary>
@@ -146,33 +131,27 @@ public class FriendsController : ForumBaseController
     [Route("RemoveFriend/{m:int}")]
     public IActionResult RemoveFriend(int m)
     {
-        try
+        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
+
+        // no page data: the session is expired
+        var source = messages?.Find(message => message.MessageID == m);
+
+        if (source == null)
         {
-            var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-            var source = messages.Find(message => message.MessageID == m);
-
-            if (source == null)
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
-            }
-
-            var removedName = this.Get<IFriends>().Remove(source.UserID);
-
-            this.PageBoardContext.SessionNotify(
-                this.GetTextFormatted(
-                    "REMOVEBUDDY_NOTIFICATION",
-                    this.HtmlEncode(removedName)),
-                MessageTypes.success);
-
-            return this.Get<ILinkBuilder>().Redirect(
-                ForumPages.Post,
-                new {m, name = source.Topic});
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
-        catch (Exception)
-        {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new {m, name = "Topic" });
-        }
+
+        var removedName = this.Get<IFriends>().Remove(source.UserID);
+
+        this.PageBoardContext.SessionNotify(
+            this.GetTextFormatted(
+                "REMOVEBUDDY_NOTIFICATION",
+                this.HtmlEncode(removedName)),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.Post,
+            new {m, name = source.Topic});
     }
 
     /// <summary>
@@ -185,35 +164,26 @@ public class FriendsController : ForumBaseController
     [Route("RemoveBuddy/{u:int}")]
     public IActionResult RemoveBuddy(int u)
     {
-        try
-        {
-            var user = this.GetRepository<User>().GetById(u);
+        var user = this.GetRepository<User>().GetById(u);
 
-            if (user == null)
-            {
-                return this.Get<ILinkBuilder>().Redirect(
-                    ForumPages.Info,
-                    new { info = InfoMessage.Invalid.ToType<int>() });
-            }
-
-            var removedName = this.Get<IFriends>().Remove(user.ID);
-
-            this.PageBoardContext.SessionNotify(
-                this.GetTextFormatted(
-                    "REMOVEBUDDY_NOTIFICATION",
-                    this.HtmlEncode(removedName)),
-                MessageTypes.success);
-
-            return this.Get<ILinkBuilder>().Redirect(
-                ForumPages.UserProfile,
-                new { u, name = user.DisplayOrUserName() });
-        }
-        catch (Exception)
+        if (user == null)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Info,
                 new { info = InfoMessage.Invalid.ToType<int>() });
         }
+
+        var removedName = this.Get<IFriends>().Remove(user.ID);
+
+        this.PageBoardContext.SessionNotify(
+            this.GetTextFormatted(
+                "REMOVEBUDDY_NOTIFICATION",
+                this.HtmlEncode(removedName)),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.UserProfile,
+            new { u, name = user.DisplayOrUserName() });
     }
 
     /// <summary>

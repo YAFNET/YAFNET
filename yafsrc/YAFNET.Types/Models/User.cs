@@ -128,24 +128,14 @@ public class User : IEntity, IHaveBoardID, IHaveID
     {
         get
         {
-            TimeZoneInfo timeZoneInfo;
+            var tz = this.TimeZone;
 
-            try
+            // a number (old versions) and an unknown id are the zone of the server
+            if (string.IsNullOrWhiteSpace(tz)
+                || Regex.IsMatch(tz, @"^[\-?\+?\d]*$", RegexOptions.None, Constants.RegexTimeout)
+                || !TimeZoneInfo.TryFindSystemTimeZoneById(tz, out var timeZoneInfo))
             {
-                var tz = this.TimeZone;
-
-                if (Regex.IsMatch(tz, @"^[\-?\+?\d]*$",
-                        RegexOptions.None,
-                        Constants.RegexTimeout))
-                {
-                    return TimeZoneInfo.Local;
-                }
-
-                timeZoneInfo = TimeZoneInfo.FindSystemTimeZoneById(tz);
-            }
-            catch (Exception)
-            {
-                timeZoneInfo = TimeZoneInfo.Local;
+                return TimeZoneInfo.Local;
             }
 
             return timeZoneInfo;

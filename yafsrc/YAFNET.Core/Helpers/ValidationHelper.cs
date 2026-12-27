@@ -64,15 +64,7 @@ public static class ValidationHelper
             return false;
         }
 
-        try
-        {
-            _ = new Uri(url, UriKind.Absolute);
-            return true;
-        }
-        catch (Exception)
-        {
-            return false;
-        }
+        return Uri.TryCreate(url, UriKind.Absolute, out _);
     }
 
     /// <summary>

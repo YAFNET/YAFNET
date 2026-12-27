@@ -74,11 +74,11 @@ public class InfoModel : ForumPage
     /// </param>
     public IActionResult OnGet(string info = null, string message = null)
     {
-        // try to get info message code from parameter
-        try
+        // the info message code, no code is allowed (e.g. with an own message)
+        if (int.TryParse(info ?? "0", out var code))
         {
             // compare it converted to enumeration
-            switch ((InfoMessage)info.ToType<int>())
+            switch ((InfoMessage)code)
             {
                 case InfoMessage.Moderated: // Moderated
                     this.Icon = "hourglass-half";
@@ -144,7 +144,7 @@ public class InfoModel : ForumPage
             // information title text
             this.PageBoardContext.PageLinks.AddLink(this.Title);
         }
-        catch (Exception)
+        else
         {
             // get title for exception message
             this.Title = this.GetText("title_exception");

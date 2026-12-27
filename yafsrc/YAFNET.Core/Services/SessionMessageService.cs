@@ -24,6 +24,8 @@ namespace YAF.Core.Services;
 using System;
 using System.Collections.Generic;
 
+using Microsoft.AspNetCore.Http.Features;
+
 using YAF.Types.Constants;
 using YAF.Types.Objects;
 
@@ -65,21 +67,8 @@ public class SessionMessageService
     /// Gets the session of the current user (the messages are per user, never per IP address,
     /// several users can share one address), or <c>null</c> without a session.
     /// </summary>
-    private static ISession Session
-    {
-        get
-        {
-            try
-            {
-                return BoardContext.Current.Get<IHttpContextAccessor>().HttpContext?.Session;
-            }
-            catch (InvalidOperationException)
-            {
-                // no session configured
-                return null;
-            }
-        }
-    }
+    private static ISession Session =>
+        BoardContext.Current.Get<IHttpContextAccessor>().HttpContext?.Features.Get<ISessionFeature>()?.Session;
 
     /// <summary>
     /// Reads the messages stored for the next page.

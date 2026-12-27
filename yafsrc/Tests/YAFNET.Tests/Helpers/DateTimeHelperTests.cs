@@ -59,10 +59,13 @@ public class DateTimeHelperTests
     [TestCase("+120")]
     [TestCase("0")]
     [TestCase("Not/A_Zone")]
+    [TestCase("")]
+    [TestCase(null)]
     [Description("GetTimeZoneInfo returns the local zone for legacy numeric offsets and unknown ids")]
     public void GetTimeZoneInfo_Local_Test(string input)
     {
         DateTimeHelper.GetTimeZoneInfo(input).Should().Be(TimeZoneInfo.Local);
+        new YAF.Types.Models.User { TimeZone = input }.TimeZoneInfo.Should().Be(TimeZoneInfo.Local);
     }
 
     [Test]

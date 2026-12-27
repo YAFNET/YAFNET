@@ -145,26 +145,14 @@ public class UsersSettingsModel : AdminPage
                     new { u = this.Input.UserId, tab = "View10" });
             }
 
-            try
-            {
-                await this.Get<IAspNetUsersHelper>().UpdateEmailAsync(user.Item2, this.Input.Email.Trim());
+            await this.Get<IAspNetUsersHelper>().UpdateEmailAsync(user.Item2, this.Input.Email.Trim());
 
-                // without the addresses (personal data)
-                this.Get<ILogger<UsersSettingsModel>>().Log(
-                    this.PageBoardContext.PageUserID,
-                    this,
-                    $"The e-mail address of user {user.Item1.DisplayOrUserName()} was changed by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
-                    EventLogTypes.EmailChangedByAdmin);
-            }
-            catch (ApplicationException)
-            {
-                this.PageBoardContext.SessionNotify(
-                    this.GetText("PROFILE", "DUPLICATED_EMAIL"),
-                    MessageTypes.warning);
-                return this.Get<ILinkBuilder>().Redirect(
-                    ForumPages.Admin_EditUser,
-                    new { u = this.Input.UserId, tab = "View10" });
-            }
+            // without the addresses (personal data)
+            this.Get<ILogger<UsersSettingsModel>>().Log(
+                this.PageBoardContext.PageUserID,
+                this,
+                $"The e-mail address of user {user.Item1.DisplayOrUserName()} was changed by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+                EventLogTypes.EmailChangedByAdmin);
         }
 
         string language = null;

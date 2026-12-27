@@ -158,24 +158,10 @@ public static class ObjectExtensions
             {
                 return ToType<T>(instance);
             }
-            catch (ArgumentNullException)
+            catch (Exception ex) when (ex is FormatException or InvalidCastException or OverflowException)
             {
-                // ignore
+                return defaultValue;
             }
-            catch (FormatException)
-            {
-                // ignore
-            }
-            catch (InvalidCastException)
-            {
-                // ignore
-            }
-            catch (OverflowException)
-            {
-                // ignore
-            }
-
-            return defaultValue;
         }
     }
 }

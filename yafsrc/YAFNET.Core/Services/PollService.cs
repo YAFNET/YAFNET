@@ -89,15 +89,8 @@ public class PollService
     /// <returns>The percentage, 0 if there are no votes.</returns>
     public int VoteWidth(List<Tuple<Poll, Choice>> dataSource, Tuple<Poll, Choice> itemTuple)
     {
-        try
-        {
-            var votes = dataSource.Sum(x => x.Item2.Votes);
+        var votes = dataSource.Sum(x => x.Item2.Votes);
 
-            return 100 * itemTuple.Item2.Votes / votes;
-        }
-        catch (Exception)
-        {
-            return 0;
-        }
+        return votes == 0 ? 0 : 100 * itemTuple.Item2.Votes / votes;
     }
 }

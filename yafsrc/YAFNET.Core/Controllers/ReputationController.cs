@@ -53,45 +53,39 @@ public class ReputationController : ForumBaseController
     [Route("AddReputation/{m:int}")]
     public async Task<IActionResult> AddReputation(int m)
     {
-        try
-        {
-            if (this.PageBoardContext.IsGuest)
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
-            }
-
-            var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-            var source = messages.Find(message => message.MessageID == m);
-
-            if (source == null)
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
-            }
-
-            if (!await this.CanVoteAsync(source, false))
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
-            }
-
-            await this.GetRepository<User>().AddPointsAsync(source.UserID, this.PageBoardContext.PageUserID, 1);
-
-            // the reputation achievements of the author
-            await this.Get<IAchievementService>().CheckUserAsync(source.UserID);
-
-            this.PageBoardContext.SessionNotify(
-                this.GetTextFormatted(
-                    "REP_VOTE_UP_MSG",
-                    new UnicodeEncoder().XSSEncode(
-                        this.PageBoardContext.BoardSettings.EnableDisplayName ? source.DisplayName : source.UserName)),
-                MessageTypes.success);
-
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new {m, name = source.Topic });
-        }
-        catch (Exception)
+        if (this.PageBoardContext.IsGuest)
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
+
+        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
+
+        // no page data: the session is expired
+        var source = messages?.Find(message => message.MessageID == m);
+
+        if (source == null)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
+        }
+
+        if (!await this.CanVoteAsync(source, false))
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
+        }
+
+        await this.GetRepository<User>().AddPointsAsync(source.UserID, this.PageBoardContext.PageUserID, 1);
+
+        // the reputation achievements of the author
+        await this.Get<IAchievementService>().CheckUserAsync(source.UserID);
+
+        this.PageBoardContext.SessionNotify(
+            this.GetTextFormatted(
+                "REP_VOTE_UP_MSG",
+                new UnicodeEncoder().XSSEncode(
+                    this.PageBoardContext.BoardSettings.EnableDisplayName ? source.DisplayName : source.UserName)),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new {m, name = source.Topic });
     }
 
     /// <summary>
@@ -105,42 +99,36 @@ public class ReputationController : ForumBaseController
     [Route("RemoveReputation/{m:int}")]
     public async Task<IActionResult> RemoveReputation(int m)
     {
-        try
-        {
-            if (this.PageBoardContext.IsGuest)
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
-            }
-
-            var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-            var source = messages.Find(message => message.MessageID == m);
-
-            if (source == null)
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
-            }
-
-            if (!await this.CanVoteAsync(source, true))
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
-            }
-
-            await this.GetRepository<User>().RemovePointsAsync(source.UserID, BoardContext.Current.PageUserID, 1);
-
-            this.PageBoardContext.SessionNotify(
-                this.GetTextFormatted(
-                    "REP_VOTE_DOWN_MSG",
-                    new UnicodeEncoder().XSSEncode(
-                        this.PageBoardContext.BoardSettings.EnableDisplayName ? source.DisplayName : source.UserName)),
-                MessageTypes.success);
-
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
-        }
-        catch (Exception)
+        if (this.PageBoardContext.IsGuest)
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
+
+        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
+
+        // no page data: the session is expired
+        var source = messages?.Find(message => message.MessageID == m);
+
+        if (source == null)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
+        }
+
+        if (!await this.CanVoteAsync(source, true))
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
+        }
+
+        await this.GetRepository<User>().RemovePointsAsync(source.UserID, BoardContext.Current.PageUserID, 1);
+
+        this.PageBoardContext.SessionNotify(
+            this.GetTextFormatted(
+                "REP_VOTE_DOWN_MSG",
+                new UnicodeEncoder().XSSEncode(
+                    this.PageBoardContext.BoardSettings.EnableDisplayName ? source.DisplayName : source.UserName)),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
     }
 
     /// <summary>

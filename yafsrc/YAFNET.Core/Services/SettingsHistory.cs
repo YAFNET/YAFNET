@@ -295,14 +295,7 @@ public class SettingsHistory(
 
         foreach (var property in Properties.Value.Values)
         {
-            try
-            {
-                property.SetValue(settings, property.GetValue(settings));
-            }
-            catch (Exception)
-            {
-                // a property that is not a setting
-            }
+            property.SetValue(settings, property.GetValue(settings));
         }
 
         return settings.Registry.Concat(settings.RegistryBoard)

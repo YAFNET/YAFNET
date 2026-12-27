@@ -51,30 +51,24 @@ public class IgnoredUserController : ForumBaseController
     [Route("RemoveIgnoredUser/{m:int}")]
     public async Task<IActionResult> RemoveIgnoredUser(int m)
     {
-        try
-        {
-            if (this.PageBoardContext.IsGuest)
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
-            }
-
-            var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-            var source = messages.Find(message => message.MessageID == m);
-
-            if (source == null)
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
-            }
-
-            await this.Get<IUserIgnored>().RemoveIgnoredAsync(source.UserID);
-
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
-        }
-        catch (Exception)
+        if (this.PageBoardContext.IsGuest)
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
+
+        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
+
+        // no page data: the session is expired
+        var source = messages?.Find(message => message.MessageID == m);
+
+        if (source == null)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
+        }
+
+        await this.Get<IUserIgnored>().RemoveIgnoredAsync(source.UserID);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
     }
 
     /// <summary>
@@ -88,29 +82,23 @@ public class IgnoredUserController : ForumBaseController
     [Route("AddIgnoredUser/{m:int}")]
     public async Task<IActionResult> AddIgnoredUser(int m)
     {
-        try
-        {
-            if (this.PageBoardContext.IsGuest)
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
-            }
-
-            var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-            var source = messages.Find(message => message.MessageID == m);
-
-            if (source == null)
-            {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
-            }
-
-            await this.Get<IUserIgnored>().AddIgnoredAsync(source.UserID);
-
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
-        }
-        catch (Exception)
+        if (this.PageBoardContext.IsGuest)
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
+
+        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
+
+        // no page data: the session is expired
+        var source = messages?.Find(message => message.MessageID == m);
+
+        if (source == null)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
+        }
+
+        await this.Get<IUserIgnored>().AddIgnoredAsync(source.UserID);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
     }
 }

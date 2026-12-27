@@ -71,15 +71,15 @@ public static partial class DateTimeHelper
         // the time of a date field (datetime-local) has no kind, it is the time of the zone of the user
         var unspecified = DateTime.SpecifyKind(userTime, DateTimeKind.Unspecified);
 
-        try
+        var zone = timeZone ?? TimeZoneInfo.Utc;
+
+        // a time skipped by the change to daylight saving time
+        if (zone.IsInvalidTime(unspecified))
         {
-            return TimeZoneInfo.ConvertTimeToUtc(unspecified, timeZone ?? TimeZoneInfo.Utc);
+            unspecified = unspecified.AddHours(1);
         }
-        catch (ArgumentException)
-        {
-            // a time skipped by the change to daylight saving time
-            return TimeZoneInfo.ConvertTimeToUtc(unspecified.AddHours(1), timeZone ?? TimeZoneInfo.Utc);
-        }
+
+        return TimeZoneInfo.ConvertTimeToUtc(unspecified, zone);
     }
 
     /// <summary>
@@ -143,19 +143,12 @@ public static partial class DateTimeHelper
     /// <returns>The time zone, or the local time zone of the server if the id is a number or unknown.</returns>
     public static TimeZoneInfo GetTimeZoneInfo(string input)
     {
-        if (LocalRegex().IsMatch(input))
+        if (string.IsNullOrWhiteSpace(input) || LocalRegex().IsMatch(input))
         {
             return TimeZoneInfo.Local;
         }
 
-        try
-        {
-            return TimeZoneInfo.FindSystemTimeZoneById(input);
-        }
-        catch (Exception)
-        {
-            return TimeZoneInfo.Local;
-        }
+        return TimeZoneInfo.TryFindSystemTimeZoneById(input, out var timeZone) ? timeZone : TimeZoneInfo.Local;
     }
 
     /// <summary>
@@ -167,18 +160,8 @@ public static partial class DateTimeHelper
     /// </returns>
     public static int GetTimeZoneOffset(string input)
     {
-        TimeZoneInfo timeZone;
-
-        try
-        {
-            timeZone = TimeZoneInfo.FindSystemTimeZoneById(input);
-        }
-        catch (Exception)
-        {
-            timeZone = TimeZoneInfo.Local;
-        }
-
-        return GetTimeZoneOffset(timeZone);
+        // a number (old versions) and an unknown id are the zone of the server
+        return GetTimeZoneOffset(GetTimeZoneInfo(input));
     }
 
     /// <summary>

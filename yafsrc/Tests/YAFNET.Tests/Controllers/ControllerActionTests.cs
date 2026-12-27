@@ -97,6 +97,7 @@ public class ControllerActionTests
                 b.RegisterType<Reactions>().As<IReactions>();
                 b.RegisterType<AchievementService>().As<IAchievementService>();
                 b.RegisterType<PollService>().AsSelf();
+                b.RegisterType<ForumExperts>().AsSelf();
                 b.RegisterType<DateTimeService>().As<IDateTimeService>();
                 b.RegisterInstance(Substitute.For<IAvatars>()).As<IAvatars>();
             },

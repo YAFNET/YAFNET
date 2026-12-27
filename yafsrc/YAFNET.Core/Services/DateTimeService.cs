@@ -67,18 +67,12 @@ public class DateTimeService(
     /// </returns>
     public string FormatDateLong(DateTime dateTime)
     {
-        string dateFormat;
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
 
-        try
-        {
-            dateFormat =
-                FormatDateTimeWithText(localization(), "FORMAT_DATE_LONG", dateTime);
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("D");
-        }
+        var dateFormat = FormatOrDefault(
+            () => FormatDateTimeWithText(localization(), "FORMAT_DATE_LONG", dateTime),
+            dateTime,
+            "D");
 
         return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("D")
@@ -97,17 +91,10 @@ public class DateTimeService(
     /// </returns>
     public string FormatCalendarDate(DateTime date)
     {
-        string dateFormat;
-
-        try
-        {
-            dateFormat =
-                FormatDateTimeWithText(localization(), "FORMAT_DATE_LONG", date);
-        }
-        catch (Exception)
-        {
-            dateFormat = date.ToString("D");
-        }
+        var dateFormat = FormatOrDefault(
+            () => FormatDateTimeWithText(localization(), "FORMAT_DATE_LONG", date),
+            date,
+            "D");
 
         return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(date).ToString("D")
@@ -125,18 +112,12 @@ public class DateTimeService(
     /// </returns>
     public string FormatDateShort(DateTime dateTime)
     {
-        string dateFormat;
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
 
-        try
-        {
-            dateFormat =
-                FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_SHORT", dateTime);
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("d");
-        }
+        var dateFormat = FormatOrDefault(
+            () => FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_SHORT", dateTime),
+            dateTime,
+            "d");
 
         return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("d")
@@ -156,17 +137,10 @@ public class DateTimeService(
     {
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
 
-        string dateFormat;
-
-        try
-        {
-            dateFormat =
-                FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_TIME_LONG", dateTime);
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("F");
-        }
+        var dateFormat = FormatOrDefault(
+            () => FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_TIME_LONG", dateTime),
+            dateTime,
+            "F");
 
         return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString()
@@ -184,19 +158,12 @@ public class DateTimeService(
     /// </returns>
     public string FormatDateTimeShort(DateTime dateTime)
     {
-        string dateFormat;
-
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
 
-        try
-        {
-            dateFormat =
-                FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_TIME_SHORT", dateTime);
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("G");
-        }
+        var dateFormat = FormatOrDefault(
+            () => FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_TIME_SHORT", dateTime),
+            dateTime,
+            "G");
 
         return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("G")
@@ -223,31 +190,20 @@ public class DateTimeService(
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
         var nowDateTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, boardContext.TimeZoneInfoUser);
 
-        string dateFormat;
-        try
-        {
-            if (dateTime.Date == nowDateTime.Date)
+        var dateFormat = FormatOrDefault(
+            () =>
             {
-                // today
-                dateFormat =
-                    FormatStringWithText(boardContext.Get<ILocalization>(), "TodayAt", dateTime);
-            }
-            else if (dateTime.Date == nowDateTime.AddDays(-1).Date)
-            {
-                // yesterday
-                dateFormat =
-                    FormatStringWithText(boardContext.Get<ILocalization>(), "YesterdayAt", dateTime);
-            }
-            else
-            {
-                dateFormat =
-                    FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_TIME_SHORT", dateTime);
-            }
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("G");
-        }
+                if (dateTime.Date == nowDateTime.Date)
+                {
+                    return FormatStringWithText(boardContext.Get<ILocalization>(), "TodayAt", dateTime);
+                }
+
+                return dateTime.Date == nowDateTime.AddDays(-1).Date
+                           ? FormatStringWithText(boardContext.Get<ILocalization>(), "YesterdayAt", dateTime)
+                           : FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_DATE_TIME_SHORT", dateTime);
+            },
+            dateTime,
+            "G");
 
         return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("G")
@@ -265,19 +221,12 @@ public class DateTimeService(
     /// </returns>
     public string FormatTime(DateTime dateTime)
     {
-        string dateFormat;
-
         dateTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime, boardContext.TimeZoneInfoUser);
 
-        try
-        {
-            dateFormat =
-                FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_TIME", dateTime);
-        }
-        catch (Exception)
-        {
-            dateFormat = dateTime.ToString("T");
-        }
+        var dateFormat = FormatOrDefault(
+            () => FormatDateTimeWithText(boardContext.Get<ILocalization>(), "FORMAT_TIME", dateTime),
+            dateTime,
+            "T");
 
         return boardContext.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("T")
@@ -305,6 +254,26 @@ public class DateTimeService(
     public DateTime GetUserDateTime(DateTime dateTime, TimeZoneInfo timeZone)
     {
         return TimeZoneInfo.ConvertTimeFromUtc(dateTime, timeZone);
+    }
+
+    /// <summary>
+    /// Formats a date with the format of the language file, or with a standard format if that one is not valid (the
+    /// language files can be edited).
+    /// </summary>
+    /// <param name="format">Formats the date with the text of the language file.</param>
+    /// <param name="dateTime">The date.</param>
+    /// <param name="standardFormat">The .NET standard format, e.g. "D".</param>
+    /// <returns>The formatted date.</returns>
+    private static string FormatOrDefault(Func<string> format, DateTime dateTime, string standardFormat)
+    {
+        try
+        {
+            return format();
+        }
+        catch (Exception)
+        {
+            return dateTime.ToString(standardFormat);
+        }
     }
 
     /// <summary>

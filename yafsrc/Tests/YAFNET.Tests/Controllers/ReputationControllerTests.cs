@@ -63,6 +63,7 @@ public class ReputationControllerTests
             {
                 b.RegisterInstance(this.session).As<ISessionService>();
                 b.RegisterType<Reputation>().As<IReputation>();
+                b.RegisterInstance(Substitute.For<IAchievementService>()).As<IAchievementService>();
             },
             useDatabase: true);
 

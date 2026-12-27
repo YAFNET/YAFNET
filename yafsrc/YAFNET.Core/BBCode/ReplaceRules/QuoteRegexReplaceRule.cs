@@ -99,23 +99,23 @@ public partial class QuoteRegexReplaceRule : VariableRegexReplaceRule
             var localization = BoardContext.Current.Get<ILocalization>();
             var topicLink = string.Empty;
 
-            if (author.Contains(';'))
+            var separator = author.LastIndexOf(';');
+
+            if (separator >= 0)
             {
                 // [quote=name;post id] is the quote of a post: the name links to it
-                try
+                if (int.TryParse(author[(separator + 1)..], out var postId))
                 {
-                    var postId = author[(author.LastIndexOf(';') + 1)..];
-                    author = author[..author.LastIndexOf(';')];
+                    var topic = await BoardContext.Current.GetRepository<Topic>().GetTopicFromMessageAsync(postId);
 
-                    var topic = await BoardContext.Current.GetRepository<Topic>().GetTopicFromMessageAsync(postId.ToType<int>());
+                    // the post can be deleted
+                    if (topic is not null)
+                    {
+                        topicLink = BoardContext.Current.Get<ILinkBuilder>().GetMessageLink(topic, postId);
+                    }
+                }
 
-                    topicLink = BoardContext.Current.Get<ILinkBuilder>().GetMessageLink(topic, postId.ToType<int>());
-                }
-                catch (Exception)
-                {
-                    // the post id is missing or the post was deleted
-                    topicLink = string.Empty;
-                }
+                author = author[..separator];
             }
 
             // the quotes are rendered innermost first: the quotes around this one are still BBCode

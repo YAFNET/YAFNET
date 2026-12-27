@@ -91,18 +91,9 @@ public static class AttachmentLinkHelper
             return false;
         }
 
-        byte[] given;
-
-        try
-        {
-            given = WebEncoders.Base64UrlDecode(signature);
-        }
-        catch (FormatException)
-        {
-            return false;
-        }
-
-        return CryptographicOperations.FixedTimeEquals(given, ComputeSignature(attachmentId));
+        return CryptographicOperations.FixedTimeEquals(
+            Encoding.UTF8.GetBytes(signature),
+            Encoding.UTF8.GetBytes(Sign(attachmentId)));
     }
 
     /// <summary>

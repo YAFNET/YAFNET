@@ -232,23 +232,11 @@ public class UpdateSearchIndexTask : IntermittentBackgroundTask
     /// <returns>The time of the last update, <see cref="DateTime.MinValue"/> if there was none or it can't be read.</returns>
     private static DateTime GetLastSend()
     {
-        var lastSend = DateTime.MinValue;
-
-        var boardSettings = BoardContext.Current.BoardSettings;
-
-        if (!boardSettings.LastSearchIndexUpdated.IsSet())
-        {
-            return lastSend;
-        }
-
-        try
-        {
-            lastSend = Convert.ToDateTime(boardSettings.LastSearchIndexUpdated, CultureInfo.InvariantCulture);
-        }
-        catch (Exception)
-        {
-            lastSend = DateTime.MinValue;
-        }
+        // never updated, or not a date: DateTime.MinValue
+        _ = DateTime.TryParse(
+            BoardContext.Current.BoardSettings.LastSearchIndexUpdated,
+            CultureInfo.InvariantCulture,
+            out var lastSend);
 
         return lastSend;
     }

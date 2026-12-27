@@ -129,16 +129,7 @@ public static class UrlRewriteHelper
     /// <returns>The slug.</returns>
     private static string FormatTranslit(string inputString, StringBuilder sb)
     {
-        string uniDecode;
-
-        try
-        {
-            uniDecode = inputString.Unidecode().Replace(" ", "-");
-        }
-        catch (Exception)
-        {
-            uniDecode = inputString;
-        }
+        var uniDecode = inputString.Unidecode().Replace(" ", "-");
 
         uniDecode.ForEach(
             currentChar =>

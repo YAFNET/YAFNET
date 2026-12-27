@@ -735,14 +735,7 @@ public class HostSettingsModel : AdminPage
 
     private void SetHostPage()
     {
-        try
-        {
-            this.PageName = Enum.Parse<ForumPages>($"Host_{this.Input.LastTabId}");
-        }
-        catch (Exception)
-        {
-            this.PageName = ForumPages.Host_Setup;
-        }
+        this.PageName = Enum.TryParse<ForumPages>($"Host_{this.Input.LastTabId}", out var page) ? page : ForumPages.Host_Setup;
     }
 
     /// <summary>

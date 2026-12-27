@@ -1875,19 +1875,11 @@ public static class MessageRepositoryExtensions
 
             var replyToId = moveToMessage?.ID;
 
-            int position;
-
-            try
-            {
-                position = await repository.DbAccess.ExecuteAsync(
-                    db => db.ScalarAsync<Message, int>(
-                        x => Sql.Max(x.Position) + 1,
-                        x => x.TopicID == moveToTopicId && x.Posted < message.Posted));
-            }
-            catch (Exception)
-            {
-                position = 0;
-            }
+            // 0 without a post before it
+            var position = await repository.DbAccess.ExecuteAsync(
+                db => db.ScalarAsync<Message, int>(
+                    x => Sql.Max(x.Position) + 1,
+                    x => x.TopicID == moveToTopicId && x.Posted < message.Posted));
 
             await repository.UpdateAddAsync(
                 () => new Message { Position = 1 },

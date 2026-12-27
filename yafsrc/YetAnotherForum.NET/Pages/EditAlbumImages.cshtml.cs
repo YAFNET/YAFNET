@@ -126,19 +126,8 @@ public class EditAlbumImagesModel : ForumPageRegistered
     public async Task<IActionResult> OnGetAsync(string a)
     {
         // without albums OnPageHandlerExecuting denies the page
-        int? albumId = null;
-
-        try
-        {
-            if (a != "new")
-            {
-                albumId = a.ToType<int>();
-            }
-        }
-        catch (Exception)
-        {
-            albumId = null;
-        }
+        // "new" (or any other text) is a new album
+        int? albumId = int.TryParse(a, out var id) ? id : null;
 
         this.PageBoardContext.PageLinks.AddLink(
             !albumId.HasValue
