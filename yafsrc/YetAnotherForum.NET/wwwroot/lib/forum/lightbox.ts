@@ -6,6 +6,7 @@ const icon = (name: string): string => `<i class="fa fa-${name}"></i>`;
 
 Lightbox.defaults = {
 	labels: JSON.parse(document.body.dataset.lightboxLabels ?? '{}'),
+	size: 'xl',
 	icons: {
 		close: icon('xmark'),
 		previous: icon('chevron-left'),
