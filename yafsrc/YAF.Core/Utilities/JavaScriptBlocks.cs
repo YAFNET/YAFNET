@@ -491,7 +491,7 @@ public static class JavaScriptBlocks
                      toolbar: '{{toolbar}}',
                      root: '{{root}}',
                      plugins: 'plaintext,dragdrop,undo,mentions,alternative-lists',
-                     albumsPreviewUrl: '/resource.ashx?imgprv=',
+                     albumsPreviewUrl: '{{BoardInfo.ForumClientFileRoot}}resource.ashx?imgprv=',
                    	 styles: [{{styles}}],
                    	 extensionsUrl: '{{extensionsUrl}}',
                      mentionsUrl: '{{BoardInfo.ForumClientFileRoot}}resource.ashx?users={q}'

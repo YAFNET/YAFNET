@@ -46,6 +46,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Attachments and images in posts were always sent again by the server, the copy in the cache of the browser was never used
 * [FIXED] Photos of phones lay on their side after the upload if they were made smaller, very flat images could not be made smaller
 * [FIXED] Admin start page under DNN and mojoPortal: "Delete all" for the not approved users also deleted the locked accounts
+* [FIXED] Editor: the images of albums were not shown in the editor if the forum is not in the root folder of the website (e.g. a virtual directory or DNN)
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages
