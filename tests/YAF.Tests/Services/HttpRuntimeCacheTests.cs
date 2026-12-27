@@ -181,7 +181,7 @@ public class HttpRuntimeCacheTests
     }
 
     [Test]
-    [Description("GetAll, CountOf, RemoveOf and Remove(where)")]
+    [Description("GetAll, RemoveOf and Remove(where)")]
     public void GetAll_Test()
     {
         this.cache.Set(this.Key("s1"), "x");

@@ -56,77 +56,14 @@ public class Message : IEntity, IHaveID
         this.Edited = row.Edited;
         this.EditReason = row.EditReason;
 
-        try
-        {
-            this.Position = row.Position;
-        }
-        catch (Exception)
-        {
-            this.Position = 0;
-        }
-
-        try
-        {
-            this.IsModeratorChanged = row.IsModeratorChanged;
-        }
-        catch (Exception)
-        {
-            this.IsModeratorChanged = false;
-        }
-
-        try
-        {
-            this.DeleteReason = row.DeleteReason;
-        }
-        catch (Exception)
-        {
-            this.DeleteReason = string.Empty;
-        }
-
-        try
-        {
-            this.IP = row.IP;
-        }
-        catch (Exception)
-        {
-            this.IP = string.Empty;
-        }
-
-        try
-        {
-            this.ExternalMessageId = row.ExternalMessageId;
-        }
-        catch (Exception)
-        {
-            this.ExternalMessageId = string.Empty;
-        }
-
-        try
-        {
-            this.ReferenceMessageId = row.ReferenceMessageId;
-        }
-        catch (Exception)
-        {
-            this.ReferenceMessageId = string.Empty;
-        }
-
-        try
-        {
-            this.AnswerMessageId = row.AnswerMessageId;
-        }
-        catch (Exception)
-        {
-            this.AnswerMessageId = null;
-        }
-
-        try
-        {
-            this.Signature = row.Signature;
-        }
-        catch (Exception)
-        {
-            this.Signature = string.Empty;
-        }
+        this.Position = row.Position;
+        this.IsModeratorChanged = row.IsModeratorChanged;
+        this.DeleteReason = row.DeleteReason;
+        this.IP = row.IP;
+        this.ExternalMessageId = row.ExternalMessageId;
+        this.ReferenceMessageId = row.ReferenceMessageId;
+        this.AnswerMessageId = row.AnswerMessageId;
+        this.Signature = row.Signature;
     }
 
     /// <summary>

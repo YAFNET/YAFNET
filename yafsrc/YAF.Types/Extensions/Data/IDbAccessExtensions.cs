@@ -34,40 +34,6 @@ using System.Text.RegularExpressions;
 public static class IDbAccessExtensions
 {
     /// <summary>
-    /// The begin transaction.
-    /// </summary>
-    /// <param name="dbAccess">
-    /// The Database access.
-    /// </param>
-    /// <param name="isolationLevel">
-    /// The isolation level.
-    /// </param>
-    /// <returns>
-    /// The <see cref="IDbTransaction"/> .
-    /// </returns>
-    public static IDbTransaction BeginTransaction(
-        this IDbAccess dbAccess,
-        IsolationLevel isolationLevel = IsolationLevel.ReadUncommitted)
-    {
-        return dbAccess.CreateConnectionOpen().BeginTransaction(isolationLevel);
-    }
-
-    /// <summary>
-    /// Creates the connection.
-    /// </summary>
-    /// <param name="dbAccess">The DB access.</param>
-    /// <returns>
-    /// The <see cref="DbConnection" /> .
-    /// </returns>
-    public static DbConnection CreateConnection(this IDbAccess dbAccess)
-    {
-        var connection = dbAccess.DbProviderFactory.CreateConnection();
-        connection.ConnectionString = dbAccess.Information.ConnectionString();
-
-        return connection;
-    }
-
-    /// <summary>
     /// Starts a query of a table; the query is run with a connection.
     /// </summary>
     /// <typeparam name="T">The type of the table.</typeparam>

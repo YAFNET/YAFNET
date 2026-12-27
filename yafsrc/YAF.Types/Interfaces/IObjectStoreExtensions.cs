@@ -115,24 +115,6 @@ public static class IObjectStoreExtensions
     }
 
     /// <summary>
-    /// Count of T in the cache.
-    /// </summary>
-    /// <typeparam name="T">
-    /// The Typed Parameter
-    /// </typeparam>
-    /// <param name="objectStore">
-    /// The object store.
-    /// </param>
-    /// <returns>
-    /// The <see cref="int"/>.
-    /// </returns>
-    public static int CountOf<T>(this IObjectStore objectStore)
-    {
-        // remove all objects in the cache...
-        return objectStore.GetAll<T>().Count();
-    }
-
-    /// <summary>
     /// The remote all where.
     /// </summary>
     /// <param name="objectStore">

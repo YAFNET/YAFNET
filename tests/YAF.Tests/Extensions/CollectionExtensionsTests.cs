@@ -121,17 +121,13 @@ public class CollectionExtensionsTests
     }
 
     [Test]
-    [Description("Stream AsString and ToArray read the whole stream")]
+    [Description("ToArray reads the whole stream, also if it was read before")]
     public void Stream_Test()
     {
         var bytes = Encoding.UTF8.GetBytes("hello yaf");
 
-        using (var stream = new MemoryStream(bytes))
-        {
-            stream.AsString().Should().Be("hello yaf");
-        }
-
-        using (var stream = new MemoryStream(bytes))
+        // as a stream, a MemoryStream has its own ToArray
+        using (Stream stream = new MemoryStream(bytes))
         {
             stream.Position = 3;
             stream.ToArray().Should().Equal(bytes);

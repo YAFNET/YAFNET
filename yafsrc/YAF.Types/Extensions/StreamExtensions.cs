@@ -29,21 +29,6 @@ using System.IO;
 public static class StreamExtensions
 {
     /// <summary>
-    /// Converts a Stream to a String.
-    /// </summary>
-    /// <param name="theStream">
-    /// the Stream.
-    /// </param>
-    /// <returns>
-    /// The stream to string.
-    /// </returns>
-    public static string AsString(this Stream theStream)
-    {
-        var reader = new StreamReader(theStream);
-        return reader.ReadToEnd();
-    }
-
-    /// <summary>
     /// Reads the stream into a byte array.
     /// </summary>
     /// <param name="stream">
