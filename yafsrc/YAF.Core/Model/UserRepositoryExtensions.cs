@@ -706,17 +706,12 @@ public static class UserRepositoryExtensions
     /// </param>
     public static void DeleteOld(this IRepository<User> repository, int boardId, int days)
     {
-        var users = repository.Get(u => u.BoardID == boardId && (u.Flags & 2) != 2)
+        // not the disabled accounts (e.g. locked as inactive) and the guest
+        var users = repository.Get(
+                u => u.BoardID == boardId && (u.Flags & 2) != 2 && (u.Flags & 4) != 4 && (u.Flags & 32) != 32)
             .Where(u => (DateTime.UtcNow - u.Joined).Days > days);
 
-        users.ForEach(
-            u =>
-                {
-                    BoardContext.Current.GetRepository<EventLog>().Delete(x => x.UserID == u.ID);
-                    BoardContext.Current.GetRepository<CheckEmail>().Delete(x => x.UserID == u.ID);
-                    BoardContext.Current.GetRepository<UserGroup>().Delete(x => x.UserID == u.ID);
-                    BoardContext.Current.GetRepository<User>().DeleteById(u.ID);
-                });
+        users.ForEach(u => repository.Delete(u));
     }
 
     /// <summary>
