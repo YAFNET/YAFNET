@@ -98,7 +98,7 @@ public class MailService : IMailService, IHaveServiceLocator
             {
                 // e.g. the hourly mail limit of the hoster: one warning, the sending is paused, the other mails are
                 // not sent (each wrote an error to the event log)
-                pausedUntil = DateTime.UtcNow.Add(ThrottlePause);
+                PauseSending();
 
                 throttled = new MailThrottledException(pausedUntil.ToLocalTime(), ex);
 
@@ -129,6 +129,14 @@ public class MailService : IMailService, IHaveServiceLocator
         {
             ExceptionDispatchInfo.Capture(firstError).Throw();
         }
+    }
+
+    /// <summary>
+    /// Pauses the sending of mails (for all boards of the application).
+    /// </summary>
+    private static void PauseSending()
+    {
+        pausedUntil = DateTime.UtcNow.Add(ThrottlePause);
     }
 
     /// <summary>

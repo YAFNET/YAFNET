@@ -631,13 +631,17 @@ public partial class EditUsersProfile : BaseUserControl
         if (this.User.Item2.Profile_Country.IsSet())
         {
             var countryItem = this.Country.Items.FindByValue(this.User.Item2.Profile_Country.Trim());
+#pragma warning disable S1121 // false positive, a null-conditional assignment
             countryItem?.Selected = true;
+#pragma warning restore S1121
         }
 
         if (this.User.Item2.Profile_Region.IsSet())
         {
             var regionItem = this.Region.Items.FindByValue(this.User.Item2.Profile_Region.Trim());
+#pragma warning disable S1121 // false positive, a null-conditional assignment
             regionItem?.Selected = true;
+#pragma warning restore S1121
         }
 
         if (!this.ProfileDefinitions.Any())

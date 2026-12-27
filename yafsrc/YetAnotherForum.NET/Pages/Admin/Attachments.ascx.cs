@@ -172,7 +172,7 @@ public partial class Attachments : AdminPage
     /// <summary>
     /// Gets or sets the posts that show the attachments of the page (by the attachment id).
     /// </summary>
-    protected Dictionary<int, List<(int MessageId, int TopicId, string TopicName)>> Usages { get; set; } = new();
+    protected Dictionary<int, List<(int MessageId, int TopicId, string TopicName)>> Usages { get; set; } = [];
 
     /// <summary>
     /// Gets the posts that show an attachment.
@@ -266,7 +266,7 @@ public partial class Attachments : AdminPage
 
         // the posts with the attachments (the search index found the number in any post, and only after an update)
         this.Usages = list.NullOrEmpty()
-                          ? new Dictionary<int, List<(int MessageId, int TopicId, string TopicName)>>()
+                          ? []
                           : this.GetRepository<Attachment>().GetUsages([.. list.Select(x => x.Item2.ID)]);
 
         this.PagerTop.Count = !list.NullOrEmpty() ? count : 0;

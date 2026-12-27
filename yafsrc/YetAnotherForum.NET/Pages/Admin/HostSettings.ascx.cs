@@ -380,7 +380,9 @@ public partial class HostSettings : AdminPage
                                         this.PageBoardContext.BoardSettings,
                                         null).ToString());
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
                                 listItem?.Selected = true;
+#pragma warning restore S1121
 
                                 break;
                             }
@@ -414,7 +416,9 @@ public partial class HostSettings : AdminPage
                                     settingCollection.SettingsInt[name].GetValue(this.PageBoardContext.BoardSettings, null)
                                         .ToString());
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
                                 listItem?.Selected = true;
+#pragma warning restore S1121
 
                                 break;
                             }

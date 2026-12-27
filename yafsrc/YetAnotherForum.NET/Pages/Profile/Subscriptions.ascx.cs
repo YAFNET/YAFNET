@@ -75,7 +75,9 @@ public partial class Subscriptions : ProfilePage
                 this.PageBoardContext.PageUser.NotificationSetting.ToInt().ToString())
             ?? this.rblNotificationType.Items.FindByValue(0.ToString());
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         setting?.Selected = true;
+#pragma warning restore S1121
 
         // update the ui...
         this.UpdateSubscribeUi(this.PageBoardContext.PageUser.NotificationSetting);

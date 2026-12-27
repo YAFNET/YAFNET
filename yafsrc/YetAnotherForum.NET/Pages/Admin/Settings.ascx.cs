@@ -305,7 +305,9 @@ public partial class Settings : AdminPage
 
         var item = this.BoardLogo.Items.FindByText(boardSettings.ForumLogo);
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         item?.Selected = true;
+#pragma warning restore S1121
 
         this.DigestSendEveryXHours.Text = boardSettings.DigestSendEveryXHours.ToString();
     }

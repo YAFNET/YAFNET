@@ -22,6 +22,7 @@
 namespace YAF.Types.Exceptions;
 
 using System;
+using System.Runtime.Serialization;
 
 /// <summary>
 /// The mail server throttles the sending (e.g. the hourly mail limit of the hoster), the mails are not sent
@@ -39,6 +40,29 @@ public class MailThrottledException : Exception
         : base($"The mail server throttles the sending, no mails are sent until {pausedUntil:t}", innerException)
     {
         this.PausedUntil = pausedUntil;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MailThrottledException"/> class.
+    /// </summary>
+    /// <param name="info">The serialization info.</param>
+    /// <param name="context">The streaming context.</param>
+    protected MailThrottledException(SerializationInfo info, StreamingContext context)
+        : base(info, context)
+    {
+        this.PausedUntil = info.GetDateTime(nameof(this.PausedUntil));
+    }
+
+    /// <summary>
+    /// Sets the <see cref="SerializationInfo"/> with information about the exception (including the end of the pause).
+    /// </summary>
+    /// <param name="info">The serialization info.</param>
+    /// <param name="context">The streaming context.</param>
+    public override void GetObjectData(SerializationInfo info, StreamingContext context)
+    {
+        base.GetObjectData(info, context);
+
+        info.AddValue(nameof(this.PausedUntil), this.PausedUntil);
     }
 
     /// <summary>

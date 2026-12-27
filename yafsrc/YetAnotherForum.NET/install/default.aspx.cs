@@ -293,7 +293,9 @@ public partial class install : BasePage, IHaveServiceLocator
                 // disable the next button...
                 var btnNext =
                     this.InstallWizard.FindControlAs<Button>("StepNavigationTemplateContainerID$StepNextButton");
+#pragma warning disable S1121 // false positive, a null-conditional assignment
                 btnNext?.Enabled = false;
+#pragma warning restore S1121
 
                 break;
         }
@@ -301,7 +303,9 @@ public partial class install : BasePage, IHaveServiceLocator
         var btnPrevious =
             this.InstallWizard.FindControlAs<Button>("StepNavigationTemplateContainerID$StepPreviousButton");
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         btnPrevious?.Visible = previousVisible;
+#pragma warning restore S1121
     }
 
     /// <summary>
@@ -624,7 +628,9 @@ public partial class install : BasePage, IHaveServiceLocator
 
         var item = this.lbConnections.Items.FindByText("yafnet");
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         item?.Selected = true;
+#pragma warning restore S1121
     }
 
     /// <summary>
@@ -682,7 +688,9 @@ public partial class install : BasePage, IHaveServiceLocator
 
         var languages = this.InstallWizard.FindControlAs<DropDownList>("Languages");
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         languages.Items.FindByValue(CultureInfo.CurrentCulture.Name)?.Selected = true;
+#pragma warning restore S1121
 
         if (this.Session["InstallWizardFinal"] != null)
         {
@@ -722,7 +730,9 @@ public partial class install : BasePage, IHaveServiceLocator
                             p => p.ID == paramNumber);
 
                         var label = this.FindControlRecursiveAs<Label>($"Parameter{paramNumber}_Name");
+#pragma warning disable S1121 // false positive, a null-conditional assignment
                         label?.Text = param != null ? param.Name : string.Empty;
+#pragma warning restore S1121
 
                         var control = this.FindControlRecursive($"Parameter{paramNumber}_Value");
 

@@ -116,7 +116,9 @@ public partial class EditUsersInfo : BaseUserControl
         this.LastVisit.Text = this.User.Item1.LastVisit.ToString(CultureInfo.InvariantCulture);
         var item = this.RankID.Items.FindByValue(this.User.Item1.RankID.ToString());
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         item?.Selected = true;
+#pragma warning restore S1121
 
         if (!this.User.Item1.UserFlags.IsApproved && !this.User.Item1.UserFlags.IsDeleted)
         {

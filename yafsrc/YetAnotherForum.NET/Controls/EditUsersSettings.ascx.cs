@@ -310,7 +310,9 @@ public partial class EditUsersSettings : BaseUserControl
 
         var timeZoneItem = this.TimeZones.Items.FindByValue(this.User.TimeZoneInfo.Id);
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         timeZoneItem?.Selected = true;
+#pragma warning restore S1121
 
         if (this.PageBoardContext.BoardSettings.AllowUserTheme && this.Theme.Items.Count > 0)
         {
@@ -333,7 +335,9 @@ public partial class EditUsersSettings : BaseUserControl
             {
                 themeItem = this.Theme.Items.FindByValue("yaf");
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
                 themeItem?.Selected = true;
+#pragma warning restore S1121
             }
         }
 
@@ -350,7 +354,9 @@ public partial class EditUsersSettings : BaseUserControl
         // If 2-letter language code is the same we return Culture, else we return a default full culture from language file
         var foundCultItem = this.Culture.Items.FindByValue(this.GetCulture(true));
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         foundCultItem?.Selected = true;
+#pragma warning restore S1121
     }
 
     /// <summary>

@@ -309,7 +309,9 @@ public partial class EditMedal : AdminPage
         var item = list.Items.FindByText(imageUrl);
 
         // select found item
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         item?.Selected = true;
+#pragma warning restore S1121
     }
 
     /// <summary>

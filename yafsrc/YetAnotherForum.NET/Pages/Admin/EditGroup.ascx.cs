@@ -404,7 +404,9 @@ public partial class EditGroup : AdminPage
         var foundItem = list.Items.FindByValue(item.AccessMaskID.ToString());
 
         // verify something was found...
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         foundItem?.Selected = true;
+#pragma warning restore S1121
     }
 
     /// <summary>

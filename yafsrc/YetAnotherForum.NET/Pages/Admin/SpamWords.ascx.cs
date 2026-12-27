@@ -56,10 +56,7 @@ public partial class SpamWords : AdminPage
     /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
     protected void SearchClick(object sender, EventArgs e)
     {
-        // the search starts on the first page (the shown page may not exist with it)
-        this.PagerTop.CurrentPageIndex = 0;
-
-        this.BindData();
+        this.BindFirstPage();
     }
 
     /// <summary>
@@ -123,10 +120,7 @@ public partial class SpamWords : AdminPage
     /// </param>
     protected void PageSizeSelectedIndexChanged(object sender, EventArgs e)
     {
-        // the search starts on the first page (the shown page may not exist with it)
-        this.PagerTop.CurrentPageIndex = 0;
-
-        this.BindData();
+        this.BindFirstPage();
     }
 
     /// <summary>
@@ -168,6 +162,16 @@ public partial class SpamWords : AdminPage
     protected void ExportClick(object sender, EventArgs e)
     {
         this.ExportWords();
+    }
+
+    /// <summary>
+    /// Binds the data and shows the first page (the shown page may not exist with a changed search or page size).
+    /// </summary>
+    private void BindFirstPage()
+    {
+        this.PagerTop.CurrentPageIndex = 0;
+
+        this.BindData();
     }
 
     /// <summary>

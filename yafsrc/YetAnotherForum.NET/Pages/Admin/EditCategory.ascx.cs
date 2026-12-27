@@ -221,6 +221,8 @@ public partial class EditCategory : AdminPage
 
         var item = this.CategoryImages.Items.FindByText(category.CategoryImage);
 
+#pragma warning disable S1121 // false positive, a null-conditional assignment
         item?.Selected = true;
+#pragma warning restore S1121
     }
 }

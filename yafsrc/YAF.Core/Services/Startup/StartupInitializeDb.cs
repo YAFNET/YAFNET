@@ -117,7 +117,7 @@ public class StartupInitializeDb : BaseStartupService, ICriticalStartupService, 
                         return false;
                     }
 
-                    boardExists = true;
+                    SetBoardExists();
                 }
 
                 return true;
@@ -139,5 +139,13 @@ public class StartupInitializeDb : BaseStartupService, ICriticalStartupService, 
             default:
                 return false;
         }
+    }
+
+    /// <summary>
+    /// Remembers that a board exists (it is not checked again).
+    /// </summary>
+    private static void SetBoardExists()
+    {
+        boardExists = true;
     }
 }

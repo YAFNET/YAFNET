@@ -190,8 +190,8 @@
       <Name>System.XML</Name>
     </Reference>
     <Reference Include="System.Xml.Linq" />
-    <Reference Include="YAF.Orm, Version=1.0.0.0, Culture=neutral, PublicKeyToken=a753a4667d3f632b, processorArchitecture=MSIL">
-      <HintPath>..\packages\YAFNET.Orm.1.0.0\lib\net481\YAF.Orm.dll</HintPath>
+    <Reference Include="YAF.Orm, Version=1.2.0.0, Culture=neutral, PublicKeyToken=a753a4667d3f632b, processorArchitecture=MSIL">
+      <HintPath>..\packages\YAFNET.Orm.1.2.0\lib\net481\YAF.Orm.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
@@ -2990,6 +2990,8 @@
     <AssemblyOriginatorKeyFile>YetAnotherForum.NET.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- System.ValueTuple is part of the .NET Framework: a binding redirect (MSB3247) would break the forum, the assembly is not deployed -->
+  <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
   <PropertyGroup>
     <PreBuildEvent>
