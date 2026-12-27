@@ -60,7 +60,7 @@ public class UserLinkBBCodeModule : BBCodeControl
 
             writer.Write("<!-- BEGIN userlink -->");
 
-            var badgeColor = boardUser == BoardContext.Current.PageUser ? "text-bg-primary" : "text-bg-secondary";
+            var badgeColor = boardUser.ID == BoardContext.Current.PageUserID ? "text-bg-primary" : "text-bg-secondary";
 
             writer.Write("<span class=\"badge rounded-pill ");
 
