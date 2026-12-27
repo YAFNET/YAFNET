@@ -235,10 +235,10 @@ public class Album : IAlbum, IHaveServiceLocator
 
             // output stream...
             context.Response.OutputStream.Write(ms.ToArray(), 0, ms.Length.ToType<int>());
-            context.Response.Cache.SetCacheability(HttpCacheability.Public);
+            // the permission was checked for this user: a proxy or a cdn must not send it to others
+            context.Response.SetPrivateETag(etag);
             context.Response.Cache.SetMaxAge(TimeSpan.FromHours(2));
             context.Response.Cache.SetLastModified(DateTime.UtcNow);
-            context.Response.Cache.SetETag(etag);
 
             ms.Dispose();
         }
@@ -355,10 +355,10 @@ public class Album : IAlbum, IHaveServiceLocator
 
             // output stream...
             context.Response.OutputStream.Write(data.ToArray(), 0, data.Length.ToType<int>());
-            context.Response.Cache.SetCacheability(HttpCacheability.Public);
+            // the permission was checked for this user: a proxy or a cdn must not send it to others
+            context.Response.SetPrivateETag(etag);
             context.Response.Cache.SetMaxAge(TimeSpan.FromHours(2));
             context.Response.Cache.SetLastModified(DateTime.UtcNow);
-            context.Response.Cache.SetETag(etag);
 
             data.Dispose();
         }
