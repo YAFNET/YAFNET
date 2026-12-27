@@ -602,7 +602,10 @@ public class ThemeButton : BaseControl, IPostBackEventHandler, IButtonControl
         // render the optional controls (if any)
         base.Render(writer);
 
-        writer.WriteEndTag("span");
+        if (this.TextLocalizedTag.IsSet() || this.Text.IsSet())
+        {
+            writer.WriteEndTag("span");
+        }
 
         writer.WriteEndTag("a");
         writer.EndRender();
