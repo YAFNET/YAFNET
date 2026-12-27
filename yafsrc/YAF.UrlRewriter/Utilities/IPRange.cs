@@ -38,7 +38,7 @@ public sealed class IPRange
     /// <param name="maximumAddress">Highest IP address.</param>
     public IPRange(IPAddress minimumAddress, IPAddress maximumAddress)
     {
-        if (Compare(minimumAddress, maximumAddress) == -1)
+        if (Compare(minimumAddress, maximumAddress) < 0)
         {
             this.MinimumAddress = minimumAddress;
             this.MaximumAddress = maximumAddress;
