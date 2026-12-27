@@ -61,9 +61,10 @@ public partial class ForumModeratorList : BaseUserControl
                     {
                         // render mod group
                         content.Append(
-                            this.PageBoardContext.BoardSettings.EnableDisplayName
-                                ? row.DisplayName
-                                : row.Name);
+                            this.HtmlEncode(
+                                this.PageBoardContext.BoardSettings.EnableDisplayName
+                                    ? row.DisplayName
+                                    : row.Name));
                     }
                     else
                     {
@@ -85,7 +86,7 @@ public partial class ForumModeratorList : BaseUserControl
 
         content.Append("</ol>");
 
-        this.ShowMods.DataContent = content.ToString().ToJsString();
+        this.ShowMods.DataContent = content.ToString();
         this.ShowMods.Text = $"{this.GetText("SHOW")} {this.GetText("DEFAULT", "MODERATORS")}";
     }
 }

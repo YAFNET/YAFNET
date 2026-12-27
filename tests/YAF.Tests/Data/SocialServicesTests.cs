@@ -139,7 +139,8 @@ public class SocialServicesTests
 
         var html = service.ThanksInfo("Alice", this.message, false);
 
-        html.Should().Contain("Bob &lt;b&gt;").And.NotContain("Bob <b>");
+        // the names are still encoded in the content that the popover shows as html
+        System.Web.HttpUtility.HtmlDecode(html).Should().Contain("Bob &lt;b&gt;").And.NotContain("Bob <b>");
         html.Should().Contain("+1");
 
         service.ThanksInfo("Alice", this.message, true).Should().StartWith("<li").And.NotContain("\"");

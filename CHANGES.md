@@ -42,6 +42,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] The footer showed "Under DNN" in mojoPortal
 * [FIXED] BBCode editor: the toolbar buttons of the custom BB codes had the name of the code as invalid html attribute
 * [FIXED] Buttons with an icon only had a closing tag too much
+* [FIXED] User names with html characters were shown as html in the popovers (last post, moderators, thanks)
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

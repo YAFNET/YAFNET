@@ -153,7 +153,7 @@ public class ThankYou : IThankYou, IHaveServiceLocator
                            data-bs-trigger=""click hover""
                            data-bs-html=""true""
                            title=""{thanksText}"" 
-                           data-bs-content=""{thanks.Replace("\"", "'")}"">
+                           data-bs-content=""{HttpUtility.HtmlAttributeEncode(thanks)}"">
                                <i class=""fa fa-heart"" style= ""color:#e74c3c""></i>&nbsp;+{thanksNumber}</a>";
     }
 

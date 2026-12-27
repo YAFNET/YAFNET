@@ -547,7 +547,7 @@ public class ThemeButton : BaseControl, IPostBackEventHandler, IButtonControl
         // Write popover content
         if (this.DataContent.IsSet())
         {
-            writer.WriteAttribute("data-bs-content", this.DataContent.Replace("\"", "'"));
+            writer.WriteAttribute("data-bs-content", HttpUtility.HtmlAttributeEncode(this.DataContent));
             writer.WriteAttribute("tabindex", "0");
         }
 
