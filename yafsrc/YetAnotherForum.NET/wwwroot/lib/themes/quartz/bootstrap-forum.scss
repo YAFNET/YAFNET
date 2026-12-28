@@ -6,3 +6,8 @@
 
 @import "choices/bs-theme.scss";
 @import "netStack.scss";
+
+// the background of the page is neither light nor dark, the code needs a darker one
+:root {
+    --yaf-code-bg: #{color-mix(in srgb, #000 60%, var(--bs-body-bg))};
+}

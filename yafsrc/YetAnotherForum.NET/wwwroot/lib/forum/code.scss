@@ -1,0 +1,158 @@
+// Code blocks ([code=language] BBCode), the scripts are in codeBlocks.ts.
+//
+// The colors come from the theme (light and dark). A theme can set its own colors with the variables --yaf-code-*,
+// e.g. :root { --yaf-code-keyword: #d73a49; } or [data-bs-theme=dark] { --yaf-code-bg: #000; }
+
+// a color of the theme that is readable on the background of the code: the hue and the saturation stay, only the
+// lightness is limited (at most .44 on a light page, at least .82 on a dark one).
+//
+// The mix with black (light page) or white (dark page) tells both cases apart, its lightness is below or above .5;
+// "/ .48" undoes the mix. A browser without relative colors shows the code without colors.
+@function theme-color($name) {
+    $mixed: "color-mix(in oklab, var(--bs-#{$name}) 48%, var(--code-contrast))";
+    $dark: "clamp(0, (l - .5) * 1000, 1)";
+    $lightness: "(1 - #{$dark}) * min(l / .48, .44) + #{$dark} * max((l - .52) / .48, .82)";
+
+    @return unquote("oklch(from #{$mixed} calc(#{$lightness}) calc(c / .48) h)");
+}
+
+.code-block {
+    position: relative;
+    margin: .5rem 0 1rem;
+
+    > pre[class*=language-] {
+        margin-bottom: 0;
+    }
+}
+
+pre[class*=language-] {
+    --code-contrast: var(--bs-body-color);
+    --code-bg: var(--yaf-code-bg, color-mix(in srgb, var(--code-contrast) 4%, var(--bs-body-bg)));
+    --code-border: var(--yaf-code-border, var(--bs-border-color));
+    --code-highlight-bg: var(--yaf-code-highlight-bg, color-mix(in srgb, var(--bs-primary) 12%, var(--code-bg)));
+    --code-comment: var(--yaf-code-comment, color-mix(in srgb, var(--code-contrast) 65%, var(--bs-body-bg)));
+
+    // black on a light page and white on a dark one: some themes are dark in the light mode too,
+    // or have a text color with a low contrast
+    @supports (color: oklch(from red l c h)) {
+        --code-contrast: oklch(from var(--bs-body-bg) calc((.65 - l) * 1000) 0 0);
+    }
+
+    padding: .75rem 0;
+    overflow: auto;
+    border: var(--bs-border-width) solid var(--code-border);
+    border-radius: var(--bs-border-radius);
+    background-color: var(--code-bg);
+    color: var(--yaf-code-color, color-mix(in srgb, var(--code-contrast) 85%, var(--bs-body-bg)));
+    direction: ltr;
+    line-height: 1.5;
+    tab-size: 4;
+    text-align: left;
+
+    // as wide as the longest line, so the background of a highlighted line does not end when the code is scrolled
+    > code {
+        display: block;
+        width: max-content;
+        min-width: 100%;
+        padding: 0 1rem;
+        color: inherit;
+        white-space: pre;
+    }
+
+    &[data-highlighted] > code {
+        padding: 0;
+    }
+
+    a {
+        color: inherit;
+    }
+}
+
+.th-line {
+    display: inline-block;
+    min-width: 100%;
+    padding-right: 1rem;
+
+    // the line number stays visible when the code is scrolled
+    &::before {
+        content: attr(data-line);
+        position: sticky;
+        left: 0;
+        display: inline-block;
+        box-sizing: border-box;
+        width: 3.5em;
+        margin-right: 1em;
+        padding-right: .75em;
+        border-right: var(--bs-border-width) solid var(--code-border);
+        background-color: var(--code-bg);
+        color: var(--yaf-code-line-number, var(--code-comment));
+        text-align: right;
+        user-select: none;
+    }
+}
+
+.th-line--highlighted {
+    background-color: var(--code-highlight-bg);
+
+    &::before {
+        border-right-color: var(--bs-primary);
+        background-color: var(--code-highlight-bg);
+    }
+}
+
+.th-comment,
+.th-meta {
+    color: var(--code-comment);
+}
+
+.th-comment {
+    font-style: italic;
+}
+
+.th-keyword,
+.th-command,
+.th-heading {
+    color: var(--yaf-code-keyword, #{theme-color(primary)});
+}
+
+.th-string,
+.th-inserted {
+    color: var(--yaf-code-string, #{theme-color(success)});
+}
+
+.th-number,
+.th-literal,
+.th-attr {
+    color: var(--yaf-code-number, #{theme-color(warning)});
+}
+
+.th-type,
+.th-function,
+.th-link {
+    color: var(--yaf-code-type, #{theme-color(info)});
+}
+
+.th-tag,
+.th-selector,
+.th-variable,
+.th-deleted {
+    color: var(--yaf-code-tag, #{theme-color(danger)});
+}
+
+.code-block-copy {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    opacity: 0;
+    transition: opacity .15s ease-in-out;
+
+    .code-block:hover > &,
+    &:focus-visible {
+        opacity: 1;
+    }
+
+    // touch screens have no hover
+    @media (hover: none) {
+        opacity: 1;
+    }
+}

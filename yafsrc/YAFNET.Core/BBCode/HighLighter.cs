@@ -29,7 +29,7 @@ using System.Text.RegularExpressions;
 using System.Web;
 
 /// <summary>
-/// Renders the content of a <c>[code=language]</c> block as a <c>pre</c>/<c>code</c> block for the Prism syntax highlighter.
+/// Renders the content of a <c>[code=language]</c> block as a <c>pre</c>/<c>code</c> block, the syntax is highlighted in the browser (codeBlocks.ts).
 /// </summary>
 public partial class HighLighter
 {

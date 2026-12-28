@@ -2,7 +2,6 @@
 import '@popperjs/core';
 import * as bootstrap from 'bootstrap';
 import * as Notifications from './forum/notifications';
-import './prism.js';
 import Notify from '@w8tcha/bootstrap-notify';
 
 import * as bootbox from '@w8tcha/bootbox';
@@ -16,6 +15,7 @@ import './forum/notificationHub';
 import './forum/contextMenu';
 import './forum/achievements';
 import './forum/offline';
+import { highlightCode } from './forum/codeBlocks';
 import { initRelativeTimes } from './forum/relativeTime';
 
 const _global = (window /* browser */ || global /* node */) as any;
@@ -23,11 +23,14 @@ const _global = (window /* browser */ || global /* node */) as any;
 _global.bootstrap = bootstrap;
 _global.Notify = Notify;
 _global.bootbox = bootbox;
+_global.highlightCode = highlightCode;
 
 // Generic Functions
 document.addEventListener('DOMContentLoaded', () => {
 	// the relative times (e.g. "5 minutes ago") are updated without a reload
 	initRelativeTimes();
+
+	highlightCode();
 
 	// handle scroll position on form submit
 	document.querySelectorAll<HTMLButtonElement>('button[type="submit"]').forEach(button => {

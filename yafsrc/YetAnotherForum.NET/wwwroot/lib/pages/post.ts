@@ -1,5 +1,4 @@
-﻿import '../prism.js';
-import * as Attachments from '../forum/attachments';
+﻿import * as Attachments from '../forum/attachments';
 import * as Albums from '../forum/albums';
 import * as Utilities from '../forum/utilities';
 import '../forum/similarTitles';
@@ -16,7 +15,7 @@ const _global = (window /* browser */ || global /* node */) as any;
  * Initializes the scripts of posts added by the real-time updates (the page initializes its posts on load).
  */
 function initPostWidgets(scope: HTMLElement, hoverCardDelay: number | undefined): void {
-	_global.Prism.highlightAllUnder(scope);
+	_global.highlightCode(scope);
 
 	scope.querySelectorAll<HTMLElement>('.attachments-preview').forEach(attach => {
 		new bootstrap.Popover(attach, {
@@ -160,8 +159,6 @@ function initLivePosts(): void {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-	_global.Prism.highlightAll();
-
 	initLivePosts();
 
 	initDrafts();

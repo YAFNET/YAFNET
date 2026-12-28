@@ -30,6 +30,7 @@
 		"@fortawesome/fontawesome-free": "^7.3.1",
 		"@microsoft/signalr": "^11.0.0",
 		"@popperjs/core": "^2.11.8",
+		"@tanstack/highlight": "^1.2.12",
 		"@w8tcha/bootbox": "^6.0.8",
 		"@w8tcha/bootstrap-notify": "^5.0.2",
 		"@w8tcha/bootswatch": "^5.3.9",
@@ -43,7 +44,6 @@
 		"flag-icons": "^7.10.0",
 		"long-press-event": "^2.5.2",
 		"md.bootstrappersiandatetimepicker": "^5.1.0",
-		"prismjs": "^1.30.0",
 		"scss": "^0.2.4",
 		"sortablejs": "^1.15.7",
 		"terser-webpack-plugin": "^5.6.1"
