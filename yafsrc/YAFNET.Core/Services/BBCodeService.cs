@@ -617,10 +617,12 @@ public partial class BBCodeService(
 
         if (doFormatting)
         {
+            // the block that starts first wins: a code block is matched too (without the inner group), so the rule
+            // keeps it and a [noparse] inside of it is part of the code
             ruleEngine.AddRule(
                 new CodeRegexReplaceRule(
                     new Regex(
-                        @"\[noparse\](?<inner>(.*?))\[/noparse\]",
+                        @"\[code(?:=[^\]]*)?\].*?\[/code\]|\[noparse\](?<inner>(.*?))\[/noparse\]",
                         Options | RegexOptions.Compiled,
                         Constants.RegexTimeout),
                     "${inner}"));

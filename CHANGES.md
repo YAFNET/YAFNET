@@ -17,6 +17,7 @@ YetAnotherForum.NET Changelog
 * NuGet packages: Autofac 10.0.0 and Autofac.Extensions.DependencyInjection 12.0.0; for extensions: a plugin that calls RegisterDecorator or RegisterGenericDecorator of Autofac must be compiled again
 ## 🐞 Bug fixes
 * Images in posts and albums: a click could open another image of the post or album (e.g. image 12 instead of image 1), and an image with "instagram" in its address was opened as a page
+* Posts: a code block inside of [noparse] was shown as an internal placeholder (e.g. "÷ñÒ496584534êÖ0õæ÷") instead of its text, now the [code] tags and the code are shown as text; [noparse] inside of a code block is still part of the code
 * Album images in posts ([albumimg]): the title and the alternative text were the number of the image, now its caption or file name
 * Attachments and avatars: photos of phones lay on their side after the upload (an avatar always, an attachment if it was made smaller), very flat images could not be made smaller
 * Suspended users: the end of the suspension in the tooltip of the status dot was not in the time zone and date format of the reader
