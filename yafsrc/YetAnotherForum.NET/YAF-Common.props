@@ -12,7 +12,8 @@
     <CompressionEnabled>false</CompressionEnabled>
     <!-- webpack compiles the TypeScript files (build.js) -->
     <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
-    <TypeScriptToolsVersion>Latest</TypeScriptToolsVersion>
+    <!-- the TypeScript targets of Visual Studio are not needed, they only cause version warnings in the IDE -->
+    <EnableTypeScriptNuGetTarget>true</EnableTypeScriptNuGetTarget>
     <ActiveDebugProfile>Debug</ActiveDebugProfile>
   </PropertyGroup>
 
@@ -28,13 +29,6 @@
     </PackageReference>
     <PackageReference Include="StackTraceBeautify" />
     <PackageReference Include="UAParser.Core" />
-  </ItemGroup>
-
-  <ItemGroup>
-	  <PackageReference Include="Microsoft.TypeScript.MSBuild">
-		  <PrivateAssets>all</PrivateAssets>
-		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-	  </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
@@ -58,6 +52,10 @@
     <Content Update="appsettings-*.json" CopyToOutputDirectory="Never" />
     <Content Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <!-- the SDK calls these two when EnableTypeScriptNuGetTarget is set, there is nothing to do because webpack compiles the TypeScript files -->
+  <Target Name="CompileTypeScriptWithTSConfig" />
+  <Target Name="GetTypeScriptOutputForPublishing" />
 
   <Target Name="MyPreCompileTarget" BeforeTargets="Build">
     <!-- Ensure Node.js is installed -->

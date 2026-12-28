@@ -3,6 +3,12 @@
   "compilerOptions": {
     "module": "es6",
     "target": "es6",
-    "allowJs": true
-  }
+    "allowJs": false,
+    "lib": [ "es2022", "dom", "dom.iterable" ],
+    "types": [ "node" ]
+  },
+  "include": [
+    "global.d.ts",
+    "wwwroot/lib/**/*.ts"
+  ]
 }
