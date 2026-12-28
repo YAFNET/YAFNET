@@ -47,6 +47,7 @@ public class Migration01 : MigrationBase
         this.Db.CreateTable<Category>();
         this.Db.CreateTable<Forum>();
         this.Db.CreateTable<Topic>();
+        this.Db.CreateTable<TopicStatus>();
         this.Db.CreateTable<Message>();
         this.Db.CreateTable<Thanks>();
         this.Db.CreateTable<Buddy>();

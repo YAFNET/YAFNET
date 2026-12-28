@@ -585,6 +585,7 @@ public static class BoardRepositoryExtensions
             await repository.GetRepository<Active>().DeleteAsync(x => x.BoardID == boardId);
             await repository.GetRepository<Rank>().DeleteAsync(x => x.BoardID == boardId);
             await repository.GetRepository<CannedReply>().DeleteAsync(x => x.BoardID == boardId);
+            await repository.GetRepository<TopicStatus>().DeleteAsync(x => x.BoardID == boardId);
             await repository.GetRepository<ModerationAction>().DeleteAsync(x => x.BoardID == boardId);
 
             var settingsVersions = (await repository.GetRepository<SettingsVersion>().GetAsync(x => x.BoardID == boardId))

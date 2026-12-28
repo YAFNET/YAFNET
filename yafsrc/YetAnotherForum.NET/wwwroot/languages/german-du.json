@@ -747,6 +747,10 @@
             "#text": "Bearbeitet Ränge"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Bearbeitet die Themenstatus"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Bearbeitet einen Benutzer"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Importiert Spam-Wörter"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Betrachtet die Themenstatus"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Rang hinzufügen/bearbeiten"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Farbe"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Symbol"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Nur Moderatoren"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Nur Moderatoren und Administratoren können den Status setzen oder entfernen, nicht der Ersteller des Themas."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Bitte wähle ein Symbol aus."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Bitte gib einen Namen ein."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Der Status {0} wurde gespeichert."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Name"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Sortierreihenfolge"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Themenstatus bearbeiten"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Den Status {0} löschen? {1} Thema/Themen verlieren ihn."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Keine Themenstatus"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Ein Status zeigt den Stand eines Themas als Badge an, z. B. „Gelöst“ oder „Umgesetzt“. Er wird beim Bearbeiten des Themas gesetzt."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Der Status {0} wurde gelöscht."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Neuer Status"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Themenstatus"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Schlagwörter der Themen"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Themenstatus"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Die Leiste unter dem Titel eines Themas enthält die Werkzeuge des Themas:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - schickt jemandem einen Link zum Thema per E-Mail (nur für Mitglieder).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopiert die Adresse des Themas, z. B. um es auf einer anderen Website zu verlinken.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du wirst über neue Antworten benachrichtigt, siehe <a href=\"[[help:subscriptions]]\">Themen und Foren abonnieren</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - alle Beiträge des Themas sind wieder ungelesen, siehe <a href=\"[[help:newposts]]\">Neue Beiträge anzeigen</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - zeigt das Thema in einer Druckversion.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - der Feed des Themas, wenn das Forum Feeds anbietet, siehe <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Um einen einzelnen Beitrag für später zu speichern, klicke auf das Lesezeichen-Symbol neben der Nummer des Beitrags, siehe <a href=\"[[help:bookmarks]]\">Lesezeichen</a>.</p>\r\n<p>Moderatoren sehen außerdem <strong>[[POSTS.MANAGE_TOPIC]]</strong>, um das Thema zu verschieben, zu schließen, zusammenzuführen, zu teilen oder zu löschen, siehe <a href=\"[[help:moderating]]\">Leitfaden für Moderatoren</a>.</p>"
+            "#text": "<p>Die Leiste unter dem Titel eines Themas enthält die Werkzeuge des Themas:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - schickt jemandem einen Link zum Thema per E-Mail (nur für Mitglieder).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopiert die Adresse des Themas, z. B. um es auf einer anderen Website zu verlinken.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du wirst über neue Antworten benachrichtigt, siehe <a href=\"[[help:subscriptions]]\">Themen und Foren abonnieren</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - alle Beiträge des Themas sind wieder ungelesen, siehe <a href=\"[[help:newposts]]\">Neue Beiträge anzeigen</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - zeigt das Thema in einer Druckversion.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - der Feed des Themas, wenn das Forum Feeds anbietet, siehe <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Um einen einzelnen Beitrag für später zu speichern, klicke auf das Lesezeichen-Symbol neben der Nummer des Beitrags, siehe <a href=\"[[help:bookmarks]]\">Lesezeichen</a>.</p>\r\n<p>Moderatoren sehen außerdem <strong>[[POSTS.MANAGE_TOPIC]]</strong>, um das Thema zu verschieben, zu schließen, zusammenzuführen, zu teilen oder zu löschen, siehe <a href=\"[[help:moderating]]\">Leitfaden für Moderatoren</a>.</p>\r\n<p>Der Ersteller eines Themas und die Moderatoren können mit <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong> den Status des Themas setzen (z. B. gelöst). Der Status wird als Badge neben dem Titel angezeigt; manche Status können nur Moderatoren setzen.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Normal"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Kein Status"
           },
           {
             "@tag": "PERSISTENCY",

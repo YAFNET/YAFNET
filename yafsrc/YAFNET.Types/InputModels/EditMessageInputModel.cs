@@ -58,6 +58,11 @@ public class EditMessageInputModel
     public string Version { get; set; }
 
     /// <summary>
+    /// Gets or sets the id of the status of the topic (0: no status, null: the field was not shown).
+    /// </summary>
+    public int? StatusId { get; set; }
+
+    /// <summary>
     /// Gets or sets the current tags of the topic.
     /// </summary>
     public IEnumerable<string> Tags { get; set; }

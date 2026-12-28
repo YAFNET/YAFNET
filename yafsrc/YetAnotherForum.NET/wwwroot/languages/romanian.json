@@ -747,6 +747,10 @@
             "#text": "Editează ranguri"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Editează stările subiectelor"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Editează un utilizator"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Importă cuvinte spam"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Vizualizează stările subiectelor"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Adăugați/editați rangul"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Culoare"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Pictogramă"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Doar moderatorii"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Doar moderatorii și administratorii pot seta sau elimina starea, nu și membrul care a început subiectul."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Selectați o pictogramă."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Introduceți un nume."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Starea {0} a fost salvată."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Nume"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Ordinea de sortare"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Editează starea subiectului"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ștergi starea {0}? {1} subiect(e) o vor pierde."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Nicio stare a subiectelor"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "O stare arată situația unui subiect ca insignă, de ex. „Rezolvat” sau „Implementat”. Se setează la editarea subiectului."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Starea {0} a fost ștearsă."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Stare nouă"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Stările subiectelor"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Etichetele subiectelor"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Stările subiectelor"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Bara de sub titlul unui subiect conține instrumentele subiectului:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - trimite cuiva prin e-mail un link către subiect (doar membrii).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copiază adresa subiectului, de ex. pentru a pune un link către el pe alt site.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - sunteți notificat despre răspunsurile noi, consultați <a href=\"[[help:subscriptions]]\">Urmărirea subiectelor și forumurilor</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - toate postările subiectului devin din nou necitite, consultați <a href=\"[[help:newposts]]\">Vizualizarea postărilor noi</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - afișează subiectul într-o versiune pentru imprimare.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - fluxul subiectului, dacă forumul oferă fluxuri, consultați <a href=\"[[help:rss]]\">Fluxuri</a>.</li>\r\n</ul><p>Pentru a salva un singur mesaj pentru mai târziu, faceți clic pe pictograma de marcaj de lângă numărul mesajului, consultați <a href=\"[[help:bookmarks]]\">Marcaje</a>.</p>\r\n<p>Moderatorii văd și <strong>[[POSTS.MANAGE_TOPIC]]</strong> pentru a muta, bloca, uni, împărți sau șterge subiectul, consultați <a href=\"[[help:moderating]]\">Ghidul moderatorului</a>.</p>"
+            "#text": "<p>Bara de sub titlul unui subiect conține instrumentele subiectului:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - trimite cuiva prin e-mail un link către subiect (doar membrii).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copiază adresa subiectului, de ex. pentru a pune un link către el pe alt site.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - sunteți notificat despre răspunsurile noi, consultați <a href=\"[[help:subscriptions]]\">Urmărirea subiectelor și forumurilor</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - toate postările subiectului devin din nou necitite, consultați <a href=\"[[help:newposts]]\">Vizualizarea postărilor noi</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - afișează subiectul într-o versiune pentru imprimare.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - fluxul subiectului, dacă forumul oferă fluxuri, consultați <a href=\"[[help:rss]]\">Fluxuri</a>.</li>\r\n</ul><p>Pentru a salva un singur mesaj pentru mai târziu, faceți clic pe pictograma de marcaj de lângă numărul mesajului, consultați <a href=\"[[help:bookmarks]]\">Marcaje</a>.</p>\r\n<p>Moderatorii văd și <strong>[[POSTS.MANAGE_TOPIC]]</strong> pentru a muta, bloca, uni, împărți sau șterge subiectul, consultați <a href=\"[[help:moderating]]\">Ghidul moderatorului</a>.</p>\r\n<p>Membrul care a început un subiect și moderatorii îi pot seta starea (de ex. rezolvat) cu <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Starea este afișată ca insignă lângă titlu; unele stări pot fi setate doar de moderatori.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Normal"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Fără stare"
           },
           {
             "@tag": "PERSISTENCY",

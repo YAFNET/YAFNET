@@ -747,6 +747,10 @@
             "#text": "Upravuje hodnosti"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Upravuje stavy témat"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Upravuje uživatele"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Importuje spamová slova"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Prohlíží stavy témat"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Přidat/upravit hodnost"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Barva"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Ikona"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Pouze moderátoři"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Stav mohou nastavit nebo odebrat pouze moderátoři a administrátoři, ne člen, který téma založil."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Vyberte prosím ikonu."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Zadejte prosím název."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Stav {0} byl uložen."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Název"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Pořadí řazení"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Upravit stav tématu"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Smazat stav {0}? Ztratí ho témata (počet: {1})."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Žádné stavy témat"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Stav ukazuje situaci tématu jako odznak, např. „Vyřešeno“ nebo „Implementováno“. Nastavuje se při úpravě tématu."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Stav {0} byl smazán."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Nový stav"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Stavy témat"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Štítky témat"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Stavy témat"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Lišta pod názvem tématu obsahuje nástroje tématu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – pošle někomu odkaz na téma e-mailem (jen pro přihlášené uživatele).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – zkopíruje adresu tématu, např. abyste na něj mohli odkázat na jiném webu.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – dostáváte upozornění na nové odpovědi, viz <a href=\"[[help:subscriptions]]\">Sledování témat a fór</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – všechny příspěvky tématu budou opět nepřečtené, viz <a href=\"[[help:newposts]]\">Zobrazení nových příspěvků</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – zobrazí téma ve verzi pro tisk.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – kanál tématu, pokud fórum nabízí kanály, viz <a href=\"[[help:rss]]\">Kanály</a>.</li>\r\n</ul><p>Chcete-li si jednotlivý příspěvek uložit na později, klikněte na ikonu záložky vedle čísla příspěvku, viz <a href=\"[[help:bookmarks]]\">Záložky</a>.</p>\r\n<p>Moderátoři vidí také <strong>[[POSTS.MANAGE_TOPIC]]</strong>, pomocí kterého mohou téma přesunout, zamknout, sloučit, rozdělit nebo smazat, viz <a href=\"[[help:moderating]]\">Příručka moderátora</a>.</p>"
+            "#text": "<p>Lišta pod názvem tématu obsahuje nástroje tématu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – pošle někomu odkaz na téma e-mailem (jen pro přihlášené uživatele).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – zkopíruje adresu tématu, např. abyste na něj mohli odkázat na jiném webu.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – dostáváte upozornění na nové odpovědi, viz <a href=\"[[help:subscriptions]]\">Sledování témat a fór</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – všechny příspěvky tématu budou opět nepřečtené, viz <a href=\"[[help:newposts]]\">Zobrazení nových příspěvků</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – zobrazí téma ve verzi pro tisk.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – kanál tématu, pokud fórum nabízí kanály, viz <a href=\"[[help:rss]]\">Kanály</a>.</li>\r\n</ul><p>Chcete-li si jednotlivý příspěvek uložit na později, klikněte na ikonu záložky vedle čísla příspěvku, viz <a href=\"[[help:bookmarks]]\">Záložky</a>.</p>\r\n<p>Moderátoři vidí také <strong>[[POSTS.MANAGE_TOPIC]]</strong>, pomocí kterého mohou téma přesunout, zamknout, sloučit, rozdělit nebo smazat, viz <a href=\"[[help:moderating]]\">Příručka moderátora</a>.</p>\r\n<p>Člen, který téma založil, a moderátoři mohou nastavit jeho stav (např. vyřešeno) pomocí <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Stav se zobrazuje jako odznak vedle názvu; některé stavy mohou nastavit pouze moderátoři.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Normální"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Bez stavu"
           },
           {
             "@tag": "PERSISTENCY",

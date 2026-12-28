@@ -105,6 +105,7 @@ public static class TopicEditHelper
                    PriorityEnd = GetPriorityEnd(context),
                    Styles = topic.Styles,
                    Version = topic.Version,
+                   StatusId = topic.StatusID ?? 0,
                    TagsValue = string.Join(',', context.GetRepository<TopicTag>().List(topic.ID).Select(t => t.Item2.TagName)),
                    Persistent = topic.TopicFlags.IsPersistent,
                    AddEvent = topicEvent.AddEvent,
@@ -236,6 +237,8 @@ public static class TopicEditHelper
                           ? FindVersion(context, model.Version)
                           : topic.Version;
 
+        var statusId = TopicStatusHelper.GetNewStatus(context, model.StatusId);
+
         var topicFlags = topic.TopicFlags;
 
         if (context.ForumModeratorAccess || context.IsAdmin)
@@ -253,6 +256,7 @@ public static class TopicEditHelper
                       Priority = priority,
                       PriorityEnd = priorityEnd,
                       Version = version,
+                      StatusID = statusId,
                       Flags = flags
                   },
             t => t.ID == topicId);

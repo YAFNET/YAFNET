@@ -747,6 +747,10 @@
             "#text": "Muokkaa arvoja"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Muokkaa aiheiden tiloja"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Muokkaa käyttäjää"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Tuo roskapostisanoja"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Katselee aiheiden tiloja"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Lisää/muokkaa arvoa"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Väri"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Kuvake"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Vain valvojat"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Vain valvojat ja ylläpitäjät voivat asettaa tai poistaa tilan, ei aiheen aloittanut jäsen."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Valitse kuvake."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Anna nimi."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Tila {0} on tallennettu."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Nimi"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Lajittelujärjestys"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Muokkaa aiheen tilaa"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Poistetaanko tila {0}? {1} aihe(tta) menettää sen."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ei aiheiden tiloja"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Tila näyttää aiheen tilanteen merkkinä, esim. ”Ratkaistu” tai ”Toteutettu”. Se asetetaan aihetta muokattaessa."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Tila {0} on poistettu."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Uusi tila"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Aiheiden tilat"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Aiheiden tunnisteet"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Aiheiden tilat"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Aiheen otsikon alla olevassa palkissa ovat aiheen työkalut:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - lähettää linkin aiheeseen jollekulle sähköpostilla (vain jäsenille).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopioi aiheen osoitteen, esim. linkittämistä varten toisella verkkosivustolla.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - saat ilmoituksen uusista vastauksista, katso <a href=\"[[help:subscriptions]]\">Aiheiden ja alueiden seuraaminen</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - kaikki aiheen viestit ovat taas lukemattomia, katso <a href=\"[[help:newposts]]\">Uusien viestien katselu</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - näyttää aiheen tulostettavana versiona.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - aiheen syöte, jos foorumi tarjoaa syötteitä, katso <a href=\"[[help:rss]]\">Syötteet</a>.</li>\r\n</ul><p>Voit tallentaa yksittäisen viestin myöhempää varten napsauttamalla viestin numeron vieressä olevaa kirjanmerkkikuvaketta, katso <a href=\"[[help:bookmarks]]\">Kirjanmerkit</a>.</p>\r\n<p>Moderaattorit näkevät lisäksi valikon <strong>[[POSTS.MANAGE_TOPIC]]</strong>, josta aiheen voi siirtää, lukita, yhdistää, jakaa tai poistaa, katso <a href=\"[[help:moderating]]\">Moderaattorin opas</a>.</p>"
+            "#text": "<p>Aiheen otsikon alla olevassa palkissa ovat aiheen työkalut:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - lähettää linkin aiheeseen jollekulle sähköpostilla (vain jäsenille).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopioi aiheen osoitteen, esim. linkittämistä varten toisella verkkosivustolla.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - saat ilmoituksen uusista vastauksista, katso <a href=\"[[help:subscriptions]]\">Aiheiden ja alueiden seuraaminen</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - kaikki aiheen viestit ovat taas lukemattomia, katso <a href=\"[[help:newposts]]\">Uusien viestien katselu</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - näyttää aiheen tulostettavana versiona.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - aiheen syöte, jos foorumi tarjoaa syötteitä, katso <a href=\"[[help:rss]]\">Syötteet</a>.</li>\r\n</ul><p>Voit tallentaa yksittäisen viestin myöhempää varten napsauttamalla viestin numeron vieressä olevaa kirjanmerkkikuvaketta, katso <a href=\"[[help:bookmarks]]\">Kirjanmerkit</a>.</p>\r\n<p>Moderaattorit näkevät lisäksi valikon <strong>[[POSTS.MANAGE_TOPIC]]</strong>, josta aiheen voi siirtää, lukita, yhdistää, jakaa tai poistaa, katso <a href=\"[[help:moderating]]\">Moderaattorin opas</a>.</p>\r\n<p>Aiheen aloittanut jäsen ja valvojat voivat asettaa aiheen tilan (esim. ratkaistu) painikkeella <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Tila näytetään merkkinä otsikon vieressä; osan tiloista voivat asettaa vain valvojat.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Normaali"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Ei tilaa"
           },
           {
             "@tag": "PERSISTENCY",

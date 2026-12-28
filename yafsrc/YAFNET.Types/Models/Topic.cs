@@ -171,10 +171,15 @@ public class Topic : IEntity, IHaveID
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the status.
+    /// Gets or sets the status name of old versions (1.9.6 - 2.x, not used, see <see cref="StatusID"/>).
     /// </summary>
     [StringLength(255)]
     public string Status { get; set; }
+
+    /// <summary>
+    /// Gets or sets the id of the status (see <see cref="TopicStatus"/>, null: no status).
+    /// </summary>
+    public int? StatusID { get; set; }
 
     /// <summary>
     /// Gets or sets the CSS styles of the subject.

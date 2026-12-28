@@ -142,6 +142,9 @@ public static class TopicContainerHtmlHelper
             header.InnerHtml.AppendHtml(success);
         }
 
+        // the status, e.g. "Resolved"
+        header.InnerHtml.AppendHtml(htmlHelper.TopicStatusBadge(topic.StatusID));
+
         // the version of the product the topic applies to
         header.InnerHtml.AppendHtml(htmlHelper.TopicVersionBadge(topic.Version, topic.ForumVersions));
 

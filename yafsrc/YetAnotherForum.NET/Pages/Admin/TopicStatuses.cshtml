@@ -1,0 +1,104 @@
+﻿@page "{handler?}"
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Web.HtmlHelpers
+@model TopicStatusesModel
+
+<form method="post" class="admin-topic-statuses">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">
+            @Html.Icon("circle-check")@Html.LocalizedText("ADMIN_TOPICSTATUSES", "TITLE")
+            <span class="badge text-bg-secondary align-middle ms-1">@Model.Statuses.Count</span>
+        </h2>
+        <a asp-page="@ForumPages.Admin_EditTopicStatus.GetPageName()"
+           button-style="Primary"
+           button-size="Small"
+           Icon="plus-square"
+           text-localized-tag="NEW_STATUS"></a>
+    </div>
+
+    @if (Model.Statuses.Count > 0)
+    {
+        <p class="text-body-secondary">@Html.LocalizedText("ADMIN_TOPICSTATUSES", "INFO")</p>
+
+        <div class="card mb-3">
+            <ul class="list-group list-group-flush">
+                @foreach (var status in Model.Statuses)
+                {
+                    <li class="list-group-item list-group-item-menu d-flex flex-wrap align-items-center gap-2" data-status-id="@status.ID">
+                        <div class="d-flex flex-wrap align-items-center gap-2 me-auto">
+                            @Html.TopicStatusBadge(status)
+                            <span class="badge bg-body-tertiary text-body-emphasis border" title="@Html.LocalizedText("TOPICS", "TOPICS")">
+                                @Html.Icon("comments")@Model.TopicCounts[status.ID]
+                            </span>
+                            @if (status.ModeratorsOnly)
+                            {
+                                <span class="badge bg-body-tertiary text-body-emphasis border">
+                                    @Html.Icon("user-shield")@Html.LocalizedText("ADMIN_EDITTOPICSTATUS", "MODS_ONLY")
+                                </span>
+                            }
+                        </div>
+                        <div class="btn-group btn-group-sm">
+                            <a button-style="Info"
+                               button-size="Small"
+                               asp-page="@ForumPages.Admin_EditTopicStatus.GetPageName()"
+                               asp-route-statusId="@status.ID"
+                               title-localized-tag="EDIT"
+                               Icon="edit"
+                               text-localized-tag="EDIT"></a>
+                            <button button-style="Danger"
+                                    button-size="Small"
+                                    asp-page-handler="Delete"
+                                    asp-route-statusId="@status.ID"
+                                    title-localized-tag="DELETE"
+                                    Icon="trash"
+                                    text-localized-tag="DELETE"
+                                    bs-toggle="confirm"
+                                    data-title="@Model.GetDeleteText(status)"
+                                    data-yes="@Html.LocalizedText("YES")"
+                                    data-no="@Html.LocalizedText("NO")"></button>
+                        </div>
+                        <div class="dropdown-menu context-menu" aria-labelledby="context menu">
+                            <a button-style="None"
+                               class="dropdown-item"
+                               asp-page="@ForumPages.Admin_EditTopicStatus.GetPageName()"
+                               asp-route-statusId="@status.ID"
+                               title-localized-tag="EDIT"
+                               Icon="edit"
+                               text-localized-tag="EDIT"></a>
+                            <button button-style="None"
+                                    class="dropdown-item"
+                                    asp-page-handler="Delete"
+                                    asp-route-statusId="@status.ID"
+                                    title-localized-tag="DELETE"
+                                    Icon="trash"
+                                    text-localized-tag="DELETE"
+                                    bs-toggle="confirm"
+                                    data-title="@Model.GetDeleteText(status)"
+                                    data-yes="@Html.LocalizedText("YES")"
+                                    data-no="@Html.LocalizedText("NO")"></button>
+                            <div class="dropdown-divider"></div>
+                            <a asp-page="@ForumPages.Admin_EditTopicStatus.GetPageName()"
+                               button-style="None"
+                               class="dropdown-item"
+                               Icon="plus-square"
+                               text-localized-tag="NEW_STATUS"></a>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+    else
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <empty icon="circle-check"
+                       header-text-page="ADMIN_TOPICSTATUSES" header-text-tag="EMPTY_HEADER"
+                       message-text-page="ADMIN_TOPICSTATUSES" message-text-tag="INFO">
+                </empty>
+            </div>
+        </div>
+    }
+</form>

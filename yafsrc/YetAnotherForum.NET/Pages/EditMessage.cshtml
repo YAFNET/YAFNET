@@ -116,6 +116,11 @@
                     </div>
                 }
 
+                @if (Model.CanEditStatus)
+                {
+                    @await Html.PartialAsync("_TopicStatusField", (Model.Input.StatusId, "Input.StatusId"))
+                }
+
                 @if (Model.CanEditVersion)
                 {
                     @await Html.PartialAsync("_TopicVersionField", (Model.PageBoardContext.PageForum.Versions, Model.Input.Version, "Input.Version"))

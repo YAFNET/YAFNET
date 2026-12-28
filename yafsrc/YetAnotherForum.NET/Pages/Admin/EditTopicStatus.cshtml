@@ -1,0 +1,109 @@
+﻿@page "{handler?}"
+@model EditTopicStatusModel
+@using YAF.Core.Helpers
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Web.HtmlHelpers
+
+<form method="post" class="needs-validation admin-edit-form admin-edit-topic-status" novalidate>
+    <input type="hidden" asp-for="Input.Id" value="@Model.Input.Id" />
+
+    <h2 class="h4 mb-3">
+        @Html.Icon("circle-check")@Html.LocalizedText("ADMIN_EDITTOPICSTATUS", "TITLE")
+    </h2>
+
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <div class="card mb-3">
+                <div class="card-header">
+                    @Html.Icon("info-circle")@Html.LocalizedText("ADMIN_EDITFORUM", "SECTION_GENERAL")
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Input.Name"
+                               localized-tag="NAME" localized-page="ADMIN_EDITTOPICSTATUS"></label>
+                        <input type="text" asp-for="Input.Name"
+                               maxlength="50"
+                               class="form-control"
+                               required="required"
+                               data-style-preview-text="#TopicStatusPreviewName" />
+                        <div class="invalid-feedback">
+                            @Html.LocalizedText("ADMIN_EDITTOPICSTATUS", "MSG_NAME")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-sm-6">
+                            <label class="form-label" asp-for="Input.Color"
+                                   localized-tag="COLOR" localized-page="ADMIN_EDITTOPICSTATUS"></label>
+                            <input type="color" asp-for="Input.Color"
+                                   class="form-control form-control-color"
+                                   data-badge-color="#TopicStatusPreview" />
+                        </div>
+                        <div class="mb-3 col-sm-6">
+                            <label class="form-label" asp-for="Input.SortOrder"
+                                   localized-tag="SORT_ORDER" localized-page="ADMIN_EDITTOPICSTATUS"></label>
+                            <input type="number" asp-for="Input.SortOrder" class="form-control" required="required" />
+                        </div>
+                    </div>
+                    <label class="form-label" info-button="true"
+                           asp-for="Input.ModeratorsOnly"
+                           localized-tag="MODS_ONLY" localized-page="ADMIN_EDITTOPICSTATUS"></label>
+                    <div class="form-check form-switch">
+                        <input type="checkbox" asp-for="Input.ModeratorsOnly" class="form-check-input" role="switch" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header">
+                    @Html.Icon("icons")@Html.LocalizedText("ADMIN_EDITTOPICSTATUS", "ICON")
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-1" role="radiogroup"
+                         aria-label="@Html.LocalizedText("ADMIN_EDITTOPICSTATUS", "ICON")">
+                        @foreach (var icon in TopicStatusIcons.All)
+                        {
+                            <input type="radio" class="btn-check" name="Input.Icon" value="@icon"
+                                   id="Icon_@icon" autocomplete="off" aria-label="@icon"
+                                   checked="@(icon == Model.Input.Icon)"
+                                   data-preview-icon="#TopicStatusPreview i" />
+                            <label class="btn btn-outline-secondary" for="Icon_@icon" title="@icon">
+                                <i class="fas fa-@icon fa-fw" aria-hidden="true"></i>
+                            </label>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            @* the actions stay visible at the bottom of the window *@
+            <div class="admin-edit-actions">
+                <a asp-page="@ForumPages.Admin_TopicStatuses.GetPageName()"
+                   button-style="Secondary"
+                   Icon="xmark"
+                   text-localized-tag="CANCEL"></a>
+                <button asp-page-handler="Save"
+                        button-style="Primary"
+                        Icon="save"
+                        text-localized-tag="SAVE"></button>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    @Html.Icon("eye")@Html.LocalizedText("POSTMESSAGE", "PREVIEW")
+                </div>
+                <div class="card-body text-center fs-5">
+                    <span id="TopicStatusPreview" class="badge topic-status" style="@TopicStatusHelper.GetStyle(Model.Input.Color)">
+                        <i class="fas fa-@(TopicStatusIcons.IsValid(Model.Input.Icon) ? Model.Input.Icon : TopicStatusIcons.Default)" aria-hidden="true"></i>
+                        <span id="TopicStatusPreviewName">@(Model.Input.Name.IsSet() ? Model.Input.Name : Model.GetText("ADMIN_EDITTOPICSTATUS", "NAME"))</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/admin-edit-form.min.js" asp-append-version="true"></script>
+}

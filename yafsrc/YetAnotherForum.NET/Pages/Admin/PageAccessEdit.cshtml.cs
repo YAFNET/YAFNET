@@ -105,7 +105,8 @@ public class PageAccessEditModel : AdminPage
     [
         ("ADMIN_ADMIN", "tachometer-alt", ["Admin_Admin"]),
         ("SETTINGS", "cogs", ["Admin_BoardAnnouncement", "Admin_Settings", "Admin_Forums", "Admin_EditForum",
-            "Admin_EditCategory", "Admin_DeleteForum", "Admin_ReplaceWords", "Admin_BBCodes", "Admin_EditBBCode"]),
+            "Admin_EditCategory", "Admin_DeleteForum", "Admin_ReplaceWords", "Admin_BBCodes", "Admin_EditBBCode",
+            "Admin_TopicStatuses", "Admin_EditTopicStatus"]),
         ("SPAM_PROTECTION", "shield-alt", ["Admin_SpamLog", "Admin_SpamWords", "Admin_BannedEmails", "Admin_BannedIps",
             "Admin_BannedNames", "Admin_BannedUserAgents", "Admin_BannedCountries"]),
         ("USERSANDROLES", "users", ["Admin_ProfileDefinitions", "Admin_AccessMasks", "Admin_EditAccessMask", "Admin_Groups",
@@ -131,6 +132,7 @@ public class PageAccessEditModel : AdminPage
         ["Admin_EditCategory"] = ("ADMIN_EDITCATEGORY", "TITLE"),
         ["Admin_DeleteForum"] = ("ADMIN_DELETEFORUM", "TITLE"),
         ["Admin_EditBBCode"] = ("ADMIN_BBCODE_EDIT", "TITLE"),
+        ["Admin_EditTopicStatus"] = ("ADMIN_EDITTOPICSTATUS", "TITLE"),
         ["Admin_EditAccessMask"] = ("ADMIN_EDITACCESSMASKS", "TITLE"),
         ["Admin_EditGroup"] = ("ADMIN_EDITGROUP", "TITLE"),
         ["Admin_EditUser"] = ("ADMIN_EDITUSER", "TITLE"),

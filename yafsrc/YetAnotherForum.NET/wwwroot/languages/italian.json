@@ -747,6 +747,10 @@
             "#text": "Modifica i ranghi"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Modifica gli stati delle discussioni"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Modifica un utente"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Importa parole spam"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Visualizza gli stati delle discussioni"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Aggiungi/modifica grado"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Colore"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Icona"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Solo moderatori"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Solo i moderatori e gli amministratori possono impostare o rimuovere lo stato, non il membro che ha avviato la discussione."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Seleziona un'icona."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Inserisci un nome."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Lo stato {0} è stato salvato."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Nome"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Ordinamento"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Modifica stato della discussione"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Eliminare lo stato {0}? {1} discussione/i lo perderanno."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Nessuno stato delle discussioni"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Uno stato mostra la situazione di una discussione come badge, ad es. \"Risolto\" o \"Implementato\". Si imposta quando si modifica la discussione."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Lo stato {0} è stato eliminato."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Nuovo stato"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Stati delle discussioni"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Tag delle discussioni"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Stati delle discussioni"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>La barra sotto il titolo di una discussione contiene gli strumenti della discussione:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – invia a qualcuno un link alla discussione via e-mail (solo utenti registrati).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copia l’indirizzo della discussione, ad es. per inserirne il link in un altro sito web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – vieni avvisato delle nuove risposte, vedi <a href=\"[[help:subscriptions]]\">Seguire discussioni e forum</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – tutti i messaggi della discussione tornano non letti, vedi <a href=\"[[help:newposts]]\">Vedere i nuovi messaggi</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – mostra la discussione in una versione per la stampa.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – il feed della discussione, se il forum offre i feed, vedi <a href=\"[[help:rss]]\">Feed</a>.</li>\r\n</ul><p>Per salvare un singolo messaggio per dopo, fai clic sull’icona del segnalibro accanto al numero del messaggio, vedi <a href=\"[[help:bookmarks]]\">Segnalibri</a>.</p>\r\n<p>I moderatori vedono anche <strong>[[POSTS.MANAGE_TOPIC]]</strong> per spostare, chiudere, unire, dividere o eliminare la discussione, vedi <a href=\"[[help:moderating]]\">Guida per i moderatori</a>.</p>"
+            "#text": "<p>La barra sotto il titolo di una discussione contiene gli strumenti della discussione:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – invia a qualcuno un link alla discussione via e-mail (solo utenti registrati).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copia l’indirizzo della discussione, ad es. per inserirne il link in un altro sito web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – vieni avvisato delle nuove risposte, vedi <a href=\"[[help:subscriptions]]\">Seguire discussioni e forum</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – tutti i messaggi della discussione tornano non letti, vedi <a href=\"[[help:newposts]]\">Vedere i nuovi messaggi</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – mostra la discussione in una versione per la stampa.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – il feed della discussione, se il forum offre i feed, vedi <a href=\"[[help:rss]]\">Feed</a>.</li>\r\n</ul><p>Per salvare un singolo messaggio per dopo, fai clic sull’icona del segnalibro accanto al numero del messaggio, vedi <a href=\"[[help:bookmarks]]\">Segnalibri</a>.</p>\r\n<p>I moderatori vedono anche <strong>[[POSTS.MANAGE_TOPIC]]</strong> per spostare, chiudere, unire, dividere o eliminare la discussione, vedi <a href=\"[[help:moderating]]\">Guida per i moderatori</a>.</p>\r\n<p>Il membro che ha avviato una discussione e i moderatori possono impostarne lo stato (ad es. risolto) con <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Lo stato viene mostrato come badge accanto al titolo; alcuni stati possono essere impostati solo dai moderatori.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Normale"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Nessuno stato"
           },
           {
             "@tag": "PERSISTENCY",

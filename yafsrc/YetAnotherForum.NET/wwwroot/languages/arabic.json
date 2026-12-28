@@ -747,6 +747,10 @@
             "#text": "يعدّل الرتب"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "يحرر حالات المواضيع"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "تعديل مستخدم"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "يستورد الكلمات المزعجة"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "يعرض حالات المواضيع"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "إضافة / تعديل رتبة"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "اللون"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "الأيقونة"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "المشرفون فقط"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "يمكن للمشرفين والمديرين فقط تعيين الحالة أو إزالتها، وليس العضو الذي بدأ الموضوع."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "يرجى اختيار أيقونة."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "يرجى إدخال اسم."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "تم حفظ الحالة {0}."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "الاسم"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "ترتيب الفرز"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "تحرير حالة الموضوع"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "هل تريد حذف الحالة {0}؟ سيفقدها {1} موضوع."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "لا توجد حالات للمواضيع"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "تعرض الحالة وضع الموضوع كشارة، مثل \"تم الحل\" أو \"تم التنفيذ\". يتم تعيينها عند تحرير الموضوع."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "تم حذف الحالة {0}."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "حالة جديدة"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "حالات المواضيع"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "وسوم المواضيع"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "حالات المواضيع"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>يحتوي الشريط أسفل عنوان الموضوع على أدوات الموضوع:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - يرسل رابط الموضوع إلى شخص ما بالبريد الإلكتروني (للأعضاء فقط).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - ينسخ عنوان الموضوع، مثلًا لوضع رابط له في موقع آخر.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - تُبلَّغ بالردود الجديدة، راجع <a href=\"[[help:subscriptions]]\">متابعة المواضيع والمنتديات</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - تصبح جميع مشاركات الموضوع غير مقروءة مرة أخرى، راجع <a href=\"[[help:newposts]]\">عرض المشاركات الجديدة</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - يعرض الموضوع بنسخة مناسبة للطباعة.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - خلاصة الموضوع، إذا كان المنتدى يوفر الخلاصات، راجع <a href=\"[[help:rss]]\">الخلاصات</a>.</li>\r\n</ul><p>لحفظ مشاركة واحدة لوقت لاحق، انقر على أيقونة الإشارة المرجعية بجانب رقم المشاركة، راجع <a href=\"[[help:bookmarks]]\">الإشارات المرجعية</a>.</p>\r\n<p>يرى المشرفون أيضًا <strong>[[POSTS.MANAGE_TOPIC]]</strong> لنقل الموضوع أو قفله أو دمجه أو تقسيمه أو حذفه، راجع <a href=\"[[help:moderating]]\">دليل المشرف</a>.</p>"
+            "#text": "<p>يحتوي الشريط أسفل عنوان الموضوع على أدوات الموضوع:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - يرسل رابط الموضوع إلى شخص ما بالبريد الإلكتروني (للأعضاء فقط).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - ينسخ عنوان الموضوع، مثلًا لوضع رابط له في موقع آخر.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - تُبلَّغ بالردود الجديدة، راجع <a href=\"[[help:subscriptions]]\">متابعة المواضيع والمنتديات</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - تصبح جميع مشاركات الموضوع غير مقروءة مرة أخرى، راجع <a href=\"[[help:newposts]]\">عرض المشاركات الجديدة</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - يعرض الموضوع بنسخة مناسبة للطباعة.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - خلاصة الموضوع، إذا كان المنتدى يوفر الخلاصات، راجع <a href=\"[[help:rss]]\">الخلاصات</a>.</li>\r\n</ul><p>لحفظ مشاركة واحدة لوقت لاحق، انقر على أيقونة الإشارة المرجعية بجانب رقم المشاركة، راجع <a href=\"[[help:bookmarks]]\">الإشارات المرجعية</a>.</p>\r\n<p>يرى المشرفون أيضًا <strong>[[POSTS.MANAGE_TOPIC]]</strong> لنقل الموضوع أو قفله أو دمجه أو تقسيمه أو حذفه، راجع <a href=\"[[help:moderating]]\">دليل المشرف</a>.</p>\r\n<p>يمكن للعضو الذي بدأ الموضوع وللمشرفين تعيين حالته (مثل: تم الحل) باستخدام <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. تظهر الحالة كشارة بجانب العنوان؛ بعض الحالات لا يمكن تعيينها إلا من قبل المشرفين.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "عادي"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "بدون حالة"
           },
           {
             "@tag": "PERSISTENCY",

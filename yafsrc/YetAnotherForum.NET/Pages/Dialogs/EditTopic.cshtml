@@ -66,6 +66,8 @@
                             </div>
                         }
 
+                        @await Html.PartialAsync("_TopicStatusField", (Model.StatusId, "StatusId"))
+
                         @if (ProductVersions.Parse(Current.PageForum.Versions).Count > 0)
                         {
                             @await Html.PartialAsync("_TopicVersionField", (Current.PageForum.Versions, Model.Version, "Version"))

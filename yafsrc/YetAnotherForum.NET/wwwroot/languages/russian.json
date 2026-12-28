@@ -747,6 +747,10 @@
             "#text": "Редактирует звания"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Редактирует статусы тем"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Редактирует пользователя"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Импортирует спам-слова"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Просматривает статусы тем"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Добавить/изменить звание"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Цвет"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Значок"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Только модераторы"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Только модераторы и администраторы могут задать или убрать статус, но не участник, начавший тему."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Выберите значок."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Введите название."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Статус {0} сохранён."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Название"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Порядок сортировки"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Редактировать статус темы"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Удалить статус {0}? Его потеряют темы (количество: {1})."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Нет статусов тем"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Статус показывает состояние темы в виде значка, например «Решено» или «Реализовано». Он задаётся при редактировании темы."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Статус {0} удалён."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Новый статус"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Статусы тем"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Теги тем"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Статусы тем"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Панель под заголовком темы содержит инструменты темы:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> — отправляет ссылку на тему кому-либо по электронной почте (только для участников).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> — копирует адрес темы, например, чтобы сослаться на неё на другом сайте.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> — вы получаете уведомления о новых ответах, см. <a href=\"[[help:subscriptions]]\">Отслеживание тем и форумов</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> — все сообщения темы снова становятся непрочитанными, см. <a href=\"[[help:newposts]]\">Просмотр новых сообщений</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> — показывает тему в версии для печати.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> — лента темы, если форум предлагает ленты, см. <a href=\"[[help:rss]]\">Ленты</a>.</li>\r\n</ul><p>Чтобы сохранить отдельное сообщение на потом, нажмите на значок закладки рядом с номером сообщения, см. <a href=\"[[help:bookmarks]]\">Закладки</a>.</p>\r\n<p>Модераторы видят также <strong>[[POSTS.MANAGE_TOPIC]]</strong>, чтобы переместить, закрыть, объединить, разделить или удалить тему, см. <a href=\"[[help:moderating]]\">Руководство модератора</a>.</p>"
+            "#text": "<p>Панель под заголовком темы содержит инструменты темы:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> — отправляет ссылку на тему кому-либо по электронной почте (только для участников).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> — копирует адрес темы, например, чтобы сослаться на неё на другом сайте.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> — вы получаете уведомления о новых ответах, см. <a href=\"[[help:subscriptions]]\">Отслеживание тем и форумов</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> — все сообщения темы снова становятся непрочитанными, см. <a href=\"[[help:newposts]]\">Просмотр новых сообщений</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> — показывает тему в версии для печати.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> — лента темы, если форум предлагает ленты, см. <a href=\"[[help:rss]]\">Ленты</a>.</li>\r\n</ul><p>Чтобы сохранить отдельное сообщение на потом, нажмите на значок закладки рядом с номером сообщения, см. <a href=\"[[help:bookmarks]]\">Закладки</a>.</p>\r\n<p>Модераторы видят также <strong>[[POSTS.MANAGE_TOPIC]]</strong>, чтобы переместить, закрыть, объединить, разделить или удалить тему, см. <a href=\"[[help:moderating]]\">Руководство модератора</a>.</p>\r\n<p>Участник, начавший тему, и модераторы могут задать её статус (например, решено) с помощью <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Статус показывается в виде значка рядом с заголовком; некоторые статусы могут задавать только модераторы.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Обычная"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Без статуса"
           },
           {
             "@tag": "PERSISTENCY",

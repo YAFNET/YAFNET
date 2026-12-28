@@ -163,6 +163,11 @@ public static class Constants
         public const string Achievements = "Achievements{0}";
 
         /// <summary>
+        ///   The topic statuses of a board.
+        /// </summary>
+        public const string TopicStatuses = "TopicStatuses{0}";
+
+        /// <summary>
         ///   The number of the users that have unlocked the achievements of a board.
         /// </summary>
         public const string AchievementCounts = "AchievementCounts{0}";

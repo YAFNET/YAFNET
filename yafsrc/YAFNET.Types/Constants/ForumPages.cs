@@ -687,6 +687,16 @@ public enum ForumPages
     Conversation,
 
     /// <summary>
+    /// The Admin topic statuses page.
+    /// </summary>
+    Admin_TopicStatuses,
+
+    /// <summary>
+    /// The Admin edit topic status page.
+    /// </summary>
+    Admin_EditTopicStatus,
+
+    /// <summary>
     /// A page of a plugin (it has no page name of its own, see the ForumPage constructor without a page).
     /// </summary>
     Custom

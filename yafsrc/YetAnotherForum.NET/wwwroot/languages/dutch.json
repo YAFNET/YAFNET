@@ -747,6 +747,10 @@
             "#text": "Bewerkt rangen"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Bewerkt onderwerpstatussen"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Bewerkt een gebruiker"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Importeert spamwoorden"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Bekijkt onderwerpstatussen"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Rang toevoegen/bewerken"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Kleur"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Pictogram"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Alleen moderators"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Alleen moderators en beheerders kunnen de status instellen of verwijderen, niet het lid dat het onderwerp is gestart."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Selecteer een pictogram."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Voer een naam in."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "De status {0} is opgeslagen."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Naam"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Sorteervolgorde"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Onderwerpstatus bewerken"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "De status {0} verwijderen? {1} onderwerp(en) raken hem kwijt."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Geen onderwerpstatussen"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Een status toont de stand van een onderwerp als badge, bijv. \"Opgelost\" of \"Geïmplementeerd\". Je stelt hem in bij het bewerken van het onderwerp."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "De status {0} is verwijderd."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Nieuwe status"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Onderwerpstatussen"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Topictags"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Onderwerpstatussen"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>De balk onder de titel van een topic bevat de hulpmiddelen van het topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - stuurt iemand per e-mail een link naar het topic (alleen voor leden).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopieert het adres van het topic, bijv. om ernaar te linken op een andere website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - je krijgt een melding bij nieuwe antwoorden, zie <a href=\"[[help:subscriptions]]\">Topics en forums volgen</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - alle berichten van het topic zijn weer ongelezen, zie <a href=\"[[help:newposts]]\">Nieuwe berichten bekijken</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - toont het topic in een afdrukversie.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - de feed van het topic, als het forum feeds aanbiedt, zie <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Om één bericht voor later te bewaren, klik je op het bladwijzerpictogram naast het nummer van het bericht, zie <a href=\"[[help:bookmarks]]\">Bladwijzers</a>.</p>\r\n<p>Moderators zien ook <strong>[[POSTS.MANAGE_TOPIC]]</strong> om het topic te verplaatsen, te sluiten, samen te voegen, te splitsen of te verwijderen, zie <a href=\"[[help:moderating]]\">Handleiding voor moderators</a>.</p>"
+            "#text": "<p>De balk onder de titel van een topic bevat de hulpmiddelen van het topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - stuurt iemand per e-mail een link naar het topic (alleen voor leden).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopieert het adres van het topic, bijv. om ernaar te linken op een andere website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - je krijgt een melding bij nieuwe antwoorden, zie <a href=\"[[help:subscriptions]]\">Topics en forums volgen</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - alle berichten van het topic zijn weer ongelezen, zie <a href=\"[[help:newposts]]\">Nieuwe berichten bekijken</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - toont het topic in een afdrukversie.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - de feed van het topic, als het forum feeds aanbiedt, zie <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Om één bericht voor later te bewaren, klik je op het bladwijzerpictogram naast het nummer van het bericht, zie <a href=\"[[help:bookmarks]]\">Bladwijzers</a>.</p>\r\n<p>Moderators zien ook <strong>[[POSTS.MANAGE_TOPIC]]</strong> om het topic te verplaatsen, te sluiten, samen te voegen, te splitsen of te verwijderen, zie <a href=\"[[help:moderating]]\">Handleiding voor moderators</a>.</p>\r\n<p>Het lid dat een onderwerp is gestart en de moderators kunnen de status ervan (bijv. opgelost) instellen met <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. De status wordt als badge naast de titel getoond; sommige statussen kunnen alleen door moderators worden ingesteld.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Normaal"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Geen status"
           },
           {
             "@tag": "PERSISTENCY",

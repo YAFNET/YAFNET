@@ -173,6 +173,7 @@
                     <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle align-middle"
                           title="@Model.GetText("WARN_TOPIC_LOCKED")">@Html.Icon("lock")</span>
                 }
+                @Html.TopicStatusBadge(Model.PageBoardContext.PageTopic.StatusID)
                 @if (canEditTopic)
                 {
                     <button type="button" id="EditTopic" class="btn btn-link btn-sm p-1 align-middle"

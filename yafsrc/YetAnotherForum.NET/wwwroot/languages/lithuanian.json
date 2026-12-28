@@ -747,6 +747,10 @@
             "#text": "Redaguoja rangus"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Redaguoja temų būsenas"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Redaguoja naudotoją"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Importuoja šlamšto žodžius"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Peržiūri temų būsenas"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Pridėti / redaguoti rangą"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Spalva"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Piktograma"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Tik moderatoriai"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Nustatyti arba pašalinti būseną gali tik moderatoriai ir administratoriai, o ne temą pradėjęs narys."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Pasirinkite piktogramą."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Įveskite pavadinimą."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Būsena {0} išsaugota."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Pavadinimas"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Rikiavimo eilė"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Redaguoti temos būseną"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ištrinti būseną {0}? Ją praras temos (skaičius: {1})."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Temų būsenų nėra"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Būsena rodo temos padėtį kaip ženklelį, pvz., „Išspręsta“ arba „Įgyvendinta“. Ji nustatoma redaguojant temą."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Būsena {0} ištrinta."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Nauja būsena"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Temų būsenos"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Temų žymos"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Temų būsenos"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Juostoje po temos pavadinimu yra temos įrankiai:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – išsiunčia kam nors nuorodą į temą el. paštu (tik nariams).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – nukopijuoja temos adresą, pvz., norint į ją nurodyti kitoje svetainėje.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – gausite pranešimus apie naujus atsakymus, žr. <a href=\"[[help:subscriptions]]\">Temų ir forumų stebėjimas</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – visi temos pranešimai vėl tampa neskaityti, žr. <a href=\"[[help:newposts]]\">Naujų pranešimų peržiūra</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – parodo temą spausdinimui skirta versija.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – temos sklaidos kanalas, jei forumas siūlo kanalus, žr. <a href=\"[[help:rss]]\">Sklaidos kanalai</a>.</li>\r\n</ul><p>Norėdami išsaugoti atskirą pranešimą vėlesniam laikui, spustelėkite žymės piktogramą šalia pranešimo numerio, žr. <a href=\"[[help:bookmarks]]\">Žymės</a>.</p>\r\n<p>Moderatoriai taip pat mato <strong>[[POSTS.MANAGE_TOPIC]]</strong> temai perkelti, užrakinti, sujungti, padalinti ar ištrinti, žr. <a href=\"[[help:moderating]]\">Moderatoriaus vadovas</a>.</p>"
+            "#text": "<p>Juostoje po temos pavadinimu yra temos įrankiai:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – išsiunčia kam nors nuorodą į temą el. paštu (tik nariams).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – nukopijuoja temos adresą, pvz., norint į ją nurodyti kitoje svetainėje.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – gausite pranešimus apie naujus atsakymus, žr. <a href=\"[[help:subscriptions]]\">Temų ir forumų stebėjimas</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – visi temos pranešimai vėl tampa neskaityti, žr. <a href=\"[[help:newposts]]\">Naujų pranešimų peržiūra</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – parodo temą spausdinimui skirta versija.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – temos sklaidos kanalas, jei forumas siūlo kanalus, žr. <a href=\"[[help:rss]]\">Sklaidos kanalai</a>.</li>\r\n</ul><p>Norėdami išsaugoti atskirą pranešimą vėlesniam laikui, spustelėkite žymės piktogramą šalia pranešimo numerio, žr. <a href=\"[[help:bookmarks]]\">Žymės</a>.</p>\r\n<p>Moderatoriai taip pat mato <strong>[[POSTS.MANAGE_TOPIC]]</strong> temai perkelti, užrakinti, sujungti, padalinti ar ištrinti, žr. <a href=\"[[help:moderating]]\">Moderatoriaus vadovas</a>.</p>\r\n<p>Temą pradėjęs narys ir moderatoriai gali nustatyti jos būseną (pvz., išspręsta) naudodami <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Būsena rodoma kaip ženklelis šalia pavadinimo; kai kurias būsenas gali nustatyti tik moderatoriai.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Įprasta"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Be būsenos"
           },
           {
             "@tag": "PERSISTENCY",

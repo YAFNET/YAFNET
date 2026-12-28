@@ -747,6 +747,10 @@
             "#text": "Redigerar ranger"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Redigerar ämnesstatusar"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Redigerar en användare"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Importerar skräppostord"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Visar ämnesstatusar"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Lägg till/redigera rang"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Färg"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Ikon"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Endast moderatorer"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Endast moderatorer och administratörer kan ange eller ta bort statusen, inte medlemmen som startade ämnet."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Välj en ikon."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Ange ett namn."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Statusen {0} har sparats."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Namn"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Sorteringsordning"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Redigera ämnesstatus"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ta bort statusen {0}? {1} ämne(n) förlorar den."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Inga ämnesstatusar"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "En status visar ett ämnes läge som en etikett, t.ex. \"Löst\" eller \"Implementerat\". Den anges när ämnet redigeras."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Statusen {0} har tagits bort."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Ny status"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Ämnesstatusar"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Taggar för ämnen"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Ämnesstatusar"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Fältet under ett ämnes rubrik innehåller ämnets verktyg:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - skickar en länk till ämnet till någon via e-post (bara för medlemmar).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierar ämnets adress, t.ex. för att länka till det från en annan webbplats.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du får en avisering om nya svar, se <a href=\"[[help:subscriptions]]\">Bevaka ämnen och forum</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - alla inlägg i ämnet blir olästa igen, se <a href=\"[[help:newposts]]\">Visa nya inlägg</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - visar ämnet i en utskriftsvänlig version.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - ämnets flöde, om forumet erbjuder flöden, se <a href=\"[[help:rss]]\">Flöden</a>.</li>\r\n</ul><p>För att spara ett enskilt inlägg till senare klickar du på bokmärkesikonen bredvid inläggets nummer, se <a href=\"[[help:bookmarks]]\">Bokmärken</a>.</p>\r\n<p>Moderatorer ser även <strong>[[POSTS.MANAGE_TOPIC]]</strong> för att flytta, låsa, slå ihop, dela eller radera ämnet, se <a href=\"[[help:moderating]]\">Moderatorguide</a>.</p>"
+            "#text": "<p>Fältet under ett ämnes rubrik innehåller ämnets verktyg:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - skickar en länk till ämnet till någon via e-post (bara för medlemmar).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierar ämnets adress, t.ex. för att länka till det från en annan webbplats.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du får en avisering om nya svar, se <a href=\"[[help:subscriptions]]\">Bevaka ämnen och forum</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - alla inlägg i ämnet blir olästa igen, se <a href=\"[[help:newposts]]\">Visa nya inlägg</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - visar ämnet i en utskriftsvänlig version.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - ämnets flöde, om forumet erbjuder flöden, se <a href=\"[[help:rss]]\">Flöden</a>.</li>\r\n</ul><p>För att spara ett enskilt inlägg till senare klickar du på bokmärkesikonen bredvid inläggets nummer, se <a href=\"[[help:bookmarks]]\">Bokmärken</a>.</p>\r\n<p>Moderatorer ser även <strong>[[POSTS.MANAGE_TOPIC]]</strong> för att flytta, låsa, slå ihop, dela eller radera ämnet, se <a href=\"[[help:moderating]]\">Moderatorguide</a>.</p>\r\n<p>Medlemmen som startade ett ämne och moderatorerna kan ange dess status (t.ex. löst) med <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Statusen visas som en etikett bredvid titeln; vissa statusar kan bara anges av moderatorer.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Normal"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Ingen status"
           },
           {
             "@tag": "PERSISTENCY",

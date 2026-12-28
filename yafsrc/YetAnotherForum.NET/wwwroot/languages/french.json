@@ -747,6 +747,10 @@
             "#text": "Modifie les rangs"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Modifie les statuts des sujets"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Modifie un utilisateur"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Importe des mots de spam"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Consulte les statuts des sujets"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Ajouter/modifier le rang"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Couleur"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Icône"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Modérateurs uniquement"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Seuls les modérateurs et les administrateurs peuvent définir ou retirer le statut, pas le membre qui a créé le sujet."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Veuillez sélectionner une icône."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Veuillez saisir un nom."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Le statut {0} a été enregistré."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Nom"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Ordre de tri"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Modifier le statut de sujet"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Supprimer le statut {0} ? {1} sujet(s) le perdront."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Aucun statut de sujet"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Un statut indique l'état d'un sujet sous forme de badge, p. ex. « Résolu » ou « Implémenté ». Il se définit lors de la modification du sujet."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Le statut {0} a été supprimé."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Nouveau statut"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Statuts des sujets"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Mots-clés des sujets"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Statuts des sujets"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>La barre sous le titre d’un sujet contient les outils du sujet :</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – envoie un lien vers le sujet à quelqu’un par e-mail (membres uniquement).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copie l’adresse du sujet, p. ex. pour la mettre en lien sur un autre site web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – vous êtes informé des nouvelles réponses, voir <a href=\"[[help:subscriptions]]\">Suivre des sujets et des forums</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – tous les messages du sujet redeviennent non lus, voir <a href=\"[[help:newposts]]\">Voir les nouveaux messages</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – affiche le sujet dans une version imprimable.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – le flux du sujet, si le forum propose des flux, voir <a href=\"[[help:rss]]\">Flux</a>.</li>\r\n</ul><p>Pour enregistrer un message pour plus tard, cliquez sur l’icône de favori à côté du numéro du message, voir <a href=\"[[help:bookmarks]]\">Favoris</a>.</p>\r\n<p>Les modérateurs voient aussi <strong>[[POSTS.MANAGE_TOPIC]]</strong> pour déplacer, verrouiller, fusionner, scinder ou supprimer le sujet, voir <a href=\"[[help:moderating]]\">Guide du modérateur</a>.</p>"
+            "#text": "<p>La barre sous le titre d’un sujet contient les outils du sujet :</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – envoie un lien vers le sujet à quelqu’un par e-mail (membres uniquement).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copie l’adresse du sujet, p. ex. pour la mettre en lien sur un autre site web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – vous êtes informé des nouvelles réponses, voir <a href=\"[[help:subscriptions]]\">Suivre des sujets et des forums</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – tous les messages du sujet redeviennent non lus, voir <a href=\"[[help:newposts]]\">Voir les nouveaux messages</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – affiche le sujet dans une version imprimable.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – le flux du sujet, si le forum propose des flux, voir <a href=\"[[help:rss]]\">Flux</a>.</li>\r\n</ul><p>Pour enregistrer un message pour plus tard, cliquez sur l’icône de favori à côté du numéro du message, voir <a href=\"[[help:bookmarks]]\">Favoris</a>.</p>\r\n<p>Les modérateurs voient aussi <strong>[[POSTS.MANAGE_TOPIC]]</strong> pour déplacer, verrouiller, fusionner, scinder ou supprimer le sujet, voir <a href=\"[[help:moderating]]\">Guide du modérateur</a>.</p>\r\n<p>Le membre qui a créé un sujet et les modérateurs peuvent définir son statut (p. ex. résolu) avec <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Le statut est affiché sous forme de badge à côté du titre ; certains statuts ne peuvent être définis que par les modérateurs.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Normal"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Aucun statut"
           },
           {
             "@tag": "PERSISTENCY",

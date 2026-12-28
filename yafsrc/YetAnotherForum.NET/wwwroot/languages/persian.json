@@ -747,6 +747,10 @@
             "#text": "در حال ویرایش رتبه‌ها"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "در حال ویرایش وضعیت‌های موضوع"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "در حال ویرایش کاربر"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "در حال درون‌ریزی کلمات اسپم"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "در حال مشاهده وضعیت‌های موضوع"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "افزودن/ویرایش رتبه"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "رنگ"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "نماد"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "فقط ناظران"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "فقط ناظران و مدیران می‌توانند وضعیت را تنظیم یا حذف کنند، نه عضوی که موضوع را آغاز کرده است."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "لطفاً یک نماد انتخاب کنید."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "لطفاً یک نام وارد کنید."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "وضعیت {0} ذخیره شد."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "نام"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "ترتیب"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "ویرایش وضعیت موضوع"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "وضعیت {0} حذف شود؟ {1} موضوع آن را از دست می‌دهند."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "هیچ وضعیت موضوعی وجود ندارد"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "وضعیت، حالت موضوع را به‌صورت یک نشان نمایش می‌دهد، مثلاً «حل شد» یا «پیاده‌سازی شد». هنگام ویرایش موضوع تنظیم می‌شود."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "وضعیت {0} حذف شد."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "وضعیت جدید"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "وضعیت‌های موضوع"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "برچسب‌های موضوعات"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "وضعیت‌های موضوع"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>نوار زیر عنوان یک موضوع، ابزارهای موضوع را در بر دارد:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - پیوند موضوع را با ایمیل برای کسی می‌فرستد (فقط برای اعضا).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - نشانی موضوع را کپی می‌کند، مثلاً برای پیوند دادن به آن در وب‌سایتی دیگر.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - از پاسخ‌های جدید باخبر می‌شوید، ببینید <a href=\"[[help:subscriptions]]\">پیگیری موضوع‌ها و انجمن‌ها</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - همه‌ی پست‌های موضوع دوباره خوانده‌نشده می‌شوند، ببینید <a href=\"[[help:newposts]]\">مشاهده‌ی پست‌های جدید</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - موضوع را در نسخه‌ای مناسب چاپ نشان می‌دهد.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - خوراک موضوع، اگر انجمن خوراک ارائه دهد، ببینید <a href=\"[[help:rss]]\">خوراک‌ها</a>.</li>\r\n</ul><p>برای ذخیره یک پست برای بعد، روی نماد نشانک کنار شماره پست کلیک کنید، ببینید <a href=\"[[help:bookmarks]]\">نشانک‌ها</a>.</p>\r\n<p>ناظران <strong>[[POSTS.MANAGE_TOPIC]]</strong> را هم می‌بینند تا موضوع را منتقل، قفل، ادغام، تقسیم یا حذف کنند، ببینید <a href=\"[[help:moderating]]\">راهنمای ناظران</a>.</p>"
+            "#text": "<p>نوار زیر عنوان یک موضوع، ابزارهای موضوع را در بر دارد:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - پیوند موضوع را با ایمیل برای کسی می‌فرستد (فقط برای اعضا).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - نشانی موضوع را کپی می‌کند، مثلاً برای پیوند دادن به آن در وب‌سایتی دیگر.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - از پاسخ‌های جدید باخبر می‌شوید، ببینید <a href=\"[[help:subscriptions]]\">پیگیری موضوع‌ها و انجمن‌ها</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - همه‌ی پست‌های موضوع دوباره خوانده‌نشده می‌شوند، ببینید <a href=\"[[help:newposts]]\">مشاهده‌ی پست‌های جدید</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - موضوع را در نسخه‌ای مناسب چاپ نشان می‌دهد.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - خوراک موضوع، اگر انجمن خوراک ارائه دهد، ببینید <a href=\"[[help:rss]]\">خوراک‌ها</a>.</li>\r\n</ul><p>برای ذخیره یک پست برای بعد، روی نماد نشانک کنار شماره پست کلیک کنید، ببینید <a href=\"[[help:bookmarks]]\">نشانک‌ها</a>.</p>\r\n<p>ناظران <strong>[[POSTS.MANAGE_TOPIC]]</strong> را هم می‌بینند تا موضوع را منتقل، قفل، ادغام، تقسیم یا حذف کنند، ببینید <a href=\"[[help:moderating]]\">راهنمای ناظران</a>.</p>\r\n<p>عضوی که موضوع را آغاز کرده و ناظران می‌توانند وضعیت آن (مثلاً حل شد) را با <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong> تنظیم کنند. وضعیت به‌صورت یک نشان کنار عنوان نمایش داده می‌شود؛ برخی وضعیت‌ها را فقط ناظران می‌توانند تنظیم کنند.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "عادی"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "بدون وضعیت"
           },
           {
             "@tag": "PERSISTENCY",

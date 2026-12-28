@@ -747,6 +747,10 @@
             "#text": "Redigeerib astmeid"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Muudab teemade olekuid"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Redigeerib kasutajat"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Impordib rämpspostisõnu"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Vaatab teemade olekuid"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Lisa/redigeeri astet"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Värv"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Ikoon"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Ainult moderaatorid"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Ainult moderaatorid ja administraatorid saavad olekut määrata või eemaldada, mitte teema alustanud liige."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Palun vali ikoon."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Palun sisesta nimi."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Olek {0} on salvestatud."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Nimi"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Sorteerimisjärjekord"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Muuda teema olekut"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Kas kustutada olek {0}? {1} teema(t) kaotab selle."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Teemade olekuid pole"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Olek näitab teema seisu märgina, nt „Lahendatud“ või „Teostatud“. See määratakse teema muutmisel."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Olek {0} on kustutatud."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Uus olek"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Teemade olekud"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Teemasildid"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Teemade olekud"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Teema pealkirja all olev riba sisaldab teema tööriistu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – saadab kellelegi e-postiga lingi teemale (ainult liikmetele).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – kopeerib teema aadressi, nt et sellele teisel veebisaidil viidata.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – teid teavitatakse uutest vastustest, vt <a href=\"[[help:subscriptions]]\">Teemade ja foorumite jälgimine</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – kõik teema postitused muutuvad taas lugemata, vt <a href=\"[[help:newposts]]\">Uute postituste vaatamine</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – näitab teemat printimiseks sobival kujul.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – teema voog, kui foorum pakub vooge, vt <a href=\"[[help:rss]]\">Vood</a>.</li>\r\n</ul><p>Üksiku postituse hilisemaks salvestamiseks klõpsake postituse numbri kõrval olevat järjehoidja ikooni, vt <a href=\"[[help:bookmarks]]\">Järjehoidjad</a>.</p>\r\n<p>Moderaatorid näevad ka valikut <strong>[[POSTS.MANAGE_TOPIC]]</strong> teema teisaldamiseks, lukustamiseks, liitmiseks, jagamiseks või kustutamiseks, vt <a href=\"[[help:moderating]]\">Moderaatori juhend</a>.</p>"
+            "#text": "<p>Teema pealkirja all olev riba sisaldab teema tööriistu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – saadab kellelegi e-postiga lingi teemale (ainult liikmetele).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – kopeerib teema aadressi, nt et sellele teisel veebisaidil viidata.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – teid teavitatakse uutest vastustest, vt <a href=\"[[help:subscriptions]]\">Teemade ja foorumite jälgimine</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – kõik teema postitused muutuvad taas lugemata, vt <a href=\"[[help:newposts]]\">Uute postituste vaatamine</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – näitab teemat printimiseks sobival kujul.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – teema voog, kui foorum pakub vooge, vt <a href=\"[[help:rss]]\">Vood</a>.</li>\r\n</ul><p>Üksiku postituse hilisemaks salvestamiseks klõpsake postituse numbri kõrval olevat järjehoidja ikooni, vt <a href=\"[[help:bookmarks]]\">Järjehoidjad</a>.</p>\r\n<p>Moderaatorid näevad ka valikut <strong>[[POSTS.MANAGE_TOPIC]]</strong> teema teisaldamiseks, lukustamiseks, liitmiseks, jagamiseks või kustutamiseks, vt <a href=\"[[help:moderating]]\">Moderaatori juhend</a>.</p>\r\n<p>Teema alustanud liige ja moderaatorid saavad määrata teema oleku (nt lahendatud) nupuga <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Olekut näidatakse märgina pealkirja kõrval; mõnda olekut saavad määrata ainult moderaatorid.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Tavaline"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Olek puudub"
           },
           {
             "@tag": "PERSISTENCY",

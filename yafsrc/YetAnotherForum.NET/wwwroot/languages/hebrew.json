@@ -747,6 +747,10 @@
             "#text": "עורך דרגות"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "עורך את מצבי הנושאים"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "עורך משתמש"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "מייבא מילות ספאם"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "צופה במצבי הנושאים"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "הוסף/ערוך דרגה"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "צבע"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "סמל"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "מנחים בלבד"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "רק מנחים ומנהלים יכולים לקבוע או להסיר את המצב, ולא החבר שפתח את הנושא."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "נא לבחור סמל."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "נא להזין שם."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "המצב {0} נשמר."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "שם"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "סדר המיון"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "עריכת מצב נושא"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "למחוק את המצב {0}? {1} נושאים יאבדו אותו."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "אין מצבי נושאים"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "המצב מציג את סטטוס הנושא כתג, למשל \"נפתר\" או \"יושם\". הוא נקבע בעת עריכת הנושא."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "המצב {0} נמחק."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "מצב חדש"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "מצבי נושאים"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "תגיות דיונים"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "מצבי נושאים"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>הסרגל שמתחת לכותרת הדיון מכיל את הכלים של הדיון:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - שולח למישהו קישור לדיון בדוא״ל (לחברים בלבד).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - מעתיק את הכתובת של הדיון, למשל כדי לקשר אליו מאתר אחר.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - תקבלו התראה על תגובות חדשות, ראו <a href=\"[[help:subscriptions]]\">מעקב אחר דיונים ופורומים</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - כל ההודעות של הדיון מסומנות שוב כלא נקראות, ראו <a href=\"[[help:newposts]]\">צפייה בהודעות חדשות</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - מציג את הדיון בגרסה להדפסה.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - הפיד של הדיון, אם הפורום מציע פידים, ראו <a href=\"[[help:rss]]\">פידים</a>.</li>\r\n</ul><p>כדי לשמור הודעה בודדת למועד מאוחר יותר, לחצו על סמל הסימנייה ליד מספר ההודעה, ראו <a href=\"[[help:bookmarks]]\">סימניות</a>.</p>\r\n<p>מנחים רואים גם את <strong>[[POSTS.MANAGE_TOPIC]]</strong> כדי להעביר, לנעול, למזג, לפצל או למחוק את הדיון, ראו <a href=\"[[help:moderating]]\">מדריך למנחים</a>.</p>"
+            "#text": "<p>הסרגל שמתחת לכותרת הדיון מכיל את הכלים של הדיון:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - שולח למישהו קישור לדיון בדוא״ל (לחברים בלבד).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - מעתיק את הכתובת של הדיון, למשל כדי לקשר אליו מאתר אחר.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - תקבלו התראה על תגובות חדשות, ראו <a href=\"[[help:subscriptions]]\">מעקב אחר דיונים ופורומים</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - כל ההודעות של הדיון מסומנות שוב כלא נקראות, ראו <a href=\"[[help:newposts]]\">צפייה בהודעות חדשות</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - מציג את הדיון בגרסה להדפסה.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - הפיד של הדיון, אם הפורום מציע פידים, ראו <a href=\"[[help:rss]]\">פידים</a>.</li>\r\n</ul><p>כדי לשמור הודעה בודדת למועד מאוחר יותר, לחצו על סמל הסימנייה ליד מספר ההודעה, ראו <a href=\"[[help:bookmarks]]\">סימניות</a>.</p>\r\n<p>מנחים רואים גם את <strong>[[POSTS.MANAGE_TOPIC]]</strong> כדי להעביר, לנעול, למזג, לפצל או למחוק את הדיון, ראו <a href=\"[[help:moderating]]\">מדריך למנחים</a>.</p>\r\n<p>החבר שפתח את הנושא והמנחים יכולים לקבוע את מצבו (למשל נפתר) באמצעות <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. המצב מוצג כתג ליד הכותרת; חלק מהמצבים ניתנים לקביעה רק על ידי מנחים.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "רגיל"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "ללא מצב"
           },
           {
             "@tag": "PERSISTENCY",

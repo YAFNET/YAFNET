@@ -747,6 +747,10 @@
             "#text": "Rütbe Düzenle"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Konu durumlarını düzenliyor"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Kullanıcı Düzenle"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Spam kelimeleri içe aktarır"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Konu durumlarını görüntülüyor"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Rütbe Ekle/Düzenle"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Renk"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Simge"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Yalnızca moderatörler"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Durumu yalnızca moderatörler ve yöneticiler ayarlayabilir veya kaldırabilir, konuyu başlatan üye değil."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Lütfen bir simge seçin."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Lütfen bir ad girin."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "{0} durumu kaydedildi."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Ad"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Sıralama"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Konu Durumunu Düzenle"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "{0} durumu silinsin mi? {1} konu bu durumu kaybeder."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Konu durumu yok"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Durum, bir konunun hangi aşamada olduğunu rozet olarak gösterir, örn. \"Çözüldü\" veya \"Uygulandı\". Konu düzenlenirken ayarlanır."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "{0} durumu silindi."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Yeni Durum"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Konu Durumları"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Konu Etiketleri"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Konu Durumları"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Bir konunun başlığının altındaki çubuk konunun araçlarını içerir:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - konunun bağlantısını birine e-postayla gönderir (yalnızca üyeler).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - konunun adresini kopyalar, ör. başka bir web sitesinde bağlantı vermek için.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - yeni cevaplardan haberdar edilirsiniz, bkz. <a href=\"[[help:subscriptions]]\">Konuları ve Forumları İzleme</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - konunun tüm mesajları yeniden okunmamış olur, bkz. <a href=\"[[help:newposts]]\">Yeni Mesajları Görüntüleme</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - konuyu yazdırmaya uygun bir sürümde gösterir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - forum besleme sunuyorsa konunun beslemesi, bkz. <a href=\"[[help:rss]]\">Beslemeler</a>.</li>\r\n</ul><p>Tek bir iletiyi daha sonrası için kaydetmek için ileti numarasının yanındaki yer imi simgesine tıklayın, bkz. <a href=\"[[help:bookmarks]]\">Yer İmleri</a>.</p>\r\n<p>Moderatörler ayrıca konuyu taşımak, kilitlemek, birleştirmek, bölmek veya silmek için <strong>[[POSTS.MANAGE_TOPIC]]</strong> öğesini görür, bkz. <a href=\"[[help:moderating]]\">Moderatör Rehberi</a>.</p>"
+            "#text": "<p>Bir konunun başlığının altındaki çubuk konunun araçlarını içerir:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - konunun bağlantısını birine e-postayla gönderir (yalnızca üyeler).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - konunun adresini kopyalar, ör. başka bir web sitesinde bağlantı vermek için.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - yeni cevaplardan haberdar edilirsiniz, bkz. <a href=\"[[help:subscriptions]]\">Konuları ve Forumları İzleme</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - konunun tüm mesajları yeniden okunmamış olur, bkz. <a href=\"[[help:newposts]]\">Yeni Mesajları Görüntüleme</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - konuyu yazdırmaya uygun bir sürümde gösterir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - forum besleme sunuyorsa konunun beslemesi, bkz. <a href=\"[[help:rss]]\">Beslemeler</a>.</li>\r\n</ul><p>Tek bir iletiyi daha sonrası için kaydetmek için ileti numarasının yanındaki yer imi simgesine tıklayın, bkz. <a href=\"[[help:bookmarks]]\">Yer İmleri</a>.</p>\r\n<p>Moderatörler ayrıca konuyu taşımak, kilitlemek, birleştirmek, bölmek veya silmek için <strong>[[POSTS.MANAGE_TOPIC]]</strong> öğesini görür, bkz. <a href=\"[[help:moderating]]\">Moderatör Rehberi</a>.</p>\r\n<p>Konuyu başlatan üye ve moderatörler <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong> ile konunun durumunu (örn. çözüldü) ayarlayabilir. Durum, başlığın yanında rozet olarak gösterilir; bazı durumları yalnızca moderatörler ayarlayabilir.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Normal"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Durum yok"
           },
           {
             "@tag": "PERSISTENCY",

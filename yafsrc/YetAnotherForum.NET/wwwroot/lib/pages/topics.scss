@@ -413,6 +413,11 @@
 }
 
 // the version of the product a topic applies to (topic lists, topic header), marked when it is outdated
+// the status of a topic, the colors are set by the administrator (a long name wraps on a phone)
+.badge.topic-status {
+    white-space: normal;
+}
+
 .badge.topic-version {
     border: 1px solid var(--bs-border-color);
     background-color: var(--bs-tertiary-bg);

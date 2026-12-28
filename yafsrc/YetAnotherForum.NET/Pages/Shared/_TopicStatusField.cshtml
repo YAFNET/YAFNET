@@ -1,0 +1,25 @@
+﻿@using YAF.Core.Context
+@using YAF.Core.Helpers
+@using YAF.Web.HtmlHelpers
+@model (int? Selected, string Field)
+@inject BoardContext Current
+
+@* the status of the current topic (Field: the name of the field), only the statuses the user can set; nothing when the user can not change it *@
+@{
+    var statuses = TopicStatusHelper.ListAllowed(Current);
+    var fieldId = Model.Field.Replace('.', '_');
+}
+
+@if (statuses.Count > 0)
+{
+    <div class="col-md-6 mb-3 topic-status-field">
+        <label for="@fieldId" class="form-label">@Html.LocalizedText("POSTMESSAGE", "STATUS")</label>
+        <select id="@fieldId" name="@Model.Field" class="form-select">
+            <option value="0">@Html.LocalizedText("POSTMESSAGE", "NO_STATUS")</option>
+            @foreach (var status in statuses)
+            {
+                <option value="@status.ID" selected="@(status.ID == Model.Selected)">@status.Name</option>
+            }
+        </select>
+    </div>
+}

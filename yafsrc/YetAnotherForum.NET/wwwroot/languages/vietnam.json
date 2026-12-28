@@ -747,6 +747,10 @@
             "#text": "Chỉnh sửa cấp bậc"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Đang sửa trạng thái chủ đề"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Chỉnh sửa người dùng"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Nhập các từ spam"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Đang xem trạng thái chủ đề"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Thêm / chỉnh sửa cấp bậc"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Màu"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Biểu tượng"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Chỉ người điều hành"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Chỉ người điều hành và quản trị viên mới có thể đặt hoặc gỡ trạng thái, không phải thành viên tạo chủ đề."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Vui lòng chọn biểu tượng."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Vui lòng nhập tên."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Trạng thái {0} đã được lưu."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Tên"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Thứ tự sắp xếp"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sửa trạng thái chủ đề"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Xóa trạng thái {0}? {1} chủ đề sẽ mất trạng thái này."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Không có trạng thái chủ đề"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Trạng thái hiển thị tình trạng của chủ đề dưới dạng huy hiệu, ví dụ \"Đã giải quyết\" hoặc \"Đã triển khai\". Trạng thái được đặt khi sửa chủ đề."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Trạng thái {0} đã được xóa."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Trạng thái mới"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Trạng thái chủ đề"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Thẻ chủ đề"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Trạng thái chủ đề"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Thanh bên dưới tiêu đề của một chủ đề chứa các công cụ của chủ đề:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - gửi liên kết đến chủ đề cho ai đó qua email (chỉ dành cho thành viên).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - sao chép địa chỉ của chủ đề, ví dụ để đặt liên kết trên một trang web khác.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - bạn được thông báo về các câu trả lời mới, xem <a href=\"[[help:subscriptions]]\">Theo dõi chủ đề và diễn đàn</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - tất cả bài viết của chủ đề lại trở thành chưa đọc, xem <a href=\"[[help:newposts]]\">Xem bài viết mới</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - hiển thị chủ đề ở dạng phù hợp để in.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - nguồn cấp dữ liệu của chủ đề, nếu diễn đàn có cung cấp, xem <a href=\"[[help:rss]]\">Nguồn cấp dữ liệu</a>.</li>\r\n</ul><p>Để lưu một bài viết để đọc sau, hãy nhấp vào biểu tượng dấu trang bên cạnh số của bài viết, xem <a href=\"[[help:bookmarks]]\">Dấu trang</a>.</p>\r\n<p>Người điều hành còn thấy <strong>[[POSTS.MANAGE_TOPIC]]</strong> để di chuyển, khóa, gộp, tách hoặc xóa chủ đề, xem <a href=\"[[help:moderating]]\">Hướng dẫn cho người điều hành</a>.</p>"
+            "#text": "<p>Thanh bên dưới tiêu đề của một chủ đề chứa các công cụ của chủ đề:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - gửi liên kết đến chủ đề cho ai đó qua email (chỉ dành cho thành viên).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - sao chép địa chỉ của chủ đề, ví dụ để đặt liên kết trên một trang web khác.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - bạn được thông báo về các câu trả lời mới, xem <a href=\"[[help:subscriptions]]\">Theo dõi chủ đề và diễn đàn</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - tất cả bài viết của chủ đề lại trở thành chưa đọc, xem <a href=\"[[help:newposts]]\">Xem bài viết mới</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - hiển thị chủ đề ở dạng phù hợp để in.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - nguồn cấp dữ liệu của chủ đề, nếu diễn đàn có cung cấp, xem <a href=\"[[help:rss]]\">Nguồn cấp dữ liệu</a>.</li>\r\n</ul><p>Để lưu một bài viết để đọc sau, hãy nhấp vào biểu tượng dấu trang bên cạnh số của bài viết, xem <a href=\"[[help:bookmarks]]\">Dấu trang</a>.</p>\r\n<p>Người điều hành còn thấy <strong>[[POSTS.MANAGE_TOPIC]]</strong> để di chuyển, khóa, gộp, tách hoặc xóa chủ đề, xem <a href=\"[[help:moderating]]\">Hướng dẫn cho người điều hành</a>.</p>\r\n<p>Thành viên tạo chủ đề và người điều hành có thể đặt trạng thái của chủ đề (ví dụ đã giải quyết) bằng <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Trạng thái được hiển thị dưới dạng huy hiệu bên cạnh tiêu đề; một số trạng thái chỉ người điều hành mới có thể đặt.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Bình thường"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Không có trạng thái"
           },
           {
             "@tag": "PERSISTENCY",

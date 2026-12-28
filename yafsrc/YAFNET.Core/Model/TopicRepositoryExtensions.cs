@@ -414,6 +414,7 @@ public static class TopicRepositoryExtensions
                             LastTopicAccess = Sql.Raw<DateTime?>($"({lastTopicAccessSql})"),
                             c.TopicImage,
                             c.Version,
+                            c.StatusID,
                             ForumVersions = d.Versions,
                             TotalRows = Sql.Query<int>(countTotalQuery)
                         });
@@ -970,6 +971,7 @@ public static class TopicRepositoryExtensions
                             LastTopicAccess = Sql.Raw<DateTime?>($"({lastTopicAccessSql})"),
                             c.TopicImage,
                             c.Version,
+                            c.StatusID,
                             ForumVersions = d.Versions,
                             TotalRows = Sql.Query<int>(countTotalQuery)
                         });

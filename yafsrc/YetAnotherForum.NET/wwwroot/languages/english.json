@@ -747,6 +747,10 @@
                     "#text": "Edits ranks"
                 },
                 {
+                    "@tag": "ADMIN_EDITTOPICSTATUS",
+                    "#text": "Edits topic statuses"
+                },
+                {
                     "@tag": "ADMIN_EDITUSER",
                     "#text": "Edits a user"
                 },
@@ -845,6 +849,10 @@
                 {
                     "@tag": "ADMIN_SPAMWORDS_IMPORT",
                     "#text": "Imports spam words"
+                },
+                {
+                    "@tag": "ADMIN_TOPICSTATUSES",
+                    "#text": "Views topic statuses"
                 },
                 {
                     "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
                 {
                     "@tag": "TITLE",
                     "#text": "Add/Edit Rank"
+                }
+            ]
+        },
+        {
+            "@name": "ADMIN_EDITTOPICSTATUS",
+            "Resource": [
+                {
+                    "@tag": "COLOR",
+                    "#text": "Color"
+                },
+                {
+                    "@tag": "ICON",
+                    "#text": "Icon"
+                },
+                {
+                    "@tag": "MODS_ONLY",
+                    "#text": "Moderators only"
+                },
+                {
+                    "@tag": "MODS_ONLY_HELP",
+                    "#text": "Only moderators and administrators can set or remove the status, not the member who started the topic."
+                },
+                {
+                    "@tag": "MSG_ICON",
+                    "#text": "Please select an icon."
+                },
+                {
+                    "@tag": "MSG_NAME",
+                    "#text": "Please enter a name."
+                },
+                {
+                    "@tag": "MSG_SAVED",
+                    "#text": "The status {0} has been saved."
+                },
+                {
+                    "@tag": "NAME",
+                    "#text": "Name"
+                },
+                {
+                    "@tag": "SORT_ORDER",
+                    "#text": "Sort Order"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Edit Topic Status"
                 }
             ]
         },
@@ -8825,6 +8878,35 @@
             ]
         },
         {
+            "@name": "ADMIN_TOPICSTATUSES",
+            "Resource": [
+                {
+                    "@tag": "CONFIRM_DELETE",
+                    "#text": "Delete the status {0}? {1} topic(s) lose it."
+                },
+                {
+                    "@tag": "EMPTY_HEADER",
+                    "#text": "No topic statuses"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "A status shows the state of a topic as a badge, e.g. \"Resolved\" or \"Implemented\". It is set when the topic is edited."
+                },
+                {
+                    "@tag": "MSG_DELETED",
+                    "#text": "The status {0} has been deleted."
+                },
+                {
+                    "@tag": "NEW_STATUS",
+                    "#text": "New Status"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Topic Statuses"
+                }
+            ]
+        },
+        {
             "@name": "ADMIN_USERS",
             "Resource": [
                 {
@@ -9305,6 +9387,10 @@
                 {
                     "@tag": "ADMIN_TAGS",
                     "#text": "Topic Tags"
+                },
+                {
+                    "@tag": "ADMIN_TOPICSTATUSES",
+                    "#text": "Topic Statuses"
                 },
                 {
                     "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
                 },
                 {
                     "@tag": "THREADOPTCONTENT",
-                    "#text": "<p>The bar below the title of a topic contains the tools of the topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sends a link to the topic to someone by e-mail (members only).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copies the address of the topic, e.g. to link it on another website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - you are notified about new replies, see <a href=\"[[help:subscriptions]]\">Watching Topics and Forums</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - all posts of the topic are unread again, see <a href=\"[[help:newposts]]\">Viewing New Posts</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - shows the topic in a version for printing.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - the feed of the topic, if the forum offers feeds, see <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>To save a single post for later, click the bookmark icon next to the number of the post, see <a href=\"[[help:bookmarks]]\">Bookmarks</a>.</p>\r\n<p>Moderators also see <strong>[[POSTS.MANAGE_TOPIC]]</strong> to move, lock, merge, split or delete the topic, see <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>"
+                    "#text": "<p>The bar below the title of a topic contains the tools of the topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sends a link to the topic to someone by e-mail (members only).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copies the address of the topic, e.g. to link it on another website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - you are notified about new replies, see <a href=\"[[help:subscriptions]]\">Watching Topics and Forums</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - all posts of the topic are unread again, see <a href=\"[[help:newposts]]\">Viewing New Posts</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - shows the topic in a version for printing.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - the feed of the topic, if the forum offers feeds, see <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>To save a single post for later, click the bookmark icon next to the number of the post, see <a href=\"[[help:bookmarks]]\">Bookmarks</a>.</p>\r\n<p>Moderators also see <strong>[[POSTS.MANAGE_TOPIC]]</strong> to move, lock, merge, split or delete the topic, see <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>\r\n<p>The member who started a topic and the moderators can set its status (e.g. resolved) with <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. The status is shown as a badge next to the title; some statuses can only be set by moderators.</p>"
                 },
                 {
                     "@tag": "THREADOPTTITLE",
@@ -16075,6 +16161,10 @@
                 {
                     "@tag": "NORMAL",
                     "#text": "Normal"
+                },
+                {
+                    "@tag": "NO_STATUS",
+                    "#text": "No status"
                 },
                 {
                     "@tag": "PERSISTENCY",

@@ -84,7 +84,7 @@ public static class AdminMenuHtmlHelper
 
         // Admin - Settings Menu
         if (context.PageUser.UserFlags.IsHostAdmin || pagesAccess.Exists(
-                x => x.PageName is "Admin_BoardAnnouncement" or "Admin_Settings" or "Admin_SettingsHistory" or "Admin_Forums" or "Admin_ReplaceWords" or "Admin_BBCodes"))
+                x => x.PageName is "Admin_BoardAnnouncement" or "Admin_Settings" or "Admin_SettingsHistory" or "Admin_Forums" or "Admin_ReplaceWords" or "Admin_BBCodes" or "Admin_TopicStatuses"))
         {
             content.AppendHtml(RenderAdminSettings(pagesAccess, context));
         }
@@ -206,7 +206,8 @@ public static class AdminMenuHtmlHelper
                 "#",
                 context.CurrentForumPage.PageName is ForumPages.Admin_BoardAnnouncement or ForumPages.Admin_Settings or ForumPages.Admin_SettingsHistory
                     or ForumPages.Admin_Forums or ForumPages.Admin_EditForum or ForumPages.Admin_EditCategory or
-                    ForumPages.Admin_ReplaceWords or ForumPages.Admin_BBCodes or ForumPages.Admin_EditBBCode,
+                    ForumPages.Admin_ReplaceWords or ForumPages.Admin_BBCodes or ForumPages.Admin_EditBBCode or
+                    ForumPages.Admin_TopicStatuses or ForumPages.Admin_EditTopicStatus,
                 true,
                 "cogs"));
 
@@ -290,6 +291,19 @@ public static class AdminMenuHtmlHelper
                     context.CurrentForumPage.PageName is ForumPages.Admin_BBCodes or ForumPages.Admin_EditBBCode,
                     false,
                     "plug"));
+        }
+
+        // Admin Topic Statuses
+        if (context.PageUser.UserFlags.IsHostAdmin || pagesAccess.Any(x => x.PageName == "Admin_TopicStatuses"))
+        {
+            list.InnerHtml.AppendHtml(
+                RenderMenuItem(
+                    "dropdown-item",
+                    context.Get<ILocalization>().GetText("ADMINMENU", "ADMIN_TOPICSTATUSES"),
+                    context.Get<ILinkBuilder>().GetLink(ForumPages.Admin_TopicStatuses),
+                    context.CurrentForumPage.PageName is ForumPages.Admin_TopicStatuses or ForumPages.Admin_EditTopicStatus,
+                    false,
+                    "circle-check"));
         }
 
         listItem.InnerHtml.AppendHtml(list);

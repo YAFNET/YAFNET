@@ -747,6 +747,10 @@
             "#text": "Editar rangos"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Edita los estados de los temas"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Editar un usuario"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Importar palabras de spam"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Ve los estados de los temas"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Añadir/editar rango"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Color"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Icono"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Solo moderadores"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Solo los moderadores y administradores pueden establecer o quitar el estado, no el miembro que inició el tema."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Seleccione un icono."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Introduzca un nombre."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "El estado {0} se ha guardado."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Nombre"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Orden"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Editar estado del tema"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "¿Eliminar el estado {0}? {1} tema(s) lo perderán."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "No hay estados de temas"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Un estado muestra la situación de un tema como distintivo, p. ej. \"Resuelto\" o \"Implementado\". Se establece al editar el tema."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "El estado {0} se ha eliminado."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Nuevo estado"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Estados de los temas"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Etiquetas de temas"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Estados de los temas"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>La barra debajo del título de un tema contiene las herramientas del tema:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – envía a alguien un enlace al tema por correo electrónico (solo miembros).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copia la dirección del tema, p. ej. para enlazarlo en otro sitio web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – se le avisa de las nuevas respuestas, vea <a href=\"[[help:subscriptions]]\">Seguir temas y foros</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – todos los mensajes del tema vuelven a estar sin leer, vea <a href=\"[[help:newposts]]\">Ver los mensajes nuevos</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – muestra el tema en una versión para imprimir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – el feed del tema, si el foro ofrece feeds, vea <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Para guardar un mensaje para más tarde, haga clic en el icono de marcador junto al número del mensaje, vea <a href=\"[[help:bookmarks]]\">Marcadores</a>.</p>\r\n<p>Los moderadores también ven <strong>[[POSTS.MANAGE_TOPIC]]</strong> para mover, cerrar, fusionar, dividir o eliminar el tema, vea <a href=\"[[help:moderating]]\">Guía del moderador</a>.</p>"
+            "#text": "<p>La barra debajo del título de un tema contiene las herramientas del tema:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – envía a alguien un enlace al tema por correo electrónico (solo miembros).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copia la dirección del tema, p. ej. para enlazarlo en otro sitio web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – se le avisa de las nuevas respuestas, vea <a href=\"[[help:subscriptions]]\">Seguir temas y foros</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – todos los mensajes del tema vuelven a estar sin leer, vea <a href=\"[[help:newposts]]\">Ver los mensajes nuevos</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – muestra el tema en una versión para imprimir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – el feed del tema, si el foro ofrece feeds, vea <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Para guardar un mensaje para más tarde, haga clic en el icono de marcador junto al número del mensaje, vea <a href=\"[[help:bookmarks]]\">Marcadores</a>.</p>\r\n<p>Los moderadores también ven <strong>[[POSTS.MANAGE_TOPIC]]</strong> para mover, cerrar, fusionar, dividir o eliminar el tema, vea <a href=\"[[help:moderating]]\">Guía del moderador</a>.</p>\r\n<p>El miembro que inició un tema y los moderadores pueden establecer su estado (p. ej. resuelto) con <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. El estado se muestra como distintivo junto al título; algunos estados solo los pueden establecer los moderadores.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Normal"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Sin estado"
           },
           {
             "@tag": "PERSISTENCY",

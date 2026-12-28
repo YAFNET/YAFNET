@@ -747,6 +747,10 @@
             "#text": "编辑等级"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "正在编辑主题状态"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "编辑用户"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "导入垃圾词"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "正在查看主题状态"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "添加/编辑等级"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "颜色"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "图标"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "仅限版主"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "只有版主和管理员可以设置或移除该状态，发起主题的会员不可以。"
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "请选择一个图标。"
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "请输入名称。"
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "状态 {0} 已保存。"
+          },
+          {
+            "@tag": "NAME",
+            "#text": "名称"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "排序"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "编辑主题状态"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "删除状态 {0}？{1} 个主题将失去该状态。"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "没有主题状态"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "状态以徽章形式显示主题的进展，例如“已解决”或“已实现”。可在编辑主题时设置。"
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "状态 {0} 已删除。"
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "新建状态"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "主题状态"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "主题标签"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "主题状态"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>主题标题下方的工具栏包含该主题的工具：</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong>：通过电子邮件将主题链接发送给他人（仅限会员）。</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong>：复制主题的地址，例如用于在其他网站上添加链接。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong>：有新回复时你会收到通知，请参阅<a href=\"[[help:subscriptions]]\">订阅主题和论坛</a>。</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong>：主题的所有帖子重新变为未读，请参阅<a href=\"[[help:newposts]]\">查看新帖子</a>。</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong>：以适合打印的版式显示主题。</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong>：主题的 Feed 源（如果论坛提供），请参阅<a href=\"[[help:rss]]\">Feed 源</a>。</li>\r\n</ul><p>要将单个帖子保存以便稍后阅读，请点击帖子编号旁的书签图标，请参阅<a href=\"[[help:bookmarks]]\">收藏</a>。</p>\r\n<p>版主还会看到<strong>[[POSTS.MANAGE_TOPIC]]</strong>，用于移动、锁定、合并、拆分或删除主题，请参阅<a href=\"[[help:moderating]]\">版主指南</a>。</p>"
+            "#text": "<p>主题标题下方的工具栏包含该主题的工具：</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong>：通过电子邮件将主题链接发送给他人（仅限会员）。</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong>：复制主题的地址，例如用于在其他网站上添加链接。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong>：有新回复时你会收到通知，请参阅<a href=\"[[help:subscriptions]]\">订阅主题和论坛</a>。</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong>：主题的所有帖子重新变为未读，请参阅<a href=\"[[help:newposts]]\">查看新帖子</a>。</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong>：以适合打印的版式显示主题。</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong>：主题的 Feed 源（如果论坛提供），请参阅<a href=\"[[help:rss]]\">Feed 源</a>。</li>\r\n</ul><p>要将单个帖子保存以便稍后阅读，请点击帖子编号旁的书签图标，请参阅<a href=\"[[help:bookmarks]]\">收藏</a>。</p>\r\n<p>版主还会看到<strong>[[POSTS.MANAGE_TOPIC]]</strong>，用于移动、锁定、合并、拆分或删除主题，请参阅<a href=\"[[help:moderating]]\">版主指南</a>。</p>\r\n<p>发起主题的会员和版主可以通过 <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong> 设置主题的状态（例如已解决）。状态以徽章形式显示在标题旁边；某些状态只能由版主设置。</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "普通"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "无状态"
           },
           {
             "@tag": "PERSISTENCY",

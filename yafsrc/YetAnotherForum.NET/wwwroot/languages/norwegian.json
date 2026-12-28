@@ -747,6 +747,10 @@
             "#text": "Redigerer rangeringer"
           },
           {
+            "@tag": "ADMIN_EDITTOPICSTATUS",
+            "#text": "Redigerer emnestatuser"
+          },
+          {
             "@tag": "ADMIN_EDITUSER",
             "#text": "Redigerer en bruker"
           },
@@ -845,6 +849,10 @@
           {
             "@tag": "ADMIN_SPAMWORDS_IMPORT",
             "#text": "Importerer spam-ord"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Ser på emnestatuser"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -4646,6 +4654,51 @@
           {
             "@tag": "TITLE",
             "#text": "Legg til/rediger rangering"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_EDITTOPICSTATUS",
+        "Resource": [
+          {
+            "@tag": "COLOR",
+            "#text": "Farge"
+          },
+          {
+            "@tag": "ICON",
+            "#text": "Ikon"
+          },
+          {
+            "@tag": "MODS_ONLY",
+            "#text": "Kun moderatorer"
+          },
+          {
+            "@tag": "MODS_ONLY_HELP",
+            "#text": "Bare moderatorer og administratorer kan angi eller fjerne statusen, ikke medlemmet som startet emnet."
+          },
+          {
+            "@tag": "MSG_ICON",
+            "#text": "Velg et ikon."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Skriv inn et navn."
+          },
+          {
+            "@tag": "MSG_SAVED",
+            "#text": "Statusen {0} er lagret."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Navn"
+          },
+          {
+            "@tag": "SORT_ORDER",
+            "#text": "Sorteringsrekkefølge"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Rediger emnestatus"
           }
         ]
       },
@@ -8825,6 +8878,35 @@
         ]
       },
       {
+        "@name": "ADMIN_TOPICSTATUSES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Slette statusen {0}? {1} emne(r) mister den."
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ingen emnestatuser"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "En status viser tilstanden til et emne som et merke, f.eks. «Løst» eller «Implementert». Den angis når emnet redigeres."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Statusen {0} er slettet."
+          },
+          {
+            "@tag": "NEW_STATUS",
+            "#text": "Ny status"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Emnestatuser"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_USERS",
         "Resource": [
           {
@@ -9305,6 +9387,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Emnetagger"
+          },
+          {
+            "@tag": "ADMIN_TOPICSTATUSES",
+            "#text": "Emnestatuser"
           },
           {
             "@tag": "ADMIN_USERS",
@@ -14016,7 +14102,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Linjen under tittelen på et emne inneholder emnets verktøy:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sender en lenke til emnet til noen via e-post (bare for medlemmer).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierer adressen til emnet, f.eks. for å lenke til det fra et annet nettsted.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du blir varslet om nye svar, se <a href=\"[[help:subscriptions]]\">Overvåke emner og forum</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - alle innleggene i emnet blir ulest igjen, se <a href=\"[[help:newposts]]\">Vise nye innlegg</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - viser emnet i en utskriftsvennlig versjon.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - emnets feed, hvis forumet tilbyr feeder, se <a href=\"[[help:rss]]\">Feeder</a>.</li>\r\n</ul><p>For å lagre et enkelt innlegg til senere klikker du på bokmerkeikonet ved siden av nummeret til innlegget, se <a href=\"[[help:bookmarks]]\">Bokmerker</a>.</p>\r\n<p>Moderatorer ser også <strong>[[POSTS.MANAGE_TOPIC]]</strong> for å flytte, låse, slå sammen, dele eller slette emnet, se <a href=\"[[help:moderating]]\">Moderatorveiledning</a>.</p>"
+            "#text": "<p>Linjen under tittelen på et emne inneholder emnets verktøy:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sender en lenke til emnet til noen via e-post (bare for medlemmer).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierer adressen til emnet, f.eks. for å lenke til det fra et annet nettsted.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du blir varslet om nye svar, se <a href=\"[[help:subscriptions]]\">Overvåke emner og forum</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - alle innleggene i emnet blir ulest igjen, se <a href=\"[[help:newposts]]\">Vise nye innlegg</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - viser emnet i en utskriftsvennlig versjon.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - emnets feed, hvis forumet tilbyr feeder, se <a href=\"[[help:rss]]\">Feeder</a>.</li>\r\n</ul><p>For å lagre et enkelt innlegg til senere klikker du på bokmerkeikonet ved siden av nummeret til innlegget, se <a href=\"[[help:bookmarks]]\">Bokmerker</a>.</p>\r\n<p>Moderatorer ser også <strong>[[POSTS.MANAGE_TOPIC]]</strong> for å flytte, låse, slå sammen, dele eller slette emnet, se <a href=\"[[help:moderating]]\">Moderatorveiledning</a>.</p>\r\n<p>Medlemmet som startet et emne, og moderatorene kan angi statusen (f.eks. løst) med <strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>. Statusen vises som et merke ved siden av tittelen; noen statuser kan bare angis av moderatorer.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15981,6 +16067,10 @@
           {
             "@tag": "NORMAL",
             "#text": "Vanlig"
+          },
+          {
+            "@tag": "NO_STATUS",
+            "#text": "Ingen status"
           },
           {
             "@tag": "PERSISTENCY",

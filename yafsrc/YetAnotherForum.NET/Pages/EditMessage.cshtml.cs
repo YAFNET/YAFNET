@@ -200,6 +200,12 @@ public class EditMessageModel : ForumPage
         || this.PageBoardContext.ForumModeratorAccess;
 
     /// <summary>
+    /// Gets a value indicating whether the status of the topic can be changed: in the first post, like the subject
+    /// (which statuses the user can set: see <see cref="TopicStatusHelper"/>).
+    /// </summary>
+    public bool CanEditStatus => this.PageBoardContext.PageMessage.Position == 0 && this.CanEditTopic;
+
+    /// <summary>
     /// Gets a value indicating whether the user can change the version of the product the topic applies to: in the
     /// first post, like the subject, when the forum has versions.
     /// </summary>
@@ -334,6 +340,15 @@ public class EditMessageModel : ForumPage
 
             await this.GetRepository<Topic>().UpdateOnlyAsync(
                 () => new Topic { Flags = flags },
+                t => t.ID == this.PageBoardContext.PageTopicID);
+        }
+
+        if (this.CanEditStatus)
+        {
+            var statusId = TopicStatusHelper.GetNewStatus(this.PageBoardContext, this.Input.StatusId);
+
+            await this.GetRepository<Topic>().UpdateOnlyAsync(
+                () => new Topic { StatusID = statusId },
                 t => t.ID == this.PageBoardContext.PageTopicID);
         }
 
@@ -538,6 +553,8 @@ public class EditMessageModel : ForumPage
         this.Input.TopicStyles = this.PageBoardContext.PageTopic.Styles;
 
         this.Input.Version = this.PageBoardContext.PageTopic.Version;
+
+        this.Input.StatusId = this.PageBoardContext.PageTopic.StatusID ?? 0;
 
         this.Input.Priority = this.PageBoardContext.PageTopic.Priority;
 

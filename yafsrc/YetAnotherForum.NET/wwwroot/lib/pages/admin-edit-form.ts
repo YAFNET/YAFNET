@@ -236,6 +236,33 @@ document.addEventListener('input', event => {
 	}
 });
 
+// A color field with data-badge-color shows its color on the badge of the selector (the status of a topic), the text is
+// white, or black when white can not be read on it (the same rule as TopicStatusHelper.GetStyle)
+document.addEventListener('input', event => {
+	const input = event.target as HTMLInputElement;
+
+	if (!(input instanceof HTMLInputElement) || !input.dataset.badgeColor) {
+		return;
+	}
+
+	const badge = document.querySelector<HTMLElement>(input.dataset.badgeColor);
+
+	if (!badge) {
+		return;
+	}
+
+	const [red, green, blue] = [1, 3, 5].map(start => {
+		const value = parseInt(input.value.substring(start, start + 2), 16) / 255;
+
+		return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+	});
+
+	const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+
+	badge.style.backgroundColor = input.value;
+	badge.style.color = 1.05 / (luminance + 0.05) >= 4.5 ? '#fff' : '#000';
+});
+
 // The style of a role is shown on a preview of the name (the style can have a light and a dark part
 // "light!style/dark!style", the preview shows the color of the first part like the names of the forum)
 function decodeStyle(style: string): string {
