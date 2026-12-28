@@ -277,7 +277,7 @@ public static class UserRepositoryExtensions
                                                      {expression.Column<User>(u => u.Suspended, true)},
                                                      {expression.Column<User>(u => u.UserStyle, true)},
                                                      counter.{provider.QuoteName("NumOfPosts")}
-                         """).OrderBy($"counter.{provider.QuoteName("NumOfPosts")} DESC").Take(displayNumber);
+                         """).OrderBy($"counter.{provider.QuoteName("NumOfPosts")} DESC, counter.ID").Take(displayNumber);
 
                 return db.SelectAsync<LastActive>(expression);
             })).OrderByDescending(x => x.NumOfPosts)];

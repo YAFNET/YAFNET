@@ -1,0 +1,116 @@
+// The most active users of the last days (board index)
+.most-active-users {
+    .card-body {
+        padding: .5rem;
+    }
+
+    // one column next to the forums (two column layout), more columns if there is room
+    .most-active-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+        gap: .15rem .75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .most-active-user {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        min-width: 0;
+        padding: .5rem;
+        border-radius: var(--bs-border-radius);
+        transition: background-color .15s ease;
+
+        &:hover {
+            background-color: var(--bs-tertiary-bg);
+        }
+
+        // the user who is logged in
+        &.most-active-current {
+            background-color: var(--bs-primary-bg-subtle);
+        }
+    }
+
+    .most-active-rank {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.65rem;
+        height: 1.65rem;
+        border-radius: 50rem;
+        font-size: .8125rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--bs-secondary-color);
+    }
+
+    // gold, silver and bronze, the same in the light and dark mode
+    .most-active-rank-1,
+    .most-active-rank-2,
+    .most-active-rank-3 {
+        font-weight: 700;
+        color: #212529;
+    }
+
+    .most-active-rank-1 {
+        background-color: #f4c430;
+    }
+
+    .most-active-rank-2 {
+        background-color: #c4cad0;
+    }
+
+    .most-active-rank-3 {
+        background-color: #dc9a5e;
+    }
+
+    .most-active-avatar {
+        flex: 0 0 auto;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: var(--bs-border-radius);
+        object-fit: cover;
+    }
+
+    .most-active-body {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .most-active-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+    }
+
+    .most-active-posts {
+        flex: 0 0 auto;
+        font-size: .875rem;
+        white-space: nowrap;
+    }
+
+    .most-active-count {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    // the posts compared to the first user
+    .most-active-bar {
+        height: .25rem;
+        margin-top: .4rem;
+        overflow: hidden;
+        border-radius: 50rem;
+        background-color: var(--bs-secondary-bg);
+
+        > div {
+            min-width: .25rem;
+            height: 100%;
+            border-radius: inherit;
+            background-color: var(--bs-primary);
+        }
+    }
+}

@@ -258,6 +258,12 @@ public class UserRepositoryTests
 
         all.Select(u => u.ID).Should().Equal(this.bob, carol, this.alice);
         all[^1].NumOfPosts.Should().Be(1, "the post older than the start date doesn't count");
+
+        // the same number of posts as Bob
+        this.AddPosts(topic, carol, 2);
+
+        (await this.Users.LastActiveAsync(TestDatabase.BoardId, this.guest, this.now.AddDays(-7), 1)).Select(u => u.ID)
+            .Should().Equal([Math.Min(this.bob, carol)], "the same user every time, the one who registered first");
     }
 
     [Test]

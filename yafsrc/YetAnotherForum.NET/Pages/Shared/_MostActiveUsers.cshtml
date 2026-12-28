@@ -1,0 +1,81 @@
+﻿@using YAF.Core.Context
+@using YAF.Core.Model
+@using YAF.Web.HtmlHelpers
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Types.Interfaces.Identity
+@using YAF.Types.Interfaces.Services
+@using YAF.Types.Models
+
+@inject BoardContext Current
+
+@{
+    // the members with the most posts of the last days
+    const int days = 7;
+    const int maxUsers = 10;
+
+    var mostActiveUsers = await Current.Get<IDataCache>().GetOrSetAsync(
+        Constants.Cache.MostActiveUsers,
+        () => Current.GetRepository<User>().LastActiveAsync(
+            Current.PageBoardID,
+            Current.Get<IAspNetUsersHelper>().GuestUser(Current.PageBoardID).ID,
+            DateTime.UtcNow.AddDays(-days),
+            maxUsers),
+        TimeSpan.FromMinutes(5));
+}
+
+@if (mostActiveUsers.HasItems())
+{
+    var avatars = Current.Get<IAvatars>().GetAvatarUrlsForUsers(mostActiveUsers.Select(user => user.ID));
+
+    var postsText = Current.Get<ILocalization>().GetText("DEFAULT", "POSTS");
+
+    // sorted by the number of posts, the bars are relative to the first one
+    var mostPosts = mostActiveUsers[0].NumOfPosts;
+
+    <div class="card mb-3 most-active-users">
+        <div class="card-header d-flex align-items-center">
+            @Html.Icon("chart-line", "", "fas text-secondary", "fa-2x")
+            @Html.LocalizedTextFormatted("MOST_ACTIVE", days.ToString())
+        </div>
+        <div class="card-body">
+            <ol class="most-active-list">
+                @foreach (var user in mostActiveUsers)
+                {
+                    // the same number of posts is the same rank
+                    var rank = 1 + mostActiveUsers.Count(other => other.NumOfPosts > user.NumOfPosts);
+                    var isCurrentUser = !Current.IsGuest && user.ID == Current.PageUserID;
+
+                    avatars.TryGetValue(user.ID, out var avatarUrl);
+
+                    <li class="most-active-user@(isCurrentUser ? " most-active-current" : "")" data-user-id="@user.ID">
+                        <span class="most-active-rank@(rank <= 3 ? $" most-active-rank-{rank}" : "")">@rank</span>
+                        @if (avatarUrl.IsSet())
+                        {
+                            @* the name follows, the avatar is decoration *@
+                            <img class="most-active-avatar" src="@avatarUrl" alt="" loading="lazy" aria-hidden="true" />
+                        }
+                        <div class="most-active-body">
+                            <div class="most-active-line">
+                                @Html.UserLink(
+                                    user.ID,
+                                    Current.BoardSettings.EnableDisplayName ? user.DisplayName : user.Name,
+                                    user.Suspended,
+                                    user.UserStyle,
+                                    cssClassAppend: " text-start text-break")
+                                <span class="most-active-posts" title="@postsText">
+                                    @Html.Icon("comment", "text-secondary")<span class="most-active-count">@user.NumOfPosts.ToString("N0")</span>
+                                    <span class="visually-hidden">@postsText</span>
+                                </span>
+                            </div>
+                            <div class="most-active-bar" aria-hidden="true">
+                                <div style="width: @(100L * user.NumOfPosts / mostPosts)%"></div>
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ol>
+        </div>
+    </div>
+}

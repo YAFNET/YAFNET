@@ -4,7 +4,6 @@
 @using YAF.Types.Constants
 @using YAF.Types.Extensions
 @using YAF.Types.Interfaces
-@using YAF.Types.Interfaces.Identity
 @using YAF.Types.Interfaces.Services
 @using YAF.Types.Models
 @using YAF.Types.Objects.Model
@@ -60,16 +59,6 @@
                 "MAX_ONLINE",
                 activeStats.ActiveUsers,
                 Current.Get<IDateTimeService>().FormatDateTimeTopic(DateTime.UtcNow));
-
-    // most active users
-    var mostActiveUsers = await Current.Get<IDataCache>().GetOrSetAsync(
-        Constants.Cache.MostActiveUsers,
-        () => Current.GetRepository<User>().LastActiveAsync(
-            Current.PageBoardID,
-            Current.Get<IAspNetUsersHelper>().GuestUser(Current.PageBoardID).ID,
-            DateTime.UtcNow.AddDays(-7),
-            10),
-        TimeSpan.FromMinutes(5));
 }
 
 <div class="card mb-3">
@@ -106,29 +95,4 @@
     </div>
 }
 
-@if (mostActiveUsers.HasItems())
-{
-	var postsText = Current.Get<ILocalization>().GetText("POSTS", "POSTS");
-
-    <div class="card mb-3">
-        <div class="card-header d-flex align-items-center">
-            @Html.Icon("chart-line", "", "fas text-secondary", "fa-2x")
-            @Html.LocalizedTextFormatted("MOST_ACTIVE", "7")
-        </div>
-        <div class="card-body">
-            <ol class="mb-0">
-                @foreach (var item in mostActiveUsers)
-                {
-                    <li class="mb-1">
-	                    @Html.UserLink(
-		                    item.ID,
-		                    Model.PageBoardContext.BoardSettings.EnableDisplayName ? item.DisplayName : item.Name,
-		                    item.Suspended,
-		                    item.UserStyle,
-		                    postFixText: $"<span class=\"badge text-bg-secondary ms-1\">{item.NumOfPosts} {postsText}</span>")
-                    </li>
-                }
-            </ol>
-        </div>
-    </div>
-}
+@await Html.PartialAsync("_MostActiveUsers")
