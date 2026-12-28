@@ -55,6 +55,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Text avatars, feeds and topic links (URL mode "Translit"): the last character of 41 Unicode blocks (e.g. U+02FF) was an error; a user with such a character in the name had no text avatar, the feed was not created, and the title in the link was not transliterated
 * [FIXED] Avatar: an uploaded file that is no image was logged as an error in the event log, the user gets the message as before
 * [FIXED] Admin > Roles: a new role had no access entries if the board has no start role, no forum was listed on the page of the role to set the access; it gets the access mask without rights ("No Access") in every forum now
+* [FIXED] Posts: a code block inside of [noparse] was shown as an internal placeholder (e.g. "÷ñÒ496584534êÖ0õæ÷") instead of its text, now the [code] tags and the code are shown as text; [noparse] inside of a code block is still part of the code
 
 # YetAnotherForum.NET v3.2.22
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages

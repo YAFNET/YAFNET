@@ -200,6 +200,30 @@ public class PostRenderingTests
         html.Should().NotContain("[noparse]");
     }
 
+    [TestCase("[code]", "&#91;code&#93;")]
+    [TestCase("[code=csharp]", "&#91;code=csharp&#93;")]
+    [Description("A code block inside [noparse] is shown as text (it was shown as the placeholder of the block)")]
+    public void NoParse_With_Code_Block_Test(string open, string expected)
+    {
+        var html = this.Format(
+            $"[noparse]t[b]e[/b]sting[/noparse]\r\nsecond test\r\n[noparse]\r\n{open}testing[/code]\r\n[/noparse]\r\n{open}real[/code]");
+
+        html.Should().Contain("t&#91;b&#93;e&#91;/b&#93;sting").And.Contain($"{expected}testing&#91;/code&#93;");
+        html.Should().NotContain("÷").And.NotContain("noparse");
+        System.Text.RegularExpressions.Regex.Matches(html, "<div class=\"code\">").Count.Should().Be(1, "only the second block is code");
+    }
+
+    [TestCase("[code]")]
+    [TestCase("[code=csharp]")]
+    [Description("[noparse] inside a code block is part of the code")]
+    public void Code_Block_With_NoParse_Test(string open)
+    {
+        var html = this.Format($"{open}[noparse][b]x[/b][/noparse][/code]");
+
+        html.Should().Contain("<div class=\"code\">").And.NotContain("÷").And.NotContain("<strong>");
+        html.Should().MatchRegex(@"(\[|&#91;)noparse(\]|&#93;)(\[|&#91;)b(\]|&#93;)x", html);
+    }
+
     [Test]
     [Description("Html inside [noparse] is shown as text")]
     public void NoParse_Html_Test()

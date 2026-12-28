@@ -23,7 +23,8 @@ namespace YAF.Core.BBCode.ReplaceRules;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// Simple code block regular express replace
+/// The rule of the <c>[noparse]</c> block: the content is escaped and kept out of the other rules. It runs before the
+/// rules of the code blocks (rank 0), so a code block inside of it stays text.
 /// </summary>
 public class CodeRegexReplaceRule : SimpleRegexReplaceRule
 {
@@ -39,12 +40,13 @@ public class CodeRegexReplaceRule : SimpleRegexReplaceRule
     public CodeRegexReplaceRule(Regex regExSearch, string regExReplace)
         : base(regExSearch, regExReplace)
     {
-        // default high rank...
-        this.RuleRank = 2;
+        // before the code blocks (SyntaxHighlighterRegexReplaceRule)
+        this.RuleRank = 0;
     }
 
     /// <summary>
-    /// The replace.
+    /// Replaces every match with a placeholder of the escaped content; a match without the <c>inner</c> group (a code
+    /// block, its content belongs to the code) is kept as it is.
     /// </summary>
     /// <param name="text">
     /// The text.
@@ -54,17 +56,17 @@ public class CodeRegexReplaceRule : SimpleRegexReplaceRule
     /// </param>
     public override void Replace(ref string text, IReplaceBlocks replacement)
     {
-        var m = this.RegExSearch.Match(text);
-        while (m.Success)
-        {
-            var replaceItem = this.RegExReplace.Replace("${inner}", this.GetInnerValue(m.Groups["inner"].Value));
+        text = this.RegExSearch.Replace(
+            text,
+            match =>
+            {
+                var inner = match.Groups["inner"];
 
-            var replaceIndex = replacement.Add(replaceItem);
-            text =
-                $"{text[..m.Groups[0].Index]}{replacement.Get(replaceIndex)}{text[(m.Groups[0].Index + m.Groups[0].Length)..]}";
-
-            m = this.RegExSearch.Match(text);
-        }
+                return inner.Success
+                    ? replacement.Get(
+                        replacement.Add(this.RegExReplace.Replace("${inner}", this.GetInnerValue(inner.Value))))
+                    : match.Value;
+            });
     }
 
     /// <summary>

@@ -569,9 +569,11 @@ public class BBCode : IBBCode, IHaveServiceLocator
 
         if (doFormatting)
         {
+            // the block that starts first wins: a code block is matched too (without the inner group), so the rule
+            // keeps it and a [noparse] inside of it is part of the code
             ruleEngine.AddRule(
                 new CodeRegexReplaceRule(
-                    new Regex(@"\[noparse\](?<inner>(.*?))\[/noparse\]", Options | RegexOptions.Compiled, RegexHelper.Timeout),
+                    new Regex(@"\[code(?:=[^\]]*)?\].*?\[/code\]|\[noparse\](?<inner>(.*?))\[/noparse\]", Options | RegexOptions.Compiled, RegexHelper.Timeout),
                     @"${inner}"));
 
             ruleEngine.AddRule(
