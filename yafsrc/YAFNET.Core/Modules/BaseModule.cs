@@ -60,10 +60,9 @@ public abstract class BaseModule : Autofac.Module, IHaveSortOrder
                         .Except([Assembly.GetExecutingAssembly()]).Where(a => !a.IsDynamic).Distinct()
                         .OrderByDescending(x => x.GetAssemblySortOrder())
         ];
+
 #if DEBUG
-
         assemblies.ForEach(s => Debug.WriteLine("Extension Assembly: {0}", s));
-
 #endif
 
         return assemblies;
