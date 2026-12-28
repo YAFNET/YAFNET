@@ -7,6 +7,7 @@ YetAnotherForum.NET Changelog
 * Topic: an error (e.g. of the database) while adding or removing a friend, ignoring a user, changing the reputation or marking an answer was hidden, the user only came back to the topic; the error page is shown now and the error is in the event log. The same for "Report Post", which said that the post is moderated
 * Event log: a feed that could not be created, and the number or the positions of the posts of a topic that could not be updated after a post was deleted or restored, are logged now (these errors were hidden)
 * Exceptions are no longer used for expected cases (e.g. the page name of every request to a controller, an unknown time zone, a quote of a deleted post); for extensions: `ToPageName` is `TryGetPageName` now
+* NuGet packages: Autofac 10.0.0 and Autofac.Extensions.DependencyInjection 12.0.0; for extensions: a plugin that calls RegisterDecorator or RegisterGenericDecorator of Autofac must be compiled again
 ## 🐞 Bug fixes
 * Images in posts and albums: a click could open another image of the post or album (e.g. image 12 instead of image 1), and an image with "instagram" in its address was opened as a page
 * Album images in posts ([albumimg]): the title and the alternative text were the number of the image, now its caption or file name

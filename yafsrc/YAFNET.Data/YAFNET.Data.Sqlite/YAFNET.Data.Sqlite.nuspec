@@ -21,7 +21,7 @@
 			<dependency id="YAFNET.Core" version="4.2.3" exclude="Build,Analyzers" />
 			<dependency id="YAFNET.Orm.Sqlite" version="1.2.0" exclude="Build,Analyzers" />
 			<dependency id="YAFNET.Types" version="4.2.3" exclude="Build,Analyzers" />
-			<dependency id="Autofac" version="9.3.5" exclude="Build,Analyzers" />
+			<dependency id="Autofac" version="10.0.0" exclude="Build,Analyzers" />
 			<dependency id="SourceGear.sqlite3" version="3.55.0" exclude="Build,Analyzers" />
 			<dependency id="System.Data.SQLite" version="2.0.5" exclude="Build,Analyzers" />
 			<dependency id="System.ComponentModel.Composition" version="11.0.1" exclude="Build,Analyzers" />
