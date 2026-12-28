@@ -2,7 +2,7 @@
 import AutoCloseTags from './autoCloseTags';
 import * as bootbox from '@w8tcha/bootbox';
 import Mentions from './mentions';
-import { editText } from './textEdit';
+import { editText, runEditCommand } from './textEdit';
 import IMentionOptions from './interfaces/IMentionOptions';
 
 const _global = (window /* browser */ || global /* node */) as any;
@@ -115,13 +115,11 @@ _global.yafEditor = class yafEditor {
         var textObj = this.Textarea();
         switch (command) {
             case 'undo':
-                // the undo history of the text field (the button has the focus after the click)
-                textObj.focus();
-                document.execCommand('undo');
+                // the undo history of the text field
+                runEditCommand(textObj, 'undo');
                 break;
             case 'redo':
-                textObj.focus();
-                document.execCommand('redo');
+                runEditCommand(textObj, 'redo');
                 break;
             case 'bold':
                 wrapSelection(textObj, '[b]', '[/b]');
@@ -274,14 +272,12 @@ _global.yafEditor = class yafEditor {
                 break;
             case 'cut':
                 if (getCurrentSelection(textObj)) {
-                    textObj.focus();
-                    document.execCommand('cut');
+                    runEditCommand(textObj, 'cut');
                 }
                 break;
             case 'copy':
                 if (getCurrentSelection(textObj)) {
-                    textObj.focus();
-                    document.execCommand('copy');
+                    runEditCommand(textObj, 'copy');
                 }
                 break;
             case 'paste':
