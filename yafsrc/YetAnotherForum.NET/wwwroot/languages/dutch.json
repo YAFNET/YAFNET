@@ -851,6 +851,10 @@
             "#text": "Importeert spamwoorden"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Bekijkt thema's"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Bekijkt onderwerpstatussen"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Het thema {0} verwijderen? Boards, forums en leden die het gebruiken, krijgen het standaardthema."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Thema van dit board"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Het thema bepaalt de kleuren en lettertypen van het forum. Met het voorbeeld ziet alleen u het forum in het thema, totdat u het voorbeeld beëindigt."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Het thema {0} is verwijderd."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Het thema {0} bestaat al."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Het thema kon niet worden opgeslagen. Het forum heeft schrijfrechten nodig voor de map css/themes, de fout staat in het gebeurtenislogboek."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Het bestand {0} is niet toegestaan in een themapakket."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Het thema {0} hoort bij YAF.NET en kan niet worden vervangen. Gebruik een andere naam in de package.json."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Het bestand is geen themapakket: een ZIP-bestand met het bestand bootstrap-forum.min.css is nodig."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "De naam van het thema ontbreekt of is ongeldig. Gebruik voor de naam in de package.json alleen letters, cijfers, - en _ (max. 50 tekens)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Het thema van het board is nu {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Het bestand is te groot (max. {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Het thema {0} is geüpload."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Geen voorbeeldafbeelding"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "U ziet een voorbeeld van het thema {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Voorbeeld beëindigen"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Een geüpload thema met dezelfde naam vervangen"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Thema instellen voor dit board"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Thema's"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Thema uploaden"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Themapakket (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "Een ZIP-bestand met de map van een thema: bootstrap-forum.min.css en een package.json met de naam, versie, auteur en website van het thema (max. {0} MB). Alle boards kunnen het thema gebruiken."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Topictags"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Thema's"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

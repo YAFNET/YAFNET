@@ -106,7 +106,7 @@ public class PageAccessEditModel : AdminPage
         ("ADMIN_ADMIN", "tachometer-alt", ["Admin_Admin"]),
         ("SETTINGS", "cogs", ["Admin_BoardAnnouncement", "Admin_Settings", "Admin_Forums", "Admin_EditForum",
             "Admin_EditCategory", "Admin_DeleteForum", "Admin_ReplaceWords", "Admin_BBCodes", "Admin_EditBBCode",
-            "Admin_TopicStatuses", "Admin_EditTopicStatus"]),
+            "Admin_TopicStatuses", "Admin_EditTopicStatus", "Admin_Themes"]),
         ("SPAM_PROTECTION", "shield-alt", ["Admin_SpamLog", "Admin_SpamWords", "Admin_BannedEmails", "Admin_BannedIps",
             "Admin_BannedNames", "Admin_BannedUserAgents", "Admin_BannedCountries"]),
         ("USERSANDROLES", "users", ["Admin_ProfileDefinitions", "Admin_AccessMasks", "Admin_EditAccessMask", "Admin_Groups",

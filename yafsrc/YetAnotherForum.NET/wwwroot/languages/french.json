@@ -851,6 +851,10 @@
             "#text": "Importe des mots de spam"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Consulte les thèmes"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Consulte les statuts des sujets"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Supprimer le thème {0} ? Les forums, les sections et les membres qui l'utilisent auront le thème par défaut."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Thème de ce forum"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Le thème définit les couleurs et les polices du forum. Avec l'aperçu, vous seul voyez le forum avec ce thème, jusqu'à ce que vous quittiez l'aperçu."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Le thème {0} a été supprimé."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Le thème {0} existe déjà."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Le thème n'a pas pu être enregistré. Le forum doit pouvoir écrire dans le dossier css/themes, l'erreur se trouve dans le journal des événements."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Le fichier {0} n'est pas autorisé dans un paquet de thème."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Le thème {0} fait partie de YAF.NET et ne peut pas être remplacé. Utilisez un autre nom dans le package.json."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Le fichier n'est pas un paquet de thème : il faut un fichier ZIP contenant le fichier bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Le nom du thème manque ou n'est pas valide. Utilisez uniquement des lettres, des chiffres, - et _ pour le nom dans le package.json (max. 50 caractères)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Le thème du forum est maintenant {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Le fichier est trop volumineux (max. {0} Mo)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Le thème {0} a été envoyé."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Pas d'image d'aperçu"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Vous voyez un aperçu du thème {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Quitter l'aperçu"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Remplacer un thème envoyé qui porte le même nom"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Définir le thème pour ce forum"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Thèmes"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Envoyer un thème"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Paquet du thème (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "Un fichier ZIP avec le dossier d'un thème : bootstrap-forum.min.css et un package.json avec le nom, la version, l'auteur et le site web du thème (max. {0} Mo). Tous les forums peuvent utiliser le thème."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Mots-clés des sujets"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Thèmes"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

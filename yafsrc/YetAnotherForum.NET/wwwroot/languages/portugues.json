@@ -851,6 +851,10 @@
             "#text": "Importa palavras de spam"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Vê os temas"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Vê os estados dos tópicos"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Eliminar o tema {0}? Os fóruns e membros que o usam ficam com o tema predefinido."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Tema deste fórum"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "O tema define as cores e os tipos de letra do fórum. Na pré-visualização, só você vê o fórum com o tema, até terminar a pré-visualização."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "O tema {0} foi eliminado."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "O tema {0} já existe."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Não foi possível guardar o tema. O fórum precisa de permissão de escrita na pasta css/themes, o erro está no registo de eventos."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "O ficheiro {0} não é permitido num pacote de tema."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "O tema {0} faz parte do YAF.NET e não pode ser substituído. Use outro nome no package.json."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "O ficheiro não é um pacote de tema: é necessário um ficheiro ZIP com o ficheiro bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "O nome do tema falta ou não é válido. Use apenas letras, dígitos, - e _ para o nome no package.json (máx. 50 caracteres)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "O tema do fórum é agora {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "O ficheiro é demasiado grande (máx. {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "O tema {0} foi enviado."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Sem imagem de pré-visualização"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Está a ver uma pré-visualização do tema {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Terminar pré-visualização"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Substituir um tema enviado com o mesmo nome"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Definir o tema para este fórum"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Temas"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Enviar tema"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Pacote do tema (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "Um ficheiro ZIP com a pasta de um tema: bootstrap-forum.min.css e um package.json com o nome, a versão, o autor e o site do tema (máx. {0} MB). Todos os fóruns podem usar o tema."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Etiquetas dos tópicos"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Temas"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

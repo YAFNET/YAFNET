@@ -30,7 +30,7 @@ npx yafnet-theme new mytheme --from cosmo
 npx yafnet-theme build
 ```
 
-Copy the folder `dist/mytheme` to the `wwwroot/css/themes` folder of your forum and select the theme in **Admin > Board Settings > Theme**.
+Zip the folder `dist/mytheme` and upload it in **Admin > Settings > Themes** of your forum (YAF.NET 4.2.4 or newer), or copy the folder to the `wwwroot/css/themes` folder. On the same page you can preview the theme and set it for the board.
 
 ## Commands
 
@@ -57,6 +57,9 @@ themes/mytheme/
 ├── _variables-email.scss         variables of the email templates (yaf theme only)
 ├── bootstrap-email.scss          main file of the email styles
 ├── bootstrap_email*.json         bootstrap-email configs (for the YAF.NET source build)
+├── package.json                  name, version, description, author and website of the theme
+├── preview-light.webp            optional: preview image in light mode, 800 x 500 (webp, png or jpg)
+├── preview-dark.webp             optional: preview image in dark mode
 └── yafnet-theme.json             the theme of the kit it was created from
 ```
 
@@ -66,10 +69,25 @@ The build creates:
 dist/mytheme/
 ├── bootstrap-forum.min.css
 ├── EmailTemplate.html
-└── DigestTopicTemplate.html
+├── DigestTopicTemplate.html
+├── package.json                  if the theme has one
+└── preview-light.webp, ...       if the theme has them
 ```
 
-All three files are needed by the forum.
+The first three files are needed by the forum. The `package.json` and the preview images are shown in **Admin > Settings > Themes**:
+
+```json
+{
+	"name": "mytheme",
+	"version": "1.0.0",
+	"description": "The colors of my website",
+	"author": "Jane Doe",
+	"homepage": "https://www.example.com/",
+	"license": "MIT"
+}
+```
+
+The `name` is the name of the theme folder in the forum: letters, digits, `-` and `_` only.
 
 `bootstrap-forum.scss` imports Bootstrap and the forum styles from the kit:
 

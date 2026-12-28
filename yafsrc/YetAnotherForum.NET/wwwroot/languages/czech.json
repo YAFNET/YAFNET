@@ -851,6 +851,10 @@
             "#text": "Importuje spamová slova"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Prohlíží motivy"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Prohlíží stavy témat"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Smazat motiv {0}? Fóra, sekce a členové, kteří jej používají, dostanou výchozí motiv."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Motiv tohoto fóra"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Motiv určuje barvy a písma fóra. V náhledu vidíte fórum s motivem jen vy, dokud náhled neukončíte."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Motiv {0} byl smazán."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Motiv {0} již existuje."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Motiv se nepodařilo uložit. Fórum potřebuje právo zápisu do složky css/themes, chyba je v protokolu událostí."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Soubor {0} není v balíčku motivu povolen."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Motiv {0} je součástí YAF.NET a nelze jej nahradit. Použijte v souboru package.json jiný název."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Soubor není balíček motivu: je potřeba soubor ZIP se souborem bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Název motivu chybí nebo je neplatný. V souboru package.json použijte jen písmena bez diakritiky, číslice, - a _ (max. 50 znaků)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Motiv fóra je nyní {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Soubor je příliš velký (max. {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Motiv {0} byl nahrán."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Bez náhledového obrázku"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Vidíte náhled motivu {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Ukončit náhled"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Nahradit nahraný motiv se stejným názvem"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Nastavit motiv pro toto fórum"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Motivy"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Nahrát motiv"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Balíček motivu (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "Soubor ZIP se složkou motivu: bootstrap-forum.min.css a package.json s názvem, verzí, autorem a webem motivu (max. {0} MB). Motiv mohou používat všechna fóra."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Štítky témat"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Motivy"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

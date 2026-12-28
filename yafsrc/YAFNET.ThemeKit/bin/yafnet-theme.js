@@ -39,7 +39,8 @@ Options:
   -h, --help          show this help
 
 A built theme is a folder <out>/<name> with bootstrap-forum.min.css, EmailTemplate.html and
-DigestTopicTemplate.html. Copy it to the wwwroot/css/themes folder of the forum.
+DigestTopicTemplate.html. Zip the folder and upload it in Admin > Themes of the forum, or copy it to the
+wwwroot/css/themes folder.
 
 The email templates are built with the .NET tool bootstrap-email
 (dotnet tool install --global BootstrapEmail.Net.Cli). Without it the prebuilt email templates of the
@@ -50,6 +51,16 @@ const sassOptions = {
 	// the themes import "bootstrap/scss/bootstrap" and the forum styles ("forum/chat.scss", ...) from here
 	loadPaths: [path.dirname(path.dirname(require.resolve('bootstrap/package.json'))), kitScss]
 };
+
+/**
+ * The files of a theme source which are part of the built theme: the information and the preview images are shown in
+ * Admin > Themes of the forum.
+ */
+const themeFiles = [
+	'package.json',
+	'LICENSE.md',
+	...['light', 'dark'].flatMap(mode => ['webp', 'png', 'jpg'].map(extension => `preview-${mode}.${extension}`))
+];
 
 class UserError extends Error {}
 
@@ -156,13 +167,19 @@ function newTheme(name, { themes, from }) {
 		path.join(destination, themeConfigFile),
 		`${JSON.stringify({ from, kitVersion: kitPackage.version }, null, '\t')}\n`);
 
+	fs.writeFileSync(
+		path.join(destination, 'package.json'),
+		`${JSON.stringify({ name, version: '1.0.0', description: '', author: '', homepage: '', license: '' }, null, '\t')}\n`);
+
 	console.log(`Created ${destination} from the theme ${from}.
 
 Next steps:
   1. Change the variables in ${path.join(destination, '_variables.scss')}
      (Bootstrap variables, e.g. $primary, $font-family-sans-serif, $border-radius)
-  2. Build the theme:   npx yafnet-theme build ${name}
-  3. Copy the folder dist/${name} to the wwwroot/css/themes folder of your forum`);
+  2. Enter the author, website and version of the theme in ${path.join(destination, 'package.json')}
+  3. Build the theme:   npx yafnet-theme build ${name}
+  4. Zip the folder dist/${name} and upload it in Admin > Themes of your forum
+     (or copy the folder to the wwwroot/css/themes folder of the forum)`);
 }
 
 async function buildCss(themesFolder, name, out) {
@@ -208,10 +225,12 @@ Change these imports to:
 
 	fs.writeFileSync(destination, minified.styles);
 
-	const license = path.join(themesFolder, name, 'LICENSE.md');
+	for (const file of themeFiles) {
+		const sourceFile = path.join(themesFolder, name, file);
 
-	if (fs.existsSync(license)) {
-		fs.copyFileSync(license, path.join(out, name, 'LICENSE.md'));
+		if (fs.existsSync(sourceFile)) {
+			fs.copyFileSync(sourceFile, path.join(out, name, file));
+		}
 	}
 
 	console.log(`${destination} (${Math.round(minified.styles.length / 1024)} KB)`);

@@ -41,6 +41,8 @@ namespace YAF.Tests.UITests.Mockup;
 /// The screenshots of the app (main.webp, forum.webp, topic.webp and admin.webp, 2560x1440 as in the manifest.json,
 /// shown in the README as well) are written to wwwroot/assets of YetAnotherForum.NET, or to the folder of the
 /// YAF_MOCKUP_ASSETS environment variable.
+/// The preview images of the themes (preview-light.webp and preview-dark.webp, 800x500, shown in Admin > Themes) are
+/// written to the folders in wwwroot/css/themes of YetAnotherForum.NET, with the css files of these folders.
 /// The scenario (database) is Sqlite, set YAF_MOCKUP_SCENARIO to use another one (e.g. SqlServer).
 /// Uses the same port as the ui tests, so it can not run at the same time.
 /// </para>
@@ -424,6 +426,73 @@ public class WebsiteMockupGenerator
         await TestContext.Progress.WriteLineAsync("📸 screenshots taken");
 
         await this.TakeAssetScreenshotsAsync(storageState, showcaseTopic);
+        await this.TakeThemeScreenshotsAsync(storageState);
+    }
+
+    /// <summary>
+    /// Takes the preview images of the themes: the board index in the light and in the dark mode.
+    /// </summary>
+    private async Task TakeThemeScreenshotsAsync(string storageState)
+    {
+        var themes = WebRootFolder("css", "themes");
+
+        foreach (var theme in Directory.GetDirectories(themes).OrderBy(folder => folder))
+        {
+            var name = Path.GetFileName(theme);
+            var css = await File.ReadAllTextAsync(Path.Combine(theme, "bootstrap-forum.min.css"));
+
+            foreach (var mode in new[] { "light", "dark" })
+            {
+                var png = $"theme-{name}-{mode}.png";
+
+                await this.ScreenshotAsync(
+                    storageState,
+                    png,
+                    new ViewportSize { Width = 1280, Height = 800 },
+                    false,
+                    async page =>
+                    {
+                        await page.Context.AddCookiesAsync(
+                            [new Cookie { Name = "YAF-Theme", Value = mode, Url = this.settings.TestForumUrl }]);
+
+                        // the board keeps its theme, only the style sheet is replaced
+                        await page.RouteAsync(
+                            "**/css/themes/*/bootstrap-forum.min.css*",
+                            route => route.FulfillAsync(
+                                new RouteFulfillOptions { ContentType = "text/css; charset=utf-8", Body = css }));
+
+                        await page.GotoAsync(this.settings.TestForumUrl);
+
+                        Assert.That(
+                            await page.Locator("html").GetAttributeAsync("data-bs-theme"),
+                            Is.EqualTo(mode),
+                            "The color mode was not set");
+                    });
+
+                await this.SaveAsWebpAsync(
+                    Path.Combine(this.workDirectory, png),
+                    Path.Combine(theme, $"preview-{mode}.webp"),
+                    800);
+            }
+        }
+
+        await TestContext.Progress.WriteLineAsync($"🎨 preview images of the themes saved in {themes}");
+    }
+
+    /// <summary>
+    /// Gets a folder in the wwwroot of YetAnotherForum.NET.
+    /// </summary>
+    /// <param name="folders">The folders below wwwroot.</param>
+    /// <returns>The full path.</returns>
+    private static string WebRootFolder(params string[] folders)
+    {
+        // bin/Debug/net10.0 of the ui tests > yafsrc
+        return Path.GetFullPath(
+            Path.Combine(
+            [
+                TestContext.CurrentContext.TestDirectory, "..", "..", "..", "..", "..", "YetAnotherForum.NET", "wwwroot",
+                .. folders
+            ]));
     }
 
     /// <summary>
@@ -436,12 +505,7 @@ public class WebsiteMockupGenerator
 
         if (string.IsNullOrWhiteSpace(assets))
         {
-            // bin/Debug/net10.0 of the ui tests > yafsrc
-            assets = Path.GetFullPath(
-                Path.Combine(
-                    TestContext.CurrentContext.TestDirectory,
-                    "..", "..", "..", "..", "..",
-                    "YetAnotherForum.NET", "wwwroot", "assets"));
+            assets = WebRootFolder("assets");
         }
 
         Assert.That(Directory.Exists(assets), Is.True, $"The assets folder {assets} does not exist");
@@ -479,7 +543,8 @@ public class WebsiteMockupGenerator
     /// </summary>
     /// <param name="png">The path of the png.</param>
     /// <param name="webp">The path of the webp.</param>
-    private async Task SaveAsWebpAsync(string png, string webp)
+    /// <param name="width">The width of the webp, the width of the png if it is not set.</param>
+    private async Task SaveAsWebpAsync(string png, string webp, int? width = null)
     {
         await using var context = await this.fixture.Context.Browser!.NewContextAsync();
 
@@ -487,20 +552,23 @@ public class WebsiteMockupGenerator
 
         var dataUrl = await page.EvaluateAsync<string>(
                           """
-                          async png => {
+                          async ([png, width]) => {
                               const image = new Image();
                               image.src = 'data:image/png;base64,' + png;
                               await image.decode();
 
                               const canvas = document.createElement('canvas');
-                              canvas.width = image.naturalWidth;
-                              canvas.height = image.naturalHeight;
-                              canvas.getContext('2d').drawImage(image, 0, 0);
+                              canvas.width = Number(width) || image.naturalWidth;
+                              canvas.height = Math.round(image.naturalHeight * canvas.width / image.naturalWidth);
+
+                              const context = canvas.getContext('2d');
+                              context.imageSmoothingQuality = 'high';
+                              context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
                               return canvas.toDataURL('image/webp', 0.85);
                           }
                           """,
-                          Convert.ToBase64String(await File.ReadAllBytesAsync(png)));
+                          new[] { Convert.ToBase64String(await File.ReadAllBytesAsync(png)), $"{width}" });
 
         Assert.That(dataUrl, Does.StartWith("data:image/webp;base64,"), $"{png} was not converted to webp");
 

@@ -851,6 +851,10 @@
             "#text": "Nhập các từ spam"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Xem các giao diện"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Đang xem trạng thái chủ đề"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Xóa giao diện {0}? Các diễn đàn và thành viên đang dùng nó sẽ dùng giao diện mặc định."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Giao diện của diễn đàn này"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Giao diện quyết định màu sắc và phông chữ của diễn đàn. Khi xem trước, chỉ bạn thấy diễn đàn với giao diện này cho đến khi bạn kết thúc xem trước."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Đã xóa giao diện {0}."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Giao diện {0} đã tồn tại."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Không thể lưu giao diện. Diễn đàn cần quyền ghi vào thư mục css/themes, lỗi có trong nhật ký sự kiện."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Tệp {0} không được phép có trong gói giao diện."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Giao diện {0} có sẵn trong YAF.NET và không thể thay thế. Hãy dùng tên khác trong package.json."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Tệp không phải là gói giao diện: cần tệp ZIP có tệp bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Tên giao diện bị thiếu hoặc không hợp lệ. Chỉ dùng chữ cái không dấu, chữ số, - và _ cho tên trong package.json (tối đa 50 ký tự)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Giao diện của diễn đàn hiện là {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Tệp quá lớn (tối đa {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Đã tải lên giao diện {0}."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Không có ảnh xem trước"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Bạn đang xem trước giao diện {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Kết thúc xem trước"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Thay thế giao diện đã tải lên có cùng tên"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Đặt giao diện cho diễn đàn này"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Giao diện"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Tải giao diện lên"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Gói giao diện (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "Tệp ZIP chứa thư mục của giao diện: bootstrap-forum.min.css và package.json có tên, phiên bản, tác giả và trang web của giao diện (tối đa {0} MB). Mọi diễn đàn đều có thể dùng giao diện này."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Thẻ chủ đề"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Giao diện"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

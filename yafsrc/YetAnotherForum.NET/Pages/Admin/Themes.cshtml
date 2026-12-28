@@ -1,0 +1,145 @@
+﻿@page "{handler?}"
+@using YAF.Core.Helpers
+@using YAF.Core.Utilities
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Web.HtmlHelpers
+@model ThemesModel
+
+<form method="post" class="admin-themes">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">
+            @Html.Icon("palette")@Html.LocalizedText("ADMIN_THEMES", "TITLE")
+            <span class="badge text-bg-secondary align-middle ms-1">@Model.Themes.Count</span>
+        </h2>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            @if (Model.CanManage)
+            {
+                <button type="button" id="UploadTheme"
+                        Icon="upload"
+                        button-style="Primary"
+                        button-size="Small"
+                        bs-toggle="ajax-modal"
+                        bs-target-url="@Url.Page("Themes", "Upload")"
+                        text-localized-tag="UPLOAD" text-localized-page="ADMIN_THEMES"></button>
+            }
+        </div>
+    </div>
+
+    <p class="text-body-secondary">@Html.LocalizedText("ADMIN_THEMES", "INFO")</p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 mb-3">
+        @foreach (var theme in Model.Themes)
+        {
+            var isBoardTheme = Model.IsBoardTheme(theme.Name);
+
+            // light and dark side by side with a diagonal cut (css only), a theme with one image shows it without the cut
+            var images = new[] { (Mode: "light", File: theme.PreviewLight), (Mode: "dark", File: theme.PreviewDark) }
+                .Where(x => x.File != null).ToList();
+
+            <div class="col">
+                <div class="card h-100 theme-card@(isBoardTheme ? " border-primary" : null)" data-theme-name="@theme.Name">
+                    @if (images.Count > 0)
+                    {
+                        <div class="card-img-top theme-image@(images.Count > 1 ? " theme-image-split" : null)">
+                            @foreach (var (mode, file) in images)
+                            {
+                                <img src="~/css/themes/@theme.Name/@file" asp-append-version="true"
+                                     class="theme-image-@mode" loading="lazy" width="800" height="500"
+                                     alt="@theme.Name (@Html.LocalizedText("THEME_MODE", mode.ToUpperInvariant()))" />
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="card-img-top theme-image theme-image-none">
+                            @Html.Icon("palette", marginEnd: false)
+                            <span>@Html.LocalizedText("ADMIN_THEMES", "NO_IMAGE")</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h3 class="h5 card-title d-flex flex-wrap align-items-center gap-2">
+                            <span class="theme-name">@theme.Name</span>
+                            @if (theme.Version != null)
+                            {
+                                <span class="badge bg-body-tertiary text-body-emphasis border">@theme.Version</span>
+                            }
+                            @if (isBoardTheme)
+                            {
+                                <span class="badge text-bg-primary">@Html.Icon("check")@Html.LocalizedText("ADMIN_THEMES", "CURRENT")</span>
+                            }
+                        </h3>
+                        @if (theme.Description != null)
+                        {
+                            <p class="card-text mb-2">@theme.Description</p>
+                        }
+                        <div class="d-flex flex-wrap column-gap-3 small text-body-secondary">
+                            @if (theme.Author != null)
+                            {
+                                <span>@Html.Icon("user")@theme.Author</span>
+                            }
+                            @if (theme.Homepage != null)
+                            {
+                                <span class="text-break">
+                                    @Html.Icon("globe")<a href="@theme.Homepage" target="_blank" rel="noopener nofollow">@(new Uri(theme.Homepage).Host)</a>
+                                </span>
+                            }
+                            @if (theme.License != null)
+                            {
+                                <span>@Html.Icon("scale-balanced")@theme.License</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-footer d-flex flex-wrap gap-2">
+                        @if (!isBoardTheme)
+                        {
+                            <button button-style="Primary"
+                                    button-size="Small"
+                                    asp-page-handler="Set"
+                                    asp-route-theme="@theme.Name"
+                                    Icon="check"
+                                    text-localized-tag="SET" text-localized-page="ADMIN_THEMES"></button>
+                        }
+                        <button button-style="Info"
+                                button-size="Small"
+                                asp-page-handler="Preview"
+                                asp-route-theme="@theme.Name"
+                                data-scroll-top="true"
+                                Icon="eye"
+                                text-localized-tag="PREVIEW" text-localized-page="POSTMESSAGE"></button>
+                        <a button-style="Secondary"
+                           button-size="Small"
+                           asp-page="@ForumPages.Admin_Themes.GetPageName()"
+                           asp-page-handler="Download"
+                           asp-route-theme="@theme.Name"
+                           Icon="download"
+                           text-localized-tag="DOWNLOAD" text-localized-page="COMMON"></a>
+                        @if (Model.CanManage && !theme.IsIncluded && !isBoardTheme)
+                        {
+                            <button button-style="Danger"
+                                    button-size="Small"
+                                    asp-page-handler="Delete"
+                                    asp-route-theme="@theme.Name"
+                                    Icon="trash"
+                                    text-localized-tag="DELETE" text-localized-page="COMMON"
+                                    bs-toggle="confirm"
+                                    data-title="@Model.GetTextFormatted("CONFIRM_DELETE", theme.Name)"
+                                    data-yes="@Html.LocalizedText("YES")"
+                                    data-no="@Html.LocalizedText("NO")"></button>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.ModalNotifyJs()));
+
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(
+            JavaScriptBlocks.DialogFunctionsJs(JavaScriptBlocks.ToolTipJs)))
+    </script>
+}

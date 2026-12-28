@@ -851,6 +851,10 @@
             "#text": "Impordib rämpspostisõnu"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Vaatab kujundusi"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Vaatab teemade olekuid"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Kas kustutada kujundus {0}? Foorumid, alafoorumid ja liikmed, kes seda kasutavad, saavad vaikekujunduse."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Selle foorumi kujundus"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Kujundus määrab foorumi värvid ja fondid. Eelvaates näete foorumit selle kujundusega ainult teie, kuni eelvaate lõpetate."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Kujundus {0} on kustutatud."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Kujundus {0} on juba olemas."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Kujundust ei saanud salvestada. Foorum vajab kirjutusõigust kausta css/themes, viga on sündmuste logis."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Fail {0} ei ole kujunduse paketis lubatud."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Kujundus {0} kuulub YAF.NET-i juurde ja seda ei saa asendada. Kasutage package.json failis teist nime."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Fail ei ole kujunduse pakett: vaja on ZIP-faili, milles on fail bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Kujunduse nimi puudub või on vigane. Kasutage package.json faili nimes ainult tähti, numbreid, - ja _ (max 50 märki)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Foorumi kujundus on nüüd {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Fail on liiga suur (max {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Kujundus {0} on üles laaditud."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Eelvaate pilt puudub"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Näete kujunduse {0} eelvaadet."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Lõpeta eelvaade"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Asenda sama nimega üleslaaditud kujundus"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Määra selle foorumi kujunduseks"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kujundused"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Laadi kujundus üles"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Kujunduse pakett (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "ZIP-fail kujunduse kaustaga: bootstrap-forum.min.css ja package.json, milles on kujunduse nimi, versioon, autor ja veebileht (max {0} MB). Kujundust saavad kasutada kõik foorumid."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Teemasildid"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Kujundused"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

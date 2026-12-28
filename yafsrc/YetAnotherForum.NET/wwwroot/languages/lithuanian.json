@@ -851,6 +851,10 @@
             "#text": "Importuoja šlamšto žodžius"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Peržiūri išvaizdos temas"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Peržiūri temų būsenas"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ištrinti išvaizdos temą {0}? Ją naudojantys forumai ir nariai gaus numatytąją."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Šio forumo išvaizda"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Išvaizdos tema nustato forumo spalvas ir šriftus. Peržiūroje forumą su šia tema matote tik jūs, kol užbaigsite peržiūrą."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Išvaizdos tema {0} ištrinta."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Išvaizdos tema {0} jau yra."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Temos išsaugoti nepavyko. Forumui reikia rašymo teisės aplanke css/themes, klaida įrašyta įvykių žurnale."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Failas {0} neleidžiamas išvaizdos temos pakete."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Išvaizdos tema {0} yra YAF.NET dalis ir jos pakeisti negalima. Faile package.json naudokite kitą pavadinimą."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Failas nėra išvaizdos temos paketas: reikia ZIP failo su failu bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Temos pavadinimo nėra arba jis netinkamas. Faile package.json pavadinimui naudokite tik lotyniškas raides, skaitmenis, - ir _ (iki 50 simbolių)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Forumo išvaizdos tema dabar yra {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Failas per didelis (iki {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Išvaizdos tema {0} įkelta."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Nėra peržiūros paveikslėlio"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Matote išvaizdos temos {0} peržiūrą."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Baigti peržiūrą"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Pakeisti įkeltą temą tuo pačiu pavadinimu"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Nustatyti šio forumo išvaizdą"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Temos (išvaizda)"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Įkelti išvaizdos temą"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Išvaizdos temos paketas (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "ZIP failas su temos aplanku: bootstrap-forum.min.css ir package.json su temos pavadinimu, versija, autoriumi ir svetaine (iki {0} MB). Temą gali naudoti visi forumai."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Temų žymos"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Temos (išvaizda)"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

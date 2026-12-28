@@ -594,4 +594,12 @@ public static partial class ForumLog
     /// <param name="topicId">The topic id.</param>
     [LoggerMessage(EventId = 10064, Level = LogLevel.Warning, Message = "The positions of the posts of the topic {TopicId} could not be updated")]
     public static partial void PostPositionsFailed(this ILogger logger, Exception exception, int topicId);
+
+    /// <summary>
+    /// Logs that the files of an uploaded theme could not be saved.
+    /// </summary>
+    /// <param name="logger">The logger.</param>
+    /// <param name="exception">The exception.</param>
+    [LoggerMessage(EventId = 10065, Level = LogLevel.Error, Message = "The uploaded theme could not be saved")]
+    public static partial void ThemeNotSaved(this ILogger logger, Exception exception);
 }

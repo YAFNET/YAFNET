@@ -1706,3 +1706,59 @@
         background-color: var(--bs-primary);
     }
 }
+
+// Admin themes
+.admin-themes {
+    .theme-image {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 8 / 5;
+        border-bottom: var(--bs-card-border-width) solid var(--bs-card-border-color);
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+    }
+
+    // light on the left, dark on the right of a diagonal line
+    .theme-image-split {
+        --theme-split-top: 60%;
+        --theme-split-bottom: 40%;
+
+        .theme-image-dark {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(var(--theme-split-top) 0, 100% 0, 100% 100%, var(--theme-split-bottom) 100%);
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: var(--bs-primary);
+            clip-path: polygon(calc(var(--theme-split-top) - 1.5px) 0, calc(var(--theme-split-top) + 1.5px) 0, calc(var(--theme-split-bottom) + 1.5px) 100%, calc(var(--theme-split-bottom) - 1.5px) 100%);
+        }
+    }
+
+    .theme-image-none {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        color: var(--bs-secondary-color);
+        background-color: var(--bs-tertiary-bg);
+
+        i {
+            font-size: 2.5rem;
+        }
+    }
+
+    .theme-name {
+        text-transform: capitalize;
+    }
+}

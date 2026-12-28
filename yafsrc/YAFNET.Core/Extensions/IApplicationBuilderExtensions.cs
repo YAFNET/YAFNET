@@ -93,8 +93,10 @@ public static class IApplicationBuilderExtensions
                         : "public, max-age=604800";
 
                     // an svg file opened on its own is a page of the forum: no scripts and no other files in it
-                    // (uploaded logos are sanitized too)
-                    if (ctx.File.Name.EndsWith(".svg", StringComparison.OrdinalIgnoreCase))
+                    // (uploaded logos are sanitized too), the same for the mail templates of the uploaded themes
+                    if (ctx.File.Name.EndsWith(".svg", StringComparison.OrdinalIgnoreCase)
+                        || (ctx.File.Name.EndsWith(".html", StringComparison.OrdinalIgnoreCase)
+                            && ctx.Context.Request.Path.StartsWithSegments("/css/themes", StringComparison.OrdinalIgnoreCase)))
                     {
                         // the inline styles are the colors of the image (logos of Illustrator use a style
                         // element), scripts stay blocked

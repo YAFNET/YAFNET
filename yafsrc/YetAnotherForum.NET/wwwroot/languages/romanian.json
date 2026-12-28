@@ -851,6 +851,10 @@
             "#text": "Importă cuvinte spam"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Vizualizează temele vizuale"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Vizualizează stările subiectelor"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ștergi tema {0}? Forumurile și membrii care o folosesc vor primi tema implicită."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Tema acestui forum"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Tema vizuală stabilește culorile și fonturile forumului. În previzualizare doar tu vezi forumul cu această temă, până când închei previzualizarea."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Tema {0} a fost ștearsă."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Tema {0} există deja."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Tema nu a putut fi salvată. Forumul are nevoie de drept de scriere în dosarul css/themes, eroarea este în jurnalul de evenimente."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Fișierul {0} nu este permis într-un pachet de temă."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Tema {0} face parte din YAF.NET și nu poate fi înlocuită. Folosește alt nume în package.json."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Fișierul nu este un pachet de temă: este nevoie de un fișier ZIP cu fișierul bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Numele temei lipsește sau nu este valid. Folosește doar litere, cifre, - și _ pentru numele din package.json (max. 50 de caractere)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Tema forumului este acum {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Fișierul este prea mare (max. {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Tema {0} a fost încărcată."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Fără imagine de previzualizare"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Vezi o previzualizare a temei {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Încheie previzualizarea"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Înlocuiește o temă încărcată cu același nume"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Setează tema pentru acest forum"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Teme vizuale"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Încarcă o temă"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Pachetul temei (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "Un fișier ZIP cu dosarul unei teme: bootstrap-forum.min.css și un package.json cu numele, versiunea, autorul și site-ul temei (max. {0} MB). Toate forumurile pot folosi tema."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Etichetele subiectelor"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Teme vizuale"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

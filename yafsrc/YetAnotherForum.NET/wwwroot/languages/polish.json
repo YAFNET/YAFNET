@@ -851,6 +851,10 @@
             "#text": "Importuje słowa spamu"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Przegląda motywy"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Przegląda statusy tematów"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Usunąć motyw {0}? Fora, działy i użytkownicy, którzy go używają, otrzymają motyw domyślny."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Motyw tego forum"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Motyw określa kolory i czcionki forum. W podglądzie tylko Ty widzisz forum z tym motywem, dopóki nie zakończysz podglądu."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Motyw {0} został usunięty."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Motyw {0} już istnieje."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Nie udało się zapisać motywu. Forum potrzebuje prawa zapisu w folderze css/themes, błąd jest w dzienniku zdarzeń."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Plik {0} nie jest dozwolony w pakiecie motywu."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Motyw {0} jest częścią YAF.NET i nie można go zastąpić. Użyj innej nazwy w package.json."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Plik nie jest pakietem motywu: potrzebny jest plik ZIP z plikiem bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Brak nazwy motywu lub jest nieprawidłowa. W nazwie w package.json używaj tylko liter bez znaków diakrytycznych, cyfr, - i _ (maks. 50 znaków)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Motyw forum to teraz {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Plik jest za duży (maks. {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Motyw {0} został przesłany."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Brak obrazu podglądu"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Widzisz podgląd motywu {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Zakończ podgląd"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Zastąp przesłany motyw o tej samej nazwie"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Ustaw motyw dla tego forum"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Motywy"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Prześlij motyw"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Pakiet motywu (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "Plik ZIP z folderem motywu: bootstrap-forum.min.css oraz package.json z nazwą, wersją, autorem i stroną internetową motywu (maks. {0} MB). Motywu mogą używać wszystkie fora."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Tagi tematów"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Motywy"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

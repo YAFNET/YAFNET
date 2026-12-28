@@ -851,6 +851,10 @@
             "#text": "Importerer spam-ord"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Ser temaer"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Ser emnestatusser"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Slet temaet {0}? Boards, fora og medlemmer, der bruger det, får standardtemaet."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Dette boards tema"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Temaet bestemmer forummets farver og skrifttyper. I forhåndsvisningen er det kun dig, der ser forummet med temaet, indtil du afslutter den."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Temaet {0} er slettet."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Temaet {0} findes allerede."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Temaet kunne ikke gemmes. Forummet skal have skriveadgang til mappen css/themes, fejlen står i hændelsesloggen."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Filen {0} er ikke tilladt i en temapakke."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Temaet {0} følger med YAF.NET og kan ikke erstattes. Brug et andet navn i package.json."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Filen er ikke en temapakke: Der kræves en ZIP-fil med filen bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Temaets navn mangler eller er ugyldigt. Brug kun bogstaver, tal, - og _ til navnet i package.json (maks. 50 tegn)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Boardets tema er nu {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Filen er for stor (maks. {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Temaet {0} er uploadet."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Intet eksempelbillede"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Du ser en forhåndsvisning af temaet {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Afslut forhåndsvisning"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Erstat et uploadet tema med samme navn"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Brug temaet til dette board"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Temaer"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Upload tema"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Temapakke (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "En ZIP-fil med mappen til et tema: bootstrap-forum.min.css og en package.json med temaets navn, version, forfatter og websted (maks. {0} MB). Alle boards kan bruge temaet."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Emne-tags"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Temaer"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

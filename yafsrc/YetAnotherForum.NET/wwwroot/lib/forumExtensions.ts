@@ -31,7 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	// handle scroll position on form submit
 	document.querySelectorAll<HTMLButtonElement>('button[type="submit"]').forEach(button => {
-		if (button.closest('form')) {
+		// data-scroll-top: the next page is another one and starts at the top
+		if (button.closest('form') && !button.hasAttribute('data-scroll-top')) {
 			button.addEventListener('click', handleSubmit);
 		};
 	});

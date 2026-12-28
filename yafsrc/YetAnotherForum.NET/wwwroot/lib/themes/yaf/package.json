@@ -1,0 +1,8 @@
+{
+	"name": "yaf",
+	"version": "4.2.3",
+	"description": "The default theme of YAF.NET",
+	"author": "Ingo Herbote",
+	"homepage": "https://www.yetanotherforum.net/",
+	"license": "Apache-2.0"
+}

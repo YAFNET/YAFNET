@@ -1,0 +1,8 @@
+{
+	"name": "bootstrap",
+	"version": "5.3.9",
+	"description": "Plain Bootstrap",
+	"author": "The Bootstrap Authors",
+	"homepage": "https://getbootstrap.com/",
+	"license": "MIT"
+}

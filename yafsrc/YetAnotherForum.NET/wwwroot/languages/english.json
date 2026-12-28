@@ -851,6 +851,10 @@
                     "#text": "Imports spam words"
                 },
                 {
+                    "@tag": "ADMIN_THEMES",
+                    "#text": "Views themes"
+                },
+                {
                     "@tag": "ADMIN_TOPICSTATUSES",
                     "#text": "Views topic statuses"
                 },
@@ -8878,6 +8882,99 @@
             ]
         },
         {
+            "@name": "ADMIN_THEMES",
+            "Resource": [
+                {
+                    "@tag": "CONFIRM_DELETE",
+                    "#text": "Delete the theme {0}? Boards, forums and members that use it get the default theme."
+                },
+                {
+                    "@tag": "CURRENT",
+                    "#text": "Theme of this board"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "The theme sets the colors and fonts of the forum. With the preview only you see the forum in the theme, until you end the preview."
+                },
+                {
+                    "@tag": "MSG_DELETED",
+                    "#text": "The theme {0} has been deleted."
+                },
+                {
+                    "@tag": "MSG_EXISTS",
+                    "#text": "The theme {0} already exists."
+                },
+                {
+                    "@tag": "MSG_FAILED",
+                    "#text": "The theme could not be saved. The forum needs write access to the folder css/themes, the event log has the error."
+                },
+                {
+                    "@tag": "MSG_FILE_TYPE",
+                    "#text": "The file {0} is not allowed in a theme package."
+                },
+                {
+                    "@tag": "MSG_INCLUDED",
+                    "#text": "The theme {0} is included in YAF.NET and can't be replaced. Use another name in the package.json."
+                },
+                {
+                    "@tag": "MSG_INVALID",
+                    "#text": "The file is not a theme package: a ZIP file with the file bootstrap-forum.min.css is needed."
+                },
+                {
+                    "@tag": "MSG_NAME",
+                    "#text": "The name of the theme is missing or invalid. Use only letters, digits, - and _ for the name in the package.json (max. 50 characters)."
+                },
+                {
+                    "@tag": "MSG_SET",
+                    "#text": "The theme of the board is {0} now."
+                },
+                {
+                    "@tag": "MSG_TOO_BIG",
+                    "#text": "The file is too big (max. {0} MB)."
+                },
+                {
+                    "@tag": "MSG_UPLOADED",
+                    "#text": "The theme {0} has been uploaded."
+                },
+                {
+                    "@tag": "NO_IMAGE",
+                    "#text": "No preview image"
+                },
+                {
+                    "@tag": "PREVIEW_ACTIVE",
+                    "#text": "You see a preview of the theme {0}."
+                },
+                {
+                    "@tag": "PREVIEW_END",
+                    "#text": "End preview"
+                },
+                {
+                    "@tag": "REPLACE",
+                    "#text": "Replace an uploaded theme with the same name"
+                },
+                {
+                    "@tag": "SET",
+                    "#text": "Set theme for this board"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Themes"
+                },
+                {
+                    "@tag": "UPLOAD",
+                    "#text": "Upload theme"
+                },
+                {
+                    "@tag": "UPLOAD_FILE",
+                    "#text": "Theme package (ZIP)"
+                },
+                {
+                    "@tag": "UPLOAD_HELP",
+                    "#text": "A ZIP file with the folder of a theme: bootstrap-forum.min.css and a package.json with the name, version, author and website of the theme (max. {0} MB). All boards can use the theme."
+                }
+            ]
+        },
+        {
             "@name": "ADMIN_TOPICSTATUSES",
             "Resource": [
                 {
@@ -9387,6 +9484,10 @@
                 {
                     "@tag": "ADMIN_TAGS",
                     "#text": "Topic Tags"
+                },
+                {
+                    "@tag": "ADMIN_THEMES",
+                    "#text": "Themes"
                 },
                 {
                     "@tag": "ADMIN_TOPICSTATUSES",

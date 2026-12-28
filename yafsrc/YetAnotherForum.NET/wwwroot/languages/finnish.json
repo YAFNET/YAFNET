@@ -851,6 +851,10 @@
             "#text": "Tuo roskapostisanoja"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Katselee teemoja"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Katselee aiheiden tiloja"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Poistetaanko teema {0}? Foorumit, alueet ja jäsenet, jotka käyttävät sitä, saavat oletusteeman."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Tämän foorumin teema"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Teema määrää foorumin värit ja fontit. Esikatselussa vain sinä näet foorumin teemalla, kunnes lopetat esikatselun."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Teema {0} on poistettu."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Teema {0} on jo olemassa."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Teemaa ei voitu tallentaa. Foorumi tarvitsee kirjoitusoikeuden kansioon css/themes, virhe on tapahtumalokissa."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Tiedostoa {0} ei sallita teemapaketissa."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Teema {0} kuuluu YAF.NETiin, eikä sitä voi korvata. Käytä package.json-tiedostossa toista nimeä."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Tiedosto ei ole teemapaketti: tarvitaan ZIP-tiedosto, jossa on tiedosto bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Teeman nimi puuttuu tai on virheellinen. Käytä package.json-tiedoston nimessä vain kirjaimia, numeroita, - ja _ (enintään 50 merkkiä)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Foorumin teema on nyt {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Tiedosto on liian suuri (enintään {0} Mt)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Teema {0} on ladattu."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Ei esikatselukuvaa"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Näet teeman {0} esikatselun."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Lopeta esikatselu"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Korvaa samanniminen ladattu teema"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Aseta tämän foorumin teemaksi"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Teemat"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Lataa teema"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Teemapaketti (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "ZIP-tiedosto, jossa on teeman kansio: bootstrap-forum.min.css ja package.json, jossa on teeman nimi, versio, tekijä ja verkkosivusto (enintään {0} Mt). Kaikki foorumit voivat käyttää teemaa."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Aiheiden tunnisteet"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Teemat"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

@@ -1,0 +1,40 @@
+﻿@using YAF.Core.Context
+@using YAF.Core.Extensions
+@using YAF.Core.Helpers
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Web.HtmlHelpers
+
+@inject BoardContext Current
+
+@* the notice while an admin previews a theme (Admin > Themes) *@
+@{
+    var theme = ThemePackageHelper.GetPreview(Current);
+
+    if (theme is null)
+    {
+        return;
+    }
+}
+
+<form method="post" class="alert alert-info d-flex flex-wrap align-items-center justify-content-between gap-2" id="ThemePreview">
+    <span>
+        @Html.Icon("palette")@string.Format(Current.Get<ILocalization>().GetText("ADMIN_THEMES", "PREVIEW_ACTIVE"), theme)
+    </span>
+    <span class="d-flex flex-wrap gap-2">
+        <button button-style="Primary"
+                button-size="Small"
+                asp-page="@ForumPages.Admin_Themes.GetPageName()"
+                asp-page-handler="Set"
+                asp-route-theme="@theme"
+                Icon="check"
+                text-localized-tag="SET" text-localized-page="ADMIN_THEMES"></button>
+        <button button-style="Secondary"
+                button-size="Small"
+                asp-page="@ForumPages.Admin_Themes.GetPageName()"
+                asp-page-handler="EndPreview"
+                Icon="xmark"
+                text-localized-tag="PREVIEW_END" text-localized-page="ADMIN_THEMES"></button>
+    </span>
+</form>

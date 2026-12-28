@@ -851,6 +851,10 @@
             "#text": "Importiert Spam-Wörter"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Betrachtet die Themes"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Betrachtet die Themenstatus"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Das Theme {0} löschen? Boards, Foren und Mitglieder, die es verwenden, bekommen das Standard-Theme."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Theme dieses Boards"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Das Theme legt die Farben und Schriften des Forums fest. Mit der Vorschau siehst nur du das Forum im gewählten Theme, bis du die Vorschau beendest."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Das Theme {0} wurde gelöscht."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Das Theme {0} gibt es bereits."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Das Theme konnte nicht gespeichert werden. Das Forum braucht Schreibrechte für den Ordner css/themes, der Fehler steht im Ereignisprotokoll."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Die Datei {0} ist in einem Theme-Paket nicht erlaubt."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Das Theme {0} gehört zu YAF.NET und kann nicht ersetzt werden. Verwende einen anderen Namen in der package.json."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Die Datei ist kein Theme-Paket: Eine ZIP-Datei mit der Datei bootstrap-forum.min.css wird benötigt."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Der Name des Themes fehlt oder ist ungültig. Verwende für den Namen in der package.json nur Buchstaben, Ziffern, - und _ (max. 50 Zeichen)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Das Theme des Boards ist jetzt {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Die Datei ist zu groß (max. {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Das Theme {0} wurde hochgeladen."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Kein Vorschaubild"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Du siehst eine Vorschau des Themes {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Vorschau beenden"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Ein hochgeladenes Theme mit dem gleichen Namen ersetzen"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Theme für dieses Board festlegen"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Themes"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Theme hochladen"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Theme-Paket (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "Eine ZIP-Datei mit dem Ordner eines Themes: bootstrap-forum.min.css und eine package.json mit Name, Version, Autor und Website des Themes (max. {0} MB). Alle Boards können das Theme verwenden."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Schlagwörter der Themen"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Themes"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

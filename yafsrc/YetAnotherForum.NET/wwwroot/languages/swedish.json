@@ -851,6 +851,10 @@
             "#text": "Importerar skräppostord"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Tittar på teman"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Visar ämnesstatusar"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ta bort temat {0}? Forum och medlemmar som använder det får standardtemat."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Det här forumets tema"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Temat bestämmer forumets färger och typsnitt. I förhandsvisningen är det bara du som ser forumet med temat, tills du avslutar den."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Temat {0} har tagits bort."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Temat {0} finns redan."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Temat kunde inte sparas. Forumet behöver skrivrättighet till mappen css/themes, felet finns i händelseloggen."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Filen {0} är inte tillåten i ett temapaket."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Temat {0} ingår i YAF.NET och kan inte ersättas. Använd ett annat namn i package.json."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Filen är inget temapaket: En ZIP-fil med filen bootstrap-forum.min.css behövs."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Temats namn saknas eller är ogiltigt. Använd bara bokstäver, siffror, - och _ för namnet i package.json (max. 50 tecken)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Forumets tema är nu {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Filen är för stor (max. {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Temat {0} har laddats upp."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Ingen förhandsvisningsbild"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Du ser en förhandsvisning av temat {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Avsluta förhandsvisning"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Ersätt ett uppladdat tema med samma namn"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Använd temat för det här forumet"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Teman"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Ladda upp tema"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Temapaket (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "En ZIP-fil med mappen för ett tema: bootstrap-forum.min.css och en package.json med temats namn, version, författare och webbplats (max. {0} MB). Alla forum kan använda temat."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Taggar för ämnen"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Teman"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

@@ -66,7 +66,7 @@ public class ThemeProvider
     }
 
     /// <summary>
-    /// Initializes the theme: the theme of the user (if users may choose one), else the theme of the forum, else the
+    /// Initializes the theme: the theme an admin previews, the theme of the user (if users may choose one), else the theme of the forum, else the
     /// theme of the board (outside of a request always the theme of the board). An invalid theme falls back to
     /// <c>yaf</c>. Raises <see cref="BeforeInit"/> and <see cref="AfterInit"/>.
     /// </summary>
@@ -88,7 +88,14 @@ public class ThemeProvider
         }
         else
         {
-            if (BoardContext.Current.PageData != null && BoardContext.Current.PageUser.ThemeFile.IsSet() &&
+            var preview = ThemePackageHelper.GetPreview(BoardContext.Current);
+
+            if (preview != null)
+            {
+                // the theme an admin previews (Admin > Themes), only in the session of the admin
+                themeFile = preview;
+            }
+            else if (BoardContext.Current.PageData != null && BoardContext.Current.PageUser.ThemeFile.IsSet() &&
                 BoardContext.Current.BoardSettings.AllowUserTheme)
             {
                 // use user-selected theme

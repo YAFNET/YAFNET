@@ -851,6 +851,10 @@
             "#text": "导入垃圾词"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "正在查看主题"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "正在查看主题状态"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "删除主题 {0}？使用它的论坛、版块和会员将改用默认主题。"
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "本论坛的主题"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "主题决定论坛的颜色和字体。预览时只有您会看到使用该主题的论坛，直到您结束预览。"
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "主题 {0} 已删除。"
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "主题 {0} 已存在。"
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "无法保存主题。论坛需要 css/themes 文件夹的写入权限，错误信息在事件日志中。"
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "主题包中不允许包含文件 {0}。"
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "主题 {0} 是 YAF.NET 自带的，不能替换。请在 package.json 中使用其他名称。"
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "该文件不是主题包：需要包含 bootstrap-forum.min.css 文件的 ZIP 文件。"
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "主题名称缺失或无效。package.json 中的名称只能使用字母、数字、- 和 _（最多 50 个字符）。"
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "论坛的主题现在是 {0}。"
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "文件太大（最大 {0} MB）。"
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "主题 {0} 已上传。"
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "没有预览图片"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "您正在预览主题 {0}。"
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "结束预览"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "替换已上传的同名主题"
+          },
+          {
+            "@tag": "SET",
+            "#text": "设为本论坛的主题"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "主题"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "上传主题"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "主题包 (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "包含主题文件夹的 ZIP 文件：bootstrap-forum.min.css，以及含有主题名称、版本、作者和网站的 package.json（最大 {0} MB）。所有论坛都可以使用该主题。"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "主题标签"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "主题"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

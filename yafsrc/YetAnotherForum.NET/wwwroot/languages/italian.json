@@ -851,6 +851,10 @@
             "#text": "Importa parole spam"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Visualizza i temi"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Visualizza gli stati delle discussioni"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Eliminare il tema {0}? Le board, i forum e i membri che lo usano avranno il tema predefinito."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Tema di questa board"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Il tema definisce i colori e i caratteri del forum. Con l'anteprima solo tu vedi il forum con il tema, finché non termini l'anteprima."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Il tema {0} è stato eliminato."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "Il tema {0} esiste già."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Impossibile salvare il tema. Il forum deve poter scrivere nella cartella css/themes, l'errore è nel registro eventi."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "Il file {0} non è consentito in un pacchetto di tema."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "Il tema {0} fa parte di YAF.NET e non può essere sostituito. Usa un altro nome nel package.json."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Il file non è un pacchetto di tema: serve un file ZIP con il file bootstrap-forum.min.css."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Il nome del tema manca o non è valido. Usa solo lettere, cifre, - e _ per il nome nel package.json (max. 50 caratteri)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Il tema della board ora è {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Il file è troppo grande (max. {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "Il tema {0} è stato caricato."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Nessuna immagine di anteprima"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "Stai vedendo un'anteprima del tema {0}."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Termina anteprima"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Sostituisci un tema caricato con lo stesso nome"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Imposta il tema per questa board"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Temi"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Carica tema"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Pacchetto del tema (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "Un file ZIP con la cartella di un tema: bootstrap-forum.min.css e un package.json con nome, versione, autore e sito web del tema (max. {0} MB). Tutte le board possono usare il tema."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Tag delle discussioni"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Temi"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

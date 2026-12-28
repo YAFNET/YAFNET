@@ -851,6 +851,10 @@
             "#text": "Spam kelimeleri içe aktarır"
           },
           {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Temaları görüntülüyor"
+          },
+          {
             "@tag": "ADMIN_TOPICSTATUSES",
             "#text": "Konu durumlarını görüntülüyor"
           },
@@ -8878,6 +8882,99 @@
         ]
       },
       {
+        "@name": "ADMIN_THEMES",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "{0} teması silinsin mi? Onu kullanan forumlar ve üyeler varsayılan temayı alır."
+          },
+          {
+            "@tag": "CURRENT",
+            "#text": "Bu forumun teması"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Tema, forumun renklerini ve yazı tiplerini belirler. Önizlemede forumu bu temayla yalnızca siz görürsünüz, ta ki önizlemeyi bitirene kadar."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "{0} teması silindi."
+          },
+          {
+            "@tag": "MSG_EXISTS",
+            "#text": "{0} teması zaten var."
+          },
+          {
+            "@tag": "MSG_FAILED",
+            "#text": "Tema kaydedilemedi. Forumun css/themes klasörüne yazma izni olmalı, hata olay günlüğünde."
+          },
+          {
+            "@tag": "MSG_FILE_TYPE",
+            "#text": "{0} dosyasına tema paketinde izin verilmiyor."
+          },
+          {
+            "@tag": "MSG_INCLUDED",
+            "#text": "{0} teması YAF.NET ile birlikte gelir ve değiştirilemez. package.json içinde başka bir ad kullanın."
+          },
+          {
+            "@tag": "MSG_INVALID",
+            "#text": "Dosya bir tema paketi değil: bootstrap-forum.min.css dosyasını içeren bir ZIP dosyası gerekli."
+          },
+          {
+            "@tag": "MSG_NAME",
+            "#text": "Temanın adı eksik veya geçersiz. package.json içindeki ad için yalnızca harf, rakam, - ve _ kullanın (en fazla 50 karakter)."
+          },
+          {
+            "@tag": "MSG_SET",
+            "#text": "Forumun teması artık {0}."
+          },
+          {
+            "@tag": "MSG_TOO_BIG",
+            "#text": "Dosya çok büyük (en fazla {0} MB)."
+          },
+          {
+            "@tag": "MSG_UPLOADED",
+            "#text": "{0} teması yüklendi."
+          },
+          {
+            "@tag": "NO_IMAGE",
+            "#text": "Önizleme resmi yok"
+          },
+          {
+            "@tag": "PREVIEW_ACTIVE",
+            "#text": "{0} temasının önizlemesini görüyorsunuz."
+          },
+          {
+            "@tag": "PREVIEW_END",
+            "#text": "Önizlemeyi bitir"
+          },
+          {
+            "@tag": "REPLACE",
+            "#text": "Aynı ada sahip yüklenmiş temayı değiştir"
+          },
+          {
+            "@tag": "SET",
+            "#text": "Bu forumun teması yap"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Temalar"
+          },
+          {
+            "@tag": "UPLOAD",
+            "#text": "Tema yükle"
+          },
+          {
+            "@tag": "UPLOAD_FILE",
+            "#text": "Tema paketi (ZIP)"
+          },
+          {
+            "@tag": "UPLOAD_HELP",
+            "#text": "Tema klasörünü içeren bir ZIP dosyası: bootstrap-forum.min.css ve temanın adını, sürümünü, yazarını ve web sitesini içeren bir package.json (en fazla {0} MB). Temayı tüm forumlar kullanabilir."
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_TOPICSTATUSES",
         "Resource": [
           {
@@ -9387,6 +9484,10 @@
           {
             "@tag": "ADMIN_TAGS",
             "#text": "Konu Etiketleri"
+          },
+          {
+            "@tag": "ADMIN_THEMES",
+            "#text": "Temalar"
           },
           {
             "@tag": "ADMIN_TOPICSTATUSES",

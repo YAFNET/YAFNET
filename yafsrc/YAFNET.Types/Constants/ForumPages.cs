@@ -697,6 +697,11 @@ public enum ForumPages
     Admin_EditTopicStatus,
 
     /// <summary>
+    /// The Admin themes page.
+    /// </summary>
+    Admin_Themes,
+
+    /// <summary>
     /// A page of a plugin (it has no page name of its own, see the ForumPage constructor without a page).
     /// </summary>
     Custom

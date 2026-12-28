@@ -50,6 +50,13 @@ const stylesheets = [
 ];
 
 /**
+ * The package.json of the themes (name, version, author and website, shown in Admin > Themes) as [source, destination].
+ */
+const themePackages = themes
+	.map(theme => [`${themesFolder}/${theme}/package.json`, `wwwroot/css/themes/${theme}/package.json`])
+	.filter(([source]) => fs.existsSync(source));
+
+/**
  * The themes import Bootstrap ("bootstrap/scss/bootstrap") and the forum styles ("forum/chat.scss", ...) from the load paths,
  * not with relative paths, so a theme folder can be compiled outside of the source too (see the theme kit).
  */
@@ -112,7 +119,8 @@ const versionReplacements = [
 	{
 		files: [
 			`${themeKitFolder}/package.json`,
-			`${chatFolder}/package.json`
+			`${chatFolder}/package.json`,
+			`${themesFolder}/yaf/package.json`
 		],
 		patterns: [
 			[/"version": "([\d.]+)"/, `"version": "${pkg.version}"`]
@@ -234,6 +242,10 @@ async function buildStylesheets() {
 	const prefixer = postcss([autoprefixer({ overrideBrowserslist: 'defaults' })]);
 
 	await Promise.all(stylesheets.map(stylesheet => buildStylesheet(stylesheet, prefixer)));
+
+	for (const [source, destination] of themePackages) {
+		fs.copyFileSync(source, destination);
+	}
 
 	console.log(`${stylesheets.length} css files created`);
 }
@@ -387,8 +399,8 @@ const steps = {
 	css: {
 		// _fontawesome-icons.scss is only written when the used icons changed
 		files: [...packageFiles, 'build.js'],
-		patterns: ['wwwroot/lib/**/*.scss'],
-		outputs: () => stylesheets.map(([, destination]) => destination)
+		patterns: ['wwwroot/lib/**/*.scss', `${themesFolder}/*/package.json`],
+		outputs: () => [...stylesheets, ...themePackages].map(([, destination]) => destination)
 	}
 };
 
@@ -445,7 +457,20 @@ const tasks = {
 	},
 
 	updateBootswatchThemes() {
-		copyFiles('node_modules/@watcha/bootswatch/dist', themesFolder, hasExtension('.scss'));
+		const bootswatch = 'node_modules/@w8tcha/bootswatch';
+
+		copyFiles(`${bootswatch}/dist`, themesFolder, hasExtension('.scss'));
+
+		// the themes have the version of Bootswatch
+		const { version } = JSON.parse(fs.readFileSync(`${bootswatch}/package.json`, 'utf8'));
+
+		for (const theme of fs.readdirSync(`${bootswatch}/dist`)) {
+			const file = `${themesFolder}/${theme}/package.json`;
+
+			if (fs.existsSync(file)) {
+				fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/"version": "[^"]*"/, `"version": "${version}"`));
+			}
+		}
 	},
 
 	updateFlagIcons() {
