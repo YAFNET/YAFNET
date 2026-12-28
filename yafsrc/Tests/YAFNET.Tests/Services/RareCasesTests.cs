@@ -261,7 +261,7 @@ public class RareCasesTests
     [Description("The report of an entry with another json text than an object, an exception without a stack trace")]
     public void Issue_Report_Test()
     {
-        string Report(string description) => EventLogIssueReport.Create(
+        static string Report(string description) => EventLogIssueReport.Create(
             EventLogTypes.Error,
             "s",
             DateTime.UtcNow,
@@ -312,7 +312,7 @@ public class RareCasesTests
     [Description("A variable of a BB code can be encoded or decoded, an unknown handling keeps it")]
     public void Variable_Handling_Test()
     {
-        string Replace(string handling)
+        static string Replace(string handling)
         {
             var blocks = Substitute.For<IReplaceBlocks>();
             var text = "[x]&lt;[/x]";

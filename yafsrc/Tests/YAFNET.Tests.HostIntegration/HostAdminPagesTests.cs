@@ -27,6 +27,8 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 using YAF.Types.Constants;
 using YAF.Types.Extensions;
 
+namespace YAF.Tests.HostIntegration;
+
 /// <summary>
 /// The pages only the host admin can use: an admin of the board and a guest can't open them or send their forms, also
 /// not with an access to the page that was saved before.

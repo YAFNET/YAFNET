@@ -31,6 +31,13 @@
   </ItemGroup>
 
   <ItemGroup>
+	  <PackageReference Include="Microsoft.TypeScript.MSBuild">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\YAFNET.Core\YAFNET.Core.csproj" />
     <ProjectReference Include="..\YAFNET.Types\YAFNET.Types.csproj" />
     <ProjectReference Include="..\YAFNET.Web\YAFNET.Web.csproj" />

@@ -59,7 +59,8 @@ public class CachedReplaceRulesTests
 
                         if (!engines.TryGetValue(key, out var engine))
                         {
-                            engines.Add(key, engine = new ProcessReplaceRules());
+                            var value = engine = new ProcessReplaceRules();
+                            engines.Add(key, value);
                         }
 
                         return engine;

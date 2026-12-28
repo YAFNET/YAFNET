@@ -23,6 +23,8 @@ using System.Text.RegularExpressions;
 
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
+namespace YAF.Tests.HostIntegration;
+
 /// <summary>
 /// Admin > Restart Application, on a forum of its own: the application stops after the page was sent.
 /// </summary>
