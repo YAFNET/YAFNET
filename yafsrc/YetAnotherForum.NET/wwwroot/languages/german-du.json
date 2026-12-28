@@ -8889,6 +8889,10 @@
             "#text": "Das Theme {0} löschen? Boards, Foren und Mitglieder, die es verwenden, bekommen das Standard-Theme."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Theme erstellen"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Theme dieses Boards"
           },

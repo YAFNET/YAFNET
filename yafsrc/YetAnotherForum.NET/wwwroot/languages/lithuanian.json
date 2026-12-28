@@ -8889,6 +8889,10 @@
             "#text": "Ištrinti išvaizdos temą {0}? Ją naudojantys forumai ir nariai gaus numatytąją."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Sukurti temą"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Šio forumo išvaizda"
           },

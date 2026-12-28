@@ -8889,6 +8889,10 @@
             "#text": "Eliminar o tema {0}? Os fóruns e membros que o usam ficam com o tema predefinido."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Criar tema"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Tema deste fórum"
           },

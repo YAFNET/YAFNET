@@ -8889,6 +8889,10 @@
             "#text": "Usunąć motyw {0}? Fora, działy i użytkownicy, którzy go używają, otrzymają motyw domyślny."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Utwórz motyw"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Motyw tego forum"
           },

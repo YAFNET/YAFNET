@@ -8889,6 +8889,10 @@
             "#text": "Odstrániť motív {0}? Fóra, sekcie a členovia, ktorí ho používajú, dostanú predvolený motív."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Vytvoriť motív"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Motív tohto fóra"
           },

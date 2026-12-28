@@ -43,6 +43,8 @@ namespace YAF.Tests.UITests.Mockup;
 /// YAF_MOCKUP_ASSETS environment variable.
 /// The preview images of the themes (preview-light.webp and preview-dark.webp, 800x500, shown in Admin > Themes) are
 /// written to the folders in wwwroot/css/themes of YetAnotherForum.NET, with the css files of these folders.
+/// With the YAF_MOCKUP_PAGES environment variable (an existing folder) no images are created, the pages for the preview
+/// of the theme builder (https://github.com/YAFNET/YAFNET.ThemeBuilder) are saved in that folder instead.
 /// The scenario (database) is Sqlite, set YAF_MOCKUP_SCENARIO to use another one (e.g. SqlServer).
 /// Uses the same port as the ui tests, so it can not run at the same time.
 /// </para>
@@ -84,6 +86,15 @@ public class WebsiteMockupGenerator
             await this.CreateUsersAsync();
             await this.CreateForumsAsync();
             var showcaseTopic = await this.CreateTopicsAsync();
+
+            var pages = Environment.GetEnvironmentVariable("YAF_MOCKUP_PAGES");
+
+            if (!string.IsNullOrWhiteSpace(pages))
+            {
+                await this.SavePagesAsync(pages, showcaseTopic);
+
+                return;
+            }
 
             await this.TakeScreenshotsAsync(showcaseTopic);
 
@@ -363,6 +374,90 @@ public class WebsiteMockupGenerator
 
         // a new post is shown with its id (not approved posts are not)
         Assert.That(page.Url, Does.Contain("/post/"), $"The reply in the topic {topicId} was not created");
+    }
+
+    /// <summary>
+    /// Saves pages of the forum as a member sees them for the preview of the theme builder: only the html of the body,
+    /// without scripts, dialogs, links and tokens, the images are included as data urls. The style sheet of the forum and
+    /// its fonts are saved as well.
+    /// </summary>
+    /// <param name="folder">The folder.</param>
+    /// <param name="showcaseTopic">The id of the showcase topic.</param>
+    private async Task SavePagesAsync(string folder, int showcaseTopic)
+    {
+        Assert.That(Directory.Exists(folder), Is.True, $"The folder {folder} does not exist");
+
+        var forumIds = await this.ForumIdsAsync();
+        var showcaseForum = MockupContent.Topics.First(t => t.Showcase).Forum;
+        var member = this.userPages.First(user => user.Key != MockupContent.Admin).Value;
+
+        var pages = new (string Name, string Url)[]
+                    {
+                        ("index", string.Empty),
+                        ("forum", $"forum/{forumIds[showcaseForum]}/forum"),
+                        ("topic", $"topic/{showcaseTopic}/topic"),
+                        ("settings", "Profile/EditSettings")
+                    };
+
+        foreach (var (name, url) in pages)
+        {
+            await member.GotoAsync($"{this.settings.TestForumUrl}{url}");
+            await member.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+            var html = await member.EvaluateAsync<string>(
+                           """
+                           async () => {
+                               const body = document.body.cloneNode(true);
+
+                               body.querySelectorAll('script, link, style, template, .modal, .modal-backdrop, .offcanvas, .toast-container, [data-notify="container"], .cookie-consent, #modal-placeholder, input[type="hidden"], iframe')
+                                   .forEach(e => e.remove());
+
+                               for (const image of body.querySelectorAll('img')) {
+                                   const response = await fetch(image.src);
+                                   const blob = await response.blob();
+
+                                   image.src = await new Promise(resolve => {
+                                       const reader = new FileReader();
+                                       reader.onload = () => resolve(reader.result);
+                                       reader.readAsDataURL(blob);
+                                   });
+                                   image.removeAttribute('srcset');
+                                   image.removeAttribute('loading');
+                               }
+
+                               for (const element of [body, ...body.querySelectorAll('*')]) {
+                                   for (const { name } of [...element.attributes]) {
+                                       if (name.startsWith('on') || name.startsWith('data-') && !name.startsWith('data-bs-') ||
+                                           ['action', 'formaction', 'style'].includes(name) && element === body ||
+                                           ['action', 'formaction', 'target'].includes(name)) {
+                                           element.removeAttribute(name);
+                                       }
+                                   }
+
+                                   if (element.hasAttribute('href')) {
+                                       element.setAttribute('href', '#');
+                                   }
+                               }
+
+                               body.className = '';
+
+                               return body.innerHTML.replace(/[ \t]*\r?\n\s*/g, '\n').trim();
+                           }
+                           """);
+
+            Assert.That(html, Does.Not.Contain("__RequestVerificationToken"), $"The page {name} contains a token");
+
+            await File.WriteAllTextAsync(Path.Combine(folder, $"{name}.html"), $"{html}\n");
+        }
+
+        File.Copy(WebRootFolder("css", "forum.min.css"), Path.Combine(folder, "forum.min.css"), true);
+
+        foreach (var font in Directory.GetFiles(WebRootFolder("webfonts"), "*.woff2"))
+        {
+            File.Copy(font, Path.Combine(folder, Path.GetFileName(font)), true);
+        }
+
+        await TestContext.Progress.WriteLineAsync($"📄 pages saved in {folder}");
     }
 
     /// <summary>

@@ -8889,6 +8889,10 @@
             "#text": "Slette temaet {0}? Forum og medlemmer som bruker det, får standardtemaet."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Opprett tema"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Temaet til dette forumet"
           },

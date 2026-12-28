@@ -8889,6 +8889,10 @@
             "#text": "¿Eliminar el tema {0}? Los foros y miembros que lo usan tendrán el tema predeterminado."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Crear tema"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Tema de este foro"
           },

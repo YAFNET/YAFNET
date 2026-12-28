@@ -8889,6 +8889,10 @@
                     "#text": "Delete the theme {0}? Boards, forums and members that use it get the default theme."
                 },
                 {
+                  "@tag": "CREATE",
+                  "#text": "Create theme"
+                },
+                {
                     "@tag": "CURRENT",
                     "#text": "Theme of this board"
                 },

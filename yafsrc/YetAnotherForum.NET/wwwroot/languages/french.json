@@ -8889,6 +8889,10 @@
             "#text": "Supprimer le thème {0} ? Les forums, les sections et les membres qui l'utilisent auront le thème par défaut."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Créer un thème"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Thème de ce forum"
           },

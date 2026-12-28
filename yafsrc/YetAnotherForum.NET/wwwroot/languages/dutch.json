@@ -8889,6 +8889,10 @@
             "#text": "Het thema {0} verwijderen? Boards, forums en leden die het gebruiken, krijgen het standaardthema."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Thema maken"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Thema van dit board"
           },

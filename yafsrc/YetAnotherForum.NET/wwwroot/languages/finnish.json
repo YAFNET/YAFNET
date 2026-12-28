@@ -8889,6 +8889,10 @@
             "#text": "Poistetaanko teema {0}? Foorumit, alueet ja jäsenet, jotka käyttävät sitä, saavat oletusteeman."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Luo teema"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Tämän foorumin teema"
           },

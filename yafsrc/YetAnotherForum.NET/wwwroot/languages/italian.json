@@ -8889,6 +8889,10 @@
             "#text": "Eliminare il tema {0}? Le board, i forum e i membri che lo usano avranno il tema predefinito."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Crea tema"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Tema di questa board"
           },

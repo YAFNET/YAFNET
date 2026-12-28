@@ -8889,6 +8889,10 @@
             "#text": "{0} teması silinsin mi? Onu kullanan forumlar ve üyeler varsayılan temayı alır."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Tema oluştur"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Bu forumun teması"
           },

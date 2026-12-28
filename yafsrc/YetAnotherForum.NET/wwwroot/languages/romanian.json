@@ -8889,6 +8889,10 @@
             "#text": "Ștergi tema {0}? Forumurile și membrii care o folosesc vor primi tema implicită."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Creează o temă"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Tema acestui forum"
           },

@@ -8889,6 +8889,10 @@
             "#text": "Smazat motiv {0}? Fóra, sekce a členové, kteří jej používají, dostanou výchozí motiv."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Vytvořit motiv"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Motiv tohoto fóra"
           },

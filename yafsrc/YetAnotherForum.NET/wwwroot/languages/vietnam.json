@@ -8889,6 +8889,10 @@
             "#text": "Xóa giao diện {0}? Các diễn đàn và thành viên đang dùng nó sẽ dùng giao diện mặc định."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Tạo giao diện"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Giao diện của diễn đàn này"
           },

@@ -8889,6 +8889,10 @@
             "#text": "Kas kustutada kujundus {0}? Foorumid, alafoorumid ja liikmed, kes seda kasutavad, saavad vaikekujunduse."
           },
           {
+            "@tag": "CREATE",
+            "#text": "Loo teema"
+          },
+          {
             "@tag": "CURRENT",
             "#text": "Selle foorumi kujundus"
           },
