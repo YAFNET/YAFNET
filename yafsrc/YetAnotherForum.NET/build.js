@@ -57,6 +57,53 @@ const themePackages = themes
 	.filter(([source]) => fs.existsSync(source));
 
 /**
+ * The npm package with the Bootswatch themes.
+ */
+const bootswatchPackage = '@w8tcha/bootswatch';
+
+const installedVersion = name => JSON.parse(fs.readFileSync(`node_modules/${name}/package.json`, 'utf8')).version;
+
+const themeVersion = /"version": "([^"]*)"/;
+
+/**
+ * Writes the version into the package.json of a theme.
+ */
+function setThemeVersion(theme, version) {
+	const file = `${themesFolder}/${theme}/package.json`;
+	const content = fs.readFileSync(file, 'utf8');
+	const current = themeVersion.exec(content)?.[1];
+
+	if (current !== version) {
+		fs.writeFileSync(file, content.replace(themeVersion, `"version": "${version}"`));
+		console.log(`theme ${theme}: ${current} -> ${version}`);
+	}
+}
+
+/**
+ * Copies the package.json of the themes to the built themes.
+ */
+function copyThemePackages() {
+	for (const [source, destination] of themePackages) {
+		fs.copyFileSync(source, destination);
+	}
+}
+
+/**
+ * The theme bootstrap is built from the installed Bootstrap, so it always has its version. The Bootswatch themes are
+ * copies, they are only changed by updateBootswatchThemes.
+ */
+function checkThemeVersions() {
+	setThemeVersion('bootstrap', installedVersion('bootstrap'));
+
+	const bootswatch = installedVersion(bootswatchPackage);
+	const current = themeVersion.exec(fs.readFileSync(`${themesFolder}/cosmo/package.json`, 'utf8'))?.[1];
+
+	if (current !== bootswatch) {
+		console.warn(`The Bootswatch themes have the version ${current}, installed is ${bootswatch}: run "npm run updateBootswatchThemes"`);
+	}
+}
+
+/**
  * The themes import Bootstrap ("bootstrap/scss/bootstrap") and the forum styles ("forum/chat.scss", ...) from the load paths,
  * not with relative paths, so a theme folder can be compiled outside of the source too (see the theme kit).
  */
@@ -241,11 +288,11 @@ function findFontAwesomeIcons() {
 async function buildStylesheets() {
 	const prefixer = postcss([autoprefixer({ overrideBrowserslist: 'defaults' })]);
 
+	checkThemeVersions();
+
 	await Promise.all(stylesheets.map(stylesheet => buildStylesheet(stylesheet, prefixer)));
 
-	for (const [source, destination] of themePackages) {
-		fs.copyFileSync(source, destination);
-	}
+	copyThemePackages();
 
 	console.log(`${stylesheets.length} css files created`);
 }
@@ -363,18 +410,19 @@ async function buildThemeKit() {
 	// the kit has the version of the forum, and the Bootstrap and build tool versions the forum is built with
 	const kitPackageFile = path.join(themeKitFolder, 'package.json');
 	const kitPackage = JSON.parse(fs.readFileSync(kitPackageFile, 'utf8'));
-	const bootstrap = JSON.parse(fs.readFileSync('node_modules/bootstrap/package.json', 'utf8'));
+	const bootstrap = installedVersion('bootstrap');
 
 	kitPackage.version = pkg.version;
-	kitPackage.dependencies.bootstrap = bootstrap.version;
+	kitPackage.dependencies.bootstrap = bootstrap;
 
 	for (const dependency of ['autoprefixer', 'clean-css', 'postcss', 'sass']) {
-		kitPackage.dependencies[dependency] = pkg.devDependencies[dependency];
+		// "npm:sass@^1.0.0" is the version of an alias
+		kitPackage.dependencies[dependency] = pkg.devDependencies[dependency].replace(/^npm:.+@/, '');
 	}
 
 	fs.writeFileSync(kitPackageFile, `${JSON.stringify(kitPackage, null, '\t')}\n`);
 
-	console.log(`theme kit ${kitPackage.version} with ${themes.length} themes and Bootstrap ${bootstrap.version} created in ${themeKitFolder}`);
+	console.log(`theme kit ${kitPackage.version} with ${themes.length} themes and Bootstrap ${bootstrap} created in ${themeKitFolder}`);
 }
 
 /**
@@ -456,21 +504,23 @@ const tasks = {
 		copyFiles('node_modules/@fortawesome/fontawesome-free/webfonts', 'wwwroot/webfonts', name => name.includes('.'));
 	},
 
-	updateBootswatchThemes() {
-		const bootswatch = 'node_modules/@w8tcha/bootswatch';
+	async updateBootswatchThemes() {
+		const dist = `node_modules/${bootswatchPackage}/dist`;
+		const version = installedVersion(bootswatchPackage);
 
-		copyFiles(`${bootswatch}/dist`, themesFolder, hasExtension('.scss'));
-
-		// the themes have the version of Bootswatch
-		const { version } = JSON.parse(fs.readFileSync(`${bootswatch}/package.json`, 'utf8'));
-
-		for (const theme of fs.readdirSync(`${bootswatch}/dist`)) {
-			const file = `${themesFolder}/${theme}/package.json`;
-
-			if (fs.existsSync(file)) {
-				fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/"version": "[^"]*"/, `"version": "${version}"`));
+		for (const theme of fs.readdirSync(dist)) {
+			if (!themes.includes(theme)) {
+				console.warn(`${theme} is new in Bootswatch ${version}, it is not copied: create the folder ${themesFolder}/${theme} like the ones of the other themes`);
+				continue;
 			}
+
+			copyFiles(`${dist}/${theme}`, `${themesFolder}/${theme}`, hasExtension('.scss'));
+
+			// the themes have the version of Bootswatch
+			setThemeVersion(theme, version);
 		}
+
+		await buildStylesheets();
 	},
 
 	updateFlagIcons() {
@@ -520,6 +570,9 @@ const tasks = {
 				fs.writeFileSync(file, patterns.reduce((text, [match, replacement]) => text.replace(match, replacement), content));
 			}
 		}
+
+		// the version of the theme yaf
+		copyThemePackages();
 
 		console.log(`version set to ${pkg.version}`);
 
