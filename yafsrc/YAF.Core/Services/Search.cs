@@ -557,6 +557,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <param name="analyzer">The analyzer.</param>
     /// <param name="field">The field.</param>
     /// <param name="fieldContent">Content of the field.</param>
+    /// <param name="excluded">The parts of the content in which nothing is marked.</param>
     /// <returns>
     /// Returns the highlighted text.
     /// </returns>
@@ -564,10 +565,16 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         Highlighter highlighter,
         Analyzer analyzer,
         string field,
-        string fieldContent)
+        string fieldContent,
+        List<(int Start, int End)> excluded)
     {
-        var stream = analyzer.GetTokenStream(field, new StringReader(fieldContent));
-        return highlighter.GetBestFragments(stream, fieldContent, 20, ".");
+        var stream = new SearchHighlightFilter(
+            MatchVersion,
+            analyzer.GetTokenStream(field, new StringReader(fieldContent)),
+            excluded);
+
+        // null if nothing is found in the field
+        return highlighter.GetBestFragment(stream, fieldContent) ?? string.Empty;
     }
 
     /// <summary>
@@ -766,7 +773,12 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            message = GetHighlight(highlighter, analyzer, "Message", message);
+            message = GetHighlight(
+                highlighter,
+                analyzer,
+                "Message",
+                message,
+                SearchHighlightRanges.Get(message, messageFlags.IsHtml));
         }
         catch (Exception)
         {
@@ -801,7 +813,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            topic = ReplaceHighlightMarkers(GetHighlight(highlighter, analyzer, "Topic", encodedTopic));
+            topic = ReplaceHighlightMarkers(GetHighlight(highlighter, analyzer, "Topic", encodedTopic, []));
         }
         catch (Exception)
         {
@@ -1013,7 +1025,9 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         var analyzer = new StandardAnalyzer(MatchVersion);
 
         var formatter = new SimpleHTMLFormatter(HighlightStart.ToString(), HighlightEnd.ToString());
-        var fragmenter = new SimpleFragmenter(hitsLimit);
+
+        // the whole text: a part of a post would cut its BB codes
+        var fragmenter = new NullFragmenter();
 
         QueryScorer scorer;
 
@@ -1026,7 +1040,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
             var hits = searcher.Search(query, hitsLimit).ScoreDocs;
 
-            var highlighter = new Highlighter(formatter, scorer) { TextFragmenter = fragmenter };
+            var highlighter = new Highlighter(formatter, scorer) { TextFragmenter = fragmenter, MaxDocCharsToAnalyze = int.MaxValue };
 
             // the number of the results the user can see (the hits of hidden forums and posts were counted)
             var results = this.MapSearchToDataList(
@@ -1084,7 +1098,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
             var hits = searcher.Search(query, fil.Any() ? fil : null, hitsLimit, sort).ScoreDocs;
 
-            var highlighter = new Highlighter(formatter, scorer) { TextFragmenter = fragmenter };
+            var highlighter = new Highlighter(formatter, scorer) { TextFragmenter = fragmenter, MaxDocCharsToAnalyze = int.MaxValue };
 
             // the number of the results the user can see (the hits of hidden forums and posts were counted)
             var results = this.MapSearchToDataList(

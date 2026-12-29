@@ -641,6 +641,69 @@ public class LuceneSearchTests
             .And.NotBeNullOrEmpty();
     }
 
+[TestCase("[quote]a fox[/quote] quote", "quote", "[quote]a fox[/quote] <mark>quote</mark>")]
+    [TestCase("[size=5]big[/size] size", "size", "[size=5]big[/size] <mark>size</mark>")]
+    [TestCase("[color=red]red[/color]", "red", "[color=red]<mark>red</mark>[/color]")]
+    [TestCase("[code=csharp]var x;[/code] csharp", "csharp", "[code=csharp]var x;[/code] <mark>csharp</mark>")]
+    [TestCase("[attach]123[/attach] 123", "123", "[attach]123[/attach] <mark>123</mark>")]
+    [TestCase("see https://example.com/fox and fox", "fox", "see https://example.com/fox and <mark>fox</mark>")]
+    [TestCase("[solved] it works", "solved", "[<mark>solved</mark>] it works")]
+    [Description("A found word that is also the name or a value of a BB code is only marked in the text")]
+    public void Highlight_Keeps_BBCode_Test(string text, string term, string expected)
+    {
+        this.Index(1, 10, this.forumA, "Topic", text);
+
+        this.NewSearch().SearchPaged(out _, 0, term, 0, 10).Single().Message.Should().Be(expected);
+    }
+
+    [Test]
+    [Description("The BB codes of a long post are not cut, with any maximum number of results")]
+    public void Long_Post_Keeps_BBCode_Test()
+    {
+        this.board.BoardSettings.ReturnSearchMax = 0;
+
+        var filler = string.Concat(Enumerable.Repeat("lorem ipsum ", 6000));
+
+        this.Index(1, 10, this.forumA, "Topic", $"fox [b]{filler}[/b] fox");
+
+        this.NewSearch().SearchPaged(out _, 0, "fox", 0, 10).Single().Message.Should()
+            .Be($"<mark>fox</mark> [b]{filler}[/b] <mark>fox</mark>");
+    }
+
+    [TestCase("Topic", "the fox", TestName = "Found_Only_In_The_Post_Test")]
+    [TestCase("The fox", "text", TestName = "Found_Only_In_The_Title_Test")]
+    [Description("A word that is only found in the post or only in the title is no (hidden) error")]
+    public void Found_In_One_Field_Test(string topic, string text)
+    {
+        this.Index(1, 10, this.forumA, topic, text);
+
+        var errors = new List<Exception>();
+
+        void OnException(object sender, System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs e)
+        {
+            if (e.Exception is NullReferenceException)
+            {
+                errors.Add(e.Exception);
+            }
+        }
+
+        AppDomain.CurrentDomain.FirstChanceException += OnException;
+
+        try
+        {
+            var hit = this.NewSearch().SearchPaged(out _, 0, "fox", 0, 10).Single();
+
+            hit.Topic.Should().Be(topic.Replace("fox", "<mark>fox</mark>"));
+            hit.Message.Should().Be(text.Replace("fox", "<mark>fox</mark>"));
+        }
+        finally
+        {
+            AppDomain.CurrentDomain.FirstChanceException -= OnException;
+        }
+
+        errors.Should().BeEmpty();
+    }
+
     private static void DeleteIndex()
     {
         if (indexFolder != null && Directory.Exists(indexFolder))

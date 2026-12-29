@@ -9829,9 +9829,10 @@ function getSearchResultsData(pageNumber) {
                             tags += `<span class='badge text-bg-secondary me-1'><i class='fas fa-tag ms-1'></i>${d}</span>`;
                         });
                     }
-                    item.innerHTML = `<div class="row"><div class="col"><div class="card border-0 w-100 mb-3"><div class="card-header bg-transparent border-top border-bottom-0 px-0 pb-0 pt-4 topicTitle"><h5> <a title="${topic}" href="${dataItem.TopicUrl}">${dataItem.Topic}</a>&nbsp;<a title="${lastPost}" href="${dataItem.MessageUrl}"><i class="fas fa-external-link-alt"></i></a> <small class="text-body-secondary">(<a href="${dataItem.ForumUrl}">${dataItem.ForumName}</a>)</small></h5></div><div class="card-body px-0"><h6 class="card-subtitle mb-2 text-body-secondary">${dataItem.Description}</h6><p class="card-text messageContent">${dataItem.Message}</p></div><div class="card-footer bg-transparent border-top-0 px-0 py-2"> <small class="text-body-secondary"><span class="fa-stack"><i class="fa fa-calendar-day fa-stack-1x text-secondary"></i><i class="fa fa-clock fa-badge text-secondary"></i> </span>${posted} ${dataItem.Posted} <i class="fa fa-user text-secondary"></i>${by} ${useDisplayName ? dataItem.UserDisplayName : dataItem.UserName}${tags}</small> </div></div></div></div>`;
+                    item.innerHTML = `<div class="row"><div class="col"><div class="card border-0 w-100 mb-3"><div class="card-header bg-transparent border-top border-bottom-0 px-0 pb-0 pt-4 topicTitle"><h5> <a title="${topic}" href="${dataItem.TopicUrl}">${dataItem.Topic}</a>&nbsp;<a title="${lastPost}" href="${dataItem.MessageUrl}"><i class="fas fa-external-link-alt"></i></a> <small class="text-body-secondary">(<a href="${dataItem.ForumUrl}">${dataItem.ForumName}</a>)</small></h5></div><div class="card-body px-0"><h6 class="card-subtitle mb-2 text-body-secondary">${dataItem.Description}</h6><div class="card-text messageContent">${dataItem.Message}</div></div><div class="card-footer bg-transparent border-top-0 px-0 py-2"> <small class="text-body-secondary"><span class="fa-stack"><i class="fa fa-calendar-day fa-stack-1x text-secondary"></i><i class="fa fa-clock fa-badge text-secondary"></i> </span>${posted} ${dataItem.Posted} <i class="fa fa-user text-secondary"></i>${by} ${useDisplayName ? dataItem.UserDisplayName : dataItem.UserName}${tags}</small> </div></div></div></div>`;
                     placeHolder.appendChild(item);
                 });
+                highlightCodeResults(placeHolder);
                 setSearchPageNumber(pageSize, pageNumber, data.TotalRecords);
                 for (const el of document.querySelectorAll('[data-toggle="lightbox"]')) {
                     const lightBox = window.bootstrap.Lightbox;
@@ -9854,6 +9855,38 @@ function getSearchResultsData(pageNumber) {
 function addSearchFilter(searchText, field, value) {
     const filter = `${field}:"${value.replace(/["\\]/g, "")}"`;
     return searchText.length ? `${searchText} AND ${filter}` : `+${filter}`;
+}
+
+function highlightCodeResults(placeHolder) {
+    const blocks = [ ...placeHolder.querySelectorAll("pre > code") ].map(code => ({
+        code: code,
+        words: new Set([ ...code.querySelectorAll("mark") ].map(mark => mark.textContent))
+    }));
+    Prism.highlightAllUnder(placeHolder);
+    blocks.filter(block => block.words.size > 0).forEach(({
+        code,
+        words
+    }) => {
+        const texts = [];
+        const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            texts.push(walker.currentNode);
+        }
+        texts.forEach(text => {
+            const parts = text.data.split(/([\p{L}\p{N}_]+)/u);
+            if (!parts.some(part => words.has(part))) {
+                return;
+            }
+            text.replaceWith(...parts.map(part => {
+                if (!words.has(part)) {
+                    return part;
+                }
+                const mark = document.createElement("mark");
+                mark.textContent = part;
+                return mark;
+            }));
+        });
+    });
 }
 
 function setSearchPageNumber(pageSize, pageNumber, total) {

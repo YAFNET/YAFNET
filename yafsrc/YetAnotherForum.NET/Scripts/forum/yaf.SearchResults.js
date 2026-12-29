@@ -136,14 +136,16 @@
                         dataItem.ForumUrl}">${dataItem.ForumName
                         }</a>)</small></h5></div><div class="card-body px-0"><h6 class="card-subtitle mb-2 text-body-secondary">${
                         dataItem.Description
-                        }</h6><p class="card-text messageContent">${dataItem.Message
-                        }</p></div><div class="card-footer bg-transparent border-top-0 px-0 py-2"> <small class="text-body-secondary"><span class="fa-stack"><i class="fa fa-calendar-day fa-stack-1x text-secondary"></i><i class="fa fa-clock fa-badge text-secondary"></i> </span>${
+                        }</h6><div class="card-text messageContent">${dataItem.Message
+                        }</div></div><div class="card-footer bg-transparent border-top-0 px-0 py-2"> <small class="text-body-secondary"><span class="fa-stack"><i class="fa fa-calendar-day fa-stack-1x text-secondary"></i><i class="fa fa-clock fa-badge text-secondary"></i> </span>${
                         posted} ${dataItem.Posted} <i class="fa fa-user text-secondary"></i>${by} ${useDisplayName
                         ? dataItem.UserDisplayName
                         : dataItem.UserName}${tags}</small> </div></div></div></div>`;
 
                     placeHolder.appendChild(item);
                 });
+
+                highlightCodeResults(placeHolder);
 
                 setSearchPageNumber(pageSize, pageNumber, data.TotalRecords);
 
@@ -175,6 +177,45 @@ function addSearchFilter(searchText, field, value) {
     const filter = `${field}:"${value.replace(/["\\]/g, '')}"`;
 
     return searchText.length ? `${searchText} AND ${filter}` : `+${filter}`;
+}
+
+// highlights the code blocks of the results and marks the found words in them again (the highlighter only gets the text)
+function highlightCodeResults(placeHolder) {
+    const blocks = [...placeHolder.querySelectorAll('pre > code')].map(code => ({
+        code, words: new Set([...code.querySelectorAll('mark')].map(mark => mark.textContent))
+    }));
+
+    Prism.highlightAllUnder(placeHolder);
+
+    blocks.filter(block => block.words.size > 0).forEach(({ code, words }) => {
+        const texts = [];
+        const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+
+        while (walker.nextNode()) {
+            texts.push(walker.currentNode);
+        }
+
+        texts.forEach(text => {
+            // the words and the text between them
+            const parts = text.data.split(/([\p{L}\p{N}_]+)/u);
+
+            if (!parts.some(part => words.has(part))) {
+                return;
+            }
+
+            text.replaceWith(...parts.map(part => {
+                if (!words.has(part)) {
+                    return part;
+                }
+
+                const mark = document.createElement('mark');
+
+                mark.textContent = part;
+
+                return mark;
+            }));
+        });
+    });
 }
 
 function setSearchPageNumber(pageSize, pageNumber, total) {
