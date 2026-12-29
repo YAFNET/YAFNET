@@ -17,6 +17,7 @@ YetAnotherForum.NET Changelog
 * Exceptions are no longer used for expected cases (e.g. the page name of every request to a controller, an unknown time zone, a quote of a deleted post); for extensions: `ToPageName` is `TryGetPageName` now
 * NuGet packages: Autofac 10.0.0 and Autofac.Extensions.DependencyInjection 12.0.0; for extensions: a plugin that calls RegisterDecorator or RegisterGenericDecorator of Autofac must be compiled again
 ## 🐞 Bug fixes
+* Admin > Access Masks: on phones the page could be scrolled sideways into an empty area
 * Images in posts and albums: a click could open another image of the post or album (e.g. image 12 instead of image 1), and an image with "instagram" in its address was opened as a page
 * Posts: a code block inside of [noparse] was shown as an internal placeholder (e.g. "÷ñÒ496584534êÖ0õæ÷") instead of its text, now the [code] tags and the code are shown as text; [noparse] inside of a code block is still part of the code
 * Search: BB codes were shown as text in the results if a found word was also the name or a value of the BB code (e.g. a search for "quote", "list" or "red"), and in long posts that were cut inside of a BB code; the code blocks in the results have the colors, line numbers and the copy button now

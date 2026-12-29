@@ -51,7 +51,7 @@
                             </th>
                         }
                         <th scope="col">@Html.LocalizedText("ADMIN_ACCESSMASKS", "USED_BY")</th>
-                        <th scope="col"><span class="visually-hidden">@Html.LocalizedText("ADMIN_ACCESSMASKS", "EDIT")</span></th>
+                        <th scope="col" class="position-relative"><span class="visually-hidden">@Html.LocalizedText("ADMIN_ACCESSMASKS", "EDIT")</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -71,7 +71,8 @@
                             {
                                 var allowed = right.Flag(flags);
 
-                                <td class="text-center">
+                                @* the hidden text would make the page wider on a phone without the position *@
+                                <td class="text-center position-relative">
                                     @if (allowed)
                                     {
                                         @Html.Icon("check", "text-success", marginEnd: false)
