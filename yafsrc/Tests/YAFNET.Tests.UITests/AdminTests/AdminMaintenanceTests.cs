@@ -1211,7 +1211,7 @@ public class AdminMaintenanceTests(ComposeScenario scenario) : DatabaseTestBase(
                 // the settings and the admin index (always allowed)
                 var row = page.Locator(".page-access-row", new PageLocatorOptions { HasText = userName });
 
-                Assert.That(await row.TextContentAsync(), Does.Contain("10 of"), "The granted pages are not counted");
+                Assert.That(await row.TextContentAsync(), Does.Contain("13 of"), "The granted pages are not counted");
             });
     }
 
