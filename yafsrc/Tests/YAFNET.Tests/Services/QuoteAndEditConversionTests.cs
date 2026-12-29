@@ -275,6 +275,7 @@ public class QuoteAndEditConversionTests
     [TestCase("<div align=\"center\">c</div>", "[center]c[/center]")]
     [TestCase("<p style=\"text-align: right;\">r</p>", "[right]r[/right]")]
     [TestCase("<div style=\"margin-left:40px\">i</div>", "[indent]i[/indent]")]
+    [TestCase("<div style=\"margin-inline-start:40px\">i</div>", "[indent]i[/indent]")]
     [TestCase("<span style=\"font-size:20px;\">big</span>", "[size=20]big[/size]")]
     [TestCase("<span style=\"font-family: arial;\">font</span>", "[font=arial]font[/font]")]
     [TestCase("<span style=\"color: #ff0000;\">red</span>", "[color=#ff0000]red[/color]")]

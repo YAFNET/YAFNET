@@ -62,6 +62,11 @@ const rtlFile = destination => destination.replace(/\.min\.css$/, '.rtl.min.css'
 const hasRtlFile = destination => !destination.endsWith('/flag-icons.min.css');
 
 /**
+ * The styles of the editor, copied from its package by updateSCEditor.
+ */
+const editorStylesheet = 'wwwroot/css/sceditor.min.css';
+
+/**
  * The package.json of the themes (name, version, author and website, shown in Admin > Themes) as [source, destination].
  */
 const themePackages = themes
@@ -260,7 +265,8 @@ const hasExtension = (...extensions) => name => extensions.includes(path.extname
 const keepRtlRules = {
 	postcssPlugin: 'keep-rtl-rules',
 	Once(root) {
-		root.walkRules(/\[dir=["']?rtl/, rule => {
+		// the script of the editor sets the classes of the toolbar for the left and the right edge of the screen
+		root.walkRules(/\[dir=["']?rtl|\.sceditor-toolbar-more-/, rule => {
 			rule.before({ text: 'rtl:ignore' });
 		});
 	}
@@ -287,8 +293,17 @@ function writeStylesheet(destination, css) {
 }
 
 /**
- * Compiles a scss file, adds the vendor prefixes and minifies the result, also mirrored for right-to-left languages
- * (with RTLCSS like Bootstrap; "rtl:ignore" comments in the scss files mark the rules that are not mirrored).
+ * Mirrors a style sheet for right-to-left languages (with RTLCSS like Bootstrap; "rtl:ignore" comments in the scss
+ * files mark the rules that are not mirrored).
+ */
+async function writeRtlStylesheet(destination, css) {
+	const mirrored = await postcss([keepRtlRules, rtlcss]).process(css, { from: destination, to: destination, map: false });
+
+	writeStylesheet(rtlFile(destination), mirrored.css);
+}
+
+/**
+ * Compiles a scss file, adds the vendor prefixes and minifies the result, also mirrored for right-to-left languages.
  */
 async function buildStylesheet([source, destination], prefixer) {
 	// compile (sync) is ~5 times faster than compileAsync, the async version doesn't run in parallel anyway
@@ -302,13 +317,9 @@ async function buildStylesheet([source, destination], prefixer) {
 	fs.mkdirSync(path.dirname(destination), { recursive: true });
 	writeStylesheet(destination, prefixed.css);
 
-	if (!hasRtlFile(destination)) {
-		return;
+	if (hasRtlFile(destination)) {
+		await writeRtlStylesheet(destination, prefixed.css);
 	}
-
-	const mirrored = await postcss([keepRtlRules, rtlcss]).process(prefixed.css, { from: destination, to: destination, map: false });
-
-	writeStylesheet(rtlFile(destination), mirrored.css);
 }
 
 function runWebpack() {
@@ -332,6 +343,9 @@ async function buildStylesheets() {
 	checkThemeVersions();
 
 	await Promise.all(stylesheets.map(stylesheet => buildStylesheet(stylesheet, prefixer)));
+
+	// the styles of the editor are built in its package
+	await writeRtlStylesheet(editorStylesheet, fs.readFileSync(editorStylesheet, 'utf8'));
 
 	copyThemePackages();
 
@@ -489,7 +503,7 @@ const steps = {
 		// _fontawesome-icons.scss is only written when the used icons changed
 		files: [...packageFiles, 'build.js'],
 		patterns: ['wwwroot/lib/**/*.scss', `${themesFolder}/*/package.json`],
-		outputs: () => [...stylesheets.flatMap(([, destination]) => hasRtlFile(destination) ? [destination, rtlFile(destination)] : [destination]), ...themePackages.map(([, destination]) => destination)]
+		outputs: () => [...stylesheets.flatMap(([, destination]) => hasRtlFile(destination) ? [destination, rtlFile(destination)] : [destination]), rtlFile(editorStylesheet), ...themePackages.map(([, destination]) => destination)]
 	}
 };
 
@@ -573,11 +587,12 @@ const tasks = {
 		fs.writeFileSync(variables, fs.readFileSync(variables, 'utf8').replaceAll('../flags', 'flags'));
 	},
 
-	updateSCEditor() {
+	async updateSCEditor() {
 		const dist = 'node_modules/@yafnet/sceditor/dist';
 
 		// the styles of the editor (the content styles of the editor are in forum.min.css)
 		copyFiles(dist, 'wwwroot/css', name => name === 'sceditor.min.css');
+		await writeRtlStylesheet(editorStylesheet, fs.readFileSync(editorStylesheet, 'utf8'));
 		copyFiles(`${dist}/languages`, 'wwwroot/js/sceditor/languages', hasExtension('.js'));
 		copyFiles(dist, 'wwwroot/js/sceditor', name => name === 'sceditor.min.js');
 	},

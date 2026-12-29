@@ -178,7 +178,7 @@ public static class FooterHtmlHelper
             .ToList();
 
         content.AppendHtml(
-            $"""<div style="margin:auto;padding:5px;text-align:right;font-size:7pt;"><span style="color: green">{BoardContext.Current.Get<BoardConfiguration>().ConnectionProviderName}</span></div>"""
+            $"""<div style="margin:auto;padding:5px;text-align:end;font-size:7pt;"><span style="color: green">{BoardContext.Current.Get<BoardConfiguration>().ConnectionProviderName}</span></div>"""
         );
 
         if (extensions.Exists(x => x.Contains(".Module")))

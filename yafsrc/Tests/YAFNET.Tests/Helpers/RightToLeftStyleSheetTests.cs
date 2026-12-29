@@ -87,6 +87,28 @@ public class RightToLeftStyleSheetTests
         ReadRtl(styleSheet).Should().Contain(".unread{position:absolute;top:8px;right:16px}");
     }
 
+    [Test]
+    [Description("The editor is mirrored, but not the fading edges of its toolbar: the script sets their classes for the left and the right edge")]
+    public void Editor_Is_Mirrored_Test()
+    {
+        var expected = Rules(Read("sceditor.min.css"));
+        var rtl = Rules(ReadRtl("sceditor.min.css"));
+
+        expected.Should().Contain(rule => rule.StartsWith("div.sceditor-grip{") && rule.Contains("right:0"));
+        rtl.Should().Contain(rule => rule.StartsWith("div.sceditor-grip{") && rule.Contains("left:0"));
+
+        rtl.Where(rule => rule.Contains("toolbar-more-")).Should().NotBeEmpty()
+            .And.Equal(expected.Where(rule => rule.Contains("toolbar-more-")));
+    }
+
+    [TestCase("forum.min.css")]
+    [TestCase("forum-admin.min.css")]
+    [Description("The arrows point into the reading direction")]
+    public void Arrows_Are_Turned_Test(string styleSheet)
+    {
+        ReadRtl(styleSheet).Should().MatchRegex(@"\[dir=rtl\] :is\([^)]*\.fa-arrow-left,[^)]*\)\{scale:-1 1\}");
+    }
+
     private static IEnumerable<string> BootstrapStyleSheets()
     {
         return Directory.GetDirectories(Path.Combine(Css, "..", "lib", "themes"))

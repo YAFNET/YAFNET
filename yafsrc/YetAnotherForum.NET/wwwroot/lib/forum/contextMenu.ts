@@ -128,6 +128,12 @@ function showContextMenu(contextMenu: HTMLElement, pageX: number, pageY: number)
     const parent = (contextMenu.offsetParent as HTMLElement | null) ?? document.body,
         rect = parent.getBoundingClientRect();
 
+    // right-to-left languages: the menu opens to the left of the click, if there is enough space
+    if (document.documentElement.dir === 'rtl' && pageX - window.scrollX >= contextMenu.offsetWidth) {
+        pageX -= contextMenu.offsetWidth;
+    }
+
+    contextMenu.style.right = 'auto';
     contextMenu.style.left = `${pageX - (rect.left + window.scrollX + parent.clientLeft)}px`;
     contextMenu.style.top = `${pageY - (rect.top + window.scrollY + parent.clientTop)}px`;
 

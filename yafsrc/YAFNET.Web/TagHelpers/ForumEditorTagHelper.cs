@@ -21,8 +21,11 @@
 
 namespace YAF.Web.TagHelpers;
 
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.Extensions.Options;
 
 using YAF.Types.Extensions;
 
@@ -157,7 +160,7 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
                         this.MaxCharacters,
                         language,
                         toolbar,
-                        $"'{this.Get<ITheme>().BuildThemePath("bootstrap-forum.min.css")}', '{this.Get<BoardInfo>().GetUrlToCss("forum.min.css").Replace("~", "")}'",
+                        $"'{this.StyleSheet(this.Get<ITheme>().BuildThemePath("bootstrap-forum.min.css"))}', '{this.StyleSheet(this.Get<BoardInfo>().GetUrlToCss("forum.min.css").Replace("~", ""))}'",
                         this.Get<IUrlHelper>().Action(
                             "GetList",
                             "CustomBBCodes"), dragDropJs));
@@ -191,6 +194,24 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         // this call is supposed to be after editor load since it may use
         // JS variables created in editor_load...
         this.Get<IBBCodeService>().RegisterCustomBBCodeInlineElements(this.AspFor.Name);
+    }
+
+    /// <summary>
+    /// Gets the style sheet for the content of the SCEditor, the mirrored one for a right-to-left language.
+    /// </summary>
+    /// <param name="address">The address of the style sheet.</param>
+    /// <returns>The address.</returns>
+    private string StyleSheet(string address)
+    {
+        if (!this.Get<ILocalization>().Culture.TextInfo.IsRightToLeft)
+        {
+            return address;
+        }
+
+        return MirroredStyleSheet.Find(
+                   address,
+                   default,
+                   MirroredStyleSheet.Files(this.Get<IWebHostEnvironment>(), this.Get<IOptions<StaticFileOptions>>())) ?? address;
     }
 
     /// <summary>

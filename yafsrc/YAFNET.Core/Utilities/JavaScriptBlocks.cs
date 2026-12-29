@@ -524,6 +524,7 @@ public static class JavaScriptBlocks
                          autoUpdate: true,
                          autoExpand: true,
                          maxLength: {{{(maxLength > 0 ? maxLength.ToString() : "null")}}},
+                         rtl: null,
                          locale: '{{{locale}}}',
                          toolbar: '{{{toolbar}}}',
                          root: '',

@@ -27,7 +27,6 @@ using System.Text.Encodings.Web;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.Options;
 
@@ -46,16 +45,6 @@ public class StyleSheetTagHelper(
     IOptions<StaticFileOptions> staticFiles,
     IFileVersionProvider fileVersionProvider) : TagHelper, IHaveServiceLocator
 {
-    /// <summary>
-    /// The end of the name of a style sheet.
-    /// </summary>
-    private const string Extension = ".min.css";
-
-    /// <summary>
-    /// The end of the name of a mirrored style sheet.
-    /// </summary>
-    private const string MirroredExtension = ".rtl.min.css";
-
     /// <summary>
     /// Gets the order: after the link tag helper of ASP.NET Core (-1000), which writes the address of the tag again.
     /// </summary>
@@ -108,22 +97,10 @@ public class StyleSheetTagHelper(
         }
 
         var file = address.Split('?')[0];
-
-        if (!file.EndsWith(Extension, StringComparison.OrdinalIgnoreCase)
-            || file.EndsWith(MirroredExtension, StringComparison.OrdinalIgnoreCase))
-        {
-            return;
-        }
-
-        var mirrored = $"{file[..^Extension.Length]}{MirroredExtension}";
         var pathBase = this.ViewContext.HttpContext.Request.PathBase;
+        var mirrored = MirroredStyleSheet.Find(file, pathBase, MirroredStyleSheet.Files(environment, staticFiles));
 
-        // the address on the page has the path of the application (e.g. /forum/css/forum.min.css)
-        var path = mirrored.StartsWith('/') && new PathString(mirrored).StartsWithSegments(pathBase, out var remaining)
-                       ? remaining.Value
-                       : mirrored;
-
-        if (!path.StartsWith('/') || path.StartsWith("//") || !this.Exists(path))
+        if (mirrored is null)
         {
             return;
         }
@@ -150,10 +127,5 @@ public class StyleSheetTagHelper(
         return this.PageDirection.IsSet()
                    ? this.PageDirection == "rtl"
                    : this.Get<ILocalization>().Culture.TextInfo.IsRightToLeft;
-    }
-
-    private bool Exists(string path)
-    {
-        return (staticFiles.Value.FileProvider ?? environment.WebRootFileProvider).GetFileInfo(path).Exists;
     }
 }

@@ -85,6 +85,43 @@ public partial class ScenarioTests
             .And.Contain(link => link.StartsWith("/css/forum.min.css?v="));
     }
 
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task The_Editor_Has_The_Direction_Of_The_Language(bool hebrew)
+    {
+        var name = $"RightToLeftEditor{hebrew}";
+        var userId = await this.RegisterAsync(name);
+
+        if (hebrew)
+        {
+            this.Scalar($"update yaf_User set Culture = 'he-IL', LanguageFile = 'hebrew.json' where UserID = {userId}; select 1");
+        }
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AllowUserLanguage"] = "true" });
+
+        try
+        {
+            using var member = await this.SignInAsync(name);
+
+            var (response, body) = await HtmlForms.GetAsync(member, "/PostMessage?t=1");
+
+            OkPage(response, body);
+
+            // the content of the editor is a page of its own
+            var file = hebrew ? ".rtl.min.css" : ".min.css";
+
+            body.Should().MatchRegex($"styles: ?\\['/css/themes/[a-z]+/bootstrap-forum{Regex.Escape(file)}', ?'/css/forum{Regex.Escape(file)}'\\]", Shorten(body))
+                .And.MatchRegex("rtl: ?null");
+            StyleSheets(body).Should().ContainSingle(link => link.StartsWith($"/css/sceditor{file}?v="));
+        }
+        finally
+        {
+            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AllowUserLanguage"] = "false" });
+        }
+    }
+
     [Test]
     public async Task Theme_Without_A_Mirrored_Style_Sheet_Is_Still_Shown()
     {

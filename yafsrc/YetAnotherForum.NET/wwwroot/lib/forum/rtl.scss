@@ -1,0 +1,52 @@
+// Right-to-left languages: what the mirrored style sheets (*.rtl.min.css, see build.js) can't do.
+
+// arrows and icons that point into the reading direction ("scale" and not "transform", which turns icons)
+[dir="rtl"] :is(
+    .fa-angle-left,
+    .fa-angle-right,
+    .fa-angle-double-left,
+    .fa-angle-double-right,
+    .fa-arrow-left,
+    .fa-arrow-right,
+    .fa-arrow-circle-left,
+    .fa-arrow-circle-right,
+    .fa-arrow-alt-circle-left,
+    .fa-arrow-alt-circle-right,
+    .fa-arrow-up-right-from-square,
+    .fa-backward,
+    .fa-chevron-left,
+    .fa-chevron-right,
+    .fa-external-link-alt,
+    .fa-external-link-square-alt,
+    .fa-forward,
+    .fa-indent,
+    .fa-level-up-alt,
+    .fa-paper-plane,
+    .fa-reply,
+    .fa-reply-all,
+    .fa-right-to-bracket,
+    .fa-share,
+    .fa-sign-in-alt,
+    .fa-sign-out-alt,
+    .fa-up-right-from-square
+) {
+    scale: -1 1;
+}
+
+// the lightbox turns its arrows itself
+[dir="rtl"] .lightbox-arrow .lightbox-icon > i {
+    scale: none;
+}
+
+// addresses are written from left to right, but start at the right edge like the other fields
+[dir="rtl"] input:is([type="url"], [type="email"]) {
+    direction: ltr;
+    text-align: right;
+}
+
+// source code, SQL and stack traces are always written from left to right
+[dir="rtl"] :is(code, pre:has(> code), .cm-editor, .stacktrace, .index-statistics) {
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+}

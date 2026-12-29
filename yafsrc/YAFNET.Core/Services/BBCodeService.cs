@@ -454,7 +454,7 @@ public partial class BBCodeService(
         // Indent text
         ruleEngine.AddRule(
             new SimpleRegexReplaceRule(
-                "<div style=\"margin-left:40px\">(?<inner>(.*?))</div>",
+                "<div style=\"margin-(?:left|inline-start):40px\">(?<inner>(.*?))</div>",
                 "[indent]${inner}[/indent]",
                 Options));
 
@@ -834,7 +834,7 @@ public partial class BBCodeService(
             ruleEngine.AddRule(
                 new SimpleRegexReplaceRule(
                     @"\[indent\](?<inner>(.*?))\[/indent\]",
-                    "<div style=\"margin-left:40px\">${inner}</div>",
+                    "<div style=\"margin-inline-start:40px\">${inner}</div>",
                     Options));
 
             // Tables

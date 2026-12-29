@@ -89,12 +89,18 @@ document.addEventListener('DOMContentLoaded', () => {
 			    const subMenuWidth = $subMenu.offsetWidth;
 			    const viewportWidth = document.documentElement.clientWidth;
 
-			    if (itemRect.right - 4 + subMenuWidth <= viewportWidth) {
+			    const fitsRight = itemRect.right - 4 + subMenuWidth <= viewportWidth;
+			    const fitsLeft = itemRect.left + 4 - subMenuWidth >= 0;
+
+			    // right-to-left languages: the menu starts at the right edge of the item, and opens to the left first
+			    const rtl = document.documentElement.dir === 'rtl';
+
+			    if (fitsRight && !(rtl && fitsLeft)) {
 				    $subMenu.style.top = `${$el.offsetTop - 10}px`;
-				    $subMenu.style.left = `${$el.offsetWidth - 4}px`;
-			    } else if (itemRect.left + 4 - subMenuWidth >= 0) {
+				    $subMenu.style.left = `${(rtl ? subMenuWidth : $el.offsetWidth) - 4}px`;
+			    } else if (fitsLeft) {
 				    $subMenu.style.top = `${$el.offsetTop - 10}px`;
-				    $subMenu.style.left = `${4 - subMenuWidth}px`;
+				    $subMenu.style.left = `${4 - (rtl ? $el.offsetWidth : subMenuWidth)}px`;
 			    } else {
 				    // no space on either side (small screens), open below the item
 				    $subMenu.style.top = `${$el.offsetTop + $el.offsetHeight}px`;

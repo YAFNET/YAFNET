@@ -64,7 +64,14 @@ export default function Mentions(opts: IMentionOptions = {}) {
         prevWord = word;
 
         const rect = $parent.getBoundingClientRect();
-        $lookup.style.left = `${rect.left + 20}px`;
+
+        if (document.documentElement.dir === 'rtl') {
+            // the text starts at the right edge
+            $lookup.style.right = `${document.documentElement.clientWidth - rect.right + 20}px`;
+        } else {
+            $lookup.style.left = `${rect.left + 20}px`;
+        }
+
         $lookup.style.top = `${rect.top + 30}px`;
 
         const query = word.slice(1);
