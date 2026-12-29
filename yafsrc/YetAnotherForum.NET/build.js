@@ -14,6 +14,7 @@ const { fileURLToPath } = require('node:url');
 const autoprefixer = require('autoprefixer');
 const CleanCSS = require('clean-css');
 const postcss = require('postcss');
+const rtlcss = require('rtlcss');
 const sass = require('sass');
 const webp = require('webp-converter');
 
@@ -48,6 +49,17 @@ const stylesheets = [
 	['wwwroot/lib/forum-admin.scss', 'wwwroot/css/forum-admin.min.css'],
 	...themes.map(theme => [`${themesFolder}/${theme}/bootstrap-forum.scss`, `wwwroot/css/themes/${theme}/bootstrap-forum.min.css`])
 ];
+
+/**
+ * The style sheet for right-to-left languages of a style sheet (forum.min.css -> forum.rtl.min.css), the link tags load
+ * it for these languages (StyleSheetTagHelper).
+ */
+const rtlFile = destination => destination.replace(/\.min\.css$/, '.rtl.min.css');
+
+/**
+ * The flags have no left or right side, the link tags load the normal file when there is no other one.
+ */
+const hasRtlFile = destination => !destination.endsWith('/flag-icons.min.css');
 
 /**
  * The package.json of the themes (name, version, author and website, shown in Admin > Themes) as [source, destination].
@@ -242,19 +254,23 @@ function copyFiles(from, to, filter) {
 const hasExtension = (...extensions) => name => extensions.includes(path.extname(name));
 
 /**
- * Compiles a scss file, adds the vendor prefixes and minifies the result.
+ * The rules a style sheet has for right-to-left pages ([dir="rtl"], e.g. of Choices and the lightbox) are not mirrored,
+ * they would be on the wrong side again.
  */
-async function buildStylesheet([source, destination], prefixer) {
-	// compile (sync) is ~5 times faster than compileAsync, the async version doesn't run in parallel anyway
-	const compiled = sass.compile(source, sassOptions);
-	const prefixed = await prefixer.process(compiled.css, { from: destination, to: destination, map: false });
-
-	for (const warning of prefixed.warnings()) {
-		console.warn(`${destination}: ${warning}`);
+const keepRtlRules = {
+	postcssPlugin: 'keep-rtl-rules',
+	Once(root) {
+		root.walkRules(/\[dir=["']?rtl/, rule => {
+			rule.before({ text: 'rtl:ignore' });
+		});
 	}
+};
 
-	fs.mkdirSync(path.dirname(destination), { recursive: true });
-	fs.writeFileSync(destination, prefixed.css);
+/**
+ * Minifies the css and writes the file.
+ */
+function writeStylesheet(destination, css) {
+	fs.writeFileSync(destination, css);
 
 	const minified = new CleanCSS().minify([destination]);
 
@@ -268,6 +284,31 @@ async function buildStylesheet([source, destination], prefixer) {
 	}
 
 	fs.writeFileSync(destination, minified.styles);
+}
+
+/**
+ * Compiles a scss file, adds the vendor prefixes and minifies the result, also mirrored for right-to-left languages
+ * (with RTLCSS like Bootstrap; "rtl:ignore" comments in the scss files mark the rules that are not mirrored).
+ */
+async function buildStylesheet([source, destination], prefixer) {
+	// compile (sync) is ~5 times faster than compileAsync, the async version doesn't run in parallel anyway
+	const compiled = sass.compile(source, sassOptions);
+	const prefixed = await prefixer.process(compiled.css, { from: destination, to: destination, map: false });
+
+	for (const warning of prefixed.warnings()) {
+		console.warn(`${destination}: ${warning}`);
+	}
+
+	fs.mkdirSync(path.dirname(destination), { recursive: true });
+	writeStylesheet(destination, prefixed.css);
+
+	if (!hasRtlFile(destination)) {
+		return;
+	}
+
+	const mirrored = await postcss([keepRtlRules, rtlcss]).process(prefixed.css, { from: destination, to: destination, map: false });
+
+	writeStylesheet(rtlFile(destination), mirrored.css);
 }
 
 function runWebpack() {
@@ -294,7 +335,7 @@ async function buildStylesheets() {
 
 	copyThemePackages();
 
-	console.log(`${stylesheets.length} css files created`);
+	console.log(`${stylesheets.length} css files created, also for right-to-left languages`);
 }
 
 /**
@@ -415,7 +456,7 @@ async function buildThemeKit() {
 	kitPackage.version = pkg.version;
 	kitPackage.dependencies.bootstrap = bootstrap;
 
-	for (const dependency of ['autoprefixer', 'clean-css', 'postcss', 'sass']) {
+	for (const dependency of ['autoprefixer', 'clean-css', 'postcss', 'rtlcss', 'sass']) {
 		// "npm:sass@^1.0.0" is the version of an alias
 		kitPackage.dependencies[dependency] = pkg.devDependencies[dependency].replace(/^npm:.+@/, '');
 	}
@@ -448,7 +489,7 @@ const steps = {
 		// _fontawesome-icons.scss is only written when the used icons changed
 		files: [...packageFiles, 'build.js'],
 		patterns: ['wwwroot/lib/**/*.scss', `${themesFolder}/*/package.json`],
-		outputs: () => [...stylesheets, ...themePackages].map(([, destination]) => destination)
+		outputs: () => [...stylesheets.flatMap(([, destination]) => hasRtlFile(destination) ? [destination, rtlFile(destination)] : [destination]), ...themePackages.map(([, destination]) => destination)]
 	}
 };
 

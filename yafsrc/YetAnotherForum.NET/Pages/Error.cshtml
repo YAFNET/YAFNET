@@ -16,9 +16,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<meta name="robots" content="noindex" />
 	<title>@Model.ErrorCode - @Model.Title</title>
-	<link rel="stylesheet" href="@Model.ThemeStyleSheet" asp-append-version="true" />
+	<link rel="stylesheet" href="@Model.ThemeStyleSheet" page-direction="@(Model.Direction ?? "ltr")" asp-append-version="true" />
 	@* the icons (font awesome) *@
-	<link rel="stylesheet" href="~/css/forum.min.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/css/forum.min.css" page-direction="@(Model.Direction ?? "ltr")" asp-append-version="true" />
 
 	<script src="~/js/themeSelector.min.js" asp-append-version="true"></script>
 </head>

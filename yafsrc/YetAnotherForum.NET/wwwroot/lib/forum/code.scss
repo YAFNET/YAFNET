@@ -16,6 +16,9 @@
     @return unquote("oklch(from #{$mixed} calc(#{$lightness}) calc(c / .48) h)");
 }
 
+// not mirrored for right-to-left languages: code is always written from left to right
+/* rtl:begin:ignore */
+
 .code-block {
     position: relative;
     margin: .5rem 0 1rem;
@@ -156,3 +159,5 @@ pre[class*=language-] {
         opacity: 1;
     }
 }
+
+/* rtl:end:ignore */

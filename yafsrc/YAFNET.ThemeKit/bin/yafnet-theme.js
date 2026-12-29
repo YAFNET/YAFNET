@@ -38,8 +38,8 @@ Options:
   -v, --version       show the version
   -h, --help          show this help
 
-A built theme is a folder <out>/<name> with bootstrap-forum.min.css, EmailTemplate.html and
-DigestTopicTemplate.html. Zip the folder and upload it in Admin > Themes of the forum, or copy it to the
+A built theme is a folder <out>/<name> with bootstrap-forum.min.css, bootstrap-forum.rtl.min.css (for
+right-to-left languages), EmailTemplate.html and DigestTopicTemplate.html. Zip the folder and upload it in Admin > Themes of the forum, or copy it to the
 wwwroot/css/themes folder.
 
 The email templates are built with the .NET tool bootstrap-email
@@ -182,14 +182,53 @@ Next steps:
      (or copy the folder to the wwwroot/css/themes folder of the forum)`);
 }
 
+/**
+ * The rules a style sheet has for right-to-left pages ([dir="rtl"], e.g. of Choices) are not mirrored, they would be on
+ * the wrong side again.
+ */
+const keepRtlRules = {
+	postcssPlugin: 'keep-rtl-rules',
+	Once(root) {
+		root.walkRules(/\[dir=["']?rtl/, rule => {
+			rule.before({ text: 'rtl:ignore' });
+		});
+	}
+};
+
+/**
+ * Minifies the css and writes the file.
+ */
+function writeCss(name, destination, css) {
+	const CleanCSS = require('clean-css');
+
+	fs.writeFileSync(destination, css);
+
+	const minified = new CleanCSS().minify([destination]);
+
+	if (minified.errors.length > 0) {
+		throw new Error(`${destination}: ${minified.errors.join(', ')}`);
+	}
+
+	// the Bootswatch themes import their web fonts from Google Fonts, these imports are kept on purpose
+	for (const warning of minified.warnings.filter(w => !w.startsWith('Skipping remote @import'))) {
+		console.warn(`${name}: ${warning}`);
+	}
+
+	fs.writeFileSync(destination, minified.styles);
+
+	console.log(`${destination} (${Math.round(minified.styles.length / 1024)} KB)`);
+}
+
 async function buildCss(themesFolder, name, out) {
 	const sass = require('sass');
 	const postcss = require('postcss');
 	const autoprefixer = require('autoprefixer');
-	const CleanCSS = require('clean-css');
+	const rtlcss = require('rtlcss');
 
 	const source = path.join(themesFolder, name, 'bootstrap-forum.scss');
 	const destination = path.join(out, name, 'bootstrap-forum.min.css');
+	// for right-to-left languages, the forum loads it if the theme has it
+	const rtlDestination = path.join(out, name, 'bootstrap-forum.rtl.min.css');
 
 	// themes created in the source of YAF.NET 4.0.10 and older import Bootstrap and the forum styles with relative paths
 	if (/@import\s+["'](\.\.\/)+(node_modules\/bootstrap|forum\/|choices\/|netStack)/.test(fs.readFileSync(source, 'utf8'))) {
@@ -210,20 +249,12 @@ Change these imports to:
 	}
 
 	fs.mkdirSync(path.dirname(destination), { recursive: true });
-	fs.writeFileSync(destination, prefixed.css);
+	writeCss(name, destination, prefixed.css);
 
-	const minified = new CleanCSS().minify([destination]);
+	const mirrored = await postcss([keepRtlRules, rtlcss])
+		.process(prefixed.css, { from: destination, to: rtlDestination, map: false });
 
-	if (minified.errors.length > 0) {
-		throw new Error(`${destination}: ${minified.errors.join(', ')}`);
-	}
-
-	// the Bootswatch themes import their web fonts from Google Fonts, these imports are kept on purpose
-	for (const warning of minified.warnings.filter(w => !w.startsWith('Skipping remote @import'))) {
-		console.warn(`${name}: ${warning}`);
-	}
-
-	fs.writeFileSync(destination, minified.styles);
+	writeCss(name, rtlDestination, mirrored.css);
 
 	for (const file of themeFiles) {
 		const sourceFile = path.join(themesFolder, name, file);
@@ -233,7 +264,6 @@ Change these imports to:
 		}
 	}
 
-	console.log(`${destination} (${Math.round(minified.styles.length / 1024)} KB)`);
 }
 
 /**

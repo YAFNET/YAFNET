@@ -5,6 +5,10 @@
 
 @use "../../node_modules/@fortawesome/fontawesome-free/scss/variables" as v with ( $font-path: "../../webfonts" );
 
+// not mirrored for right-to-left languages: the turned icons (fa-rotate-90) would point into the other direction,
+// the lists and the pulled icons use the start and the end of the line
+/* rtl:begin:ignore */
+
 // fontawesome.scss without the icons
 @use "../../node_modules/@fortawesome/fontawesome-free/scss/core";
 @use "../../node_modules/@fortawesome/fontawesome-free/scss/sizing";
@@ -54,3 +58,5 @@
         #{v.$icon-property}: string.unquote("\"#{ map.get(v.$brand-icons, $name) }\"");
     }
 }
+
+/* rtl:end:ignore */

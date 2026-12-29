@@ -68,13 +68,14 @@ The build creates:
 ```
 dist/mytheme/
 ├── bootstrap-forum.min.css
+├── bootstrap-forum.rtl.min.css  for right-to-left languages, created from the same source
 ├── EmailTemplate.html
 ├── DigestTopicTemplate.html
 ├── package.json                  if the theme has one
 └── preview-light.webp, ...       if the theme has them
 ```
 
-The first three files are needed by the forum. The `package.json` and the preview images are shown in **Admin > Settings > Themes**:
+The first four files are needed by the forum (without `bootstrap-forum.rtl.min.css` the theme is shown in Arabic, Hebrew and Persian with the margins on the wrong side). Styles that must not be mirrored are marked with the comment `/* rtl:ignore */` (see [RTLCSS](https://rtlcss.com/learn/usage-guide/control-directives/)). The `package.json` and the preview images are shown in **Admin > Settings > Themes**:
 
 ```json
 {
