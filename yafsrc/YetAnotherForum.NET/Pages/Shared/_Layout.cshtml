@@ -93,11 +93,7 @@
             @await Html.PartialAsync("_ScrollTop")
         }
 
-        <footer class="footer">
-            <div class="text-end">
-                @Html.FooterHelper()
-            </div>
-        </footer>
+        @await Html.PartialAsync("_Footer")
     </div>
 </div>
 
