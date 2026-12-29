@@ -258,6 +258,40 @@ public class LuceneSearchTests
         results.Single().Message.Should().Be($"<mark>fox</mark> <strong>{filler}</strong> <mark>fox</mark>");
     }
 
+    [TestCase("Topic", "the fox", TestName = "Found_Only_In_The_Post_Test")]
+    [TestCase("The fox", "text", TestName = "Found_Only_In_The_Title_Test")]
+    [Description("A word that is only found in the post or only in the title is no (hidden) error")]
+    public async Task Found_In_One_Field_Test(string topic, string text)
+    {
+        this.Index(1, 10, this.forumA, topic, text);
+
+        var errors = new List<Exception>();
+
+        void OnException(object sender, System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs e)
+        {
+            if (e.Exception is NullReferenceException)
+            {
+                errors.Add(e.Exception);
+            }
+        }
+
+        AppDomain.CurrentDomain.FirstChanceException += OnException;
+
+        try
+        {
+            var hit = (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item1.Single();
+
+            hit.Topic.Should().Be(topic.Replace("fox", "<mark>fox</mark>"));
+            hit.Message.Should().Be(text.Replace("fox", "<mark>fox</mark>"));
+        }
+        finally
+        {
+            AppDomain.CurrentDomain.FirstChanceException -= OnException;
+        }
+
+        errors.Should().BeEmpty();
+    }
+
     [Test]
     [Description("A match in a code block is highlighted, no marker is left in the code")]
     public async Task Highlight_In_Code_Block_Test()

@@ -715,7 +715,8 @@ public class Search(
             fieldContent,
             excluded);
 
-        return highlighter.GetBestFragment(stream, fieldContent);
+        // null if nothing is found in the field
+        return highlighter.GetBestFragment(stream, fieldContent) ?? string.Empty;
     }
 
     /// <summary>
