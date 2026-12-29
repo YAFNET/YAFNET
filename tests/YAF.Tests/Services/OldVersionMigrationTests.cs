@@ -36,6 +36,40 @@ using YAF.Types.Models;
 public class OldVersionMigrationTests
 {
     [Test]
+    [Description("Before version 81 the flag 32 was the daylight saving time of the user, it is removed from all users")]
+    public void Migration81_Removes_Daylight_Saving_Flag_Test()
+    {
+        using var board = new TestBoardContext(useDatabase: true);
+
+        var approved = board.Database.AddUser("DaylightSaving", u => u.Flags = 2 | 32 | 64);
+        var waiting = board.Database.AddUser("Waiting", u => u.Flags = 32);
+
+        new Migration81().MigrateDatabase(board.Resolve<IDbAccess>());
+
+        using var db = board.Database.Open();
+
+        db.Single<User>(u => u.ID == approved).Flags.Should().Be(2 | 64);
+        db.Single<User>(u => u.ID == waiting).Flags.Should().Be(0);
+    }
+
+    [Test]
+    [Description("Approved users with the old flag are enabled, the really disabled users (not approved) stay disabled")]
+    public void Migration97_Enables_Users_With_Daylight_Saving_Flag_Test()
+    {
+        using var board = new TestBoardContext(useDatabase: true);
+
+        var daylightSaving = board.Database.AddUser("DaylightSaving", u => u.Flags = 2 | 16 | 32);
+        var disabled = board.Database.AddUser("Disabled", u => u.Flags = 32 | 64);
+
+        new Migrator(board.Resolve<IDbAccess>().Database, typeof(Migration97)).Run(throwIfError: true);
+
+        using var db = board.Database.Open();
+
+        db.Single<User>(u => u.ID == daylightSaving).Flags.Should().Be(2 | 16, "the other flags are kept");
+        db.Single<User>(u => u.ID == disabled).Flags.Should().Be(32 | 64);
+    }
+
+    [Test]
     [Description("The table of the topic tags gets its key, a tag that is there twice for a topic is kept once")]
     public void Migration84_Rebuilds_Topic_Tags_Test()
     {

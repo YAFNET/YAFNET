@@ -270,6 +270,13 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
             migrator.Run(throwIfError: true);
         }
 
+        if (prevVersion < 97)
+        {
+            var migrator = new Migrator(this.DbAccess.Database, typeof(Migration97));
+
+            migrator.Run(throwIfError: true);
+        }
+
         this.AddOrUpdateExtensions();
 
         this.ForceMissingSearchIndexes();

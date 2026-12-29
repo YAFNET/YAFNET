@@ -51,7 +51,7 @@ public static class BoardInfo
     /// <summary>
     /// Gets the Current YAF Database Version
     /// </summary>
-    public static int AppVersion => 96;
+    public static int AppVersion => 97;
 
     /// <summary>
     /// Gets the Current YAF Build Date
