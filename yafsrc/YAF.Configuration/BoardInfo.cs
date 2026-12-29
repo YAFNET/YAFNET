@@ -56,7 +56,7 @@ public static class BoardInfo
     /// <summary>
     /// Gets the Current YAF Build Date
     /// </summary>
-    public static DateTime AppVersionDate => new(2026, 12, 26, 05, 05, 05, DateTimeKind.Utc);
+    public static DateTime AppVersionDate => new(2026, 12, 29, 05, 05, 05, DateTimeKind.Utc);
 
     /// <summary>
     /// Creates a string that is the YAF Application Version from a long value
