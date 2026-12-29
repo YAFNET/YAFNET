@@ -696,6 +696,7 @@ public class Search(
     /// <param name="language">The language of the board, null for none.</param>
     /// <param name="field">The field.</param>
     /// <param name="fieldContent">Content of the field.</param>
+    /// <param name="excluded">The parts of the content in which nothing is marked.</param>
     /// <returns>
     /// Returns the highlighted text.
     /// </returns>
@@ -703,16 +704,18 @@ public class Search(
         Highlighter highlighter,
         string language,
         string field,
-        string fieldContent)
+        string fieldContent,
+        List<(int Start, int End)> excluded)
     {
         var stemField = SearchAnalyzer.GetStemField(field, language);
 
         using var stream = new SearchHighlightTokenStream(
             SearchAnalyzer.Instance,
             stemField == null ? [field] : [field, stemField],
-            fieldContent);
+            fieldContent,
+            excluded);
 
-        return highlighter.GetBestFragments(stream, fieldContent, 20, ".");
+        return highlighter.GetBestFragment(stream, fieldContent);
     }
 
     /// <summary>
@@ -938,7 +941,12 @@ public class Search(
 
         try
         {
-            message = GetHighlight(highlighter, language, "Message", message);
+            message = GetHighlight(
+                highlighter,
+                language,
+                "Message",
+                message,
+                SearchHighlightRanges.Get(message, new MessageFlags(flags).IsHtml));
         }
         catch (Exception)
         {
@@ -968,7 +976,7 @@ public class Search(
 
         try
         {
-            topic = ReplaceHighlightMarkers(GetHighlight(highlighter, language, "Topic", encodedTopic));
+            topic = ReplaceHighlightMarkers(GetHighlight(highlighter, language, "Topic", encodedTopic, []));
         }
         catch (Exception)
         {
@@ -1145,9 +1153,12 @@ public class Search(
                 visible = [.. visible.DistinctBy(doc => doc.Get("TopicId"))];
             }
 
+            // the whole text: a part of a post would cut its BB codes
             var highlighter = new Highlighter(
                                   new SimpleHTMLFormatter(HighlightStart.ToString(), HighlightEnd.ToString()),
-                                  new QueryScorer(query)) { TextFragmenter = new SimpleFragmenter(hitsLimit) };
+                                  new QueryScorer(query)) {
+                                      TextFragmenter = new NullFragmenter(), MaxDocCharsToAnalyze = int.MaxValue
+                                  };
 
             var messages = new List<SearchMessage>();
 

@@ -18,6 +18,7 @@ YetAnotherForum.NET Changelog
 ## 🐞 Bug fixes
 * Images in posts and albums: a click could open another image of the post or album (e.g. image 12 instead of image 1), and an image with "instagram" in its address was opened as a page
 * Posts: a code block inside of [noparse] was shown as an internal placeholder (e.g. "÷ñÒ496584534êÖ0õæ÷") instead of its text, now the [code] tags and the code are shown as text; [noparse] inside of a code block is still part of the code
+* Search: BB codes were shown as text in the results if a found word was also the name or a value of the BB code (e.g. a search for "quote", "list" or "red"), and in long posts that were cut inside of a BB code; the code blocks in the results have the colors, line numbers and the copy button now
 * Album images in posts ([albumimg]): the title and the alternative text were the number of the image, now its caption or file name
 * Attachments and avatars: photos of phones lay on their side after the upload (an avatar always, an attachment if it was made smaller), very flat images could not be made smaller
 * Suspended users: the end of the suspension in the tooltip of the status dot was not in the time zone and date format of the reader

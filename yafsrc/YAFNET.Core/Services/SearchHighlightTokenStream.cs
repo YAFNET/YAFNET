@@ -52,7 +52,12 @@ internal sealed class SearchHighlightTokenStream : TokenStream
     /// <param name="analyzer">The analyzer.</param>
     /// <param name="fields">The fields whose words are used.</param>
     /// <param name="text">The text.</param>
-    public SearchHighlightTokenStream(Analyzer analyzer, IEnumerable<string> fields, string text)
+    /// <param name="excluded">The parts of the text whose words are left out.</param>
+    public SearchHighlightTokenStream(
+        Analyzer analyzer,
+        IEnumerable<string> fields,
+        string text,
+        List<(int Start, int End)> excluded)
     {
         this.term = this.AddAttribute<ICharTermAttribute>();
         this.offset = this.AddAttribute<IOffsetAttribute>();
@@ -61,6 +66,7 @@ internal sealed class SearchHighlightTokenStream : TokenStream
         this.tokens =
         [
             .. fields.SelectMany(field => ReadTokens(analyzer, field, text)).Distinct()
+                .Where(token => !excluded.Exists(range => token.Start < range.End && token.End > range.Start))
                 .OrderBy(token => token.Position).ThenBy(token => token.Start)
         ];
     }

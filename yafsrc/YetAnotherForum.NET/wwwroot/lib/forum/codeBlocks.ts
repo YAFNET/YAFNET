@@ -44,6 +44,9 @@ export function highlightCode(scope: ParentNode = document): void {
 		const language = /(?:^|\s)language-(\S+)/.exec(block.className)?.[1] ?? '';
 		const text = trimCode(code.textContent ?? '');
 
+		// the found words of a search result
+		const words = new Set(Array.from(code.querySelectorAll('mark'), mark => mark.textContent ?? ''));
+
 		block.dataset.highlighted = 'true';
 
 		const result = document.createElement('template');
@@ -58,6 +61,7 @@ export function highlightCode(scope: ParentNode = document): void {
 		code.replaceChildren(...result.content.querySelector('code')!.childNodes);
 
 		linkUrls(code);
+		markWords(code, words);
 		addCopyButton(block, text);
 	});
 }
@@ -130,6 +134,43 @@ function linkUrls(code: HTMLElement): void {
 		if (parts.length > 0) {
 			text.replaceWith(...parts, text.data.slice(end));
 		}
+	});
+}
+
+/**
+ * Marks the found words of a search result again, the highlighter only gets the text of the code.
+ */
+function markWords(code: HTMLElement, words: Set<string>): void {
+	if (words.size === 0) {
+		return;
+	}
+
+	const texts: Text[] = [];
+	const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+
+	while (walker.nextNode()) {
+		texts.push(walker.currentNode as Text);
+	}
+
+	texts.forEach(text => {
+		// the words and the text between them
+		const parts = text.data.split(/([\p{L}\p{N}_]+)/u);
+
+		if (!parts.some(part => words.has(part))) {
+			return;
+		}
+
+		text.replaceWith(...parts.map(part => {
+			if (!words.has(part)) {
+				return part;
+			}
+
+			const mark = document.createElement('mark');
+
+			mark.textContent = part;
+
+			return mark;
+		}));
 	});
 }
 

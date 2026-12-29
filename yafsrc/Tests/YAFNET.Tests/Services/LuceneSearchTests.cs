@@ -211,6 +211,53 @@ public class LuceneSearchTests
         results.Single().Message.Should().Be("the <strong>quick <mark>fox</mark></strong> &amp; x");
     }
 
+    [TestCase("[quote]a fox[/quote] quote", "quote", "<blockquote", TestName = "Highlight_Quote_Tag_Test")]
+    [TestCase("[b]bold[/b] b", "b", "<strong>bold</strong> <mark>b</mark>", TestName = "Highlight_Bold_Tag_Test")]
+    [TestCase("[size=5]big[/size] size", "size", "big</span> <mark>size</mark>", TestName = "Highlight_Size_Tag_Test")]
+    [TestCase("[color=red]x[/color] red", "red", "<span style=\"color:red\">x</span> <mark>red</mark>", TestName = "Highlight_Color_Value_Test")]
+    [TestCase("[color=red]red[/color]", "red", "<span style=\"color:red\"><mark>red</mark></span>", TestName = "Highlight_Color_Text_Test")]
+    [TestCase("[code=csharp]var x;[/code] csharp", "csharp", "language-csharp", TestName = "Highlight_Code_Language_Test")]
+    [TestCase("see https://example.com/fox and fox", "fox", "href=\"https://example.com/fox\"", TestName = "Highlight_Web_Address_Test")]
+    [TestCase("[attach]123[/attach] 123", "123", "[attach]123[/attach] <mark>123</mark>", TestName = "Highlight_Attachment_Id_Test")]
+    [TestCase("[userlink]Alice[/userlink] alice", "alice", "[userlink]Alice[/userlink] <mark>alice</mark>", TestName = "Highlight_User_Link_Test")]
+    [TestCase("[solved] it works", "solved", "[<mark>solved</mark>] it works", TestName = "Highlight_Text_In_Brackets_Test")]
+    [Description("A found word that is also the name or a value of a BB code is only marked in the text, the BB code is still formatted")]
+    public async Task Highlight_Keeps_BBCode_Test(string text, string term, string expected)
+    {
+        this.Index(1, 10, this.forumA, "Topic", text);
+
+        var (results, _) = await this.NewSearch().SearchPagedAsync(0, term, 0, 10);
+
+        results.Single().Message.Should().Contain(expected).And.Contain($"<mark>{term}</mark>")
+            .And.NotContain("[/<mark>");
+    }
+
+    [Test]
+    [Description("A tag of a post of the html editor of older versions is not marked")]
+    public async Task Highlight_Keeps_Html_Tags_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "<p><b>bold</b> b</p>", new MessageFlags { IsHtml = true, IsApproved = true });
+
+        var (results, _) = await this.NewSearch().SearchPagedAsync(0, "b", 0, 10);
+
+        results.Single().Message.Should().Be("<strong>bold</strong> <mark>b</mark>");
+    }
+
+    [Test]
+    [Description("The BB codes of a long post are not cut, with any maximum number of results")]
+    public async Task Long_Post_Keeps_BBCode_Test()
+    {
+        this.board.BoardSettings.ReturnSearchMax = 0;
+
+        var filler = string.Concat(Enumerable.Repeat("lorem ipsum ", 6000));
+
+        this.Index(1, 10, this.forumA, "Topic", $"fox [b]{filler}[/b] fox");
+
+        var (results, _) = await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10);
+
+        results.Single().Message.Should().Be($"<mark>fox</mark> <strong>{filler}</strong> <mark>fox</mark>");
+    }
+
     [Test]
     [Description("A match in a code block is highlighted, no marker is left in the code")]
     public async Task Highlight_In_Code_Block_Test()

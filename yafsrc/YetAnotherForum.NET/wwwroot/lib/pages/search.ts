@@ -399,6 +399,8 @@ function getSearchResultsData(pageNumber: number): void {
 
 					placeHolder.appendChild(list);
 
+					_global.highlightCode(list);
+
 					setSearchPageNumber(pageSize, pageNumber, data.totalRecords);
 
 					// Gallery
