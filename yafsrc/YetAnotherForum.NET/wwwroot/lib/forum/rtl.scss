@@ -56,3 +56,28 @@
     text-align: right;
     unicode-bidi: plaintext;
 }
+
+// the entries of the select boxes can be in a latin language, a long one was cut off at its start
+[dir="rtl"] .choices__list:is(.choices__list--single, .choices__list--dropdown) .choices__item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    // without an icon
+    &:not(:has(bdi)) {
+        text-align: right;
+        unicode-bidi: plaintext;
+    }
+
+    // next to the icon
+    &:has(> bdi),
+    > span:has(> bdi) {
+        display: flex;
+        align-items: center;
+    }
+
+    bdi {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}

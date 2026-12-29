@@ -109,6 +109,19 @@ public class RightToLeftStyleSheetTests
         ReadRtl(styleSheet).Should().MatchRegex(@"\[dir=rtl\] :is\([^)]*\.fa-arrow-left,[^)]*\)\{scale:-1 1\}");
     }
 
+    [TestCase("forum.min.css")]
+    [TestCase("forum-admin.min.css")]
+    [Description("A long latin entry of a select box is cut off at its end, not at its start")]
+    public void Select_Entries_Are_Cut_Off_At_The_End_Test(string styleSheet)
+    {
+        const string Entry = @"\[dir=rtl\] \.choices__list:is\([^)]*\) \.choices__item";
+
+        ReadRtl(styleSheet).Should()
+            .MatchRegex(Entry + @"\{overflow:hidden;text-overflow:ellipsis\}")
+            .And.MatchRegex(Entry + @":not\(:has\(bdi\)\)\{text-align:right;unicode-bidi:plaintext\}")
+            .And.MatchRegex(Entry + @" bdi\{min-width:0;overflow:hidden;text-overflow:ellipsis\}");
+    }
+
     private static IEnumerable<string> BootstrapStyleSheets()
     {
         return Directory.GetDirectories(Path.Combine(Css, "..", "lib", "themes"))

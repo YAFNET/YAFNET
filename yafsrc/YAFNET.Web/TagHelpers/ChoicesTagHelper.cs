@@ -443,7 +443,7 @@ public class ChoicesTagHelper : TagHelper
 
         // the label is shown as html by the select script: the text (e.g. the name of a forum) is encoded,
         // the json is serialized (a quote in a name broke it)
-        var label = $"<i class='fas fa-{WebUtility.HtmlEncode(iconItem)} text-secondary'></i>&nbsp;{WebUtility.HtmlEncode(item.Text)}";
+        var label = $"<i class='fas fa-{WebUtility.HtmlEncode(iconItem)} text-secondary'></i>&nbsp;<bdi>{WebUtility.HtmlEncode(item.Text)}</bdi>";
 
         tagBuilder.Attributes["data-custom-properties"] = JsonSerializer.Serialize(new { label });
 

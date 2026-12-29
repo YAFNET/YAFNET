@@ -86,13 +86,13 @@ public class OptionTagHelper : TagHelper, IHaveServiceLocator
 
             if (this.IsFlagIcon)
             {
-                label = $"<span class='fi fi-{value.ToLower()} mx-2'></span>{text}";
+                label = $"<span class='fi fi-{value.ToLower()} mx-2'></span><bdi>{text}</bdi>";
             }
             else
             {
                 label = this.IconName.IsSet()
-                            ? $"<i class='fas fa-{WebUtility.HtmlEncode(this.IconName)} text-secondary mx-2'></i>{text}"
-                            : $"<img src='{value}' alt='{text}' class='ms-2' />&nbsp;<span class='ms-2'>{text}</span>";
+                            ? $"<i class='fas fa-{WebUtility.HtmlEncode(this.IconName)} text-secondary mx-2'></i><bdi>{text}</bdi>"
+                            : $"<img src='{value}' alt='{text}' class='ms-2' />&nbsp;<bdi class='ms-2'>{text}</bdi>";
             }
 
             output.Attributes.SetAttribute("data-custom-properties", JsonSerializer.Serialize(new { label }));
