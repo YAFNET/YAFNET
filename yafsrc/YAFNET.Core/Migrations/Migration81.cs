@@ -34,7 +34,7 @@ using YAF.Types.Interfaces.Data;
 using YAF.Types.Models;
 
 /// <summary>
-/// Migration 81: removes the old password column of the users and adds the ShowOnRegisterPage column to the profile definitions.
+/// Migration 81: removes the old password column and the daylight saving time flag of the users and adds the ShowOnRegisterPage column to the profile definitions.
 /// </summary>
 public class Migration81 : IRepositoryMigration, IHaveServiceLocator
 {
@@ -62,7 +62,7 @@ public class Migration81 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Upgrades the User table: drops the old Password column.
+    /// Upgrades the User table: drops the old Password column and removes the daylight saving time flag.
     /// </summary>
     /// <param name="repository">The repository.</param>
     /// <param name="db">The database connection.</param>
@@ -74,6 +74,13 @@ public class Migration81 : IRepositoryMigration, IHaveServiceLocator
         {
             db.DropColumn<User>("Password");
         }
+
+        // the flag 32 was the daylight saving time of the user before this version, now it is a disabled user
+        var expression = db.From<User>();
+        var flags = expression.Column<User>(x => x.Flags);
+
+        db.Execute(
+            $"update {expression.Table<User>()} set {flags} = {flags} - 32 where ({flags} & 32) = 32");
     }
 
     /// <summary>

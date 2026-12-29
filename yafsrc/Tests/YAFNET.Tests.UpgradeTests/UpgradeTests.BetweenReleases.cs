@@ -78,6 +78,35 @@ public partial class UpgradeTests
             });
 
     /// <summary>
+    /// The flag 32 of the users was the daylight saving time before version 3.0.2 (81 of the database), now it is a
+    /// disabled user: the upgrade removes it. A forum that was already upgraded with the flag gets its approved users
+    /// back, a user that is not approved is really disabled there.
+    /// </summary>
+    [TestCase("2.2.4.15", DatabaseType.SqlServer, 0)]
+    [TestCase("2.3.1.16", DatabaseType.SqlServer, 0)]
+    [TestCase("3.2.19", DatabaseType.SqlServer, 32)]
+    [TestCase("3.2.19", DatabaseType.Sqlite, 32)]
+    [TestCase("3.2.19", DatabaseType.MySql, 32)]
+    [TestCase("3.2.19", DatabaseType.PostgreSQL, 32)]
+    public async Task UpgradeFromVersionWithDaylightSavingFlagAsync(string version, DatabaseType databaseType, int notApproved)
+    {
+        var release = ForumRelease.Get(version);
+
+        await using var database = await TestDatabase.RestoreAsync(release, databaseType);
+
+        await database.ScalarAsync($"update [yaf_User] set [Flags] = 34 where [Name] = '{release.Seed.UserName}'");
+        await database.ScalarAsync($"update [yaf_User] set [Flags] = 32 where [Name] = '{release.Seed.AdminName}'");
+
+        await UpgradeWithFirstRequestAsync(database);
+
+        async Task<int> FlagsAsync(string name) =>
+            Convert.ToInt32(await database.ScalarAsync($"select [Flags] & 34 from [yaf_User] where [Name] = '{name}'"));
+
+        (await FlagsAsync(release.Seed.UserName)).Should().Be(2);
+        (await FlagsAsync(release.Seed.AdminName)).Should().Be(notApproved);
+    }
+
+    /// <summary>
     /// The columns the versions between 1.9.1 and 2.2 added, removed or made longer (each one is only in some of them).
     /// </summary>
     [Test]
