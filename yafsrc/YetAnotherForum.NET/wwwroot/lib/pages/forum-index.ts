@@ -1,5 +1,6 @@
 import * as bootstrap from 'bootstrap';
 import { fetchHtml, highlight, onPostPublished } from '../forum/liveUpdates';
+import { forumData } from '../forum/forumData';
 
 function initCategoryListWidgets(scope: ParentNode, forumIconLegendContent: string): void {
 	scope.querySelectorAll<HTMLElement>('[data-bs-toggle="tooltip"]').forEach(el => {
@@ -19,7 +20,7 @@ function initCategoryListWidgets(scope: ParentNode, forumIconLegendContent: stri
  * Real-time updates: the active discussions and the last posts of the forums are loaded again when a post is published.
  */
 function initLiveUpdates(forumIconLegendContent: string, isLoading: () => boolean): void {
-	if (document.body.dataset.liveUpdates !== 'true') {
+	if (forumData('liveUpdates') !== 'true') {
 		return;
 	}
 

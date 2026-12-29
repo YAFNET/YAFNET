@@ -1,0 +1,22 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper YAF.Web.TagHelpers.*, YAF.Web
+
+@* The frame of a site that integrates the forum: everything a site has to write, the forum comes with the sections.
+   Only used by the tests that start the host with its own views (SiteLayoutTests). *@
+
+<!DOCTYPE html>
+<html>
+<head>
+    @await RenderSectionAsync("HeaderContent", required: false)
+    <link rel="stylesheet" href="/site.css" />
+</head>
+<body class="site">
+    <header id="site-header"><a href="/site">My Site</a></header>
+
+    @RenderBody()
+
+    <footer id="site-footer">My Footer</footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

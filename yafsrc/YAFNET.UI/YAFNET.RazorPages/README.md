@@ -121,6 +121,37 @@ Now the Forum is ready and you can add a link to your `_Layout.cshtml`
 ```
 
 
+### Show the forum in the layout of your site
+Without further steps the forum pages have their own layout. To show them with the header and footer of your site, add the file `Areas/Forums/Pages/Shared/_SiteLayout.cshtml` (since 4.2.4):
+
+``` html
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper YAF.Web.TagHelpers.*, YAF.Web
+
+<!DOCTYPE html>
+<html>
+<head>
+    @await RenderSectionAsync("HeaderContent", required: false)
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>My site</header>
+
+    <div class="container-xxl">
+        @RenderBody()
+    </div>
+
+    <footer>My footer</footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+```
+
+Everything else comes from the package: `HeaderContent` has the content of the head tag (title, css, meta tags), `RenderBody` is the forum with its menu and footer, and `Scripts` has the scripts. After an update there is nothing to change in this file. Don't copy `_Layout.cshtml` of the forum into your site.
+
+See [Show the forum in the layout of your site](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application#step-5-show-the-forum-in-the-layout-of-your-site) for the options.
+
 ### Host application manages the accounts
 If the application has its own login and account pages, set `HostManagesAccounts` in the `BoardConfiguration` section of the `appsettings.json`.
 

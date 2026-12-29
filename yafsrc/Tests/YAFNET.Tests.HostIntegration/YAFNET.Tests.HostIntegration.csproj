@@ -1,5 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
+    <!-- the frame of a site that integrates the forum (Areas/Forums/Pages/Shared/_SiteLayout.cshtml), only used by SiteLayoutTests -->
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
     <TargetFramework>net10.0</TargetFramework>
     <IsTestProject>true</IsTestProject>
     <RootNamespace>YAF.Tests.HostIntegration</RootNamespace>

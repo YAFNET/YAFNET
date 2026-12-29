@@ -1,0 +1,4 @@
+﻿@using YAF.Web.HtmlHelpers
+
+@* keyboard and screen reader users jump over the header and the menus, shown when it has the focus *@
+<a href="#yaf-main" class="visually-hidden-focusable position-absolute top-0 start-0 z-3 m-2 px-3 py-2 rounded bg-body text-body shadow">@Html.LocalizedText("COMMON", "SKIP_TO_CONTENT")</a>

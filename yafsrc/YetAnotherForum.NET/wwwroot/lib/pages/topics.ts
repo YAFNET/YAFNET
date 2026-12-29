@@ -1,5 +1,6 @@
 import * as bootstrap from 'bootstrap';
 import { fetchHtml, highlight, onPostPublished, toElements, withParams } from '../forum/liveUpdates';
+import { forumData } from '../forum/forumData';
 
 const _global = (window /* browser */ || global /* node */) as any;
 
@@ -170,7 +171,7 @@ function initLiveTopics(
 	iconLegendContent: string): void {
 	const liveUrl = container.dataset.liveUrl;
 
-	if (!liveUrl || document.body.dataset.liveUpdates !== 'true') {
+	if (!liveUrl || forumData('liveUpdates') !== 'true') {
 		return;
 	}
 

@@ -3,9 +3,11 @@
  *
  * The server renders them as <abbr class="timeago" data-time="ISO 8601 UTC">text</abbr>
  * (DateTimeHelper.ToTimeAgoHtml); when the board shows relative times the layout passes the texts of the
- * language and the server time (data-relative-time on the body). The texts and steps are the same as
+ * language and the server time (data-relative-time). The texts and steps are the same as
  * DateTimeHelper.ToRelativeTime on the server, the text doesn't change when the browser takes over.
  */
+
+import { forumData } from './forumData';
 
 /**
  * The texts of the page RELATIVE_TIME and the server time (now).
@@ -106,7 +108,7 @@ export function createTimeAgo(time: string, html: string, title?: string): HTMLE
  * paging); only once while the page is open (forumExtensions).
  */
 export function initRelativeTimes(): void {
-	const json = document.body?.dataset.relativeTime;
+	const json = forumData('relativeTime');
 
 	if (!json) {
 		// the board shows the dates

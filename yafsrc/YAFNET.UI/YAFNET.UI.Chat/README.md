@@ -42,7 +42,7 @@ A real-time chat room for [YAF.NET](https://yetanotherforum.net): all members of
    <a class="nav-link" asp-area="Chat" asp-page="/Index">Chat</a>
    ```
 
-The chat page comes with a simple layout (name of the board, links to the forum and the chat, light/dark mode, login). To show it in the layout of your site, add your own `Areas/Chat/Pages/Shared/_Layout.cshtml` (the [YAF.NET Sample Application](https://github.com/YAFNET/YAF.SampleWebApplication) does this). Your layout needs the theme css of the forum, `~/css/forum.min.css` (icons) and a `Scripts` section; the chat page brings its own styles and script.
+The chat page comes with a simple layout (name of the board, links to the forum and the chat, light/dark mode, login). To show it in the layout of your site, add your own `Areas/Chat/Pages/Shared/_SiteLayout.cshtml` (since 4.2.4) with the html, head and body tags, `RenderBody` and the two sections `HeaderContent` and `Scripts`; it can be the same content as the one for the forum pages (see the readme of [YAFNET.RazorPages](https://www.nuget.org/packages/YAFNET.RazorPages)). The css and the scripts come with the sections.
 
 ## Community Support Forum
 

@@ -1,4 +1,5 @@
 ﻿import * as signalR from '@microsoft/signalr';
+import { forumData } from './forumData';
 
 /**
  * The real-time signal of a published post (ids only, the pages load the html).
@@ -12,7 +13,7 @@ export interface PostPublishedInfo {
 }
 
 const hasNotifications = document.querySelector('.dropdown-notify') !== null;
-const liveUpdates = document.body?.dataset.liveUpdates === 'true';
+const liveUpdates = forumData('liveUpdates') === 'true';
 
 if (hasNotifications || liveUpdates) {
 	const connection = new signalR.HubConnectionBuilder()

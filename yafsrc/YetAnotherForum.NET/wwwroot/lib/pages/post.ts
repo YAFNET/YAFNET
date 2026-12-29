@@ -8,6 +8,7 @@ import '../forum/cannedReplies';
 import Lightbox from '../forum/lightbox';
 import * as bootstrap from 'bootstrap';
 import { fetchHtml, highlight, onPostPublished, toElements, withParams } from '../forum/liveUpdates';
+import { forumData } from '../forum/forumData';
 
 const _global = (window /* browser */ || global /* node */) as any;
 
@@ -55,7 +56,7 @@ function initPostWidgets(scope: HTMLElement, hoverCardDelay: number | undefined)
 function initLivePosts(): void {
 	const livePosts = document.getElementById('live-posts');
 
-	if (!livePosts || document.body.dataset.liveUpdates !== 'true') {
+	if (!livePosts || forumData('liveUpdates') !== 'true') {
 		return;
 	}
 

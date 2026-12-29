@@ -1,0 +1,41 @@
+﻿@using YAF.Core.Context
+@using YAF.Core.Extensions
+@using YAF.Types.Constants
+@using YAF.Types.Interfaces.Services
+
+@inject BoardContext Current
+
+<header class="mb-2">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand mb-1" href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Index))">
+                @Current.BoardSettings.Name
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+	                <ul class="navbar-nav me-auto">
+                    @await Html.PartialAsync("_Menu")
+
+                    @await Html.PartialAsync("_AdminMenu")
+
+                    @await Html.PartialAsync("_HostMenu")
+                </ul>
+
+                @await Html.PartialAsync("_QuickSearch")
+
+                @await Html.PartialAsync("_ThemeModeSelector")
+
+                @await Html.PartialAsync("_UserMenu")
+            </div>
+        </div>
+    </nav>
+</header>

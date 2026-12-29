@@ -274,13 +274,18 @@ public sealed class HostApplication : IAsyncDisposable
     /// <param name="area">
     /// The area of the forum pages, like in the package YAFNET.RazorPages (/Forums/...), null for a forum in the root.
     /// </param>
+    /// <param name="hostViews">
+    /// True if the application has its own frame of the forum pages (the views of this test project, see
+    /// Areas/Forums/Pages/Shared/_SiteLayout.cshtml).
+    /// </param>
     public async static Task<HostApplication> StartAsync(
         HostIdentityMode mode,
         bool areaScoped = false,
         Action<ContainerBuilder> configureContainer = null,
         IDictionary<string, string> configuration = null,
         bool productionErrors = false,
-        string area = null)
+        string area = null,
+        bool hostViews = false)
     {
         DeleteOldContentRoots();
 
@@ -372,7 +377,12 @@ public sealed class HostApplication : IAsyncDisposable
             builder.Services.ConfigureApplicationCookie(options => options.LoginPath = "/host/login");
         }
 
-        builder.Services.AddRazorPages(options => options.Conventions.AddPageRoute("/SiteMap", "Sitemap.xml"));
+        var pages = builder.Services.AddRazorPages(options => options.Conventions.AddPageRoute("/SiteMap", "Sitemap.xml"));
+
+        if (hostViews)
+        {
+            pages.AddApplicationPart(typeof(HostApplication).Assembly);
+        }
 
         if (area != null)
         {

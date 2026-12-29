@@ -62,6 +62,11 @@ public abstract class ForumHostTests
     /// </summary>
     protected virtual string Area => null;
 
+    /// <summary>
+    /// Gets a value indicating whether the site has its own frame of the forum pages (_SiteLayout.cshtml).
+    /// </summary>
+    protected virtual bool HostViews => false;
+
     [OneTimeSetUp]
     public async Task StartForumHost()
     {
@@ -74,7 +79,8 @@ public abstract class ForumHostTests
                     builder.RegisterInstance(this.PluginMenuItems).As<YAF.Core.Plugins.IForumMenuItemProvider>();
                 },
             productionErrors: this.ProductionErrors,
-            area: this.Area);
+            area: this.Area,
+            hostViews: this.HostViews);
 
         using var browser = this.Host.CreateBrowser();
 

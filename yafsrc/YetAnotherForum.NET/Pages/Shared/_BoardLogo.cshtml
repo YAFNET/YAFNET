@@ -1,0 +1,30 @@
+﻿@using YAF.Core.Context
+@using YAF.Core.Extensions
+@using YAF.Core.Services
+@using YAF.Types.Constants
+@using YAF.Types.Interfaces
+@using YAF.Types.Interfaces.Services
+
+@inject BoardContext Current
+
+@{
+    // the logo for the dark mode: the file "<logo>-dark.<extension>" next to the board logo (e.g. YAFLogo-dark.svg)
+    var logosFolder = Current.Get<BoardFolders>().Logos;
+    var forumLogo = Current.BoardSettings.ForumLogo;
+    var darkLogo = string.IsNullOrEmpty(forumLogo)
+                       ? null
+                       : $"{System.IO.Path.GetFileNameWithoutExtension(forumLogo)}-dark{System.IO.Path.GetExtension(forumLogo)}";
+
+    if (darkLogo != null && !System.IO.File.Exists(System.IO.Path.Combine(Current.Get<BoardInfo>().WebRootPath, logosFolder, darkLogo)))
+    {
+        darkLogo = null;
+    }
+}
+
+<a title="@Html.Raw(Current.Get<ILocalization>().GetText("TOOLBAR", "FORUM_TITLE"))" href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Index))" class="d-block w-50">
+    <img alt="@Current.BoardSettings.Name" src="@Html.Raw($"/{logosFolder}/{forumLogo}")" class="my-3 img-fluid@(darkLogo != null ? " board-logo-light" : null)" fetchpriority="high" />
+    @if (darkLogo != null)
+    {
+        <img alt="@Current.BoardSettings.Name" src="@Html.Raw($"/{logosFolder}/{darkLogo}")" class="my-3 img-fluid board-logo-dark" loading="lazy" />
+    }
+</a>

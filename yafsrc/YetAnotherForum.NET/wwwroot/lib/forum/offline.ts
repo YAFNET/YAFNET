@@ -309,7 +309,7 @@ export async function syncDrafts(): Promise<void> {
 
 /** A signed out user: the saved topics are removed from the browser. */
 async function removeTopicsOfSignedOutUser(): Promise<void> {
-	if (settings() || !('caches' in window) || !document.getElementById('YafBody')) {
+	if (settings() || !('caches' in window) || !document.querySelector('#yaf-main, #YafBody')) {
 		return;
 	}
 

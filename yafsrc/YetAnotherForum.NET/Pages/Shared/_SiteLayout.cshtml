@@ -1,0 +1,25 @@
+﻿@* The frame of all pages: only the html, head and body tags, the content is in _Layout.cshtml.
+
+   A site that integrates the forum replaces only this file with its own frame (header, menu, footer, css...) at the
+   same path, in the package YAFNET.RazorPages Areas/Forums/Pages/Shared/_SiteLayout.cshtml:
+
+   * the section HeaderContent has everything of the head tag (title, css, meta tags...)
+   * the body is the whole forum with its menu and footer
+   * the section Scripts has all scripts
+
+   There are no other sections: a section that a frame does not render is an error, a new one would break every site. *@
+
+<!DOCTYPE html>
+<html>
+<head>
+    @await RenderSectionAsync("HeaderContent", required: false)
+</head>
+<body id="YafBody">
+    @await Html.PartialAsync("_SkipLink")
+    @await Html.PartialAsync("_BoardLogo")
+
+    @RenderBody()
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
