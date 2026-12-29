@@ -39,7 +39,7 @@
 }
 
 // addresses are written from left to right, but start at the right edge like the other fields
-[dir="rtl"] input:is([type="url"], [type="email"]) {
+[dir="rtl"] input:is([type="url"], [type="email"], [dir="ltr"]) {
     direction: ltr;
     text-align: right;
 }
@@ -49,4 +49,10 @@
     direction: ltr;
     text-align: left;
     unicode-bidi: isolate;
+}
+
+// BB codes are written with latin letters, the direction of each line follows its text: [b]text[/b] was shown as b]text[/b]]
+[dir="rtl"] :is(textarea.BBCodeEditor, .sceditor-container textarea) {
+    text-align: right;
+    unicode-bidi: plaintext;
 }
