@@ -739,6 +739,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
 
         user.AccessFailedCount = 0;
         user.LockoutEndDateUtc = null;
+        user.LastLoginDate = DateTime.UtcNow;
 
         await this.Get<IAspNetUsersHelper>().UpdateUserAsync(user);
 
@@ -772,6 +773,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
 
         user.AccessFailedCount = 0;
         user.LockoutEndDateUtc = null;
+        user.LastLoginDate = DateTime.UtcNow;
 
         await this.Get<IAspNetUsersHelper>().UpdateUserAsync(user);
 

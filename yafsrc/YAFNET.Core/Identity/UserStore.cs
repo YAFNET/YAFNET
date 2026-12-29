@@ -593,7 +593,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// Sets the password hash of the user and saves the user.
+    /// Sets the password hash of the user and the time of the password change, and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -608,6 +608,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     public Task SetPasswordHashAsync(AspNetUsers user, string passwordHash, CancellationToken cancellationToken)
     {
         user.PasswordHash = passwordHash;
+        user.LastPasswordChangedDate = DateTime.UtcNow;
 
         return this.UpdateUserAsync(user, cancellationToken);
     }

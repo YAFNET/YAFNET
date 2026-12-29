@@ -39,9 +39,9 @@ public class AspNetUsers : AspNetUsers<string>
         this.Id = Guid.NewGuid().ToString();
         this.CreateDate = DateTime.Now;
         this.IsApproved = false;
-        this.LastLoginDate = DateTime.Now;
+        this.LastLoginDate = DateTime.UtcNow;
         this.LastActivityDate = DateTime.Now;
-        this.LastPasswordChangedDate = DateTime.Now;
+        this.LastPasswordChangedDate = DateTime.UtcNow;
         this.LastLockoutDate = DateTime.MinValue.AddYears(1902);
         this.FailedPasswordAnswerAttemptWindowStart = DateTime.MinValue.AddYears(1902);
         this.FailedPasswordAttemptWindowStart = DateTime.MinValue.AddYears(1902);
@@ -60,9 +60,9 @@ public class AspNetUsers : AspNetUsers<string>
         this.Id = Guid.NewGuid().ToString();
         this.CreateDate = DateTime.Now;
         this.IsApproved = false;
-        this.LastLoginDate = DateTime.Now;
+        this.LastLoginDate = DateTime.UtcNow;
         this.LastActivityDate = DateTime.Now;
-        this.LastPasswordChangedDate = DateTime.Now;
+        this.LastPasswordChangedDate = DateTime.UtcNow;
         this.LastLockoutDate = DateTime.MinValue.AddYears(1902);
         this.FailedPasswordAnswerAttemptWindowStart = DateTime.MinValue.AddYears(1902);
         this.FailedPasswordAttemptWindowStart = DateTime.MinValue.AddYears(1902);

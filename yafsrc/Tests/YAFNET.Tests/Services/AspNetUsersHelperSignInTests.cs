@@ -54,6 +54,8 @@ public class AspNetUsersHelperSignInTests
 {
     private const string Password = "S3cret!pass";
 
+    private static readonly DateTime OldDate = new(2020, 1, 2, 3, 4, 5, DateTimeKind.Utc);
+
     private TestBoardContext board;
 
     private IAspNetUsersHelper helper;
@@ -123,6 +125,8 @@ public class AspNetUsersHelperSignInTests
         var user = await this.AddUserAsync("alice");
         await this.LockOutAsync(user);
 
+        await this.SetOldDatesAsync(user);
+
         var redirect = Substitute.For<IActionResult>();
         this.board.LinkBuilder.Redirect(ForumPages.Index).Returns(redirect);
 
@@ -142,6 +146,8 @@ public class AspNetUsersHelperSignInTests
         var stored = await this.helper.GetUserAsync(user.Id);
         stored.AccessFailedCount.Should().Be(0);
         stored.LockoutEndDateUtc.Should().BeNull();
+        stored.LastLoginDate.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromMinutes(1));
+        stored.LastPasswordChangedDate.Should().Be(OldDate, "the password was not changed");
 
         this.board.Events.OfType<SuccessfulUserLoginEvent>().Should().ContainSingle();
     }
@@ -167,6 +173,8 @@ public class AspNetUsersHelperSignInTests
         var user = await this.AddUserAsync("alice");
         await this.LockOutAsync(user);
 
+        await this.SetOldDatesAsync(user);
+
         var login = Substitute.For<IActionResult>();
         var index = Substitute.For<IActionResult>();
         this.board.LinkBuilder.Redirect(ForumPages.Account_Login).Returns(login);
@@ -183,7 +191,11 @@ public class AspNetUsersHelperSignInTests
 
         (await this.helper.SignInExternalAsync(user)).Should().BeSameAs(index);
         await this.signInManager.Received(1).SignInAsync(user, true, null);
-        (await this.helper.GetUserAsync(user.Id)).AccessFailedCount.Should().Be(0);
+
+        var stored = await this.helper.GetUserAsync(user.Id);
+        stored.AccessFailedCount.Should().Be(0);
+        stored.LastLoginDate.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromMinutes(1));
+
         this.board.Events.OfType<SuccessfulUserLoginEvent>().Should().ContainSingle();
     }
 
@@ -200,8 +212,13 @@ public class AspNetUsersHelperSignInTests
         (await this.helper.ResetPasswordAsync(alice, "invalid", "N3w!password")).Succeeded.Should().BeFalse();
 
         alice = await this.helper.GetUserAsync(alice.Id);
+        await this.SetOldDatesAsync(alice);
         (await this.helper.ResetPasswordAsync(alice, token, "N3w!password")).Succeeded.Should().BeTrue();
-        this.Verify(await this.helper.GetUserAsync(alice.Id), "N3w!password").Should().BeTrue();
+
+        var stored = await this.helper.GetUserAsync(alice.Id);
+        this.Verify(stored, "N3w!password").Should().BeTrue();
+        stored.LastPasswordChangedDate.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromMinutes(1));
+        stored.LastLoginDate.Should().Be(OldDate, "the user did not sign in");
 
         // the new security stamp ends the token
         alice = await this.helper.GetUserAsync(alice.Id);
@@ -213,13 +230,20 @@ public class AspNetUsersHelperSignInTests
     public async Task Change_Password_Test()
     {
         var alice = await this.AddUserAsync("alice");
+        await this.SetOldDatesAsync(alice);
 
         (await this.helper.ChangePasswordAsync(alice, "wrong", "N3w!password")).Succeeded.Should().BeFalse();
-        this.Verify(await this.helper.GetUserAsync(alice.Id), Password).Should().BeTrue();
+
+        var stored = await this.helper.GetUserAsync(alice.Id);
+        this.Verify(stored, Password).Should().BeTrue();
+        stored.LastPasswordChangedDate.Should().Be(OldDate, "the password was not changed");
 
         alice = await this.helper.GetUserAsync(alice.Id);
         (await this.helper.ChangePasswordAsync(alice, Password, "N3w!password")).Succeeded.Should().BeTrue();
-        this.Verify(await this.helper.GetUserAsync(alice.Id), "N3w!password").Should().BeTrue();
+
+        stored = await this.helper.GetUserAsync(alice.Id);
+        this.Verify(stored, "N3w!password").Should().BeTrue();
+        stored.LastPasswordChangedDate.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromMinutes(1));
     }
 
     [Test]
@@ -242,6 +266,14 @@ public class AspNetUsersHelperSignInTests
     {
         return this.helper.PasswordHasher.VerifyHashedPassword(user, user.PasswordHash, password)
                != PasswordVerificationResult.Failed;
+    }
+
+    private async Task SetOldDatesAsync(AspNetUsers user)
+    {
+        user.LastLoginDate = OldDate;
+        user.LastPasswordChangedDate = OldDate;
+
+        (await this.helper.UpdateUserAsync(user)).Succeeded.Should().BeTrue();
     }
 
     private async Task LockOutAsync(AspNetUsers user)

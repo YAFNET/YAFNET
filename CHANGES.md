@@ -58,6 +58,7 @@ YetAnotherForum.NET Changelog
 * Albums: the placeholder of an empty title or caption (e.g. "Titel hinzufügen") was saved as the title if it was typed in again or only a space was added, in the languages where the text has an umlaut or an accent (e.g. German, French, Spanish)
 * Edit Profile, Admin > Edit User > Profile: "Get location" showed an error if the answer of the IP locator service has no status (e.g. a wrong address of the service), now the message that no location was found
 * Admin > Edit User > Profile: "Get location" used the IP address of the admin and not the one of the user, the country and city of the admin were filled in; the last IP address of the user is used now
+* Personal data export: "last login" and "last password change" showed the time of the registration, the two dates were never updated; they are saved now with every login (also with an external login, a passkey or two-factor authentication) and every change or reset of the password
 
 # YetAnotherForum.NET v4.2.3
 ## 💫 New Features
