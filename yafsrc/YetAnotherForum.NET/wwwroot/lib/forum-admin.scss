@@ -1639,6 +1639,12 @@
     }
 }
 
+// a hidden text (visually-hidden) in a wide table stays inside of the scrolled area, without the position it made
+// the whole page wider on phones
+.table-responsive {
+    position: relative;
+}
+
 // Admin settings history
 .settings-history {
     .settings-changes {
