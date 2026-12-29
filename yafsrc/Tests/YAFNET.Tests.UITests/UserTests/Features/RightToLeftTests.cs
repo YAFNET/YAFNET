@@ -160,6 +160,51 @@ public class RightToLeftTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// The list of the users for a mention opens at the right edge of the WYSIWYG editor, its content is a page of
+    /// its own.
+    /// </summary>
+    [Test]
+    [Description("The list of the mentioned users opens at the right edge of the WYSIWYG editor in Hebrew")]
+    public Task MentionsOpenAtTheRightEdgeOfTheWysiwygEditorTest()
+    {
+        return this.InHebrewAsync(
+            async page =>
+            {
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostMessage?t={this.TestSettings.TestTopicId}");
+
+                var content = page.FrameLocator(".sceditor-container iframe").Locator("body");
+
+                await content.ClickAsync();
+
+                try
+                {
+                    // the users are loaded after 3 letters, the next letter shows them
+                    await page.Keyboard.TypeAsync($"@{this.TestSettings.AdminUserName[..3]}", new KeyboardTypeOptions { Delay = 50 });
+                    await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+                    await page.Keyboard.TypeAsync(this.TestSettings.AdminUserName[3..4]);
+
+                    var users = page.FrameLocator(".sceditor-container iframe").Locator(".dropdown-mentions");
+
+                    await Assertions.Expect(users.Locator("li").First).ToBeVisibleAsync();
+
+                    var contentBox = await content.BoundingBoxAsync();
+                    var usersBox = await users.BoundingBoxAsync();
+
+                    Assert.That(
+                        usersBox!.X + usersBox.Width,
+                        Is.EqualTo(contentBox!.X + contentBox.Width - 20).Within(2),
+                        "The list is not at the right edge");
+                }
+                finally
+                {
+                    // no draft for the next test
+                    await content.PressAsync("Control+a");
+                    await content.PressAsync("Delete");
+                }
+            });
+    }
+
+    /// <summary>
     /// Finds what is wrong with the direction and the width of the page.
     /// </summary>
     private static Task<string[]> FindProblemsAsync(IPage page)

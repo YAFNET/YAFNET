@@ -37,7 +37,7 @@
 		"@w8tcha/bootswatch": "^5.3.9",
 		"@w8tcha/bs5-lightbox": "^1.9.1",
 		"@w8tcha/dark-editable": "^2.1.7",
-		"@yafnet/sceditor": "^3.2.26",
+		"@yafnet/sceditor": "^3.2.27",
 		"bootstrap": "^5.3.9",
 		"chart.js": "^4.6.4",
 		"choices.js": "^11.2.4",
