@@ -76,7 +76,10 @@ public static class ServiceCollectionExtensionsExtensions
             {
                 options.IdleTimeout = TimeSpan.FromHours(4);
                 options.Cookie.Name = ".YAFNET.Session";
-                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+
+                // secure with https like the login cookie; a browser refuses a secure cookie of a page with http,
+                // the forum had no session there (e.g. the messages after a redirect were lost)
+                options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
                 options.Cookie.SameSite = SameSiteMode.Strict;
                 options.Cookie.HttpOnly = true;
             });
