@@ -10,6 +10,23 @@
 @{
 	// the tab of the route is shown by the server, a tab that is shown by the script after the first paint moves the page (layout shift)
 	string ActiveTab(string tab, string css) => string.Equals(Model.Input.LastTabId, tab, StringComparison.OrdinalIgnoreCase) ? css : null;
+
+	(string Tab, string Icon, string Text)[] sections =
+	[
+		("ServerInfo", "server", "HEADER_SERVER_INFO"),
+		("Setup", "gears", "HEADER_SETUP"),
+		("Features", "wand-sparkles", "HOST_FEATURES"),
+		("Display", "display", "HOST_DISPLAY"),
+		("Adverts", "rectangle-ad", "HOST_ADVERTS"),
+		("Permission", "user-lock", "HOST_PERMISSION"),
+		("Avatars", "user-tie", "HOST_AVATARS"),
+		("Cache", "memory", "HOST_CACHE"),
+		("Search", "magnifying-glass", "HOST_SEARCH"),
+		("Log", "book", "HOST_LOG")
+	];
+
+	// the button that opens the menu on small screens shows the open section
+	var current = sections.FirstOrDefault(section => ActiveTab(section.Tab, "active") != null, sections[0]);
 }
 
 <form method="post" class="admin-edit-form admin-host-settings">
@@ -28,63 +45,29 @@
 	</div>
 
 	<div class="row g-3">
-		<div class="col-md-auto">
-			<select class="form-select d-md-none host-section-select" data-tab-select="#v-pills-tab"
-			        aria-label="@Html.LocalizedText("ADMIN_HOSTSETTINGS", "SECTIONS")">
-				<option value="#ServerInfo">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_SERVER_INFO")</option>
-				<option value="#Setup">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_SETUP")</option>
-				<option value="#Features">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HOST_FEATURES")</option>
-				<option value="#Display">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HOST_DISPLAY")</option>
-				<option value="#Adverts">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HOST_ADVERTS")</option>
-				<option value="#Permission">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HOST_PERMISSION")</option>
-				<option value="#Avatars">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HOST_AVATARS")</option>
-				<option value="#Cache">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HOST_CACHE")</option>
-				<option value="#Search">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HOST_SEARCH")</option>
-				<option value="#Log">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HOST_LOG")</option>
-			</select>
-			<div class="card host-settings-nav d-none d-md-block">
-				<div class="nav nav-pills flex-column p-2" id="v-pills-tab" role="tablist" data-tab-input="#Input_LastTabId">
-					<button data-bs-target="#ServerInfo" data-tab="ServerInfo" class="nav-link @ActiveTab("ServerInfo", "active")" data-bs-toggle="pill" role="tab" icon="server"
-					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HEADER_SERVER_INFO"
-							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HEADER_SERVER_INFO">
-					</button>
-					<button data-bs-target="#Setup" data-tab="Setup" class="nav-link @ActiveTab("Setup", "active")" data-bs-toggle="pill" role="tab" icon="gears"
-					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HEADER_SETUP"
-							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HEADER_SETUP">
-					</button>
-					<button data-bs-target="#Features" data-tab="Features" class="nav-link @ActiveTab("Features", "active")" data-bs-toggle="pill" role="tab" icon="wand-sparkles"
-					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_FEATURES"
-							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_FEATURES">
-					</button>
-					<button data-bs-target="#Display" data-tab="Display" class="nav-link @ActiveTab("Display", "active")" data-bs-toggle="pill" role="tab" icon="display"
-					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_DISPLAY"
-							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_DISPLAY">
-					</button>
-					<button data-bs-target="#Adverts" data-tab="Adverts" class="nav-link @ActiveTab("Adverts", "active")" data-bs-toggle="pill" role="tab" icon="rectangle-ad"
-					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_ADVERTS"
-							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_ADVERTS">
-					</button>
-					<button data-bs-target="#Permission" data-tab="Permission" class="nav-link @ActiveTab("Permission", "active")" data-bs-toggle="pill" role="tab" icon="user-lock"
-					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_PERMISSION"
-							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_PERMISSION">
-					</button>
-					<button data-bs-target="#Avatars" data-tab="Avatars" class="nav-link @ActiveTab("Avatars", "active")" data-bs-toggle="pill" role="tab" icon="user-tie"
-					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_AVATARS"
-							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_AVATARS">
-					</button>
-					<button data-bs-target="#Cache" data-tab="Cache" class="nav-link @ActiveTab("Cache", "active")" data-bs-toggle="pill" role="tab" icon="memory"
-					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_CACHE"
-							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_CACHE">
-					</button>
-					<button data-bs-target="#Search" data-tab="Search" class="nav-link @ActiveTab("Search", "active")" data-bs-toggle="pill" role="tab" icon="magnifying-glass"
-					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_SEARCH"
-							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_SEARCH">
-					</button>
-					<button data-bs-target="#Log" data-tab="Log" class="nav-link @ActiveTab("Log", "active")" data-bs-toggle="pill" role="tab" icon="book"
-					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_LOG"
-							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_LOG">
-					</button>
-				</div>
+		<div class="col-12 col-lg-auto">
+			<div class="side-menu host-settings-menu">
+				<button type="button" class="side-menu-toggle btn btn-outline-secondary d-lg-none collapsed"
+				        data-bs-toggle="collapse" data-bs-target="#HostSettingsMenu"
+				        aria-controls="HostSettingsMenu" aria-expanded="false">
+					<i class="fas fa-@current.Icon fa-fw" aria-hidden="true"></i>
+					<span class="side-menu-text">@Html.LocalizedText("ADMIN_HOSTSETTINGS", current.Text)</span>
+					<i class="fas fa-chevron-down fa-fw" aria-hidden="true"></i>
+				</button>
+				<nav class="collapse d-lg-block host-settings-nav" id="HostSettingsMenu"
+				     aria-label="@Html.LocalizedText("ADMIN_HOSTSETTINGS", "SECTIONS")">
+					<div class="nav nav-pills flex-column" id="v-pills-tab" role="tablist" data-tab-input="#Input_LastTabId">
+						@foreach (var item in sections)
+						{
+							<button type="button" data-bs-target="#@item.Tab" data-tab="@item.Tab"
+							        class="nav-link @ActiveTab(item.Tab, "active")" data-bs-toggle="pill" role="tab"
+							        title="@Html.LocalizedText("ADMIN_HOSTSETTINGS", item.Text)">
+								<i class="fas fa-@item.Icon fa-fw" aria-hidden="true"></i>
+								<span class="side-menu-text">@Html.LocalizedText("ADMIN_HOSTSETTINGS", item.Text)</span>
+							</button>
+						}
+					</div>
+				</nav>
 			</div>
 		</div>
 		<div class="col host-settings-main">

@@ -40,7 +40,7 @@ _global.loadSelectMenus = (): void => {
 			allowHTML: false,
 			shouldSort: false,
 			placeholderValue: select.getAttribute('placeholder') || '',
-			classNames: { containerOuter: ['choices', 'w-100'] }
+			classNames: { containerOuter: select.classList.contains('form-select-sm') ? ['choices', 'w-100', 'choices-sm'] : ['choices', 'w-100'] }
 		});
 	});
 

@@ -13,7 +13,7 @@
                        : (Model.HelpContents ?? []).Where(check => check.HelpPage.ToLower().Equals(faq)).ToList();
 }
 
-<div class="container-fluid help-page">
+<div class="help-page">
     <div class="row g-0">
 
         @Html.HelpMenu()

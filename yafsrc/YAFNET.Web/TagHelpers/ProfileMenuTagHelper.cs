@@ -65,7 +65,7 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     {
         output.TagName = HtmlTag.Div;
         output.TagMode = TagMode.StartTagAndEndTag;
-        output.Attributes.SetAttribute(HtmlAttribute.Class, "profile-menu");
+        output.Attributes.SetAttribute(HtmlAttribute.Class, "side-menu profile-menu");
 
         var accountTitle = this.GetText("TOOLBAR", "MYPROFILE");
         var items = new ProfileMenuItems(this.PageContext);
@@ -77,7 +77,7 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         var current = account.Concat(content).Concat(settings).FirstOrDefault(item => item.Page == activePage);
 
         output.Content.AppendHtml(
-            RenderToggle(current?.Icon ?? "address-card", current?.Text ?? accountTitle));
+            SideMenu.RenderToggle(MenuId, current?.Icon ?? "address-card", current?.Text ?? accountTitle));
 
         var nav = new TagBuilder("nav");
 
@@ -94,39 +94,6 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         output.Content.AppendHtml(nav);
 
         return Task.CompletedTask;
-    }
-
-    /// <summary>
-    /// Renders the button that opens the menu on small screens, with the icon and the name of the current page.
-    /// </summary>
-    /// <param name="iconName">
-    /// The name of the icon without the <c>fa-</c> prefix.
-    /// </param>
-    /// <param name="text">
-    /// The name of the current page.
-    /// </param>
-    /// <returns>The button.</returns>
-    private static TagBuilder RenderToggle(string iconName, string text)
-    {
-        var button = new TagBuilder(HtmlTag.Button);
-
-        button.AddCssClass("profile-menu-toggle btn btn-outline-secondary d-lg-none collapsed");
-        button.MergeAttribute(HtmlAttribute.Type, "button");
-        button.MergeAttribute("data-bs-toggle", "collapse");
-        button.MergeAttribute("data-bs-target", $"#{MenuId}");
-        button.MergeAttribute("aria-controls", MenuId);
-        button.MergeAttribute("aria-expanded", "false");
-
-        button.InnerHtml.AppendHtml(ProfileMenuItems.RenderIcon(iconName));
-
-        var span = new TagBuilder(HtmlTag.Span);
-        span.AddCssClass("profile-menu-text");
-        span.InnerHtml.Append(text);
-
-        button.InnerHtml.AppendHtml(span);
-        button.InnerHtml.AppendHtml(ProfileMenuItems.RenderIcon("chevron-down"));
-
-        return button;
     }
 
     /// <summary>
@@ -155,34 +122,9 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         List<ProfileMenuItem> items,
         ForumPages? activePage)
     {
-        var headerId = $"{MenuId}{name}";
-
-        var group = new TagBuilder(HtmlTag.Div);
-        group.AddCssClass("profile-menu-group");
-
-        var header = new TagBuilder(HtmlTag.Div);
-        header.AddCssClass("profile-menu-header");
-        header.MergeAttribute(HtmlAttribute.Id, headerId);
-        header.InnerHtml.Append(title);
-
-        var list = new TagBuilder(HtmlTag.Ul);
-        list.AddCssClass("nav nav-pills flex-column");
-        list.MergeAttribute("aria-labelledby", headerId);
-
-        items.ForEach(
-            item =>
-                {
-                    var listItem = new TagBuilder(HtmlTag.Li);
-
-                    listItem.AddCssClass("nav-item");
-                    listItem.InnerHtml.AppendHtml(menu.RenderLink(item, item.Page == activePage, "nav-link"));
-
-                    list.InnerHtml.AppendHtml(listItem);
-                });
-
-        group.InnerHtml.AppendHtml(header);
-        group.InnerHtml.AppendHtml(list);
-
-        return group;
+        return SideMenu.RenderGroup(
+            $"{MenuId}{name}",
+            title,
+            items.Select(item => menu.RenderLink(item, item.Page == activePage, "nav-link")));
     }
 }

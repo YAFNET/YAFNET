@@ -20,6 +20,8 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using System.Text.RegularExpressions;
+
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
@@ -98,5 +100,34 @@ public partial class ScenarioTests
         {
             await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.ShowHelpTo"] = "2" });
         }
+    }
+
+    /// <summary>
+    /// The menu of the help on small screens is the one of the account pages: the button shows the current page, its
+    /// link is active.
+    /// </summary>
+    [Test]
+    public async Task Help_Menu_Shows_The_Current_Page()
+    {
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var (response, body) = await HtmlForms.GetAsync(admin, "/Help/forums");
+
+        OkPage(response, body);
+
+        var toggle = Regex.Match(body, "<button[^>]*side-menu-toggle.*?</button>", RegexOptions.Singleline).Value;
+
+        toggle.Should().Contain("data-bs-target=\"#HelpMenu\"").And.Contain("The Forum Explained");
+
+        var start = body.IndexOf("id=\"HelpMenu\"", StringComparison.Ordinal);
+
+        start.Should().BeGreaterThan(0, "the page has the menu");
+
+        var active = Regex.Matches(
+            body[start..body.IndexOf("</nav>", start, StringComparison.Ordinal)],
+            "<a [^>]*aria-current=\"page\"[^>]*>");
+
+        active.Should().ContainSingle();
+        active[0].Value.Should().ContainEquivalentOf("/Help/forums");
     }
 }

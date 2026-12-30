@@ -40,7 +40,6 @@ $choices-icon-cross-inverse: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjEi
 $choices-z-index: 1 !default;
 
 .#{$choices-selector} {
-    min-width: 300px;
   position: relative;
   overflow: hidden;
   margin-bottom: $choices-guttering;

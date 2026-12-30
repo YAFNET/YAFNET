@@ -271,7 +271,7 @@ internal sealed class ProfileMenuItems(BoardContext context) : IHaveServiceLocat
         link.InnerHtml.AppendHtml(RenderIcon(item.Icon));
 
         var text = new TagBuilder(HtmlTag.Span);
-        text.AddCssClass("profile-menu-text");
+        text.AddCssClass("side-menu-text");
         text.InnerHtml.Append(item.Text);
 
         link.InnerHtml.AppendHtml(text);

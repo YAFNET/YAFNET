@@ -5,6 +5,7 @@
 // Forum imports
 @use "forum/attachments-upload.scss";
 @use "forum/dropdowns.scss";
+@use "forum/side-menu.scss";
 @use "forum/cookie-alert.scss";
 @use "forum/button-scroll.scss";
 @use "forum/board-logo.scss";
@@ -1566,13 +1567,20 @@
 .admin-host-settings {
     .host-settings-nav .nav-link {
         text-align: start;
-        white-space: nowrap;
     }
 
-    @media (min-width: 768px) {
+    // large screens: a card that stays in the window
+    @media (min-width: 992px) {
         .host-settings-nav {
             position: sticky;
             top: 1rem;
+            padding: .5rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius);
+
+            .nav-link {
+                white-space: nowrap;
+            }
         }
     }
 

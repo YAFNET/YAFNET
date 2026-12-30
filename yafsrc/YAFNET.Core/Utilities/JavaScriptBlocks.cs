@@ -942,7 +942,7 @@ public static class JavaScriptBlocks
                  var forumsSelect = new window.Choices("#{{forumDropDownId}}", {
                      allowHTML: true,
                      shouldSort: false,
-                     classNames: { containerOuter: ['choices', 'w-100', 'choices-forum'] },
+                     classNames: { containerOuter: ['choices', 'w-100', 'choices-forum'].concat(document.getElementById("{{forumDropDownId}}").classList.contains('form-select-sm') ? ['choices-sm'] : []) },
                      {{placeholderValue}}
                      resetScrollPosition: false,
                      callbackOnCreateTemplates: createForumSelectTemplates

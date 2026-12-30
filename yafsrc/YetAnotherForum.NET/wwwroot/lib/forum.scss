@@ -41,6 +41,7 @@
 @use "pages/notification.scss";
 @use "pages/moderate.scss";
 @use "pages/profile-pages.scss";
+@use "forum/side-menu.scss";
 @use "pages/account-pages.scss";
 @use "pages/post-actions.scss";
 @use "pages/info-pages.scss";
@@ -97,14 +98,6 @@
     height: 200px;
     overflow: hidden;
     overflow-y: scroll;
-}
-
-// Scrollable Mobile Dropdowns
-.scrollable-dropdown {
-    height: auto;
-    width: 100%;
-    max-height: 200px;
-    overflow-x: hidden;
 }
 
 // Small Avatars inside Posts: a square with rounded corners like everywhere else, a text avatar is cut to the square

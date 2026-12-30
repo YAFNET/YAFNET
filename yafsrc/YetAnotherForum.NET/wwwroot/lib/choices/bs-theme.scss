@@ -1,5 +1,11 @@
 ﻿@import "choices.scss";
 
+// the select boxes look like the native ones of bootstrap (.form-select)
+.choices {
+    // not wider than a small column
+    min-width: min(300px, 100%);
+}
+
 .choices__inner {
     color: $choices-text-color;
     padding: $form-select-padding-y $form-select-padding-x;
@@ -7,21 +13,28 @@
     min-height: inherit;
 }
 
-.choices__list--single {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+.choices .choices__list--single {
+    padding: 0;
+    vertical-align: top;
 }
 
 .choices[data-type*=select-one] .choices__inner {
-    padding-bottom: 0 !important;
+    padding: $form-select-padding-y $form-select-indicator-padding $form-select-padding-y $form-select-padding-x;
+}
+
+// the field for the text (e.g. tags) is not higher than the other fields
+.choices[data-type*=select-multiple] .choices__inner .choices__input {
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
 .choices[data-type*='select-one']:after {
-    background-color: $form-select-bg;
+    background-color: transparent;
     background-image: escape-svg($form-select-indicator);
     background-repeat: no-repeat;
     background-position: center center;
-    background-size: contain;
+    background-size: $form-select-bg-size;
     padding: 0;
     margin: 0;
     border: none;
@@ -29,14 +42,42 @@
     width: 16px;
     height: 12px;
     position: absolute;
-    top: calc(50% - 5px);
-    right: 10px;
+    top: calc(50% - 6px);
+    right: $form-select-padding-x;
+}
+
+@if $enable-dark-mode {
+    @include color-mode(dark) {
+        .choices[data-type*='select-one']:after {
+            background-image: escape-svg($form-select-indicator-dark);
+        }
+    }
 }
 
 .choices[data-type*='select-one'].is-open:after {
     transform: rotate(180deg);
     padding: 0;
     margin: 0;
+}
+
+// the small size (.form-select-sm)
+.choices.choices-sm {
+    .choices__inner {
+        padding-top: $form-select-padding-y-sm;
+        padding-bottom: $form-select-padding-y-sm;
+        padding-left: $form-select-padding-x-sm;
+        font-size: $form-select-font-size-sm;
+        border-radius: $form-select-border-radius-sm;
+    }
+
+    &.is-open .choices__inner {
+        border-radius: $form-select-border-radius-sm $form-select-border-radius-sm 0 0;
+    }
+
+    .choices__list--dropdown .choices__item,
+    .choices__input {
+        font-size: $form-select-font-size-sm;
+    }
 }
 
 .choices .choices__list {

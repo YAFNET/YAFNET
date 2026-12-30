@@ -116,7 +116,7 @@
         <form method="post" asp-page-handler="ShowList" asp-route-f="@Model.PageBoardContext.PageForumID" class="topics-toolbar-since">
             <select asp-for="@Model.ShowTopicListSelected"
                     asp-items="Model.ShowList"
-                    class="select2-select"
+                    class="form-select form-select-sm"
                     aria-label="@Html.LocalizedText("SHOWTOPICS")"
                     onchange="this.form.submit();"></select>
             <input type="hidden" name="@nameof(Model.Size)" value="@Model.Size" />
@@ -142,7 +142,7 @@
         @if (Model.PageBoardContext.BoardSettings.ShowForumJump)
         {
             <div class="topics-toolbar-jump">
-                <select id="ForumJump" aria-label="@Html.LocalizedText("FORUM_JUMP")"></select>
+                <select id="ForumJump" class="form-select form-select-sm" aria-label="@Html.LocalizedText("FORUM_JUMP")"></select>
             </div>
         }
 

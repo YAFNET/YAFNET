@@ -342,33 +342,47 @@ document.addEventListener('DOMContentLoaded', () => {
 	});
 });
 
-// A select with data-tab-select shows the tab of the nav of the selector that has the selected value as its target
-// (data-bs-target), e.g. the sections of the host settings on a phone; it shows the tab that is open
+// A side menu with tabs (the sections of the host settings): on small screens the button that opens the menu shows the
+// icon and the name of the open tab, and the menu is closed when a tab is selected
 document.addEventListener('DOMContentLoaded', () => {
-	document.querySelectorAll<HTMLSelectElement>('.admin-edit-form select[data-tab-select]').forEach(select => {
-		const nav = document.querySelector<HTMLElement>(select.dataset.tabSelect ?? '');
+	document.querySelectorAll<HTMLElement>('.admin-edit-form .side-menu').forEach(menu => {
+		const toggle = menu.querySelector<HTMLElement>('.side-menu-toggle');
+		const nav = menu.querySelector<HTMLElement>('nav.collapse');
 
-		if (!nav) {
+		if (!toggle || !nav) {
 			return;
 		}
 
-		const tabs = Array.from(nav.querySelectorAll<HTMLElement>('[data-bs-toggle="tab"], [data-bs-toggle="pill"]'));
-
-		select.addEventListener('change', () => {
-			const tab = tabs.find(item => item.dataset.bsTarget === select.value);
-
-			if (tab) {
-				bootstrap.Tab.getOrCreateInstance(tab).show();
+		const close = () => {
+			if (toggle.classList.contains('collapsed')) {
+				return;
 			}
+
+			const collapse = bootstrap.Collapse.getOrCreateInstance(nav, { toggle: false });
+
+			// Bootstrap ignores hide while the menu is still opening
+			if (nav.classList.contains('collapsing')) {
+				nav.addEventListener('shown.bs.collapse', () => collapse.hide(), { once: true });
+			} else {
+				collapse.hide();
+			}
+		};
+
+		nav.querySelectorAll<HTMLElement>('[data-bs-toggle="tab"], [data-bs-toggle="pill"]').forEach(tab => {
+			tab.addEventListener('shown.bs.tab', () => {
+				toggle.querySelector('i')?.replaceWith(tab.querySelector('i')!.cloneNode(true));
+				toggle.querySelector('.side-menu-text')!.textContent = tab.querySelector('.side-menu-text')?.textContent ?? '';
+
+				close();
+			});
+
+			// the open tab is selected again: there is no event of the tab
+			tab.addEventListener('click', () => {
+				if (tab.classList.contains('active')) {
+					close();
+				}
+			});
 		});
-
-		tabs.forEach(tab => tab.addEventListener('shown.bs.tab', () => select.value = tab.dataset.bsTarget ?? ''));
-
-		const active = tabs.find(tab => tab.classList.contains('active'));
-
-		if (active) {
-			select.value = active.dataset.bsTarget ?? '';
-		}
 	});
 });
 

@@ -21,20 +21,28 @@
 
 namespace YAF.Web.HtmlHelpers;
 
+using YAF.Web.Helpers;
+
 /// <summary>
 /// Renders the navigation of the help pages.
 /// </summary>
 public static class HelpMenuHtmlHelper
 {
     /// <summary>
+    /// The id of the menu for small screens, the button opens it.
+    /// </summary>
+    private const string MenuId = "HelpMenu";
+
+    /// <summary>
     /// Renders the menu of the help pages: an accordion of the help categories with their pages (the category of the
-    /// current page is expanded and the page is bold) for large screens and a dropdown for small screens.
+    /// current page is expanded and the page is bold) for large screens, and the same menu as on the account pages (a
+    /// button with the current page opens it) for small screens.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
     /// </param>
     /// <returns>
-    /// The accordion and the dropdown.
+    /// The accordion and the menu for small screens.
     /// </returns>
     public static IHtmlContent HelpMenu(this IHtmlHelper htmlHelper)
     {
@@ -47,18 +55,6 @@ public static class HelpMenuHtmlHelper
             StaticDataHelper.LoadHelpMenuJson);
 
         var html = new StringBuilder();
-        var htmlDropDown = new StringBuilder();
-
-
-        htmlDropDown.Append("""<div class="dropdown d-lg-none d-grid gap-2">""");
-
-        htmlDropDown.Append(
-            """<button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">""");
-
-        htmlDropDown.Append($"{context.Get<ILocalization>().GetText("HELP_INDEX", "INDEX")}</button>");
-
-        htmlDropDown.Append(
-            """<div class="dropdown-menu scrollable-dropdown" aria-labelledby="dropdownMenuButton">""");
 
         var faqPage = "index";
 
@@ -71,10 +67,22 @@ public static class HelpMenuHtmlHelper
         var indexContent =
             $"""<a href="{context.Get<ILinkBuilder>().GetLink(ForumPages.Help, new { faq = "index" })}">{context.Get<ILocalization>().GetText("HELP_INDEX", "INDEX")} / {context.Get<ILocalization>().GetText("BTNSEARCH")}</a>""";
 
-        htmlDropDown.AppendFormat(
-            """<a href="{1}" class="dropdown-item">{0}</a>""",
-            context.Get<ILocalization>().GetText("BTNSEARCH"),
-            context.Get<ILinkBuilder>().GetLink(ForumPages.Help, new { faq = "index" }));
+        var indexTitle = context.Get<ILocalization>().GetText("HELP_INDEX", "INDEX");
+
+        // the menu for small screens
+        var currentTitle = indexTitle;
+        var groups = new List<TagBuilder>
+                         {
+                             SideMenu.RenderGroup(
+                                 $"{MenuId}Index",
+                                 indexTitle,
+                                 [
+                                     RenderLink(
+                                         context.Get<ILinkBuilder>().GetLink(ForumPages.Help, new { faq = "index" }),
+                                         context.Get<ILocalization>().GetText("BTNSEARCH"),
+                                         faqPage is "index" or "search")
+                                 ])
+                         };
 
         html.Append("""<nav><div class="accordion">""");
 
@@ -104,6 +112,8 @@ public static class HelpMenuHtmlHelper
         helpNavList.ForEach(
             category =>
                 {
+                    var links = new List<TagBuilder>();
+
                     var expanded = category.HelpPages.Exists(p => p.ToLower().Equals(faqPage));
 
                     html.Append("""<div class="accordion-item">""");
@@ -119,9 +129,6 @@ public static class HelpMenuHtmlHelper
                         expanded.ToString().ToLower(),
                         expanded ? "" : " collapsed");
 
-                    htmlDropDown.Append(
-                        $"""<h6 class="dropdown-header">{context.Get<ILocalization>().GetText("HELP_INDEX", category.HelpCategory)}</h6>""");
-
                     html.AppendFormat(
                         expanded
                             ? """<ul class="list-unstyled pb-0 accordion-body accordion-collapse collapse show" id="{0}">"""
@@ -131,51 +138,42 @@ public static class HelpMenuHtmlHelper
                     category.HelpPages.ForEach(
                         helpPage =>
                             {
-                                var selectedStyle = helpPage.ToLower().Equals(faqPage) ? "fw-bold" : string.Empty;
+                                if (helpPage.Equals("REGISTRATION") && context.BoardSettings.DisableRegistrations)
+                                {
+                                    return;
+                                }
+
+                                var isActive = helpPage.ToLower().Equals(faqPage);
+                                var title = context.Get<ILocalization>().GetText("HELP_INDEX", $"{helpPage}TITLE");
 
                                 var link = context.Get<ILinkBuilder>().GetLink(
                                     ForumPages.Help,
                                     new { faq = helpPage.ToLower() });
 
-                                if (helpPage.Equals("REGISTRATION"))
+                                if (isActive)
                                 {
-                                    if (context.BoardSettings.DisableRegistrations)
-                                    {
-                                        return;
-                                    }
-
-                                    html.AppendFormat(
-                                        """<li><a href="{0}" title="{1}" class="{2}">{1}</a></li>""",
-                                        link,
-                                        context.Get<ILocalization>().GetText("HELP_INDEX", $"{helpPage}TITLE"),
-                                        selectedStyle);
-
-                                    htmlDropDown.AppendFormat(
-                                        """<a href="{0}" class="dropdown-item">{1}</a>""",
-                                        link,
-                                        context.Get<ILocalization>().GetText("HELP_INDEX", $"{helpPage}TITLE"));
+                                    currentTitle = title;
                                 }
-                                else
-                                {
-                                    html.AppendFormat(
-                                        """<li><a href="{0}" title="{1}" class="{2}">{1}</a></li>""",
-                                        link,
-                                        context.Get<ILocalization>().GetText("HELP_INDEX", $"{helpPage}TITLE"),
-                                        selectedStyle);
 
-                                    htmlDropDown.AppendFormat(
-                                        """<a href="{0}" class="dropdown-item">{1}</a>""",
-                                        link,
-                                        context.Get<ILocalization>().GetText("HELP_INDEX", $"{helpPage}TITLE"));
-                                }
+                                html.AppendFormat(
+                                    """<li><a href="{0}" title="{1}" class="{2}">{1}</a></li>""",
+                                    link,
+                                    title,
+                                    isActive ? "fw-bold" : string.Empty);
+
+                                links.Add(RenderLink(link, title, isActive));
                             });
 
                     html.Append("</ul></div>");
+
+                    groups.Add(
+                        SideMenu.RenderGroup(
+                            $"{MenuId}{category.HelpCategory}",
+                            context.Get<ILocalization>().GetText("HELP_INDEX", category.HelpCategory),
+                            links));
                 });
 
         html.Append("</div></nav>");
-
-        htmlDropDown.Append("</div></div>");
 
         // render the contents of the help menu....
         content.AppendHtml(
@@ -185,9 +183,56 @@ public static class HelpMenuHtmlHelper
 
         content.AppendHtml("</div>");
 
-        // Write Mobile Drop down
-        content.AppendHtml(htmlDropDown.ToString());
+        // the menu for small screens
+        var menu = new TagBuilder(HtmlTag.Div);
+        menu.AddCssClass("side-menu d-lg-none mb-3");
+        menu.InnerHtml.AppendHtml(SideMenu.RenderToggle(MenuId, "question-circle", currentTitle));
+
+        var nav = new TagBuilder("nav");
+        nav.AddCssClass("collapse");
+        nav.MergeAttribute(HtmlAttribute.Id, MenuId);
+        nav.MergeAttribute("aria-label", context.Get<ILocalization>().GetText("HELP_INDEX", "TITLE"));
+
+        groups.ForEach(group => nav.InnerHtml.AppendHtml(group));
+
+        menu.InnerHtml.AppendHtml(nav);
+        content.AppendHtml(menu);
 
         return content;
+    }
+
+    /// <summary>
+    /// Renders a link of the menu for small screens.
+    /// </summary>
+    /// <param name="url">
+    /// The url of the help page.
+    /// </param>
+    /// <param name="text">
+    /// The title of the help page.
+    /// </param>
+    /// <param name="isActive">
+    /// Indicates whether the help page is the current page.
+    /// </param>
+    /// <returns>The link.</returns>
+    private static TagBuilder RenderLink(string url, string text, bool isActive)
+    {
+        var link = new TagBuilder(HtmlTag.A);
+
+        link.AddCssClass("nav-link");
+        link.MergeAttribute(HtmlAttribute.Href, url);
+
+        if (isActive)
+        {
+            link.AddCssClass("active");
+            link.MergeAttribute("aria-current", "page");
+        }
+
+        var span = new TagBuilder(HtmlTag.Span);
+        span.AddCssClass("side-menu-text");
+        span.InnerHtml.Append(text);
+
+        link.InnerHtml.AppendHtml(span);
+
+        return link;
     }
 }

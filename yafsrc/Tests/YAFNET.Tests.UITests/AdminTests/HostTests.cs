@@ -19,6 +19,9 @@
  * limitations under the License.
  */
 
+using System.Collections.Generic;
+using System.Linq;
+
 using YAF.Tests.UITests.Infrastructure;
 
 namespace YAF.Tests.UITests.AdminTests;
@@ -274,5 +277,64 @@ public class HostTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
         await page.WaitForLoadStateAsync();
 
         return response.Status;
+    }
+
+    /// <summary>
+    /// The side menus of the account pages, the help and the host settings look the same on a phone: a button with the
+    /// current page opens the menu. In the host settings it shows the open section, and selecting a section closes the menu.
+    /// </summary>
+    [Test]
+    public async Task SideMenusLookTheSameOnPhonesTest()
+    {
+        await this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+            {
+                Assert.That(await page.LoginUserAsync(this.TestSettings, this.TestSettings.AdminUserName, this.TestSettings.AdminPassword), Is.True, "Login failed");
+
+                var oldSize = page.ViewportSize;
+
+                await page.SetViewportSizeAsync(390, 844);
+
+                try
+                {
+                    var styles = new List<string>();
+
+                    foreach (var path in new[] { "MyAccount", "Help/forums", "Admin/HostSettings" })
+                    {
+                        await page.GotoAsync($"{this.TestSettings.TestForumUrl}{path}");
+
+                        var toggle = page.Locator(".side-menu-toggle");
+                        var menu = page.Locator(".side-menu > nav");
+
+                        await Assertions.Expect(menu).ToBeHiddenAsync();
+
+                        styles.Add(
+                            await toggle.EvaluateAsync<string>(
+                                """
+                                e => {
+                                    const style = getComputedStyle(e);
+                                    return [e.offsetHeight, style.color, style.backgroundColor, style.borderColor, style.textAlign].join('|');
+                                }
+                                """));
+
+                        await toggle.ClickAsync();
+                        await Assertions.Expect(menu).ToBeVisibleAsync();
+                    }
+
+                    Assert.That(styles.Distinct().Count(), Is.EqualTo(1), string.Join(Environment.NewLine, styles));
+
+                    // the menu of the host settings is open
+                    await page.Locator("#HostSettingsMenu [data-tab='Avatars']").ClickAsync();
+
+                    await Assertions.Expect(page.Locator("#Avatars")).ToBeVisibleAsync();
+                    await Assertions.Expect(page.Locator("#HostSettingsMenu")).ToBeHiddenAsync();
+                    await Assertions.Expect(page.Locator(".side-menu-toggle")).ToContainTextAsync("Avatars");
+                }
+                finally
+                {
+                    await page.SetViewportSizeAsync(oldSize!.Width, oldSize.Height);
+                }
+            });
     }
 }

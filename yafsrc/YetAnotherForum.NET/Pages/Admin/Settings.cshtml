@@ -131,7 +131,7 @@
                                    asp-for="Input.ShowTopic"
                                    localized-tag="BOARD_TOPIC_DEFAULT"
                                    localized-page="ADMIN_BOARDSETTINGS"></label>
-                            <select asp-for="Input.ShowTopic" asp-items="Model.ShowTopics" class="select2-select"></select>
+                            <select asp-for="Input.ShowTopic" asp-items="Model.ShowTopics" class="form-select"></select>
                         </div>
                         <div class="mb-3 col-md-6">
                             <label class="form-label" info-button="true"
@@ -140,7 +140,7 @@
                                    localized-page="ADMIN_BOARDSETTINGS"></label>
                             <select asp-for="Input.DefaultCollapsiblePanelState"
                                     asp-items="Model.DefaultCollapsiblePanelStates"
-                                    class="select2-select"></select>
+                                    class="form-select"></select>
                         </div>
                     </div>
                 </div>
@@ -159,7 +159,7 @@
                                    localized-tag="BOARD_DEFAULT_NOTIFICATION"
                                    localized-page="ADMIN_BOARDSETTINGS"></label>
                             <select asp-for="Input.DefaultNotificationSetting"
-                                    class="select2-select"
+                                    class="form-select"
                                     asp-items="Model.DefaultNotificationSettings"></select>
                         </div>
                         <div class="mb-3 col-md-6">
@@ -167,7 +167,7 @@
                                    asp-for="Input.DefaultPageSize"
                                    localized-tag="BOARD_DEFAULT_PAGESIZE"
                                    localized-page="ADMIN_BOARDSETTINGS"></label>
-                            <select asp-for="Input.DefaultPageSize" asp-items="Model.PageSizes" class="select2-select"></select>
+                            <select asp-for="Input.DefaultPageSize" asp-items="Model.PageSizes" class="form-select"></select>
                         </div>
                     </div>
                 </div>
@@ -279,7 +279,7 @@
                            localized-tag="FORUM_DEFAULT_ACCESSMASK"
                            localized-page="ADMIN_BOARDSETTINGS"></label>
                     <select asp-for="Input.ForumDefaultAccessMask"
-                            class="select2-select"
+                            class="form-select"
                             asp-items="Model.ForumDefaultAccessMasks"></select>
                 </div>
             </div>
