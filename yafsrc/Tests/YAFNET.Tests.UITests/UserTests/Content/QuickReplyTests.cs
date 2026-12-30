@@ -126,7 +126,8 @@ public class QuickReplyTests(ComposeScenario scenario) : DatabaseTestBase(scenar
                 await dialogText.FillAsync("dialog reply");
                 await dialogText.EvaluateAsync("textarea => textarea.setSelectionRange(0, 6)");
 
-                await dialog.Locator("button[aria-label='Bold']").ClickAsync();
+                // by its name: it is the title, as long as the tooltip is shown the aria-label
+                await dialog.GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "Bold", Exact = true }).ClickAsync();
 
                 Assert.That(await dialogText.InputValueAsync(), Is.EqualTo("[b]dialog[/b] reply"), "The dialog text is not bold");
                 Assert.That(await pageText.InputValueAsync(), Is.EqualTo("text of the page"), "The text of the page was changed");
