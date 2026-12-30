@@ -17,10 +17,10 @@
 		"rtlcss": "^4.6.0",
 		"sass": "npm:sass@^1.109.0",
 		"style-loader": "^4.0.0",
-		"ts-loader": "^10.0.0",
+		"ts-loader": "^10.0.1",
 		"typescript": "^7.1.2",
 		"webp-converter": "^3.0.1",
-		"webpack": "^5.114.4",
+		"webpack": "^5.114.5",
 		"webpack-cli": "^8.0.0",
 		"webpack-merge": "^6.0.1"
 	},
