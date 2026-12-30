@@ -58,7 +58,7 @@
     <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3">
       <TreatAsUsed>true</TreatAsUsed>
     </PackageReference>
-    <PackageReference Include="YAFNET.Orm" Version="1.2.0" />
+    <PackageReference Include="YAFNET.Orm" Version="1.3.0" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.configuration" />
@@ -76,7 +76,7 @@
     <ProjectReference Include="..\YAF.Types\YAF.Types.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Autofac" Version="10.0.0" />
+    <PackageReference Include="Autofac" Version="10.1.0" />
     <PackageReference Include="Farsi.Library" Version="2.7.0" />
     <PackageReference Include="J2N" Version="2.1.0" />
     <PackageReference Include="Lucene.Net" Version="4.8.0-beta00018" />
