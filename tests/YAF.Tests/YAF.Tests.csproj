@@ -33,7 +33,7 @@
     <None Include="..\..\yafsrc\YetAnotherForum.NET\Resources\mimeTypes.json" Link="Resources\mimeTypes.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Acornima" Version="1.9.6" />
+    <PackageReference Include="Acornima" Version="1.9.7" />
     <PackageReference Include="Autofac" Version="10.0.0" />
     <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
     <PackageReference Include="coverlet.collector" Version="10.1.1">
