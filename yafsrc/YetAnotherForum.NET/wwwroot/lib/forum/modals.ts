@@ -85,14 +85,6 @@ document.addEventListener('DOMContentLoaded',
 		}
 	});
 function loadModal(modal: any, placeholderElement: HTMLDivElement) {
-	// the dialog content is loaded after the page, the tooltips (e.g. the help of the info buttons) are not initialized yet
-	const toolTips = Array.from(placeholderElement.querySelectorAll<HTMLElement>('[data-bs-toggle="tooltip"]'))
-		.map(toolTip => new bootstrap.Tooltip(toolTip));
-
-	modal._element.addEventListener('hidden.bs.modal', () => {
-		toolTips.forEach(toolTip => toolTip.dispose());
-	});
-
 	modal.show();
 
 	// the draft of a quick reply dialog (the script of the post pages)
@@ -114,7 +106,8 @@ function loadModal(modal: any, placeholderElement: HTMLDivElement) {
 				form.classList.add('was-validated');
 			}, false);
 		} else {
-			_global.dialogFunctions(event);
+			// only some pages have a script for their dialogs
+			_global.dialogFunctions?.(event);
 		}
 	});
 

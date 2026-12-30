@@ -316,8 +316,8 @@ public static class JavaScriptBlocks
                                    document.body.appendChild(editorScript);
                                }
                    
-                               // the selects and tooltips of the tab
-                               if (tab.querySelector('.select2-select, .select2-image-select, [data-bs-toggle="tooltip"]')) {
+                               // the selects of the tab
+                               if (tab.querySelector('.select2-select, .select2-image-select')) {
                                    loadSelectMenus();
                                }
                            }).catch(function(error) {
@@ -1644,15 +1644,6 @@ public static class JavaScriptBlocks
                                               }, false);
                                           });
                                           """;
-
-    /// <summary>
-    /// The script that creates the Bootstrap tooltips of the page (only if <c>tooltipTriggerList</c> is defined).
-    /// </summary>
-    /// <returns>The script.</returns>
-    public const string ToolTipJs = """
-                                    if (typeof tooltipTriggerList !== 'undefined') {const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-                                                     const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))  }
-                                    """;
 
     /// <summary>
     /// The title of the notifications (the name of the board): the notify script shows it as html.

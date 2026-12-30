@@ -102,7 +102,6 @@ public class JavaScriptBlocksTests
         yield return Case("CookieConsentJs", () => JavaScriptBlocks.CookieConsentJs);
         yield return Case("ChoicesLoadJs", () => JavaScriptBlocks.ChoicesLoadJs);
         yield return Case("FormValidatorJs", () => JavaScriptBlocks.FormValidatorJs);
-        yield return Case("ToolTipJs", () => JavaScriptBlocks.ToolTipJs);
     }
 
     [TestCaseSource(nameof(TextBlocks))]

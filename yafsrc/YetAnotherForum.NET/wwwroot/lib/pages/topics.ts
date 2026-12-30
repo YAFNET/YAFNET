@@ -7,10 +7,6 @@ const _global = (window /* browser */ || global /* node */) as any;
 function initTopicRowWidgets(
 	scope: ParentNode,
 	iconLegendContent: string): void {
-	scope.querySelectorAll<HTMLElement>('[data-bs-toggle="tooltip"]').forEach(el => {
-		new bootstrap.Tooltip(el);
-	});
-
 	scope.querySelectorAll<HTMLElement>('.topic-icon-legend-popvover').forEach(el => {
 		new bootstrap.Popover(el, {
 			html: true,

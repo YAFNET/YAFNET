@@ -17,6 +17,7 @@ import './forum/achievements';
 import './forum/offline';
 import { highlightCode } from './forum/codeBlocks';
 import { initRelativeTimes } from './forum/relativeTime';
+import { initTooltips } from './forum/tooltips';
 
 const _global = (window /* browser */ || global /* node */) as any;
 
@@ -29,6 +30,9 @@ _global.highlightCode = highlightCode;
 document.addEventListener('DOMContentLoaded', () => {
 	// the relative times (e.g. "5 minutes ago") are updated without a reload
 	initRelativeTimes();
+
+	// the tooltips of the page, all title attributes are shown as Bootstrap tooltips
+	initTooltips();
 
 	highlightCode();
 
@@ -119,10 +123,6 @@ document.addEventListener('DOMContentLoaded', () => {
             Notifications.getNotifyData(5);
         });
     }
-
-    document.querySelectorAll<HTMLElement>('[data-bs-toggle="tooltip"]').forEach(toolTip => {
-	    return new bootstrap.Tooltip(toolTip);
-    });
 
     document.querySelectorAll<HTMLElement>('.attachedImage').forEach(imageLink => {
 	    var parentNode = (imageLink.parentNode as HTMLElement);

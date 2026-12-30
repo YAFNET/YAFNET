@@ -31,6 +31,52 @@ namespace YAF.Tests.UITests.UserTests.Content;
 public class PostToolsTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 {
     /// <summary>
+    /// The title of a button is shown as a Bootstrap tooltip, also of a button that opens a menu (Bootstrap allows
+    /// only one component per element), and the menu still opens.
+    /// </summary>
+    [Test]
+    [Description("The title of the tools button is a Bootstrap tooltip and the menu still opens")]
+    public async Task TitleOfToolsButtonIsBootstrapTooltipTest()
+    {
+        await this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+            {
+                Assert.That(
+                    await page.LoginUserAsync(this.TestSettings, this.TestSettings.AdminUserName, this.TestSettings.AdminPassword),
+                    Is.True,
+                    "Login failed");
+
+                var topicId = await page.CreateTopicAsync(
+                                  this.TestSettings,
+                                  this.TestSettings.TestForumId,
+                                  $"Tooltip {Random.Shared.Next()}",
+                                  "The post with the tools button");
+
+                Assert.That(topicId, Is.Not.Null, "The topic was not created");
+
+                var button = page.Locator(".post-tools").First;
+                var tooltip = page.Locator(".tooltip.show");
+
+                await button.HoverAsync();
+
+                await Assertions.Expect(tooltip).ToHaveTextAsync("Tools");
+
+                // the browser would show its own tooltip too
+                Assert.That(await button.GetAttributeAsync("title"), Is.Null, "The title is still there");
+
+                await button.ClickAsync();
+
+                await Assertions.Expect(page.Locator(".dropdown-menu.show")).ToHaveCountAsync(1);
+                await Assertions.Expect(tooltip).ToHaveCountAsync(0);
+
+                await page.Mouse.MoveAsync(0, 0);
+
+                await Assertions.Expect(button).ToHaveAttributeAsync("title", "Tools");
+            });
+    }
+
+    /// <summary>
     /// The tools menu is shown when only some of its items are available: Undelete for the author of
     /// a deleted post, the posts of the author for a guest.
     /// </summary>

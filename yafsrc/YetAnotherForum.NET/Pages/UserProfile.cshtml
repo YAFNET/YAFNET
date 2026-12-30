@@ -62,7 +62,7 @@
 
 						@if (Model.CombinedUser.Item3.Name.IsSet())
 						{
-							<span class="badge profile-pill text-bg-primary" data-bs-toggle="tooltip" data-bs-title="@Html.LocalizedText("PROFILE", "RANK")">
+							<span class="badge profile-pill text-bg-primary" data-bs-toggle="tooltip" title="@Html.LocalizedText("PROFILE", "RANK")">
 								@Html.HtmlEncode(Model.Get<IBadWordReplace>().Replace(Model.CombinedUser.Item3.Name))
 							</span>
 						}
@@ -71,7 +71,7 @@
 						{
 							@foreach (var group in Model.Groups)
 							{
-								<span class="profile-pill" style="@group.Style" data-bs-toggle="tooltip" data-bs-title="@Html.LocalizedText("PROFILE", "GROUPS")">
+								<span class="profile-pill" style="@group.Style" data-bs-toggle="tooltip" title="@Html.LocalizedText("PROFILE", "GROUPS")">
 									@group.Name
 								</span>
 							}

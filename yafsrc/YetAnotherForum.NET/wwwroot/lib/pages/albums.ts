@@ -21,17 +21,18 @@ if (document.querySelector('.album-image-caption')) {
 document.querySelectorAll<HTMLButtonElement>('.album-copy').forEach(button => {
 	button.addEventListener('click', async () => {
 		const text = button.dataset.copy ?? '';
+		// the title is moved while its tooltip is shown (see tooltips.ts)
+		const title = button.title || button.dataset.bsOriginalTitle || '';
 
 		try {
 			await navigator.clipboard.writeText(text);
 		} catch {
 			// no clipboard (e.g. not https): the code is shown to copy it by hand
-			window.prompt(button.title, text);
+			window.prompt(title, text);
 			return;
 		}
 
 		const icon = button.innerHTML;
-		const title = button.title;
 
 		button.innerHTML = '<i class="fa fa-check"></i>';
 		button.title = button.dataset.copied ?? title;

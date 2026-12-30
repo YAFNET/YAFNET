@@ -204,9 +204,6 @@
 @section Scripts {
     <script>
         @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.ModalNotifyJs()));
-
-        @Html.Raw(JsAndCssHelper.CompressJavaScript(
-            JavaScriptBlocks.DialogFunctionsJs(JavaScriptBlocks.ToolTipJs)))
     </script>
     <script src="~/js/admin-edit-form.min.js" asp-append-version="true"></script>
 }

@@ -111,6 +111,6 @@
 	<script>
 		@Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.ModalNotifyJs()));
 
-        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.DialogFunctionsJs($"loadSelectMenus();{JavaScriptBlocks.ToolTipJs}")))
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.DialogFunctionsJs("loadSelectMenus();")))
 	</script>
 }

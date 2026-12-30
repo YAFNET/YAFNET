@@ -287,7 +287,7 @@
 								@* a disabled button shows no tooltip, the wrapper does *@
 								<span class="d-inline-block" tabindex="0"
 								      data-bs-toggle="tooltip"
-								      data-bs-title="@Model.GetText("ADMIN_FORUMS", "CATEGORY_HAS_FORUMS")">
+								      title="@Model.GetText("ADMIN_FORUMS", "CATEGORY_HAS_FORUMS")">
 									<button type="button" class="btn btn-sm btn-outline-danger rounded-start-0" disabled>
 										@Html.Icon("trash")@Html.LocalizedText("DELETE")
 									</button>

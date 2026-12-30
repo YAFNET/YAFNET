@@ -221,7 +221,7 @@
 				<span>@Html.IconHeader("tasks", "ADMIN_TASKMANAGER", "TITLE")</span>
 				<span class="badge rounded-pill @(Model.RunningTaskCount > 0 ? "text-bg-success" : "text-bg-secondary")"
 				      data-bs-toggle="tooltip"
-				      data-bs-title="@string.Format(Model.GetText("ADMIN_TASKMANAGER", "HEADER"), Model.RunningTaskCount)">
+				      title="@string.Format(Model.GetText("ADMIN_TASKMANAGER", "HEADER"), Model.RunningTaskCount)">
 					@Model.RunningTaskCount / @Model.Tasks.Count
 				</span>
 			</div>
@@ -406,7 +406,7 @@
 										}
 									</div>
 									<div class="small">
-										<span data-bs-toggle="tooltip" data-bs-title="@Html.LocalizedText("ADMIN_ADMIN", "BOARD_LOCATION")">
+										<span data-bs-toggle="tooltip" title="@Html.LocalizedText("ADMIN_ADMIN", "BOARD_LOCATION")">
 											@Html.Icon("file-lines", "text-body-secondary")@Html.ActiveLocation(activeUser.UserID,
 												                        false,
 												                        activeUser.ForumPage,

@@ -1,11 +1,3 @@
-import * as bootstrap from 'bootstrap';
-
-function initNotificationRowWidgets(scope: ParentNode): void {
-	scope.querySelectorAll<HTMLElement>('[data-bs-toggle="tooltip"]').forEach(el => {
-		new bootstrap.Tooltip(el);
-	});
-}
-
 document.addEventListener('DOMContentLoaded', () => {
 	const container = document.getElementById('notificationsContainer') as HTMLUListElement;
 	const sentinel = document.getElementById('notificationsLoadMoreSentinel') as HTMLLIElement;
@@ -14,10 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	if (!container || !sentinel) {
 		return;
 	}
-
-	// Note: tooltips for the initially server-rendered rows are already
-	// handled by the site-wide [data-bs-toggle="tooltip"] init in forumExtensions.ts.
-	// initNotificationRowWidgets() below is only for rows inserted afterwards via AJAX.
 
 	const loadMoreUrl = container.dataset.loadMoreUrl;
 	const pageSize = parseInt(container.dataset.pageSize || '0', 10);
@@ -66,7 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
 		const newRows = Array.from(template.content.children) as HTMLElement[];
 
 		newRows.forEach(row => sentinel.parentElement!.insertBefore(row, sentinel));
-		newRows.forEach(row => initNotificationRowWidgets(row));
 
 		return newRows;
 	}

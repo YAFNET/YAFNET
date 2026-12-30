@@ -1,5 +1,4 @@
 ﻿import Choices from './assets/scripts/choices.js';
-import * as bootstrap from 'bootstrap';
 
 import { Options } from 'choices.js';
 import { ReturnParams } from '../forum/interfaces/ReturnParams';
@@ -30,10 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 _global.loadSelectMenus = (): void => {
-	document.querySelectorAll<HTMLElement>('[data-bs-toggle="tooltip"]').forEach(toolTip => {
-		return new bootstrap.Tooltip(toolTip);
-	});
-
 	document.querySelectorAll<HTMLElement>('.yafnet .select2-select').forEach(select => {
 		// the texts of the options are texts (e.g. names of groups and ranks), not html
 		const choice = new Choices(select, {

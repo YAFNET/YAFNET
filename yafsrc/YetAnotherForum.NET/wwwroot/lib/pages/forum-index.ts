@@ -3,10 +3,6 @@ import { fetchHtml, highlight, onPostPublished } from '../forum/liveUpdates';
 import { forumData } from '../forum/forumData';
 
 function initCategoryListWidgets(scope: ParentNode, forumIconLegendContent: string): void {
-	scope.querySelectorAll<HTMLElement>('[data-bs-toggle="tooltip"]').forEach(el => {
-		new bootstrap.Tooltip(el);
-	});
-
 	scope.querySelectorAll<HTMLElement>('.forum-icon-legend-popvover').forEach(el => {
 		new bootstrap.Popover(el, {
 			html: true,

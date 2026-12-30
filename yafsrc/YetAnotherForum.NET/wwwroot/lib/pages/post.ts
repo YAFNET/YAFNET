@@ -37,10 +37,6 @@ function initPostWidgets(scope: HTMLElement, hoverCardDelay: number | undefined)
 		element.addEventListener('click', Lightbox.initialize);
 	});
 
-	scope.querySelectorAll<HTMLElement>('[data-bs-toggle="tooltip"]').forEach(element => {
-		new bootstrap.Tooltip(element);
-	});
-
 	if (hoverCardDelay !== undefined && typeof _global.userCardContent === 'function') {
 		scope.querySelectorAll<HTMLElement>('.hc-user').forEach(element => {
 			_global.userCardContent(element, hoverCardDelay);

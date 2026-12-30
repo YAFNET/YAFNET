@@ -296,14 +296,14 @@ public static class UserLinkHtmlHelper
             {
                 // online
                 status.AddCssClass("position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle");
-                status.MergeAttribute("data-bs-title", localization.GetText("USERONLINESTATUS"));
+                status.MergeAttribute(HtmlAttribute.Title, localization.GetText("USERONLINESTATUS"));
                 hiddenText.InnerHtml.Append(localization.GetText("USERONLINESTATUS"));
             }
             else
             {
                 // offline
                 status.AddCssClass("position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle");
-                status.MergeAttribute("data-bs-title", localization.GetText("USEROFFLINESTATUS"));
+                status.MergeAttribute(HtmlAttribute.Title, localization.GetText("USEROFFLINESTATUS"));
                 hiddenText.InnerHtml.Append(localization.GetText("USEROFFLINESTATUS"));
             }
         }
