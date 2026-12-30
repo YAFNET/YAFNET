@@ -420,9 +420,9 @@ public class FormRoundTripTests(ComposeScenario scenario) : DatabaseTestBase(sce
                 var target = uri.GetLeftPart(UriPartial.Query);
 
                 // the admin pages, without the pages of the host that change the whole application
-                // and the copy of a forum (it creates a new forum)
+                // the copy of a forum (it creates a new forum) and the download of a theme (it is no page)
                 if (!target.Contains("/Admin/", StringComparison.OrdinalIgnoreCase)
-                    || Regex.IsMatch(target, "handler=|RestartApp|RunSql|ReIndex|TestData|Install|Logout|EditForum/true", RegexOptions.IgnoreCase))
+                    || Regex.IsMatch(target, "handler=|RestartApp|RunSql|ReIndex|TestData|Install|Logout|EditForum/true|/Themes/Download", RegexOptions.IgnoreCase))
                 {
                     continue;
                 }
