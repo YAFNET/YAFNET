@@ -26,6 +26,7 @@ using Autofac.Extensions.DependencyInjection;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
@@ -272,7 +273,11 @@ public static class IApplicationBuilderExtensions
 
                     forum.UseMiddleware<CrawlerSession>();
 
-                    forum.UseOutputCache();
+                    // a host application with the output cache handles the cached responses of the forum already,
+                    // a second output cache middleware is an error
+                    forum.UseWhen(
+                        context => context.Features.Get<IOutputCacheFeature>() is null,
+                        cache => cache.UseOutputCache());
 
                     // the forum languages only for the forum
                     forum.UseRequestLocalization(localizationOptions);

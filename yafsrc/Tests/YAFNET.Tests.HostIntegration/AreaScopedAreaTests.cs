@@ -72,4 +72,24 @@ public class AreaScopedAreaTests : ForumHostTests
 
         (await response.Content.ReadAsStringAsync()).Should().BeEmpty();
     }
+
+    [Test]
+    public async Task Cached_Responses_Of_The_Forum_Work_With_The_Output_Cache_Of_The_Host()
+    {
+        var userId = this.UserId(HostApplication.AdminName);
+
+        using var browser = this.Host.CreateBrowser();
+
+        // the second one is from the cache
+        foreach (var fromCache in new[] { false, true })
+        {
+            using var response = await browser.GetAsync($"/api/Avatar/GetTextAvatar?userId={userId}");
+
+            var body = await response.Content.ReadAsStringAsync();
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+            body.Should().NotBeEmpty();
+            response.Headers.Contains("Age").Should().Be(fromCache);
+        }
+    }
 }
