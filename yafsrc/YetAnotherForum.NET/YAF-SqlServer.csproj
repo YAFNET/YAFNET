@@ -190,8 +190,8 @@
       <Name>System.XML</Name>
     </Reference>
     <Reference Include="System.Xml.Linq" />
-    <Reference Include="YAF.Orm, Version=1.3.0.0, Culture=neutral, PublicKeyToken=a753a4667d3f632b, processorArchitecture=MSIL">
-      <HintPath>..\packages\YAFNET.Orm.1.3.0\lib\net481\YAF.Orm.dll</HintPath>
+    <Reference Include="YAF.Orm, Version=1.4.0.0, Culture=neutral, PublicKeyToken=a753a4667d3f632b, processorArchitecture=MSIL">
+      <HintPath>..\packages\YAFNET.Orm.1.4.0\lib\net481\YAF.Orm.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
@@ -3048,7 +3048,7 @@ del *.xml</PostBuildEvent>
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties bundleconfig_1json__JSONSchema="" compilerconfig_1json__JSONSchema="" />
+      <UserProperties compilerconfig_1json__JSONSchema="" bundleconfig_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
 </Project>
