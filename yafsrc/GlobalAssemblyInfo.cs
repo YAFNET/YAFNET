@@ -21,7 +21,7 @@
 
 using System.Reflection;
 
-[assembly: AssemblyInformationalVersion("3.2.22")]
-[assembly: AssemblyVersion("3.2.22.0")]
-[assembly: AssemblyFileVersion("3.2.22.0")]
+[assembly: AssemblyInformationalVersion("3.2.23")]
+[assembly: AssemblyVersion("3.2.23.0")]
+[assembly: AssemblyFileVersion("3.2.23.0")]
 [assembly: AssemblyCopyright("Copyright © YetAnotherForum.NET")]

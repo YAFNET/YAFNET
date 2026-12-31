@@ -12817,83 +12817,75 @@ div.code-toolbar > .toolbar > .toolbar-item > a:focus, div.code-toolbar > .toolb
   text-decoration: none;
 }
 
-/*
-* Project: Bootstrap Notify = v5.0.2
-* Description: Turns standard Bootstrap toasts into "Growl-like" notifications.
-* Author: Mouse0270 aka Robert McIntosh
-* Fork by w8tcha
-* License: MIT License
-* Website: https://w8tcha.github.io/bootstrap-notify/
-*/
 .animated {
   -webkit-animation-duration: 1s;
-  animation-duration: 1s;
+          animation-duration: 1s;
   -webkit-animation-fill-mode: both;
-  animation-fill-mode: both;
+          animation-fill-mode: both;
 }
 
 @media (print), (prefers-reduced-motion: reduce) {
   .animated {
     -webkit-animation-duration: 1ms !important;
-    animation-duration: 1ms !important;
+            animation-duration: 1ms !important;
     -webkit-transition-duration: 1ms !important;
-    transition-duration: 1ms !important;
+            transition-duration: 1ms !important;
     -webkit-animation-iteration-count: 1 !important;
-    animation-iteration-count: 1 !important;
+            animation-iteration-count: 1 !important;
   }
 }
 @-webkit-keyframes fadeInDown {
-  0% {
+  from {
     opacity: 0;
     -webkit-transform: translate3d(0, -100%, 0);
-    transform: translate3d(0, -100%, 0);
+            transform: translate3d(0, -100%, 0);
   }
   to {
     opacity: 1;
     -webkit-transform: translate3d(0, 0, 0);
-    transform: translateZ(0);
+            transform: translate3d(0, 0, 0);
   }
 }
 @keyframes fadeInDown {
-  0% {
+  from {
     opacity: 0;
     -webkit-transform: translate3d(0, -100%, 0);
-    transform: translate3d(0, -100%, 0);
+            transform: translate3d(0, -100%, 0);
   }
   to {
     opacity: 1;
     -webkit-transform: translate3d(0, 0, 0);
-    transform: translateZ(0);
+            transform: translate3d(0, 0, 0);
   }
 }
 .fadeInDown {
   -webkit-animation-name: fadeInDown;
-  animation-name: fadeInDown;
+          animation-name: fadeInDown;
 }
 
 @-webkit-keyframes fadeOutUp {
-  0% {
+  from {
     opacity: 1;
   }
   to {
     opacity: 0;
     -webkit-transform: translate3d(0, -100%, 0);
-    transform: translate3d(0, -100%, 0);
+            transform: translate3d(0, -100%, 0);
   }
 }
 @keyframes fadeOutUp {
-  0% {
+  from {
     opacity: 1;
   }
   to {
     opacity: 0;
     -webkit-transform: translate3d(0, -100%, 0);
-    transform: translate3d(0, -100%, 0);
+            transform: translate3d(0, -100%, 0);
   }
 }
 .fadeOutUp {
   -webkit-animation-name: fadeOutUp;
-  animation-name: fadeOutUp;
+          animation-name: fadeOutUp;
 }
 
 .fib, .fi {
