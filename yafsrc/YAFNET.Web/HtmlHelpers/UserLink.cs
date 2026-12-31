@@ -299,13 +299,6 @@ public static class UserLinkHtmlHelper
                 status.MergeAttribute(HtmlAttribute.Title, localization.GetText("USERONLINESTATUS"));
                 hiddenText.InnerHtml.Append(localization.GetText("USERONLINESTATUS"));
             }
-            else
-            {
-                // offline
-                status.AddCssClass("position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle");
-                status.MergeAttribute(HtmlAttribute.Title, localization.GetText("USEROFFLINESTATUS"));
-                hiddenText.InnerHtml.Append(localization.GetText("USEROFFLINESTATUS"));
-            }
         }
 
         hiddenText.AddCssClass("fas fa-user-circle");
