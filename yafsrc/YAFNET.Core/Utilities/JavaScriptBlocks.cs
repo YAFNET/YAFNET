@@ -529,6 +529,7 @@ public static class JavaScriptBlocks
                          toolbar: '{{{toolbar}}}',
                          root: '',
                          plugins: 'plaintext,dragdrop,undo,mentions,alternative-lists,markdowninsert,attachpreview',
+                         sourceHighlight: true,
                          styles: [{{{styles}}}],
                          extensionsUrl: '{{{extensionsUrl}}}',
                          albumsPreviewUrl: '/api/Albums/GetImagePreview?imageId=',
