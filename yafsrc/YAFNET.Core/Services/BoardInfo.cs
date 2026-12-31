@@ -49,7 +49,7 @@ public class BoardInfo(
     /// <summary>
     /// Gets or sets the database version of YAF.NET.
     /// </summary>
-    public int AppVersion { get; set; } = 1011;
+    public int AppVersion { get; set; } = 1012;
 
     /// <summary>
     /// Gets or sets the build date of YAF.NET.

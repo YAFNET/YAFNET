@@ -4092,6 +4092,14 @@
             "#text": "Indtast en URL her, så føres du til denne URL i stedet for til forummet."
           },
           {
+            "@tag": "RULES",
+            "#text": "Forumregler"
+          },
+          {
+            "@tag": "RULES_HELP",
+            "#text": "Valgfrit, formateret med BBCode. Reglerne vises over emnerne i dette forum, og når en bruger skriver et nyt emne eller et svar i det. Tomt: forummet har ingen regler."
+          },
+          {
             "@tag": "SECTION_APPEARANCE",
             "#text": "Udseende"
           },
@@ -18564,6 +18572,10 @@
           {
             "@tag": "FORUMUSERS",
             "#text": "Brugere, der kigger på dette forum"
+          },
+          {
+            "@tag": "FORUM_RULES",
+            "#text": "Forumregler"
           },
           {
             "@tag": "INFO_UNWATCH_FORUM",

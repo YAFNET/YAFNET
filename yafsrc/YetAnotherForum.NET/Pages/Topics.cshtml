@@ -58,6 +58,8 @@
     </div>
 </div>
 
+@await Html.PartialAsync("_ForumRules")
+
 @if (Model.SubForums != null && Model.SubForums.HasItems())
 {
     <div class="row">

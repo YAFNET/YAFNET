@@ -4092,6 +4092,14 @@
                     "#text": "Enter a URL here, and instead of going to the forum you will be taken to this URL."
                 },
                 {
+                    "@tag": "RULES",
+                    "#text": "Forum rules"
+                },
+                {
+                    "@tag": "RULES_HELP",
+                    "#text": "Optional, formatted with BB code. The rules are shown above the topics of this forum and when a user writes a new topic or a reply in it. Empty: the forum has no rules."
+                },
+                {
                     "@tag": "SECTION_APPEARANCE",
                     "#text": "Appearance"
                 },
@@ -18564,6 +18572,10 @@
                 {
                     "@tag": "FORUMUSERS",
                     "#text": "Users browsing this forum"
+                },
+                {
+                    "@tag": "FORUM_RULES",
+                    "#text": "Forum rules"
                 },
                 {
                     "@tag": "INFO_UNWATCH_FORUM",

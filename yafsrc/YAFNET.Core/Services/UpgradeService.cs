@@ -335,6 +335,13 @@ public class UpgradeService(
 
             migrator.Run(throwIfError: true);
         }
+
+        if (prevVersion < 1012)
+        {
+            var migrator = new Migrator(this.DbAccess.Database, typeof(Migration1012));
+
+            migrator.Run(throwIfError: true);
+        }
     }
 
     /// <summary>

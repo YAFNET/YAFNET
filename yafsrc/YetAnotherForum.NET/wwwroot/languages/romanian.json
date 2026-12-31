@@ -4092,6 +4092,14 @@
             "#text": "Introduceți aici un URL; în loc să accesați forumul, veți fi redirecționat către acest URL."
           },
           {
+            "@tag": "RULES",
+            "#text": "Regulile forumului"
+          },
+          {
+            "@tag": "RULES_HELP",
+            "#text": "Opțional, formatat cu BBCode. Regulile sunt afișate deasupra subiectelor acestui forum și atunci când un utilizator scrie în el un subiect nou sau un răspuns. Gol: forumul nu are reguli."
+          },
+          {
             "@tag": "SECTION_APPEARANCE",
             "#text": "Aspect"
           },
@@ -18564,6 +18572,10 @@
           {
             "@tag": "FORUMUSERS",
             "#text": "Utilizatori care vizualizează acest forum"
+          },
+          {
+            "@tag": "FORUM_RULES",
+            "#text": "Regulile forumului"
           },
           {
             "@tag": "INFO_UNWATCH_FORUM",

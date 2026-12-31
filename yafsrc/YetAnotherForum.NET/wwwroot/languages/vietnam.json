@@ -4092,6 +4092,14 @@
             "#text": "Nhập một url ở đây và thay vì vào diễn đàn, bạn sẽ được đưa đến url này."
           },
           {
+            "@tag": "RULES",
+            "#text": "Nội quy diễn đàn"
+          },
+          {
+            "@tag": "RULES_HELP",
+            "#text": "Tùy chọn, định dạng bằng BBCode. Nội quy được hiển thị phía trên các chủ đề của diễn đàn này và khi người dùng viết chủ đề mới hoặc trả lời trong đó. Để trống: diễn đàn không có nội quy."
+          },
+          {
             "@tag": "SECTION_APPEARANCE",
             "#text": "Giao diện"
           },
@@ -18564,6 +18572,10 @@
           {
             "@tag": "FORUMUSERS",
             "#text": "Người dùng đang xem diễn đàn này"
+          },
+          {
+            "@tag": "FORUM_RULES",
+            "#text": "Nội quy diễn đàn"
           },
           {
             "@tag": "INFO_UNWATCH_FORUM",

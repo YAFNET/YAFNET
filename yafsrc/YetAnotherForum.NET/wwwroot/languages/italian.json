@@ -4092,6 +4092,14 @@
             "#text": "Inserisci qui un URL: invece di aprire il forum, verrai portato a questo URL."
           },
           {
+            "@tag": "RULES",
+            "#text": "Regole del forum"
+          },
+          {
+            "@tag": "RULES_HELP",
+            "#text": "Facoltativo, formattato con BBCode. Le regole vengono mostrate sopra gli argomenti di questo forum e quando un utente vi scrive un nuovo argomento o una risposta. Vuoto: il forum non ha regole."
+          },
+          {
             "@tag": "SECTION_APPEARANCE",
             "#text": "Aspetto"
           },
@@ -18564,6 +18572,10 @@
           {
             "@tag": "FORUMUSERS",
             "#text": "Utenti che stanno visualizzando questo forum"
+          },
+          {
+            "@tag": "FORUM_RULES",
+            "#text": "Regole del forum"
           },
           {
             "@tag": "INFO_UNWATCH_FORUM",

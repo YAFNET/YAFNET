@@ -4092,6 +4092,14 @@
             "#text": "在此输入一个网址，点击论坛时将跳转到此网址，而不是进入论坛。"
           },
           {
+            "@tag": "RULES",
+            "#text": "版块规则"
+          },
+          {
+            "@tag": "RULES_HELP",
+            "#text": "可选，使用 BBCode 格式。规则显示在此版块的主题列表上方，以及用户在其中发表新主题或回复时。留空：该版块没有规则。"
+          },
+          {
             "@tag": "SECTION_APPEARANCE",
             "#text": "外观"
           },
@@ -18564,6 +18572,10 @@
           {
             "@tag": "FORUMUSERS",
             "#text": "正在浏览此论坛的用户"
+          },
+          {
+            "@tag": "FORUM_RULES",
+            "#text": "版块规则"
           },
           {
             "@tag": "INFO_UNWATCH_FORUM",

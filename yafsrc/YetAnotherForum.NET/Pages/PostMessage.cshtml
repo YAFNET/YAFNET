@@ -42,6 +42,8 @@
         }
     </div>
 
+    @await Html.PartialAsync("_ForumRules")
+
     @* a reply to a topic about an older version of the product: the reply should tell its version *@
     @if (Model.PageBoardContext.PageTopic is { } replyTopic
          && ProductVersions.IsOutdated(replyTopic.Version, Model.PageBoardContext.PageForum.Versions))

@@ -199,4 +199,11 @@ public class Forum : IEntity, IHaveID
     /// </summary>
     [StringLength(255)]
     public string Versions { get; set; }
+
+    /// <summary>
+    /// Gets or sets the rules of the forum (BB code), shown above the topics and when a topic or reply is written
+    /// (null: the forum has no rules).
+    /// </summary>
+    [MaxText]
+    public string Rules { get; set; }
 }

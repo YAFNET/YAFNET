@@ -4092,6 +4092,14 @@
             "#text": "Zde zadejte URL; místo fóra budete přesměrováni na tuto adresu."
           },
           {
+            "@tag": "RULES",
+            "#text": "Pravidla fóra"
+          },
+          {
+            "@tag": "RULES_HELP",
+            "#text": "Volitelné, formátované pomocí BBCode. Pravidla se zobrazují nad tématy tohoto fóra a když v něm uživatel píše nové téma nebo odpověď. Prázdné: fórum nemá žádná pravidla."
+          },
+          {
             "@tag": "SECTION_APPEARANCE",
             "#text": "Vzhled"
           },
@@ -18564,6 +18572,10 @@
           {
             "@tag": "FORUMUSERS",
             "#text": "Uživatelé, kteří si prohlížejí toto fórum"
+          },
+          {
+            "@tag": "FORUM_RULES",
+            "#text": "Pravidla fóra"
           },
           {
             "@tag": "INFO_UNWATCH_FORUM",

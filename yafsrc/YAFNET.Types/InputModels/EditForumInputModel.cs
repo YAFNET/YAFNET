@@ -105,6 +105,11 @@ public class EditForumInputModel
     public string Versions { get; set; }
 
     /// <summary>
+    /// Gets or sets the rules of the forum (BB code), empty for a forum without rules.
+    /// </summary>
+    public string Rules { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether all posts are moderated, whatever the post count of the user is.
     /// </summary>
     public bool ModerateAllPosts { get; set; } = true;

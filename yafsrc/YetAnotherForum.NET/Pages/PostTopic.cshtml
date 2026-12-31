@@ -33,6 +33,8 @@
         </a>
     </div>
 
+    @await Html.PartialAsync("_ForumRules")
+
     @if (Model.Input.PreviewMessage.IsSet())
     {
         <div class="card mb-3 post-editor-preview">

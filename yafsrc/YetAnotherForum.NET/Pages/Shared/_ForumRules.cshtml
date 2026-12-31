@@ -1,0 +1,20 @@
+@using YAF.Core.Context
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Web.HtmlHelpers
+
+@inject BoardContext Current
+
+@* the rules of the forum (topic list, new topic, reply) *@
+@if (Current.PageForum?.Rules.IsSet() == true)
+{
+    <div class="card mb-3" id="ForumRules">
+        <div class="card-header">
+            @Html.Icon("scroll")@Html.LocalizedText("TOPICS", "FORUM_RULES")
+        </div>
+        <div class="card-body text-break">
+            @* formatted like a post: html is encoded, BB codes format it *@
+            @Html.Raw(await Current.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(Current.PageForum.Rules, 0))
+        </div>
+    </div>
+}

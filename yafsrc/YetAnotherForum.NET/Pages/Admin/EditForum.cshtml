@@ -5,6 +5,13 @@
 @using YAF.Web.HtmlHelpers
 @model EditForumModel
 
+@section StyleSheets {
+	@if (Model.PageBoardContext.BoardSettings.EnableWysiwygEditor)
+	{
+		@await Html.PartialAsync("_SCEditorStylesSheetsPartial")
+	}
+}
+
 <form method="post" class="needs-validation admin-edit-form" novalidate>
 	<input type="hidden" asp-for="Input.Id" value="@Model.Input.Id"/>
 	<input type="hidden" asp-for="Input.Copy" value="@Model.Input.Copy"/>
@@ -139,6 +146,26 @@
 						<input type="text" asp-for="Input.RemoteURL" maxlength="100"
 						       class="form-control"/>
 					</div>
+				</div>
+			</div>
+
+			@* rules, shown above the topics and when a topic or reply is written *@
+			<div class="card mb-3">
+				<div class="card-header">
+					@Html.Icon("scroll")@Html.LocalizedText("ADMIN_EDITFORUM", "RULES")
+				</div>
+				<div class="card-body">
+					<textarea asp-for="Input.Rules"
+					          class="form-control"
+					          rows="8"
+					          cols="100"
+					          aria-label="@Html.LocalizedText("ADMIN_EDITFORUM", "RULES")"
+					          aria-describedby="RulesHelp"
+					          editor-mode="Standard"
+					          users-can-upload="false"
+					          maxlength="@Model.PageBoardContext.BoardSettings.MaxPostSize"
+					          max-characters="@Model.PageBoardContext.BoardSettings.MaxPostSize"></textarea>
+					<div class="form-text" id="RulesHelp">@Html.LocalizedText("ADMIN_EDITFORUM", "RULES_HELP")</div>
 				</div>
 			</div>
 
@@ -294,5 +321,6 @@
 @section Scripts {
 	@await Html.PartialAsync("_ChoicesScriptsPartial")
 	@await Html.PartialAsync("_ValidationScriptPartial")
+	@await Html.PartialAsync("_BBCodeEditorScriptsPartial")
 	<script src="~/js/admin-forums.min.js" asp-append-version="true"></script>
 }
