@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Private beskeder er samtaler mellem dig og et andet medlem, ingen andre kan læse dem. Åbn <strong>[[TOOLBAR.INBOX]]</strong> i brugermenuen: til venstre ser du <strong>[[PM.CONVERSATION_TITLE]]</strong>, til højre beskederne i den valgte samtale.</p>\r\n<h3 class=\"h6 mt-3\">Start en samtale</h3>\r\n<ul>\r\n<li>Klik på <strong>[[PM.NEW_CONVERSATION]]</strong>, skriv mindst tre bogstaver af navnet, og vælg medlemmet.</li>\r\n<li>Eller klik på <strong>[[POSTS.PM]]</strong> i medlemmets profil eller i brugermenuen ved et indlæg.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Skriv</h3>\r\n<p>Skriv din besked, og tryk på Enter for at sende den, Shift+Enter starter en ny linje. Du kan bruge BB-koder, f.eks. til fed tekst eller links. Hvis det andet medlem har samtalen åben samtidig, vises beskederne straks på begge sider, og samtalen viser, om medlemmet er online.</p>\r\n<p>Nye beskeder tælles ved siden af dit navn og <strong>[[TOOLBAR.INBOX]]</strong>, og når du åbner en side i forummet, spørger en dialog, om du vil læse dem. Der er ingen e-mail-notifikationer for private beskeder.</p>\r\n<h3 class=\"h6 mt-3\">Sletning</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> fjerner samtalen fra din liste, det andet medlem har den stadig.</p>\r\n<p class=\"text-body-secondary small\">Du kan ikke skrive til medlemmer, der blokerer private beskeder eller ignorerer dig (medmindre du er deres ven), se <a href=\"[[help:blocking]]\">Ignorer og bloker brugere</a>. Administratoren kan slå private beskeder fra.</p>"
+            "#text": "<p>Private beskeder er samtaler mellem dig og et andet medlem, ingen andre kan læse dem. Åbn <strong>[[TOOLBAR.INBOX]]</strong> i brugermenuen: til venstre ser du <strong>[[PM.CONVERSATION_TITLE]]</strong>, til højre beskederne i den valgte samtale.</p>\r\n<h3 class=\"h6 mt-3\">Start en samtale</h3>\r\n<ul>\r\n<li>Klik på <strong>[[PM.NEW_CONVERSATION]]</strong>, skriv mindst tre bogstaver af navnet, og vælg medlemmet.</li>\r\n<li>Eller klik på <strong>[[POSTS.PM]]</strong> i medlemmets profil eller i brugermenuen ved et indlæg.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Skriv</h3>\r\n<p>Skriv din besked, og tryk på Enter for at sende den, Shift+Enter starter en ny linje. Du kan bruge BB-koder, f.eks. til fed tekst eller links. Hvis det andet medlem har samtalen åben samtidig, vises beskederne straks på begge sider, og samtalen viser, om medlemmet er online.</p>\r\n<p>Nye beskeder tælles ved siden af dit navn og <strong>[[TOOLBAR.INBOX]]</strong>, og når du åbner en side i forummet, spørger en dialog, om du vil læse dem. Der er ingen e-mail-notifikationer for private beskeder.</p>\r\n<h3 class=\"h6 mt-3\">Sletning</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> fjerner samtalen fra din liste, det andet medlem har den stadig.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> i menuen (de tre prikker) foran en af dine egne beskeder sletter beskeden for både dig og det andet medlem.</p>\r\n<p class=\"text-body-secondary small\">Du kan ikke skrive til medlemmer, der blokerer private beskeder eller ignorerer dig (medmindre du er deres ven), se <a href=\"[[help:blocking]]\">Ignorer og bloker brugere</a>. Administratoren kan slå private beskeder fra.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Slet samtale"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Slet besked"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Vil du slette denne besked? Den slettes også for det andet medlem."
           },
           {
             "@tag": "FILTER",

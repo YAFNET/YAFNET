@@ -13,7 +13,7 @@ function currentUserId(): number {
 	return parseInt((document.getElementById('UserId') as HTMLInputElement).value);
 }
 
-chatHub.on('onConnected', (toUserId: string, conversations: Array<{ body: string, dateTime: string, created: string, fromUserId: number }>) => {
+chatHub.on('onConnected', (toUserId: string, conversations: Array<{ id: number, body: string, dateTime: string, created: string, fromUserId: number }>) => {
 	const ctrId = `private_${toUserId}`;
 	const control = document.getElementById(ctrId) as HTMLElement | null;
 
@@ -29,7 +29,7 @@ chatHub.on('onConnected', (toUserId: string, conversations: Array<{ body: string
 	// load existing conversations
 	conversations.forEach(message => {
 		addMessage(ctrId, message.body, message.dateTime, message.created, message.fromUserId === currentUserId(),
-			message.fromUserId, control.dataset.toAvatar ?? '');
+			message.fromUserId, control.dataset.toAvatar ?? '', message.id);
 	});
 
 	scrollToEnd(ctrId);
@@ -37,7 +37,7 @@ chatHub.on('onConnected', (toUserId: string, conversations: Array<{ body: string
 
 // toUserId is the other user of the conversation, fromUserId the author of the message,
 // created the time in UTC (older servers send only the formatted time)
-chatHub.on('sendPrivateMessage', (toUserId: number, message: string, avatar: string, dateTime: string, fromUserId?: number, created?: string) => {
+chatHub.on('sendPrivateMessage', (toUserId: number, message: string, avatar: string, dateTime: string, fromUserId?: number, created?: string, messageId?: number) => {
 	const ctrId = `private_${toUserId}`;
 
 	const isOwn = fromUserId === undefined ? currentUserId() !== toUserId : fromUserId === currentUserId();
@@ -45,11 +45,55 @@ chatHub.on('sendPrivateMessage', (toUserId: number, message: string, avatar: str
 	const time = created ?? new Date().toISOString();
 
 	addMessage(ctrId, message, dateTime, time, isOwn,
-		fromUserId ?? (isOwn ? currentUserId() : toUserId), decodeHtml(avatar));
+		fromUserId ?? (isOwn ? currentUserId() : toUserId), decodeHtml(avatar), messageId);
 
 	scrollToEnd(ctrId);
 
 	updateConversation(toUserId, message, dateTime, time, isOwn);
+});
+
+// a message was deleted by its author (for both users): it is removed from the open conversation,
+// the conversation list shows the message that is the last one now
+chatHub.on('privateMessageDeleted', (userId: number, messageId: number, wasUnread: boolean, lastMessage: string | null, lastCreated: string | null, lastFromUserId: number | null) => {
+	const item = document.getElementById(`private_${userId}`)?.querySelector<HTMLElement>(`.chat-msg[data-message-id="${messageId}"]`);
+
+	if (item) {
+		const next = item.nextElementSibling as HTMLElement | null;
+
+		item.remove();
+
+		// the next message can be the first one of its group now (with the avatar and the time)
+		next?.classList.toggle('chat-msg-continued', isContinued(next.previousElementSibling as HTMLElement | null,
+			Number(next.dataset.userId), new Date(next.dataset.created ?? '')));
+	}
+
+	const li = document.getElementById(`${userId}`);
+
+	if (!li?.classList.contains('chat-list-user')) {
+		return;
+	}
+
+	const badge = li.querySelector<HTMLElement>('.chat-unread');
+
+	if (wasUnread && badge) {
+		const count = parseInt(badge.textContent ?? '0') - 1;
+
+		if (count > 0) {
+			badge.textContent = `${count}`;
+		} else {
+			badge.remove();
+			li.classList.remove('unread');
+		}
+
+		changeUnreadTotal(-1);
+	}
+
+	if (lastMessage === null || lastCreated === null) {
+		li.querySelector('.chat-preview')?.remove();
+		li.querySelector('.chat-time')?.remove();
+	} else {
+		showLastMessage(li, lastMessage, dateTimeFormat.format(new Date(lastCreated)), lastCreated, lastFromUserId === currentUserId());
+	}
 });
 
 // the message was not sent (the other user does not accept private messages from the user):
@@ -187,8 +231,7 @@ function moveToTop(li: HTMLElement): void {
 	}
 }
 
-// shows the new message as preview of the conversation (in the list) and moves it on top of the list,
-// the time like the server renders it (a relative time is updated)
+// shows the new message as preview of the conversation (in the list) and moves it on top of the list
 function updateConversation(userId: number, message: string, dateTime: string, created: string, isOwn: boolean): void {
 	const li = document.getElementById(`${userId}`);
 
@@ -196,6 +239,14 @@ function updateConversation(userId: number, message: string, dateTime: string, c
 		return;
 	}
 
+	showLastMessage(li, message, dateTime, created, isOwn);
+
+	moveToTop(li);
+}
+
+// shows the message as preview of the conversation (in the list),
+// the time like the server renders it (a relative time is updated)
+function showLastMessage(li: HTMLElement, message: string, dateTime: string, created: string, isOwn: boolean): void {
 	const info = li.querySelector<HTMLElement>('.chat-user-info');
 
 	if (info) {
@@ -230,8 +281,6 @@ function updateConversation(userId: number, message: string, dateTime: string, c
 
 		time.replaceChildren(createTimeAgo(created, dateTime, fullFormat.format(new Date(created))));
 	}
-
-	moveToTop(li);
 }
 
 function registerEvents(): void {
@@ -296,9 +345,53 @@ const locale = document.documentElement.lang || undefined,
 	dateTimeFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }),
 	fullFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeStyle: 'short' });
 
+// the message belongs to the group of the previous message
+function isContinued(previous: HTMLElement | null, fromUserId: number, date: Date): boolean {
+	if (!previous || Number(previous.dataset.userId) !== fromUserId) {
+		return false;
+	}
+
+	const span = date.getTime() - new Date(previous.dataset.created ?? '').getTime();
+
+	return span >= 0 && span <= groupTimeMs;
+}
+
+// the menu in front of an own message, to delete it (for both users)
+function createMessageMenu(messageId: number): HTMLDivElement {
+	const texts = (document.getElementById('PriChatDiv') as HTMLElement).dataset;
+
+	const menu = document.createElement('div');
+	menu.className = 'dropdown chat-msg-menu';
+	menu.innerHTML = `<button class="btn btn-sm btn-link text-body-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                              title="${escapeAttribute(texts.options ?? '')}" aria-label="${escapeAttribute(texts.options ?? '')}"><i class="fas fa-ellipsis-vertical"></i></button>
+                      <ul class="dropdown-menu"><li><button class="dropdown-item text-danger chat-msg-delete" type="button"
+                              data-bs-toggle="confirm" data-title="${escapeAttribute(texts.confirmMessage ?? '')}"
+                              data-yes="${escapeAttribute(texts.yes ?? '')}" data-no="${escapeAttribute(texts.no ?? '')}"><i class="fas fa-trash me-1"></i>${escapeAttribute(texts.deleteMessage ?? '')}</button></li></ul>`;
+
+	const button = menu.querySelector<HTMLButtonElement>('.chat-msg-delete')!;
+	const label = button.innerHTML;
+
+	// the dialog of the confirm button (utilities.ts) clicks the button again after it was confirmed,
+	// the hub answers with privateMessageDeleted
+	button.addEventListener('click', () => {
+		if (!button.dataset.confirmed) {
+			return;
+		}
+
+		chatHub.invoke('DeleteMessageAsync', messageId).catch(err => {
+			console.error(err.toString());
+		}).finally(() => {
+			// the message was not deleted (e.g. no connection), the dialog replaced the text of the button
+			button.innerHTML = label;
+		});
+	});
+
+	return menu;
+}
+
 // a message of the conversation, the same bubbles as the chat:
 // the messages of the other user on the left with the avatar, the own messages on the right
-function addMessage(ctrlId: string, message: string, dateTime: string, created: string, isOwn: boolean, fromUserId: number, avatar: string): void {
+function addMessage(ctrlId: string, message: string, dateTime: string, created: string, isOwn: boolean, fromUserId: number, avatar: string, messageId?: number): void {
 	const container = document.getElementById(ctrlId)?.querySelector<HTMLElement>('#divMessage');
 
 	if (!container) {
@@ -307,14 +400,16 @@ function addMessage(ctrlId: string, message: string, dateTime: string, created: 
 
 	const previous = container.lastElementChild as HTMLElement | null,
 		date = new Date(created),
-		continued = !!previous && Number(previous.dataset.userId) === fromUserId
-			&& date.getTime() - new Date(previous.dataset.created ?? '').getTime() >= 0
-			&& date.getTime() - new Date(previous.dataset.created ?? '').getTime() <= groupTimeMs;
+		continued = isContinued(previous, fromUserId, date);
 
 	const item = document.createElement('div');
 	item.className = `chat-msg${isOwn ? ' chat-msg-own' : ''}${continued ? ' chat-msg-continued' : ''}`;
 	item.dataset.userId = `${fromUserId}`;
 	item.dataset.created = created;
+
+	if (messageId) {
+		item.dataset.messageId = `${messageId}`;
+	}
 
 	if (!isOwn) {
 		const img = document.createElement('img');
@@ -345,7 +440,16 @@ function addMessage(ctrlId: string, message: string, dateTime: string, created: 
 	bubble.className = 'chat-bubble';
 	bubble.innerHTML = message;
 
-	body.append(time, bubble);
+	// only the author can delete a message
+	if (isOwn && messageId) {
+		const row = document.createElement('div');
+		row.className = 'chat-msg-row';
+		row.append(createMessageMenu(messageId), bubble);
+		body.append(time, row);
+	} else {
+		body.append(time, bubble);
+	}
+
 	item.append(body);
 	container.append(item);
 }

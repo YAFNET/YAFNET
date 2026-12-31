@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Tin nhắn riêng là các cuộc trò chuyện giữa bạn và một thành viên khác, không ai khác có thể đọc được. Mở <strong>[[TOOLBAR.INBOX]]</strong> trong menu người dùng: bên trái bạn thấy <strong>[[PM.CONVERSATION_TITLE]]</strong>, bên phải là các tin nhắn của cuộc trò chuyện đã chọn.</p>\r\n<h3 class=\"h6 mt-3\">Bắt đầu cuộc trò chuyện</h3>\r\n<ul>\r\n<li>Nhấp vào <strong>[[PM.NEW_CONVERSATION]]</strong>, gõ ít nhất ba chữ cái của tên và chọn thành viên.</li>\r\n<li>Hoặc nhấp vào <strong>[[POSTS.PM]]</strong> trong hồ sơ của thành viên hoặc trong menu người dùng của một bài viết.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Viết tin nhắn</h3>\r\n<p>Gõ tin nhắn và nhấn Enter để gửi, Shift+Enter để xuống dòng. Bạn có thể dùng mã BB, ví dụ để in đậm hoặc chèn liên kết. Nếu thành viên kia đang mở cuộc trò chuyện cùng lúc, tin nhắn sẽ xuất hiện ngay lập tức ở cả hai phía, và cuộc trò chuyện cho biết thành viên đó có đang trực tuyến hay không.</p>\r\n<p>Tin nhắn mới được đếm bên cạnh tên của bạn và <strong>[[TOOLBAR.INBOX]]</strong>, và khi bạn mở một trang của diễn đàn, một hộp thoại sẽ hỏi bạn có muốn đọc chúng không. Không có thông báo qua email cho tin nhắn riêng.</p>\r\n<h3 class=\"h6 mt-3\">Xóa</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> xóa cuộc trò chuyện khỏi danh sách của bạn, thành viên kia vẫn giữ cuộc trò chuyện.</p>\r\n<p class=\"text-body-secondary small\">Bạn không thể nhắn tin cho những thành viên chặn tin nhắn riêng hoặc bỏ qua bạn (trừ khi bạn là bạn bè của họ), xem <a href=\"[[help:blocking]]\">Bỏ qua và chặn người dùng</a>. Quản trị viên có thể tắt tin nhắn riêng.</p>"
+            "#text": "<p>Tin nhắn riêng là các cuộc trò chuyện giữa bạn và một thành viên khác, không ai khác có thể đọc được. Mở <strong>[[TOOLBAR.INBOX]]</strong> trong menu người dùng: bên trái bạn thấy <strong>[[PM.CONVERSATION_TITLE]]</strong>, bên phải là các tin nhắn của cuộc trò chuyện đã chọn.</p>\r\n<h3 class=\"h6 mt-3\">Bắt đầu cuộc trò chuyện</h3>\r\n<ul>\r\n<li>Nhấp vào <strong>[[PM.NEW_CONVERSATION]]</strong>, gõ ít nhất ba chữ cái của tên và chọn thành viên.</li>\r\n<li>Hoặc nhấp vào <strong>[[POSTS.PM]]</strong> trong hồ sơ của thành viên hoặc trong menu người dùng của một bài viết.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Viết tin nhắn</h3>\r\n<p>Gõ tin nhắn và nhấn Enter để gửi, Shift+Enter để xuống dòng. Bạn có thể dùng mã BB, ví dụ để in đậm hoặc chèn liên kết. Nếu thành viên kia đang mở cuộc trò chuyện cùng lúc, tin nhắn sẽ xuất hiện ngay lập tức ở cả hai phía, và cuộc trò chuyện cho biết thành viên đó có đang trực tuyến hay không.</p>\r\n<p>Tin nhắn mới được đếm bên cạnh tên của bạn và <strong>[[TOOLBAR.INBOX]]</strong>, và khi bạn mở một trang của diễn đàn, một hộp thoại sẽ hỏi bạn có muốn đọc chúng không. Không có thông báo qua email cho tin nhắn riêng.</p>\r\n<h3 class=\"h6 mt-3\">Xóa</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> xóa cuộc trò chuyện khỏi danh sách của bạn, thành viên kia vẫn giữ cuộc trò chuyện.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> trong menu (ba dấu chấm) phía trước tin nhắn của chính bạn sẽ xóa tin nhắn đó đối với bạn và thành viên kia.</p>\r\n<p class=\"text-body-secondary small\">Bạn không thể nhắn tin cho những thành viên chặn tin nhắn riêng hoặc bỏ qua bạn (trừ khi bạn là bạn bè của họ), xem <a href=\"[[help:blocking]]\">Bỏ qua và chặn người dùng</a>. Quản trị viên có thể tắt tin nhắn riêng.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Xóa cuộc trò chuyện"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Xóa tin nhắn"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Xóa tin nhắn này? Tin nhắn cũng sẽ bị xóa đối với thành viên kia."
           },
           {
             "@tag": "FILTER",

@@ -269,6 +269,51 @@ public class ChatHubTests
     }
 
     [Test]
+    [Description("The author deletes a message for both users, all their open pages are told; the recipient can't delete it")]
+    public async Task Delete_Message_Test()
+    {
+        await this.ConnectAsync("bob-tab", this.bob, this.carol);
+        await this.ConnectAsync("alice-tab", this.alice, this.bob);
+
+        await this.Hub("alice-tab").SendPrivateMessageAsync(this.bob, "first");
+        await this.Hub("alice-tab").SendPrivateMessageAsync(this.bob, "second");
+
+        var second = await this.Messages.GetSingleAsync(m => m.Body == "second");
+
+        // the page of the sender knows the id
+        await this.clients["alice-tab"].Received(1).SendCoreAsync(
+            "sendPrivateMessage",
+            Arg.Is<object[]>(a => (string)a[1] == "<p>second</p>" && (int)a[6] == second.ID),
+            Arg.Any<CancellationToken>());
+
+        await this.Hub("bob-tab").DeleteMessageAsync(second.ID);
+        await this.Hub("unknown-tab").DeleteMessageAsync(second.ID);
+        (await this.Messages.CountAsync(_ => true)).Should().Be(2);
+
+        await this.Hub("alice-tab").DeleteMessageAsync(second.ID);
+        (await this.Messages.GetSingleAsync(_ => true)).Body.Should().Be("first");
+
+        // the first message is the last one now, bob had not read the deleted one
+        await this.clients["alice-tab"].Received(1).SendCoreAsync(
+            "privateMessageDeleted",
+            Arg.Is<object[]>(a => (int)a[0] == this.bob && (int)a[1] == second.ID && !(bool)a[2] && (string)a[3] == "<p>first</p>"),
+            Arg.Any<CancellationToken>());
+        await this.clients["bob-tab"].Received(1).SendCoreAsync(
+            "privateMessageDeleted",
+            Arg.Is<object[]>(a => (int)a[0] == this.alice && (int)a[1] == second.ID && (bool)a[2] && (int)a[5] == this.alice),
+            Arg.Any<CancellationToken>());
+
+        // the only message of the conversation
+        await this.Hub("alice-tab").DeleteMessageAsync((await this.Messages.GetSingleAsync(_ => true)).ID);
+
+        (await this.Messages.CountAsync(_ => true)).Should().Be(0);
+        await this.clients["bob-tab"].Received(1).SendCoreAsync(
+            "privateMessageDeleted",
+            Arg.Is<object[]>(a => a[3] == null && a[4] == null && a[5] == null),
+            Arg.Any<CancellationToken>());
+    }
+
+    [Test]
     [Description("A page without an open conversation is connected but gets no messages, a guest is not connected")]
     public async Task Connect_Without_Conversation_Test()
     {

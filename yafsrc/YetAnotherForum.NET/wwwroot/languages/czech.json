@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Soukromé zprávy jsou konverzace mezi vámi a jiným uživatelem, nikdo jiný je nemůže číst. Otevřete <strong>[[TOOLBAR.INBOX]]</strong> v uživatelské nabídce: vlevo vidíte <strong>[[PM.CONVERSATION_TITLE]]</strong>, vpravo zprávy vybrané konverzace.</p>\r\n<h3 class=\"h6 mt-3\">Zahájení konverzace</h3>\r\n<ul>\r\n<li>Klikněte na <strong>[[PM.NEW_CONVERSATION]]</strong>, napište alespoň tři písmena jména a vyberte uživatele.</li>\r\n<li>Nebo klikněte na <strong>[[POSTS.PM]]</strong> v profilu uživatele nebo v uživatelské nabídce příspěvku.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Psaní</h3>\r\n<p>Napište zprávu a odešlete ji klávesou Enter, Shift+Enter začne nový řádek. Můžete používat BB kódy, např. pro tučný text nebo odkazy. Pokud má druhý uživatel konverzaci otevřenou ve stejnou dobu, zprávy se objevují okamžitě na obou stranách a konverzace ukazuje, zda je uživatel online.</p>\r\n<p>Nové zprávy se počítají vedle vašeho jména a u položky <strong>[[TOOLBAR.INBOX]]</strong> a při otevření stránky fóra se vás okno zeptá, zda si je chcete přečíst. E-mailová upozornění na soukromé zprávy neexistují.</p>\r\n<h3 class=\"h6 mt-3\">Mazání</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> odstraní konverzaci z vašeho seznamu, druhý uživatel ji má i nadále.</p>\r\n<p class=\"text-body-secondary small\">Nemůžete psát uživatelům, kteří blokují soukromé zprávy nebo vás ignorují (pokud nejste jejich přítel), viz <a href=\"[[help:blocking]]\">Ignorování a blokování uživatelů</a>. Administrátor může soukromé zprávy vypnout.</p>"
+            "#text": "<p>Soukromé zprávy jsou konverzace mezi vámi a jiným uživatelem, nikdo jiný je nemůže číst. Otevřete <strong>[[TOOLBAR.INBOX]]</strong> v uživatelské nabídce: vlevo vidíte <strong>[[PM.CONVERSATION_TITLE]]</strong>, vpravo zprávy vybrané konverzace.</p>\r\n<h3 class=\"h6 mt-3\">Zahájení konverzace</h3>\r\n<ul>\r\n<li>Klikněte na <strong>[[PM.NEW_CONVERSATION]]</strong>, napište alespoň tři písmena jména a vyberte uživatele.</li>\r\n<li>Nebo klikněte na <strong>[[POSTS.PM]]</strong> v profilu uživatele nebo v uživatelské nabídce příspěvku.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Psaní</h3>\r\n<p>Napište zprávu a odešlete ji klávesou Enter, Shift+Enter začne nový řádek. Můžete používat BB kódy, např. pro tučný text nebo odkazy. Pokud má druhý uživatel konverzaci otevřenou ve stejnou dobu, zprávy se objevují okamžitě na obou stranách a konverzace ukazuje, zda je uživatel online.</p>\r\n<p>Nové zprávy se počítají vedle vašeho jména a u položky <strong>[[TOOLBAR.INBOX]]</strong> a při otevření stránky fóra se vás okno zeptá, zda si je chcete přečíst. E-mailová upozornění na soukromé zprávy neexistují.</p>\r\n<h3 class=\"h6 mt-3\">Mazání</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> odstraní konverzaci z vašeho seznamu, druhý uživatel ji má i nadále.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> v nabídce (tři tečky) před vaší zprávou smaže tuto zprávu vám i druhému uživateli.</p>\r\n<p class=\"text-body-secondary small\">Nemůžete psát uživatelům, kteří blokují soukromé zprávy nebo vás ignorují (pokud nejste jejich přítel), viz <a href=\"[[help:blocking]]\">Ignorování a blokování uživatelů</a>. Administrátor může soukromé zprávy vypnout.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Smazat konverzaci"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Smazat zprávu"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Smazat tuto zprávu? Smaže se i druhému uživateli."
           },
           {
             "@tag": "FILTER",

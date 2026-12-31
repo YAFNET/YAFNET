@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Privéberichten zijn gesprekken tussen jou en een ander lid, niemand anders kan ze lezen. Open <strong>[[TOOLBAR.INBOX]]</strong> in het gebruikersmenu: links zie je <strong>[[PM.CONVERSATION_TITLE]]</strong>, rechts de berichten van het geselecteerde gesprek.</p>\r\n<h3 class=\"h6 mt-3\">Een gesprek beginnen</h3>\r\n<ul>\r\n<li>Klik op <strong>[[PM.NEW_CONVERSATION]]</strong>, typ minstens drie letters van de naam en kies het lid.</li>\r\n<li>Of klik op <strong>[[POSTS.PM]]</strong> in het profiel van het lid of in het gebruikersmenu van een bericht.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Schrijven</h3>\r\n<p>Typ je bericht en druk op Enter om het te versturen, Shift+Enter begint een nieuwe regel. Je kunt BB-codes gebruiken, bijv. voor vette tekst of links. Als het andere lid het gesprek tegelijk open heeft, verschijnen de berichten meteen aan beide kanten, en het gesprek toont of het lid online is.</p>\r\n<p>Nieuwe berichten worden geteld naast je naam en <strong>[[TOOLBAR.INBOX]]</strong>, en als je een pagina van het forum opent, vraagt een venster of je ze wilt lezen. Voor privéberichten zijn er geen e-mailmeldingen.</p>\r\n<h3 class=\"h6 mt-3\">Verwijderen</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> verwijdert het gesprek uit jouw lijst, het andere lid heeft het nog steeds.</p>\r\n<p class=\"text-body-secondary small\">Je kunt niet schrijven naar leden die privéberichten blokkeren of jou negeren (tenzij je hun vriend bent), zie <a href=\"[[help:blocking]]\">Gebruikers negeren en blokkeren</a>. De beheerder kan privéberichten uitschakelen.</p>"
+            "#text": "<p>Privéberichten zijn gesprekken tussen jou en een ander lid, niemand anders kan ze lezen. Open <strong>[[TOOLBAR.INBOX]]</strong> in het gebruikersmenu: links zie je <strong>[[PM.CONVERSATION_TITLE]]</strong>, rechts de berichten van het geselecteerde gesprek.</p>\r\n<h3 class=\"h6 mt-3\">Een gesprek beginnen</h3>\r\n<ul>\r\n<li>Klik op <strong>[[PM.NEW_CONVERSATION]]</strong>, typ minstens drie letters van de naam en kies het lid.</li>\r\n<li>Of klik op <strong>[[POSTS.PM]]</strong> in het profiel van het lid of in het gebruikersmenu van een bericht.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Schrijven</h3>\r\n<p>Typ je bericht en druk op Enter om het te versturen, Shift+Enter begint een nieuwe regel. Je kunt BB-codes gebruiken, bijv. voor vette tekst of links. Als het andere lid het gesprek tegelijk open heeft, verschijnen de berichten meteen aan beide kanten, en het gesprek toont of het lid online is.</p>\r\n<p>Nieuwe berichten worden geteld naast je naam en <strong>[[TOOLBAR.INBOX]]</strong>, en als je een pagina van het forum opent, vraagt een venster of je ze wilt lezen. Voor privéberichten zijn er geen e-mailmeldingen.</p>\r\n<h3 class=\"h6 mt-3\">Verwijderen</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> verwijdert het gesprek uit jouw lijst, het andere lid heeft het nog steeds.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> in het menu (de drie puntjes) voor een van je eigen berichten verwijdert het bericht voor jou en het andere lid.</p>\r\n<p class=\"text-body-secondary small\">Je kunt niet schrijven naar leden die privéberichten blokkeren of jou negeren (tenzij je hun vriend bent), zie <a href=\"[[help:blocking]]\">Gebruikers negeren en blokkeren</a>. De beheerder kan privéberichten uitschakelen.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Gesprek verwijderen"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Bericht verwijderen"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Dit bericht verwijderen? Het wordt ook voor het andere lid verwijderd."
           },
           {
             "@tag": "FILTER",

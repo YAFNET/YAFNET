@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Los mensajes privados son conversaciones entre usted y otro miembro, nadie más puede leerlas. Abra <strong>[[TOOLBAR.INBOX]]</strong> en el menú de usuario: a la izquierda ve <strong>[[PM.CONVERSATION_TITLE]]</strong>, a la derecha los mensajes de la conversación seleccionada.</p>\r\n<h3 class=\"h6 mt-3\">Iniciar una conversación</h3>\r\n<ul>\r\n<li>Haga clic en <strong>[[PM.NEW_CONVERSATION]]</strong>, escriba al menos tres letras del nombre y elija al miembro.</li>\r\n<li>O haga clic en <strong>[[POSTS.PM]]</strong> en el perfil del miembro o en el menú de usuario de un mensaje.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Escribir</h3>\r\n<p>Escriba su mensaje y pulse Intro para enviarlo, Mayús+Intro empieza una nueva línea. Puede usar códigos BB, p. ej. para texto en negrita o enlaces. Si el otro miembro tiene la conversación abierta al mismo tiempo, los mensajes aparecen inmediatamente en ambos lados, y la conversación muestra si el miembro está conectado.</p>\r\n<p>Los mensajes nuevos se cuentan junto a su nombre y a <strong>[[TOOLBAR.INBOX]]</strong>, y cuando abre una página del foro, un diálogo le pregunta si quiere leerlos. No hay notificaciones por correo electrónico para los mensajes privados.</p>\r\n<h3 class=\"h6 mt-3\">Eliminar</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> quita la conversación de su lista, el otro miembro la conserva.</p>\r\n<p class=\"text-body-secondary small\">No puede escribir a miembros que bloquean los mensajes privados o que le ignoran (salvo que sea su amigo), vea <a href=\"[[help:blocking]]\">Ignorar y bloquear usuarios</a>. El administrador puede desactivar los mensajes privados.</p>"
+            "#text": "<p>Los mensajes privados son conversaciones entre usted y otro miembro, nadie más puede leerlas. Abra <strong>[[TOOLBAR.INBOX]]</strong> en el menú de usuario: a la izquierda ve <strong>[[PM.CONVERSATION_TITLE]]</strong>, a la derecha los mensajes de la conversación seleccionada.</p>\r\n<h3 class=\"h6 mt-3\">Iniciar una conversación</h3>\r\n<ul>\r\n<li>Haga clic en <strong>[[PM.NEW_CONVERSATION]]</strong>, escriba al menos tres letras del nombre y elija al miembro.</li>\r\n<li>O haga clic en <strong>[[POSTS.PM]]</strong> en el perfil del miembro o en el menú de usuario de un mensaje.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Escribir</h3>\r\n<p>Escriba su mensaje y pulse Intro para enviarlo, Mayús+Intro empieza una nueva línea. Puede usar códigos BB, p. ej. para texto en negrita o enlaces. Si el otro miembro tiene la conversación abierta al mismo tiempo, los mensajes aparecen inmediatamente en ambos lados, y la conversación muestra si el miembro está conectado.</p>\r\n<p>Los mensajes nuevos se cuentan junto a su nombre y a <strong>[[TOOLBAR.INBOX]]</strong>, y cuando abre una página del foro, un diálogo le pregunta si quiere leerlos. No hay notificaciones por correo electrónico para los mensajes privados.</p>\r\n<h3 class=\"h6 mt-3\">Eliminar</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> quita la conversación de su lista, el otro miembro la conserva.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> en el menú (los tres puntos) delante de uno de sus mensajes elimina el mensaje para usted y para el otro miembro.</p>\r\n<p class=\"text-body-secondary small\">No puede escribir a miembros que bloquean los mensajes privados o que le ignoran (salvo que sea su amigo), vea <a href=\"[[help:blocking]]\">Ignorar y bloquear usuarios</a>. El administrador puede desactivar los mensajes privados.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Eliminar conversación"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Eliminar mensaje"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "¿Eliminar este mensaje? También se eliminará para el otro miembro."
           },
           {
             "@tag": "FILTER",

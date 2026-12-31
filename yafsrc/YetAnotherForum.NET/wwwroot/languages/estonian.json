@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Privaatsõnumid on vestlused teie ja teise liikme vahel, keegi teine ei saa neid lugeda. Avage kasutajamenüüs <strong>[[TOOLBAR.INBOX]]</strong>: vasakul näete jaotist <strong>[[PM.CONVERSATION_TITLE]]</strong>, paremal valitud vestluse sõnumeid.</p>\r\n<h3 class=\"h6 mt-3\">Vestluse alustamine</h3>\r\n<ul>\r\n<li>Klõpsake <strong>[[PM.NEW_CONVERSATION]]</strong>, sisestage vähemalt kolm tähte nimest ja valige liige.</li>\r\n<li>Või klõpsake liikme profiilis või postituse kasutajamenüüs <strong>[[POSTS.PM]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kirjutamine</h3>\r\n<p>Kirjutage sõnum ja vajutage selle saatmiseks Enter, Shift+Enter alustab uut rida. Saate kasutada BB-koode, nt paksu kirja või linkide jaoks. Kui teisel liikmel on vestlus samal ajal avatud, ilmuvad sõnumid kohe mõlemale poole ja vestlus näitab, kas liige on võrgus.</p>\r\n<p>Uusi sõnumeid loendatakse teie nime ja kirje <strong>[[TOOLBAR.INBOX]]</strong> kõrval ning foorumi lehe avamisel küsib dialoog, kas soovite neid lugeda. Privaatsõnumite kohta e-posti teavitusi ei saadeta.</p>\r\n<h3 class=\"h6 mt-3\">Kustutamine</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> eemaldab vestluse teie loendist, teisel liikmel jääb see alles.</p>\r\n<p class=\"text-body-secondary small\">Te ei saa kirjutada liikmetele, kes blokeerivad privaatsõnumid või eiravad teid (välja arvatud juhul, kui olete nende sõber), vt <a href=\"[[help:blocking]]\">Kasutajate eiramine ja blokeerimine</a>. Administraator saab privaatsõnumid välja lülitada.</p>"
+            "#text": "<p>Privaatsõnumid on vestlused teie ja teise liikme vahel, keegi teine ei saa neid lugeda. Avage kasutajamenüüs <strong>[[TOOLBAR.INBOX]]</strong>: vasakul näete jaotist <strong>[[PM.CONVERSATION_TITLE]]</strong>, paremal valitud vestluse sõnumeid.</p>\r\n<h3 class=\"h6 mt-3\">Vestluse alustamine</h3>\r\n<ul>\r\n<li>Klõpsake <strong>[[PM.NEW_CONVERSATION]]</strong>, sisestage vähemalt kolm tähte nimest ja valige liige.</li>\r\n<li>Või klõpsake liikme profiilis või postituse kasutajamenüüs <strong>[[POSTS.PM]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kirjutamine</h3>\r\n<p>Kirjutage sõnum ja vajutage selle saatmiseks Enter, Shift+Enter alustab uut rida. Saate kasutada BB-koode, nt paksu kirja või linkide jaoks. Kui teisel liikmel on vestlus samal ajal avatud, ilmuvad sõnumid kohe mõlemale poole ja vestlus näitab, kas liige on võrgus.</p>\r\n<p>Uusi sõnumeid loendatakse teie nime ja kirje <strong>[[TOOLBAR.INBOX]]</strong> kõrval ning foorumi lehe avamisel küsib dialoog, kas soovite neid lugeda. Privaatsõnumite kohta e-posti teavitusi ei saadeta.</p>\r\n<h3 class=\"h6 mt-3\">Kustutamine</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> eemaldab vestluse teie loendist, teisel liikmel jääb see alles.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> teie enda sõnumi ees olevas menüüs (kolm punkti) kustutab sõnumi nii teie kui ka teise liikme jaoks.</p>\r\n<p class=\"text-body-secondary small\">Te ei saa kirjutada liikmetele, kes blokeerivad privaatsõnumid või eiravad teid (välja arvatud juhul, kui olete nende sõber), vt <a href=\"[[help:blocking]]\">Kasutajate eiramine ja blokeerimine</a>. Administraator saab privaatsõnumid välja lülitada.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Kustuta vestlus"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Kustuta sõnum"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Kas kustutada see sõnum? See kustutatakse ka teise liikme jaoks."
           },
           {
             "@tag": "FILTER",

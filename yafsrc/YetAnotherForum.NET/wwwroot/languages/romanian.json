@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Mesajele private sunt conversații între dumneavoastră și un alt membru, nimeni altcineva nu le poate citi. Deschideți <strong>[[TOOLBAR.INBOX]]</strong> din meniul utilizatorului: în stânga vedeți <strong>[[PM.CONVERSATION_TITLE]]</strong>, în dreapta mesajele conversației selectate.</p>\r\n<h3 class=\"h6 mt-3\">Începerea unei conversații</h3>\r\n<ul>\r\n<li>Faceți clic pe <strong>[[PM.NEW_CONVERSATION]]</strong>, tastați cel puțin trei litere ale numelui și alegeți membrul.</li>\r\n<li>Sau faceți clic pe <strong>[[POSTS.PM]]</strong> în profilul membrului sau în meniul utilizatorului unei postări.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Scrierea</h3>\r\n<p>Scrieți mesajul și apăsați Enter pentru a-l trimite, Shift+Enter începe un rând nou. Puteți folosi coduri BB, de ex. pentru text aldin sau linkuri. Dacă celălalt membru are conversația deschisă în același timp, mesajele apar imediat de ambele părți, iar conversația arată dacă membrul este online.</p>\r\n<p>Mesajele noi sunt numărate lângă numele dumneavoastră și lângă <strong>[[TOOLBAR.INBOX]]</strong>, iar când deschideți o pagină a forumului, o fereastră vă întreabă dacă doriți să le citiți. Pentru mesajele private nu există notificări prin e-mail.</p>\r\n<h3 class=\"h6 mt-3\">Ștergerea</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> elimină conversația din lista dumneavoastră, celălalt membru o păstrează.</p>\r\n<p class=\"text-body-secondary small\">Nu puteți scrie membrilor care blochează mesajele private sau vă ignoră (cu excepția cazului în care sunteți prietenul lor), consultați <a href=\"[[help:blocking]]\">Ignorarea și blocarea utilizatorilor</a>. Administratorul poate dezactiva mesajele private.</p>"
+            "#text": "<p>Mesajele private sunt conversații între dumneavoastră și un alt membru, nimeni altcineva nu le poate citi. Deschideți <strong>[[TOOLBAR.INBOX]]</strong> din meniul utilizatorului: în stânga vedeți <strong>[[PM.CONVERSATION_TITLE]]</strong>, în dreapta mesajele conversației selectate.</p>\r\n<h3 class=\"h6 mt-3\">Începerea unei conversații</h3>\r\n<ul>\r\n<li>Faceți clic pe <strong>[[PM.NEW_CONVERSATION]]</strong>, tastați cel puțin trei litere ale numelui și alegeți membrul.</li>\r\n<li>Sau faceți clic pe <strong>[[POSTS.PM]]</strong> în profilul membrului sau în meniul utilizatorului unei postări.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Scrierea</h3>\r\n<p>Scrieți mesajul și apăsați Enter pentru a-l trimite, Shift+Enter începe un rând nou. Puteți folosi coduri BB, de ex. pentru text aldin sau linkuri. Dacă celălalt membru are conversația deschisă în același timp, mesajele apar imediat de ambele părți, iar conversația arată dacă membrul este online.</p>\r\n<p>Mesajele noi sunt numărate lângă numele dumneavoastră și lângă <strong>[[TOOLBAR.INBOX]]</strong>, iar când deschideți o pagină a forumului, o fereastră vă întreabă dacă doriți să le citiți. Pentru mesajele private nu există notificări prin e-mail.</p>\r\n<h3 class=\"h6 mt-3\">Ștergerea</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> elimină conversația din lista dumneavoastră, celălalt membru o păstrează.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> din meniul (cele trei puncte) din fața unui mesaj al dumneavoastră șterge mesajul pentru dumneavoastră și pentru celălalt membru.</p>\r\n<p class=\"text-body-secondary small\">Nu puteți scrie membrilor care blochează mesajele private sau vă ignoră (cu excepția cazului în care sunteți prietenul lor), consultați <a href=\"[[help:blocking]]\">Ignorarea și blocarea utilizatorilor</a>. Administratorul poate dezactiva mesajele private.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Șterge conversația"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Șterge mesajul"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Ștergeți acest mesaj? Va fi șters și pentru celălalt membru."
           },
           {
             "@tag": "FILTER",

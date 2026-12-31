@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Privačios žinutės – tai pokalbiai tarp jūsų ir kito nario, niekas kitas jų negali skaityti. Naudotojo meniu atidarykite <strong>[[TOOLBAR.INBOX]]</strong>: kairėje matote <strong>[[PM.CONVERSATION_TITLE]]</strong>, dešinėje – pasirinkto pokalbio žinutes.</p>\r\n<h3 class=\"h6 mt-3\">Pokalbio pradėjimas</h3>\r\n<ul>\r\n<li>Spustelėkite <strong>[[PM.NEW_CONVERSATION]]</strong>, įveskite bent tris vardo raides ir pasirinkite narį.</li>\r\n<li>Arba spustelėkite <strong>[[POSTS.PM]]</strong> nario profilyje arba pranešimo naudotojo meniu.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Rašymas</h3>\r\n<p>Parašykite žinutę ir paspauskite Enter, kad ją išsiųstumėte, Shift+Enter pradeda naują eilutę. Galite naudoti BB kodus, pvz., paryškintam tekstui ar nuorodoms. Jei kitas narys tuo pačiu metu turi atidarytą pokalbį, žinutės iš karto atsiranda abiejose pusėse, o pokalbyje rodoma, ar narys prisijungęs.</p>\r\n<p>Naujos žinutės skaičiuojamos šalia jūsų vardo ir <strong>[[TOOLBAR.INBOX]]</strong>, o atidarius forumo puslapį dialogo langas paklausia, ar norite jas perskaityti. Apie privačias žinutes el. paštu nepranešama.</p>\r\n<h3 class=\"h6 mt-3\">Trynimas</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> pašalina pokalbį iš jūsų sąrašo, kitas narys jį vis tiek turi.</p>\r\n<p class=\"text-body-secondary small\">Negalite rašyti nariams, kurie blokuoja privačias žinutes arba jus ignoruoja (nebent esate jų draugas), žr. <a href=\"[[help:blocking]]\">Naudotojų ignoravimas ir blokavimas</a>. Administratorius gali išjungti privačias žinutes.</p>"
+            "#text": "<p>Privačios žinutės – tai pokalbiai tarp jūsų ir kito nario, niekas kitas jų negali skaityti. Naudotojo meniu atidarykite <strong>[[TOOLBAR.INBOX]]</strong>: kairėje matote <strong>[[PM.CONVERSATION_TITLE]]</strong>, dešinėje – pasirinkto pokalbio žinutes.</p>\r\n<h3 class=\"h6 mt-3\">Pokalbio pradėjimas</h3>\r\n<ul>\r\n<li>Spustelėkite <strong>[[PM.NEW_CONVERSATION]]</strong>, įveskite bent tris vardo raides ir pasirinkite narį.</li>\r\n<li>Arba spustelėkite <strong>[[POSTS.PM]]</strong> nario profilyje arba pranešimo naudotojo meniu.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Rašymas</h3>\r\n<p>Parašykite žinutę ir paspauskite Enter, kad ją išsiųstumėte, Shift+Enter pradeda naują eilutę. Galite naudoti BB kodus, pvz., paryškintam tekstui ar nuorodoms. Jei kitas narys tuo pačiu metu turi atidarytą pokalbį, žinutės iš karto atsiranda abiejose pusėse, o pokalbyje rodoma, ar narys prisijungęs.</p>\r\n<p>Naujos žinutės skaičiuojamos šalia jūsų vardo ir <strong>[[TOOLBAR.INBOX]]</strong>, o atidarius forumo puslapį dialogo langas paklausia, ar norite jas perskaityti. Apie privačias žinutes el. paštu nepranešama.</p>\r\n<h3 class=\"h6 mt-3\">Trynimas</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> pašalina pokalbį iš jūsų sąrašo, kitas narys jį vis tiek turi.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> meniu (trys taškai) prieš jūsų žinutę ištrina žinutę jums ir kitam nariui.</p>\r\n<p class=\"text-body-secondary small\">Negalite rašyti nariams, kurie blokuoja privačias žinutes arba jus ignoruoja (nebent esate jų draugas), žr. <a href=\"[[help:blocking]]\">Naudotojų ignoravimas ir blokavimas</a>. Administratorius gali išjungti privačias žinutes.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Ištrinti pokalbį"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Ištrinti žinutę"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Ištrinti šią žinutę? Ji bus ištrinta ir kitam nariui."
           },
           {
             "@tag": "FILTER",

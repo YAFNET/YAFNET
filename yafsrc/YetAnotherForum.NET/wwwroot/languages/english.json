@@ -13963,7 +13963,7 @@
                 },
                 {
                     "@tag": "MESSENGERCONTENT",
-                    "#text": "<p>Private messages are conversations between you and another member, nobody else can read them. Open <strong>[[TOOLBAR.INBOX]]</strong> in the user menu: on the left you see <strong>[[PM.CONVERSATION_TITLE]]</strong>, on the right the messages of the selected conversation.</p>\r\n<h3 class=\"h6 mt-3\">Starting a conversation</h3>\r\n<ul>\r\n<li>Click <strong>[[PM.NEW_CONVERSATION]]</strong>, type at least three letters of the name and choose the member.</li>\r\n<li>Or click <strong>[[POSTS.PM]]</strong> in the profile of the member or in the user menu of a post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Writing</h3>\r\n<p>Type your message and press Enter to send it, Shift+Enter starts a new line. You can use BB codes, e.g. for bold text or links. If the other member has the conversation open at the same time, the messages appear immediately on both sides, and the conversation shows if the member is online.</p>\r\n<p>New messages are counted next to your name and <strong>[[TOOLBAR.INBOX]]</strong>, and when you open a page of the forum, a dialog asks if you want to read them. There are no e-mail notifications for private messages.</p>\r\n<h3 class=\"h6 mt-3\">Deleting</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> removes the conversation from your list, the other member still has it.</p>\r\n<p class=\"text-body-secondary small\">You cannot write to members who block private messages or ignore you (unless you are their friend), see <a href=\"[[help:blocking]]\">Ignoring and Blocking Users</a>. The administrator can turn private messages off.</p>"
+                    "#text": "<p>Private messages are conversations between you and another member, nobody else can read them. Open <strong>[[TOOLBAR.INBOX]]</strong> in the user menu: on the left you see <strong>[[PM.CONVERSATION_TITLE]]</strong>, on the right the messages of the selected conversation.</p>\r\n<h3 class=\"h6 mt-3\">Starting a conversation</h3>\r\n<ul>\r\n<li>Click <strong>[[PM.NEW_CONVERSATION]]</strong>, type at least three letters of the name and choose the member.</li>\r\n<li>Or click <strong>[[POSTS.PM]]</strong> in the profile of the member or in the user menu of a post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Writing</h3>\r\n<p>Type your message and press Enter to send it, Shift+Enter starts a new line. You can use BB codes, e.g. for bold text or links. If the other member has the conversation open at the same time, the messages appear immediately on both sides, and the conversation shows if the member is online.</p>\r\n<p>New messages are counted next to your name and <strong>[[TOOLBAR.INBOX]]</strong>, and when you open a page of the forum, a dialog asks if you want to read them. There are no e-mail notifications for private messages.</p>\r\n<h3 class=\"h6 mt-3\">Deleting</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> removes the conversation from your list, the other member still has it.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> in the menu (three dots) in front of one of your own messages deletes the message for you and the other member.</p>\r\n<p class=\"text-body-secondary small\">You cannot write to members who block private messages or ignore you (unless you are their friend), see <a href=\"[[help:blocking]]\">Ignoring and Blocking Users</a>. The administrator can turn private messages off.</p>"
                 },
                 {
                     "@tag": "MESSENGERTITLE",
@@ -16020,6 +16020,14 @@
                 {
                     "@tag": "DELETE_CONVERSATION",
                     "#text": "Delete conversation"
+                },
+                {
+                    "@tag": "DELETE_MESSAGE",
+                    "#text": "Delete message"
+                },
+                {
+                    "@tag": "CONFIRM_DELETE_MESSAGE",
+                    "#text": "Delete this message? It is also deleted for the other member."
                 },
                 {
                     "@tag": "LAST_VISIT",

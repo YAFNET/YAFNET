@@ -321,6 +321,34 @@ public class GroupsRanksMessagesTests
     }
 
     [Test]
+    [Description("The author deletes a message for both users, the message of another user can't be deleted")]
+    public async Task PrivateMessage_Delete_Message_Test()
+    {
+        var m1 = this.AddPm(this.bob, this.alice, "Hi Alice");
+        var m2 = this.AddPm(this.alice, this.bob, "Hi Bob");
+        this.AddPm(this.alice, this.carol, "Unrelated");
+
+        (await this.Messages.GetLastMessageAsync(this.bob, this.alice)).ID.Should().Be(m2);
+
+        (await this.Messages.DeleteMessageAsync(m2, this.bob)).Should().BeNull("Bob received it");
+        (await this.Messages.DeleteMessageAsync(m2, this.carol)).Should().BeNull();
+        (await this.Messages.GetByIdAsync(m2)).Should().NotBeNull();
+
+        (await this.Messages.DeleteMessageAsync(m2, this.alice)).ToUserId.Should().Be(this.bob);
+
+        (await this.Messages.GetConversationAsync(this.alice, this.bob)).Select(m => m.ID).Should().Equal(m1);
+        (await this.Messages.GetConversationAsync(this.bob, this.alice)).Select(m => m.ID).Should().Equal(m1);
+        (await this.Messages.GetLastMessageAsync(this.bob, this.alice)).ID.Should().Be(m1);
+
+        (await this.Messages.DeleteMessageAsync(m2, this.alice)).Should().BeNull("it is already deleted");
+
+        // a message the user deleted with the conversation is not the last message
+        await this.Messages.DeleteConversationAsync(this.alice, this.bob);
+        (await this.Messages.GetLastMessageAsync(this.alice, this.bob)).Should().BeNull();
+        (await this.Messages.GetLastMessageAsync(this.bob, this.alice)).ID.Should().Be(m1);
+    }
+
+    [Test]
     [Description("The conversation list contains every partner once, the latest unread sender is found")]
     public async Task PrivateMessage_User_List_Test()
     {

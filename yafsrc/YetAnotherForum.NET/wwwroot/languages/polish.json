@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Prywatne wiadomości to rozmowy między tobą a innym użytkownikiem, nikt inny nie może ich czytać. Otwórz <strong>[[TOOLBAR.INBOX]]</strong> w menu użytkownika: po lewej widzisz <strong>[[PM.CONVERSATION_TITLE]]</strong>, po prawej wiadomości wybranej rozmowy.</p>\r\n<h3 class=\"h6 mt-3\">Rozpoczynanie rozmowy</h3>\r\n<ul>\r\n<li>Kliknij <strong>[[PM.NEW_CONVERSATION]]</strong>, wpisz co najmniej trzy litery nazwy i wybierz użytkownika.</li>\r\n<li>Albo kliknij <strong>[[POSTS.PM]]</strong> w profilu użytkownika lub w menu użytkownika przy poście.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Pisanie</h3>\r\n<p>Napisz wiadomość i naciśnij Enter, aby ją wysłać, Shift+Enter zaczyna nowy wiersz. Możesz używać kodów BB, np. do pogrubienia lub linków. Jeśli drugi użytkownik ma w tym samym czasie otwartą rozmowę, wiadomości pojawiają się natychmiast po obu stronach, a rozmowa pokazuje, czy użytkownik jest online.</p>\r\n<p>Nowe wiadomości są liczone obok twojej nazwy i przy <strong>[[TOOLBAR.INBOX]]</strong>, a gdy otworzysz stronę forum, okno zapyta, czy chcesz je przeczytać. Nie ma powiadomień e-mail o prywatnych wiadomościach.</p>\r\n<h3 class=\"h6 mt-3\">Usuwanie</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> usuwa rozmowę z twojej listy, drugi użytkownik nadal ją ma.</p>\r\n<p class=\"text-body-secondary small\">Nie możesz pisać do użytkowników, którzy blokują prywatne wiadomości lub cię ignorują (chyba że jesteś ich znajomym), zobacz <a href=\"[[help:blocking]]\">Ignorowanie i blokowanie użytkowników</a>. Administrator może wyłączyć prywatne wiadomości.</p>"
+            "#text": "<p>Prywatne wiadomości to rozmowy między tobą a innym użytkownikiem, nikt inny nie może ich czytać. Otwórz <strong>[[TOOLBAR.INBOX]]</strong> w menu użytkownika: po lewej widzisz <strong>[[PM.CONVERSATION_TITLE]]</strong>, po prawej wiadomości wybranej rozmowy.</p>\r\n<h3 class=\"h6 mt-3\">Rozpoczynanie rozmowy</h3>\r\n<ul>\r\n<li>Kliknij <strong>[[PM.NEW_CONVERSATION]]</strong>, wpisz co najmniej trzy litery nazwy i wybierz użytkownika.</li>\r\n<li>Albo kliknij <strong>[[POSTS.PM]]</strong> w profilu użytkownika lub w menu użytkownika przy poście.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Pisanie</h3>\r\n<p>Napisz wiadomość i naciśnij Enter, aby ją wysłać, Shift+Enter zaczyna nowy wiersz. Możesz używać kodów BB, np. do pogrubienia lub linków. Jeśli drugi użytkownik ma w tym samym czasie otwartą rozmowę, wiadomości pojawiają się natychmiast po obu stronach, a rozmowa pokazuje, czy użytkownik jest online.</p>\r\n<p>Nowe wiadomości są liczone obok twojej nazwy i przy <strong>[[TOOLBAR.INBOX]]</strong>, a gdy otworzysz stronę forum, okno zapyta, czy chcesz je przeczytać. Nie ma powiadomień e-mail o prywatnych wiadomościach.</p>\r\n<h3 class=\"h6 mt-3\">Usuwanie</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> usuwa rozmowę z twojej listy, drugi użytkownik nadal ją ma.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> w menu (trzy kropki) przed twoją wiadomością usuwa ją u ciebie i u drugiego użytkownika.</p>\r\n<p class=\"text-body-secondary small\">Nie możesz pisać do użytkowników, którzy blokują prywatne wiadomości lub cię ignorują (chyba że jesteś ich znajomym), zobacz <a href=\"[[help:blocking]]\">Ignorowanie i blokowanie użytkowników</a>. Administrator może wyłączyć prywatne wiadomości.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Usuń rozmowę"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Usuń wiadomość"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Usunąć tę wiadomość? Zostanie usunięta także u drugiego użytkownika."
           },
           {
             "@tag": "FILTER",

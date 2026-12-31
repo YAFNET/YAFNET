@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Privata meddelanden är konversationer mellan dig och en annan medlem, ingen annan kan läsa dem. Öppna <strong>[[TOOLBAR.INBOX]]</strong> i användarmenyn: till vänster ser du <strong>[[PM.CONVERSATION_TITLE]]</strong>, till höger meddelandena i den valda konversationen.</p>\r\n<h3 class=\"h6 mt-3\">Starta en konversation</h3>\r\n<ul>\r\n<li>Klicka på <strong>[[PM.NEW_CONVERSATION]]</strong>, skriv minst tre bokstäver av namnet och välj medlemmen.</li>\r\n<li>Eller klicka på <strong>[[POSTS.PM]]</strong> i medlemmens profil eller i användarmenyn i ett inlägg.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Skriva</h3>\r\n<p>Skriv ditt meddelande och tryck på Enter för att skicka det, Skift+Enter ger en ny rad. Du kan använda BB-koder, t.ex. för fet text eller länkar. Om den andra medlemmen har konversationen öppen samtidigt visas meddelandena direkt hos er båda, och konversationen visar om medlemmen är online.</p>\r\n<p>Nya meddelanden räknas bredvid ditt namn och <strong>[[TOOLBAR.INBOX]]</strong>, och när du öppnar en sida i forumet frågar en dialog om du vill läsa dem. Det skickas inga e-postaviseringar för privata meddelanden.</p>\r\n<h3 class=\"h6 mt-3\">Radera</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> tar bort konversationen från din lista, den andra medlemmen har den kvar.</p>\r\n<p class=\"text-body-secondary small\">Du kan inte skriva till medlemmar som blockerar privata meddelanden eller ignorerar dig (om du inte är deras vän), se <a href=\"[[help:blocking]]\">Ignorera och blockera användare</a>. Administratören kan stänga av privata meddelanden.</p>"
+            "#text": "<p>Privata meddelanden är konversationer mellan dig och en annan medlem, ingen annan kan läsa dem. Öppna <strong>[[TOOLBAR.INBOX]]</strong> i användarmenyn: till vänster ser du <strong>[[PM.CONVERSATION_TITLE]]</strong>, till höger meddelandena i den valda konversationen.</p>\r\n<h3 class=\"h6 mt-3\">Starta en konversation</h3>\r\n<ul>\r\n<li>Klicka på <strong>[[PM.NEW_CONVERSATION]]</strong>, skriv minst tre bokstäver av namnet och välj medlemmen.</li>\r\n<li>Eller klicka på <strong>[[POSTS.PM]]</strong> i medlemmens profil eller i användarmenyn i ett inlägg.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Skriva</h3>\r\n<p>Skriv ditt meddelande och tryck på Enter för att skicka det, Skift+Enter ger en ny rad. Du kan använda BB-koder, t.ex. för fet text eller länkar. Om den andra medlemmen har konversationen öppen samtidigt visas meddelandena direkt hos er båda, och konversationen visar om medlemmen är online.</p>\r\n<p>Nya meddelanden räknas bredvid ditt namn och <strong>[[TOOLBAR.INBOX]]</strong>, och när du öppnar en sida i forumet frågar en dialog om du vill läsa dem. Det skickas inga e-postaviseringar för privata meddelanden.</p>\r\n<h3 class=\"h6 mt-3\">Radera</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> tar bort konversationen från din lista, den andra medlemmen har den kvar.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> i menyn (de tre punkterna) framför ett av dina egna meddelanden tar bort meddelandet för både dig och den andra medlemmen.</p>\r\n<p class=\"text-body-secondary small\">Du kan inte skriva till medlemmar som blockerar privata meddelanden eller ignorerar dig (om du inte är deras vän), se <a href=\"[[help:blocking]]\">Ignorera och blockera användare</a>. Administratören kan stänga av privata meddelanden.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Ta bort konversation"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Ta bort meddelande"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Vill du ta bort det här meddelandet? Det tas också bort för den andra medlemmen."
           },
           {
             "@tag": "FILTER",

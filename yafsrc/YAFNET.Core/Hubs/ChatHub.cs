@@ -206,22 +206,10 @@ public class ChatHub(
             x => x.UserId == toUserId && OpenConversations.TryGetValue(x.ConnectionId, out var openUserId)
                                       && openUserId == fromConnectUser.UserId).ToList();
 
-        foreach (var toConnectUser in toConnections)
-        {
-            flags.IsRead = true;
+        flags.IsRead = toConnections.Count > 0;
 
-            // send to YAF user if online
-            await this.Clients.Client(toConnectUser.ConnectionId).SendAsync(
-                "sendPrivateMessage",
-                fromConnectUser.UserId,
-                bodyFormatted,
-                fromConnectUser.Avatar,
-                dateTimeFormatted,
-                fromConnectUser.UserId,
-                createdUtc);
-        }
-
-        await privateMessageRepository.InsertAsync(
+        // saved first, the pages need the id of the message (to delete it)
+        var messageId = await privateMessageRepository.InsertAsync(
             new PrivateMessage
                 {
                     Body = body,
@@ -230,6 +218,20 @@ public class ChatHub(
                     FromUserId = fromConnectUser.UserId,
                     ToUserId = toUserId
                 });
+
+        foreach (var toConnectUser in toConnections)
+        {
+            // send to YAF user if online
+            await this.Clients.Client(toConnectUser.ConnectionId).SendAsync(
+                "sendPrivateMessage",
+                fromConnectUser.UserId,
+                bodyFormatted,
+                fromConnectUser.Avatar,
+                dateTimeFormatted,
+                fromConnectUser.UserId,
+                createdUtc,
+                messageId);
+        }
 
         // the other connections (browser tabs) of the other user show another conversation,
         // they get a notification to mark the conversation with the sender as unread
@@ -253,7 +255,38 @@ public class ChatHub(
             fromConnectUser.Avatar,
             dateTimeFormatted,
             fromConnectUser.UserId,
-            createdUtc);
+            createdUtc,
+            messageId);
+    }
+
+    /// <summary>
+    /// Deletes a message of the current user for both users of the conversation, the open pages of both users get
+    /// <c>privateMessageDeleted</c> to remove it. Nothing is done if the message is not from the user.
+    /// </summary>
+    /// <param name="messageId">The id of the message.</param>
+    /// <returns>A task that represents the delete.</returns>
+    public async Task DeleteMessageAsync(int messageId)
+    {
+        if (!ConnectedUsers.TryGetValue(this.Context.ConnectionId, out var user)
+            || !boardSettings().AllowPrivateMessages || boardContext().IsSuspendedNow)
+        {
+            return;
+        }
+
+        var message = await privateMessageRepository.DeleteMessageAsync(messageId, user.UserId);
+
+        if (message is null)
+        {
+            return;
+        }
+
+        await this.SendMessageDeletedAsync(message, message.FromUserId, message.ToUserId, false);
+
+        await this.SendMessageDeletedAsync(
+            message,
+            message.ToUserId,
+            message.FromUserId,
+            message.PrivateMessageFlags is { IsRead: false, IsDeletedByToUser: false });
     }
 
     /// <summary>
@@ -266,6 +299,45 @@ public class ChatHub(
     {
         // Delete from sender
         return privateMessageRepository.DeleteConversationAsync(boardContext().PageUserID, toUserId);
+    }
+
+    /// <summary>
+    /// Tells all connections (browser tabs) of a user that a message was deleted, with the message that is now the last
+    /// one of the conversation (the conversation list shows it).
+    /// </summary>
+    /// <param name="message">The deleted message.</param>
+    /// <param name="userId">The user who gets the information.</param>
+    /// <param name="otherUserId">The other user of the conversation.</param>
+    /// <param name="wasUnread">Whether the user had not read the message.</param>
+    /// <returns>A task that represents the send.</returns>
+    private async Task SendMessageDeletedAsync(PrivateMessage message, int userId, int otherUserId, bool wasUnread)
+    {
+        var connections = ConnectedUsers.Values.Where(x => x.UserId == userId).ToList();
+
+        if (connections.Count == 0)
+        {
+            return;
+        }
+
+        var last = await privateMessageRepository.GetLastMessageAsync(userId, otherUserId);
+
+        var lastBody = last is null ? null : await this.FormatMessageAsync(last.Body, last.FromUserId);
+
+        var lastCreatedUtc = last is null
+                                 ? null
+                                 : DateTime.SpecifyKind(last.Created, DateTimeKind.Utc).ToString("o", CultureInfo.InvariantCulture);
+
+        foreach (var connection in connections)
+        {
+            await this.Clients.Client(connection.ConnectionId).SendAsync(
+                "privateMessageDeleted",
+                otherUserId,
+                message.ID,
+                wasUnread,
+                lastBody,
+                lastCreatedUtc,
+                last?.FromUserId);
+        }
     }
 
     /// <summary>

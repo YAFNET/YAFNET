@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>I messaggi privati sono conversazioni tra te e un altro utente, nessun altro può leggerle. Apri <strong>[[TOOLBAR.INBOX]]</strong> nel menu utente: a sinistra vedi <strong>[[PM.CONVERSATION_TITLE]]</strong>, a destra i messaggi della conversazione selezionata.</p>\r\n<h3 class=\"h6 mt-3\">Avviare una conversazione</h3>\r\n<ul>\r\n<li>Clicca su <strong>[[PM.NEW_CONVERSATION]]</strong>, digita almeno tre lettere del nome e scegli l’utente.</li>\r\n<li>Oppure clicca su <strong>[[POSTS.PM]]</strong> nel profilo dell’utente o nel menu utente di un messaggio.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Scrivere</h3>\r\n<p>Scrivi il tuo messaggio e premi Invio per inviarlo, Maiusc+Invio inizia una nuova riga. Puoi usare i BB code, ad es. per il grassetto o i link. Se l’altro utente ha la conversazione aperta nello stesso momento, i messaggi compaiono subito da entrambe le parti, e la conversazione mostra se l’utente è online.</p>\r\n<p>I nuovi messaggi vengono conteggiati accanto al tuo nome e a <strong>[[TOOLBAR.INBOX]]</strong>, e quando apri una pagina del forum, una finestra ti chiede se vuoi leggerli. Non ci sono notifiche via e-mail per i messaggi privati.</p>\r\n<h3 class=\"h6 mt-3\">Eliminare</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> rimuove la conversazione dal tuo elenco, l’altro utente la conserva.</p>\r\n<p class=\"text-body-secondary small\">Non puoi scrivere agli utenti che bloccano i messaggi privati o che ti ignorano (a meno che tu non sia loro amico), vedi <a href=\"[[help:blocking]]\">Ignorare e bloccare utenti</a>. L’amministratore può disattivare i messaggi privati.</p>"
+            "#text": "<p>I messaggi privati sono conversazioni tra te e un altro utente, nessun altro può leggerle. Apri <strong>[[TOOLBAR.INBOX]]</strong> nel menu utente: a sinistra vedi <strong>[[PM.CONVERSATION_TITLE]]</strong>, a destra i messaggi della conversazione selezionata.</p>\r\n<h3 class=\"h6 mt-3\">Avviare una conversazione</h3>\r\n<ul>\r\n<li>Clicca su <strong>[[PM.NEW_CONVERSATION]]</strong>, digita almeno tre lettere del nome e scegli l’utente.</li>\r\n<li>Oppure clicca su <strong>[[POSTS.PM]]</strong> nel profilo dell’utente o nel menu utente di un messaggio.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Scrivere</h3>\r\n<p>Scrivi il tuo messaggio e premi Invio per inviarlo, Maiusc+Invio inizia una nuova riga. Puoi usare i BB code, ad es. per il grassetto o i link. Se l’altro utente ha la conversazione aperta nello stesso momento, i messaggi compaiono subito da entrambe le parti, e la conversazione mostra se l’utente è online.</p>\r\n<p>I nuovi messaggi vengono conteggiati accanto al tuo nome e a <strong>[[TOOLBAR.INBOX]]</strong>, e quando apri una pagina del forum, una finestra ti chiede se vuoi leggerli. Non ci sono notifiche via e-mail per i messaggi privati.</p>\r\n<h3 class=\"h6 mt-3\">Eliminare</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> rimuove la conversazione dal tuo elenco, l’altro utente la conserva.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> nel menu (i tre puntini) davanti a un tuo messaggio elimina il messaggio per te e per l’altro utente.</p>\r\n<p class=\"text-body-secondary small\">Non puoi scrivere agli utenti che bloccano i messaggi privati o che ti ignorano (a meno che tu non sia loro amico), vedi <a href=\"[[help:blocking]]\">Ignorare e bloccare utenti</a>. L’amministratore può disattivare i messaggi privati.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Elimina conversazione"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Elimina messaggio"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Eliminare questo messaggio? Verrà eliminato anche per l’altro utente."
           },
           {
             "@tag": "FILTER",

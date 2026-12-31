@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Yksityisviestit ovat keskusteluja sinun ja toisen jäsenen välillä, eikä kukaan muu voi lukea niitä. Avaa käyttäjävalikosta <strong>[[TOOLBAR.INBOX]]</strong>: vasemmalla näet kohdan <strong>[[PM.CONVERSATION_TITLE]]</strong>, oikealla valitun keskustelun viestit.</p>\r\n<h3 class=\"h6 mt-3\">Keskustelun aloittaminen</h3>\r\n<ul>\r\n<li>Napsauta <strong>[[PM.NEW_CONVERSATION]]</strong>, kirjoita vähintään kolme kirjainta nimestä ja valitse jäsen.</li>\r\n<li>Tai napsauta jäsenen profiilissa tai viestin käyttäjävalikossa <strong>[[POSTS.PM]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kirjoittaminen</h3>\r\n<p>Kirjoita viestisi ja lähetä se painamalla Enter, Shift+Enter aloittaa uuden rivin. Voit käyttää BB-koodeja, esim. lihavointiin tai linkkeihin. Jos toisella jäsenellä on keskustelu auki samaan aikaan, viestit ilmestyvät heti molemmille, ja keskustelussa näkyy, onko jäsen paikalla.</p>\r\n<p>Uudet viestit lasketaan nimesi ja kohdan <strong>[[TOOLBAR.INBOX]]</strong> viereen, ja kun avaat foorumin sivun, ikkuna kysyy, haluatko lukea ne. Yksityisviesteistä ei lähetetä sähköposti-ilmoituksia.</p>\r\n<h3 class=\"h6 mt-3\">Poistaminen</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> poistaa keskustelun omasta luettelostasi, toisella jäsenellä se säilyy.</p>\r\n<p class=\"text-body-secondary small\">Et voi kirjoittaa jäsenille, jotka estävät yksityisviestit tai ovat sivuuttaneet sinut (ellet ole heidän ystävänsä), katso <a href=\"[[help:blocking]]\">Käyttäjien sivuuttaminen ja estäminen</a>. Ylläpitäjä voi poistaa yksityisviestit käytöstä.</p>"
+            "#text": "<p>Yksityisviestit ovat keskusteluja sinun ja toisen jäsenen välillä, eikä kukaan muu voi lukea niitä. Avaa käyttäjävalikosta <strong>[[TOOLBAR.INBOX]]</strong>: vasemmalla näet kohdan <strong>[[PM.CONVERSATION_TITLE]]</strong>, oikealla valitun keskustelun viestit.</p>\r\n<h3 class=\"h6 mt-3\">Keskustelun aloittaminen</h3>\r\n<ul>\r\n<li>Napsauta <strong>[[PM.NEW_CONVERSATION]]</strong>, kirjoita vähintään kolme kirjainta nimestä ja valitse jäsen.</li>\r\n<li>Tai napsauta jäsenen profiilissa tai viestin käyttäjävalikossa <strong>[[POSTS.PM]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kirjoittaminen</h3>\r\n<p>Kirjoita viestisi ja lähetä se painamalla Enter, Shift+Enter aloittaa uuden rivin. Voit käyttää BB-koodeja, esim. lihavointiin tai linkkeihin. Jos toisella jäsenellä on keskustelu auki samaan aikaan, viestit ilmestyvät heti molemmille, ja keskustelussa näkyy, onko jäsen paikalla.</p>\r\n<p>Uudet viestit lasketaan nimesi ja kohdan <strong>[[TOOLBAR.INBOX]]</strong> viereen, ja kun avaat foorumin sivun, ikkuna kysyy, haluatko lukea ne. Yksityisviesteistä ei lähetetä sähköposti-ilmoituksia.</p>\r\n<h3 class=\"h6 mt-3\">Poistaminen</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> poistaa keskustelun omasta luettelostasi, toisella jäsenellä se säilyy.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> oman viestisi edessä olevassa valikossa (kolme pistettä) poistaa viestin sekä sinulta että toiselta jäseneltä.</p>\r\n<p class=\"text-body-secondary small\">Et voi kirjoittaa jäsenille, jotka estävät yksityisviestit tai ovat sivuuttaneet sinut (ellet ole heidän ystävänsä), katso <a href=\"[[help:blocking]]\">Käyttäjien sivuuttaminen ja estäminen</a>. Ylläpitäjä voi poistaa yksityisviestit käytöstä.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Poista keskustelu"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Poista viesti"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Poistetaanko tämä viesti? Se poistetaan myös toiselta jäseneltä."
           },
           {
             "@tag": "FILTER",

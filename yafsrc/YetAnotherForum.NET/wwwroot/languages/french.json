@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Les messages privés sont des conversations entre vous et un autre membre, personne d’autre ne peut les lire. Ouvrez <strong>[[TOOLBAR.INBOX]]</strong> dans le menu utilisateur : à gauche, vous voyez les <strong>[[PM.CONVERSATION_TITLE]]</strong>, à droite les messages de la conversation sélectionnée.</p>\r\n<h3 class=\"h6 mt-3\">Commencer une conversation</h3>\r\n<ul>\r\n<li>Cliquez sur <strong>[[PM.NEW_CONVERSATION]]</strong>, tapez au moins trois lettres du nom et choisissez le membre.</li>\r\n<li>Ou cliquez sur <strong>[[POSTS.PM]]</strong> dans le profil du membre ou dans le menu utilisateur d’un message.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Écrire</h3>\r\n<p>Tapez votre message et appuyez sur Entrée pour l’envoyer, Maj+Entrée commence une nouvelle ligne. Vous pouvez utiliser des BB codes, p. ex. pour du texte en gras ou des liens. Si l’autre membre a la conversation ouverte en même temps, les messages apparaissent immédiatement des deux côtés, et la conversation indique si le membre est en ligne.</p>\r\n<p>Les nouveaux messages sont comptés à côté de votre nom et de <strong>[[TOOLBAR.INBOX]]</strong>, et lorsque vous ouvrez une page du forum, une fenêtre vous demande si vous voulez les lire. Il n’y a pas de notifications par e-mail pour les messages privés.</p>\r\n<h3 class=\"h6 mt-3\">Supprimer</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> retire la conversation de votre liste, l’autre membre la conserve.</p>\r\n<p class=\"text-body-secondary small\">Vous ne pouvez pas écrire aux membres qui bloquent les messages privés ou qui vous ignorent (sauf si vous êtes leur ami), voir <a href=\"[[help:blocking]]\">Ignorer et bloquer des utilisateurs</a>. L’administrateur peut désactiver les messages privés.</p>"
+            "#text": "<p>Les messages privés sont des conversations entre vous et un autre membre, personne d’autre ne peut les lire. Ouvrez <strong>[[TOOLBAR.INBOX]]</strong> dans le menu utilisateur : à gauche, vous voyez les <strong>[[PM.CONVERSATION_TITLE]]</strong>, à droite les messages de la conversation sélectionnée.</p>\r\n<h3 class=\"h6 mt-3\">Commencer une conversation</h3>\r\n<ul>\r\n<li>Cliquez sur <strong>[[PM.NEW_CONVERSATION]]</strong>, tapez au moins trois lettres du nom et choisissez le membre.</li>\r\n<li>Ou cliquez sur <strong>[[POSTS.PM]]</strong> dans le profil du membre ou dans le menu utilisateur d’un message.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Écrire</h3>\r\n<p>Tapez votre message et appuyez sur Entrée pour l’envoyer, Maj+Entrée commence une nouvelle ligne. Vous pouvez utiliser des BB codes, p. ex. pour du texte en gras ou des liens. Si l’autre membre a la conversation ouverte en même temps, les messages apparaissent immédiatement des deux côtés, et la conversation indique si le membre est en ligne.</p>\r\n<p>Les nouveaux messages sont comptés à côté de votre nom et de <strong>[[TOOLBAR.INBOX]]</strong>, et lorsque vous ouvrez une page du forum, une fenêtre vous demande si vous voulez les lire. Il n’y a pas de notifications par e-mail pour les messages privés.</p>\r\n<h3 class=\"h6 mt-3\">Supprimer</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> retire la conversation de votre liste, l’autre membre la conserve.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> dans le menu (les trois points) devant l’un de vos messages supprime ce message pour vous et pour l’autre membre.</p>\r\n<p class=\"text-body-secondary small\">Vous ne pouvez pas écrire aux membres qui bloquent les messages privés ou qui vous ignorent (sauf si vous êtes leur ami), voir <a href=\"[[help:blocking]]\">Ignorer et bloquer des utilisateurs</a>. L’administrateur peut désactiver les messages privés.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Supprimer la conversation"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Supprimer le message"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Supprimer ce message ? Il sera aussi supprimé pour l’autre membre."
           },
           {
             "@tag": "FILTER",

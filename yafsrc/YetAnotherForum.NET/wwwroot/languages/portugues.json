@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>As mensagens privadas são conversas entre si e outro membro, mais ninguém as pode ler. Abra <strong>[[TOOLBAR.INBOX]]</strong> no menu do utilizador: à esquerda vê <strong>[[PM.CONVERSATION_TITLE]]</strong>, à direita as mensagens da conversa selecionada.</p>\r\n<h3 class=\"h6 mt-3\">Iniciar uma conversa</h3>\r\n<ul>\r\n<li>Clique em <strong>[[PM.NEW_CONVERSATION]]</strong>, escreva pelo menos três letras do nome e escolha o membro.</li>\r\n<li>Ou clique em <strong>[[POSTS.PM]]</strong> no perfil do membro ou no menu do utilizador de uma mensagem.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Escrever</h3>\r\n<p>Escreva a sua mensagem e prima Enter para a enviar, Shift+Enter inicia uma nova linha. Pode usar códigos BB, por exemplo para texto a negrito ou ligações. Se o outro membro tiver a conversa aberta ao mesmo tempo, as mensagens aparecem imediatamente dos dois lados, e a conversa mostra se o membro está online.</p>\r\n<p>As mensagens novas são contadas junto ao seu nome e a <strong>[[TOOLBAR.INBOX]]</strong>, e quando abre uma página do fórum, uma janela pergunta se as quer ler. Não há notificações por e-mail para mensagens privadas.</p>\r\n<h3 class=\"h6 mt-3\">Eliminar</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> remove a conversa da sua lista, o outro membro continua a tê-la.</p>\r\n<p class=\"text-body-secondary small\">Não pode escrever a membros que bloqueiam mensagens privadas ou que o ignoram (a não ser que seja amigo deles), consulte <a href=\"[[help:blocking]]\">Ignorar e bloquear utilizadores</a>. O administrador pode desativar as mensagens privadas.</p>"
+            "#text": "<p>As mensagens privadas são conversas entre si e outro membro, mais ninguém as pode ler. Abra <strong>[[TOOLBAR.INBOX]]</strong> no menu do utilizador: à esquerda vê <strong>[[PM.CONVERSATION_TITLE]]</strong>, à direita as mensagens da conversa selecionada.</p>\r\n<h3 class=\"h6 mt-3\">Iniciar uma conversa</h3>\r\n<ul>\r\n<li>Clique em <strong>[[PM.NEW_CONVERSATION]]</strong>, escreva pelo menos três letras do nome e escolha o membro.</li>\r\n<li>Ou clique em <strong>[[POSTS.PM]]</strong> no perfil do membro ou no menu do utilizador de uma mensagem.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Escrever</h3>\r\n<p>Escreva a sua mensagem e prima Enter para a enviar, Shift+Enter inicia uma nova linha. Pode usar códigos BB, por exemplo para texto a negrito ou ligações. Se o outro membro tiver a conversa aberta ao mesmo tempo, as mensagens aparecem imediatamente dos dois lados, e a conversa mostra se o membro está online.</p>\r\n<p>As mensagens novas são contadas junto ao seu nome e a <strong>[[TOOLBAR.INBOX]]</strong>, e quando abre uma página do fórum, uma janela pergunta se as quer ler. Não há notificações por e-mail para mensagens privadas.</p>\r\n<h3 class=\"h6 mt-3\">Eliminar</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> remove a conversa da sua lista, o outro membro continua a tê-la.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> no menu (os três pontos) antes de uma das suas mensagens elimina a mensagem para si e para o outro membro.</p>\r\n<p class=\"text-body-secondary small\">Não pode escrever a membros que bloqueiam mensagens privadas ou que o ignoram (a não ser que seja amigo deles), consulte <a href=\"[[help:blocking]]\">Ignorar e bloquear utilizadores</a>. O administrador pode desativar as mensagens privadas.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Eliminar conversa"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Eliminar mensagem"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Eliminar esta mensagem? Também será eliminada para o outro membro."
           },
           {
             "@tag": "FILTER",

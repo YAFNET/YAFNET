@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>私信是你与另一位会员之间的对话，其他任何人都无法阅读。在用户菜单中打开<strong>[[TOOLBAR.INBOX]]</strong>：左侧显示<strong>[[PM.CONVERSATION_TITLE]]</strong>，右侧显示所选对话中的消息。</p>\r\n<h3 class=\"h6 mt-3\">开始对话</h3>\r\n<ul>\r\n<li>点击<strong>[[PM.NEW_CONVERSATION]]</strong>，输入名字的至少三个字符，然后选择会员。</li>\r\n<li>或者在会员的个人资料中或帖子的用户菜单中点击<strong>[[POSTS.PM]]</strong>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">撰写消息</h3>\r\n<p>输入消息后按 Enter 键发送，按 Shift+Enter 换行。你可以使用 BB 代码，例如设置粗体或插入链接。如果对方同时打开了这个对话，消息会立即出现在双方的窗口中，并且对话会显示对方是否在线。</p>\r\n<p>新消息的数量会显示在你的名字和<strong>[[TOOLBAR.INBOX]]</strong>旁边，当你打开论坛的某个页面时，会弹出对话框询问你是否要阅读它们。私信没有电子邮件通知。</p>\r\n<h3 class=\"h6 mt-3\">删除</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong>会将对话从你的列表中移除，对方仍然保留该对话。</p>\r\n<p class=\"text-body-secondary small\">你无法给屏蔽了私信或忽略了你的会员发送消息（除非你是他们的好友），请参阅<a href=\"[[help:blocking]]\">忽略和屏蔽用户</a>。管理员可以关闭私信功能。</p>"
+            "#text": "<p>私信是你与另一位会员之间的对话，其他任何人都无法阅读。在用户菜单中打开<strong>[[TOOLBAR.INBOX]]</strong>：左侧显示<strong>[[PM.CONVERSATION_TITLE]]</strong>，右侧显示所选对话中的消息。</p>\r\n<h3 class=\"h6 mt-3\">开始对话</h3>\r\n<ul>\r\n<li>点击<strong>[[PM.NEW_CONVERSATION]]</strong>，输入名字的至少三个字符，然后选择会员。</li>\r\n<li>或者在会员的个人资料中或帖子的用户菜单中点击<strong>[[POSTS.PM]]</strong>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">撰写消息</h3>\r\n<p>输入消息后按 Enter 键发送，按 Shift+Enter 换行。你可以使用 BB 代码，例如设置粗体或插入链接。如果对方同时打开了这个对话，消息会立即出现在双方的窗口中，并且对话会显示对方是否在线。</p>\r\n<p>新消息的数量会显示在你的名字和<strong>[[TOOLBAR.INBOX]]</strong>旁边，当你打开论坛的某个页面时，会弹出对话框询问你是否要阅读它们。私信没有电子邮件通知。</p>\r\n<h3 class=\"h6 mt-3\">删除</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong>会将对话从你的列表中移除，对方仍然保留该对话。</p>\n<p>你自己的消息前面的菜单（三个点）中的<strong>[[PM.DELETE_MESSAGE]]</strong>会为你和对方删除该消息。</p>\r\n<p class=\"text-body-secondary small\">你无法给屏蔽了私信或忽略了你的会员发送消息（除非你是他们的好友），请参阅<a href=\"[[help:blocking]]\">忽略和屏蔽用户</a>。管理员可以关闭私信功能。</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "删除会话"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "删除消息"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "删除此消息？对方的消息也会被删除。"
           },
           {
             "@tag": "FILTER",

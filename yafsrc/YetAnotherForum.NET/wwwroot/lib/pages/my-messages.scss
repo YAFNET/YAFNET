@@ -70,6 +70,25 @@
         }
     }
 
+    // an own message with its menu (three dots) in front of the bubble
+    .chat-msg-row {
+        display: flex;
+        align-items: center;
+        max-width: 100%;
+
+        .chat-bubble {
+            min-width: 0;
+        }
+    }
+
+    .chat-msg-menu {
+        flex: 0 0 auto;
+
+        > .btn {
+            --bs-btn-padding-x: .625rem;
+        }
+    }
+
     // grows with the text (messages.ts), then it scrolls
     #txtPrivateMessage {
         max-height: 12rem;

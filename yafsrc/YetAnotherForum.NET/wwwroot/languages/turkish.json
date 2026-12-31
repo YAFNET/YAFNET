@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Özel mesajlar sizinle başka bir üye arasındaki konuşmalardır, başka hiç kimse onları okuyamaz. Kullanıcı menüsünde <strong>[[TOOLBAR.INBOX]]</strong> sayfasını açın: solda <strong>[[PM.CONVERSATION_TITLE]]</strong>, sağda seçili konuşmanın mesajlarını görürsünüz.</p>\r\n<h3 class=\"h6 mt-3\">Konuşma başlatma</h3>\r\n<ul>\r\n<li><strong>[[PM.NEW_CONVERSATION]]</strong> öğesine tıklayın, adın en az üç harfini yazın ve üyeyi seçin.</li>\r\n<li>Ya da üyenin profilinde veya bir mesajın kullanıcı menüsünde <strong>[[POSTS.PM]]</strong> öğesine tıklayın.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Yazma</h3>\r\n<p>Mesajınızı yazın ve göndermek için Enter tuşuna basın; Shift+Enter yeni bir satır başlatır. BB kodları kullanabilirsiniz, ör. kalın metin veya bağlantılar için. Diğer üye konuşmayı aynı anda açık tutuyorsa, mesajlar her iki tarafta da hemen görünür ve konuşma üyenin çevrimiçi olup olmadığını gösterir.</p>\r\n<p>Yeni mesajlar adınızın ve <strong>[[TOOLBAR.INBOX]]</strong> öğesinin yanında sayılır ve forumun bir sayfasını açtığınızda bir pencere onları okumak isteyip istemediğinizi sorar. Özel mesajlar için e-posta bildirimi yoktur.</p>\r\n<h3 class=\"h6 mt-3\">Silme</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> konuşmayı listenizden kaldırır; diğer üyede konuşma kalmaya devam eder.</p>\r\n<p class=\"text-body-secondary small\">Özel mesajları engelleyen veya sizi yok sayan üyelere (arkadaşları değilseniz) yazamazsınız, bkz. <a href=\"[[help:blocking]]\">Kullanıcıları Yok Sayma ve Engelleme</a>. Yönetici özel mesajları kapatabilir.</p>"
+            "#text": "<p>Özel mesajlar sizinle başka bir üye arasındaki konuşmalardır, başka hiç kimse onları okuyamaz. Kullanıcı menüsünde <strong>[[TOOLBAR.INBOX]]</strong> sayfasını açın: solda <strong>[[PM.CONVERSATION_TITLE]]</strong>, sağda seçili konuşmanın mesajlarını görürsünüz.</p>\r\n<h3 class=\"h6 mt-3\">Konuşma başlatma</h3>\r\n<ul>\r\n<li><strong>[[PM.NEW_CONVERSATION]]</strong> öğesine tıklayın, adın en az üç harfini yazın ve üyeyi seçin.</li>\r\n<li>Ya da üyenin profilinde veya bir mesajın kullanıcı menüsünde <strong>[[POSTS.PM]]</strong> öğesine tıklayın.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Yazma</h3>\r\n<p>Mesajınızı yazın ve göndermek için Enter tuşuna basın; Shift+Enter yeni bir satır başlatır. BB kodları kullanabilirsiniz, ör. kalın metin veya bağlantılar için. Diğer üye konuşmayı aynı anda açık tutuyorsa, mesajlar her iki tarafta da hemen görünür ve konuşma üyenin çevrimiçi olup olmadığını gösterir.</p>\r\n<p>Yeni mesajlar adınızın ve <strong>[[TOOLBAR.INBOX]]</strong> öğesinin yanında sayılır ve forumun bir sayfasını açtığınızda bir pencere onları okumak isteyip istemediğinizi sorar. Özel mesajlar için e-posta bildirimi yoktur.</p>\r\n<h3 class=\"h6 mt-3\">Silme</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> konuşmayı listenizden kaldırır; diğer üyede konuşma kalmaya devam eder.</p>\n<p>Kendi mesajınızın önündeki menüde (üç nokta) bulunan <strong>[[PM.DELETE_MESSAGE]]</strong>, mesajı hem sizin için hem de diğer üye için siler.</p>\r\n<p class=\"text-body-secondary small\">Özel mesajları engelleyen veya sizi yok sayan üyelere (arkadaşları değilseniz) yazamazsınız, bkz. <a href=\"[[help:blocking]]\">Kullanıcıları Yok Sayma ve Engelleme</a>. Yönetici özel mesajları kapatabilir.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Konuşmayı sil"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Mesajı sil"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Bu mesaj silinsin mi? Diğer üye için de silinir."
           },
           {
             "@tag": "FILTER",

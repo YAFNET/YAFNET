@@ -116,7 +116,7 @@ public class PrivateMessageTests(ComposeScenario scenario) : DatabaseTestBase(sc
                         "The last message is not shown in the conversation list");
 
                     // deleted for the test user after the confirm dialog (the page is reloaded)
-                    await page.Locator(".direct-chat [data-bs-toggle='dropdown']").ClickAsync();
+                    await page.Locator(".direct-chat > .card-header [data-bs-toggle='dropdown']").ClickAsync();
                     await page.Locator("#deleteConversation").ClickAsync();
                     await page.RunAndWaitForNextPageAsync(() => page.Locator(".bootbox .btn-success").ClickAsync());
 
@@ -124,6 +124,59 @@ public class PrivateMessageTests(ComposeScenario scenario) : DatabaseTestBase(sc
                     await page.WaitForTimeoutAsync(2000);
 
                     Assert.That(await message.CountAsync(), Is.Zero, "The deleted conversation is shown");
+                });
+    }
+
+    /// <summary>
+    /// An own message is deleted with the menu in front of it, the other messages stay.
+    /// </summary>
+    [Test]
+    public async Task MessageIsDeletedTest()
+    {
+        await this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+                {
+                    var adminId = await this.GetAdminIdAsync(page);
+
+                    Assert.That(
+                        await page.LoginUserAsync(
+                            this.TestSettings,
+                            this.TestSettings.TestUserName,
+                            this.TestSettings.TestUserPassword),
+                        Is.True,
+                        "Login failed");
+
+                    await page.GotoAsync($"{this.TestSettings.TestForumUrl}MyMessages?u={adminId}");
+
+                    var keep = $"Keep {Random.Shared.Next()}";
+                    var delete = $"Delete {Random.Shared.Next()}";
+
+                    foreach (var text in new[] { keep, delete })
+                    {
+                        await page.Locator("#txtPrivateMessage").FillAsync(text);
+                        await page.Locator("#txtPrivateMessage").PressAsync("Enter");
+                        await page.Locator(".direct-chat .chat-bubble", new PageLocatorOptions { HasText = text }).WaitForAsync();
+                    }
+
+                    var message = page.Locator(".direct-chat .chat-msg", new PageLocatorOptions { HasText = delete });
+
+                    await message.Locator("[data-bs-toggle='dropdown']").ClickAsync();
+                    await message.Locator(".chat-msg-delete").ClickAsync();
+                    await page.Locator(".bootbox .btn-success").ClickAsync();
+
+                    await message.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Detached });
+
+                    Assert.That(
+                        await page.Locator($"li.chat-list-user[id='{adminId}'] .chat-preview").TextContentAsync(),
+                        Does.Contain(keep),
+                        "The conversation list shows the deleted message");
+
+                    // also deleted in the database
+                    await page.ReloadAsync();
+                    await page.Locator(".direct-chat .chat-bubble", new PageLocatorOptions { HasText = keep }).WaitForAsync();
+
+                    Assert.That(await message.CountAsync(), Is.Zero, "The deleted message is shown");
                 });
     }
 

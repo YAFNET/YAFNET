@@ -13963,7 +13963,7 @@
           },
           {
             "@tag": "MESSENGERCONTENT",
-            "#text": "<p>Private Nachrichten sind Unterhaltungen zwischen dir und einem anderen Mitglied, niemand sonst kann sie lesen. Öffne <strong>[[TOOLBAR.INBOX]]</strong> im Benutzermenü: Links siehst du <strong>[[PM.CONVERSATION_TITLE]]</strong>, rechts die Nachrichten der ausgewählten Unterhaltung.</p>\r\n<h3 class=\"h6 mt-3\">Eine Unterhaltung beginnen</h3>\r\n<ul>\r\n<li>Klicke auf <strong>[[PM.NEW_CONVERSATION]]</strong>, tippe mindestens drei Buchstaben des Namens und wähle das Mitglied aus.</li>\r\n<li>Oder klicke im Profil des Mitglieds oder im Benutzermenü eines Beitrags auf <strong>[[POSTS.PM]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Schreiben</h3>\r\n<p>Tippe deine Nachricht und drücke die Eingabetaste, um sie zu senden, Umschalt+Enter beginnt eine neue Zeile. Du kannst BB-Codes verwenden, z. B. für fetten Text oder Links. Wenn das andere Mitglied die Unterhaltung zur selben Zeit geöffnet hat, erscheinen die Nachrichten sofort auf beiden Seiten, und die Unterhaltung zeigt, ob das Mitglied online ist.</p>\r\n<p>Neue Nachrichten werden neben deinem Namen und <strong>[[TOOLBAR.INBOX]]</strong> gezählt, und wenn du eine Seite des Forums öffnest, fragt ein Dialog, ob du sie lesen möchtest. Für private Nachrichten gibt es keine E-Mail-Benachrichtigungen.</p>\r\n<h3 class=\"h6 mt-3\">Löschen</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> entfernt die Unterhaltung aus deiner Liste, das andere Mitglied hat sie weiterhin.</p>\r\n<p class=\"text-body-secondary small\">Du kannst Mitgliedern, die private Nachrichten blockieren oder dich ignorieren, nicht schreiben (es sei denn, du bist ihr Freund), siehe <a href=\"[[help:blocking]]\">Benutzer ignorieren und blockieren</a>. Der Administrator kann private Nachrichten abschalten.</p>"
+            "#text": "<p>Private Nachrichten sind Unterhaltungen zwischen dir und einem anderen Mitglied, niemand sonst kann sie lesen. Öffne <strong>[[TOOLBAR.INBOX]]</strong> im Benutzermenü: Links siehst du <strong>[[PM.CONVERSATION_TITLE]]</strong>, rechts die Nachrichten der ausgewählten Unterhaltung.</p>\r\n<h3 class=\"h6 mt-3\">Eine Unterhaltung beginnen</h3>\r\n<ul>\r\n<li>Klicke auf <strong>[[PM.NEW_CONVERSATION]]</strong>, tippe mindestens drei Buchstaben des Namens und wähle das Mitglied aus.</li>\r\n<li>Oder klicke im Profil des Mitglieds oder im Benutzermenü eines Beitrags auf <strong>[[POSTS.PM]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Schreiben</h3>\r\n<p>Tippe deine Nachricht und drücke die Eingabetaste, um sie zu senden, Umschalt+Enter beginnt eine neue Zeile. Du kannst BB-Codes verwenden, z. B. für fetten Text oder Links. Wenn das andere Mitglied die Unterhaltung zur selben Zeit geöffnet hat, erscheinen die Nachrichten sofort auf beiden Seiten, und die Unterhaltung zeigt, ob das Mitglied online ist.</p>\r\n<p>Neue Nachrichten werden neben deinem Namen und <strong>[[TOOLBAR.INBOX]]</strong> gezählt, und wenn du eine Seite des Forums öffnest, fragt ein Dialog, ob du sie lesen möchtest. Für private Nachrichten gibt es keine E-Mail-Benachrichtigungen.</p>\r\n<h3 class=\"h6 mt-3\">Löschen</h3>\r\n<p><strong>[[PM.DELETE_CONVERSATION]]</strong> entfernt die Unterhaltung aus deiner Liste, das andere Mitglied hat sie weiterhin.</p>\n<p><strong>[[PM.DELETE_MESSAGE]]</strong> im Menü (drei Punkte) vor einer deiner eigenen Nachrichten löscht die Nachricht für dich und das andere Mitglied.</p>\r\n<p class=\"text-body-secondary small\">Du kannst Mitgliedern, die private Nachrichten blockieren oder dich ignorieren, nicht schreiben (es sei denn, du bist ihr Freund), siehe <a href=\"[[help:blocking]]\">Benutzer ignorieren und blockieren</a>. Der Administrator kann private Nachrichten abschalten.</p>"
           },
           {
             "@tag": "MESSENGERTITLE",
@@ -15934,6 +15934,14 @@
           {
             "@tag": "DELETE_CONVERSATION",
             "#text": "Unterhaltung löschen"
+          },
+          {
+            "@tag": "DELETE_MESSAGE",
+            "#text": "Nachricht löschen"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_MESSAGE",
+            "#text": "Diese Nachricht löschen? Sie wird auch für das andere Mitglied gelöscht."
           },
           {
             "@tag": "FILTER",

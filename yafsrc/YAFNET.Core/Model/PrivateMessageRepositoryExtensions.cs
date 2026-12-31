@@ -114,6 +114,45 @@ public static class PrivateMessageRepositoryExtensions
         }
 
         /// <summary>
+        /// Deletes a message for both users of the conversation. Only the author of the message can delete it.
+        /// </summary>
+        /// <param name="messageId">The id of the message.</param>
+        /// <param name="userId">The user who deletes the message.</param>
+        /// <returns>The deleted message, or <c>null</c> if it doesn't exist (anymore) or is not from the user.</returns>
+        public async Task<PrivateMessage> DeleteMessageAsync(int messageId, int userId)
+        {
+            var message = await repository.GetSingleAsync(x => x.ID == messageId && x.FromUserId == userId);
+
+            if (message is null || await repository.DeleteAsync(x => x.ID == messageId && x.FromUserId == userId) == 0)
+            {
+                return null;
+            }
+
+            // the number of unread messages of the recipient
+            repository.DbEvent.Raise(new UpdateUserEvent(message.ToUserId));
+
+            return message;
+        }
+
+        /// <summary>
+        /// Gets the last message of the conversation of a user with another user (that the user did not delete).
+        /// </summary>
+        /// <param name="userId">The user who sees the conversation.</param>
+        /// <param name="otherUserId">The other user of the conversation.</param>
+        /// <returns>The message, or <c>null</c> if the conversation has no messages.</returns>
+        public async Task<PrivateMessage> GetLastMessageAsync(int userId, int otherUserId)
+        {
+            var list = await repository.DbAccess.ExecuteAsync(
+                db => db.SelectAsync(
+                    db.From<PrivateMessage>().Where(
+                            p => (p.FromUserId == userId && p.ToUserId == otherUserId && (p.Flags & 2) != 2)
+                                 || (p.FromUserId == otherUserId && p.ToUserId == userId && (p.Flags & 4) != 4))
+                        .OrderByDescending(p => p.ID).Limit(1)));
+
+            return list.FirstOrDefault();
+        }
+
+        /// <summary>
         /// Gets a user list with all users of existing conversations.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
