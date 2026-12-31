@@ -1,7 +1,7 @@
 ﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
- * Copyright (C) 2014-2026 Ingo Herbote
+ * Copyright (C) 2014-2027 Ingo Herbote
  * https://www.yetanotherforum.net/
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -54,10 +54,10 @@ public class BoardInfo(
     /// <summary>
     /// Gets or sets the build date of YAF.NET.
     /// </summary>
-    public DateTime AppVersionDate { get; set; } = new (2026, 12, 30, 06, 06, 06, DateTimeKind.Utc);
+    public DateTime AppVersionDate { get; set; } = new (2027, 12, 30, 06, 06, 06, DateTimeKind.Utc);
 
     /// <summary>
-    /// Creates the version name of YAF.NET (e.g. <c>4.3.0 BETA 202612050656</c>; for a pre-release without a number
+    /// Creates the version name of YAF.NET (e.g. <c>4.3.0 BETA 202712050656</c>; for a pre-release without a number
     /// the build date is used).
     /// </summary>
     /// <returns>
