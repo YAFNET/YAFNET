@@ -1,4 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\YAF-Package.props" />
   <!-- The SQLite data layer for Microsoft.Data.Sqlite (instead of System.Data.SQLite, e.g. for ARM64), built from the
        source files of YAFNET.Data.Sqlite, the differences are in #if MICROSOFT_DATA_SQLITE -->
   <PropertyGroup>
@@ -6,7 +7,8 @@
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
 	<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 	<CopyRefAssembliesToPublishDirectory>true</CopyRefAssembliesToPublishDirectory>
-	  <NuspecFile>YAFNET.Data.Sqlite.Data.nuspec</NuspecFile>
+	  <Title>YAFNET Data SQLite (Microsoft.Data.Sqlite)</Title>
+	  <Description>YAF.NET SQLite Data Layer for Microsoft.Data.Sqlite.</Description>
 	  <RootNamespace>YAF.Data.Sqlite</RootNamespace>
 	  <AssemblyName>YAF.Data.Sqlite.Data</AssemblyName>
 	  <DefineConstants>$(DefineConstants);MICROSOFT_DATA_SQLITE</DefineConstants>

@@ -172,16 +172,13 @@ jobs:
         with:
           dotnet-version: '11.0.x'
 
-      - name: Verify nuspec version matches package.json
+      - name: Verify package version matches package.json
         shell: pwsh
         run: |
           $expected = "${{ needs.check-version.outputs.version }}"
-          $nuspecs = Get-ChildItem -Path yafsrc -Recurse -Filter "YAFNET.*.nuspec"
-          foreach ($file in $nuspecs) {
-            $content = Get-Content $file.FullName -Raw
-            if ($content -notmatch "<version>$([regex]::Escape($expected))</version>") {
-              throw "Version mismatch in $($file.FullName): expected $expected. Run 'npm run updateVersionNumber' and commit before releasing."
-            }
+          $file = "yafsrc/Directory.Build.props"
+          if ((Get-Content $file -Raw) -notmatch "<Version>$([regex]::Escape($expected))</Version>") {
+            throw "Version mismatch in ${file}: expected $expected. Run 'npm run updateVersionNumber' and commit before releasing."
           }
 
       - name: Pack NuGet packages

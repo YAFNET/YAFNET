@@ -1,4 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\YAF-Package.props" />
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <!-- the XML comments of the API docs (docs/docfx.json): a public member without one fails the build -->
@@ -6,7 +7,8 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>YAF.Types</RootNamespace>
 	<AssemblyName>YAF.Types</AssemblyName>
-    <NuspecFile>YAFNET.Types.nuspec</NuspecFile>
+    <Title>YAFNET.Types</Title>
+    <Description>YAF.NET Types and Definitions.</Description>
     <!-- MinimalJsonEncoder (a JavaScriptEncoder works on char pointers) -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>

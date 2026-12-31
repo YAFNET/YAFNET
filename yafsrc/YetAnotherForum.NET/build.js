@@ -125,19 +125,6 @@ const sassOptions = {
 };
 
 /**
- * The nuspec files of the packages which depend on other YAF.NET packages.
- */
-const nuspecsWithDependencies = [
-	'../YAFNET.Configuration/YAFNET.Configuration.nuspec',
-	'../YAFNET.Core/YAFNET.Core.nuspec',
-	'../YAFNET.Data/YAFNET.Data.MySql/YAFNET.Data.MySql.nuspec',
-	'../YAFNET.Data/YAFNET.Data.PostgreSQL/YAFNET.Data.PostgreSQL.nuspec',
-	'../YAFNET.Data/YAFNET.Data.Sqlite/YAFNET.Data.Sqlite.nuspec',
-	'../YAFNET.Data/YAFNET.Data.Sqlite.Data/YAFNET.Data.Sqlite.Data.nuspec',
-	'../YAFNET.Data/YAFNET.Data.SqlServer/YAFNET.Data.SqlServer.nuspec'
-];
-
-/**
  * The project of the sample application, in the repository YAF.SampleApp next to the YAF.NET repository.
  */
 const sampleAppProject = '../../../YAF.SampleApp/YAF.SampleApp/YAF.SampleApp.csproj';
@@ -148,8 +135,7 @@ const sampleAppProject = '../../../YAF.SampleApp/YAF.SampleApp/YAF.SampleApp.csp
 const umbracoFolder = '../../../YAF.Umbraco.Plugins.Forums';
 
 /**
- * The patterns have no g flag on purpose: only the first match of each pattern is a YAF.NET version,
- * e.g. the first dependency with exclude in a nuspec is a YAF.NET package, the others are third party packages.
+ * The patterns have no g flag on purpose: only the first match of each pattern is a YAF.NET version.
  */
 const versionReplacements = [
 	{
@@ -167,16 +153,6 @@ const versionReplacements = [
 	},
 	{
 		files: [
-			...nuspecsWithDependencies,
-			'../YAFNET.Types/YAFNET.Types.nuspec',
-			'../YAFNET.Web/YAFNET.Web.nuspec'
-		],
-		patterns: [
-			[/version>([\d.]+)<\//, `version>${pkg.version}</`]
-		]
-	},
-	{
-		files: [
 			`${themeKitFolder}/package.json`,
 			`${chatFolder}/package.json`,
 			`${themesFolder}/yaf/package.json`
@@ -190,15 +166,6 @@ const versionReplacements = [
 		files: [`${chatFolder}/package-lock.json`],
 		patterns: [
 			[/"name": "yafnet-chat",(\s+)"version": "([\d.]+)"/g, `"name": "yafnet-chat",$1"version": "${pkg.version}"`]
-		]
-	},
-	{
-		files: nuspecsWithDependencies,
-		patterns: [
-			[/version="([\d.]+)" exclude/, `version="${pkg.version}" exclude`],
-			[/id="YAFNET.Configuration" version="([\d.]+)"/, `id="YAFNET.Configuration" version="${pkg.version}"`],
-			[/id="YAFNET.Core" version="([\d.]+)"/, `id="YAFNET.Core" version="${pkg.version}"`],
-			[/id="YAFNET.Types" version="([\d.]+)"/, `id="YAFNET.Types" version="${pkg.version}"`]
 		]
 	},
 	{

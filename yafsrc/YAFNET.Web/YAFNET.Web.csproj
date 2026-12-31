@@ -1,10 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\YAF-Package.props" />
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <!-- the XML comments of the API docs (docs/docfx.json): a public member without one fails the build -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <LangVersion>latest</LangVersion>
-	<NuspecFile>YAFNET.Web.nuspec</NuspecFile>
+	<Title>YAFNET.Web</Title>
+	<Description>YAF.NET Web Tag- and Html Helpers and BBCode Extensions.</Description>
 	  <RootNamespace>YAF.Web</RootNamespace>
 	  <AssemblyName>YAF.Web</AssemblyName>
   </PropertyGroup>

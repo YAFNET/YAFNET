@@ -1,4 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\YAF-Package.props" />
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <!-- the XML comments of the API docs (docs/docfx.json): a public member without one fails the build -->
@@ -7,7 +8,8 @@
     <Nullable>enable</Nullable>
     <AssemblyName>YAF.Configuration</AssemblyName>
 	<RootNamespace>YAF.Configuration</RootNamespace>
-	<NuspecFile>YAFNET.Configuration.nuspec</NuspecFile>
+	<Title>YAFNET.Configuration</Title>
+	<Description>YAF.NET Configurations.</Description>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="SonarAnalyzer.CSharp">

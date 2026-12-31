@@ -1,0 +1,24 @@
+<Project>
+  <!-- What the NuGet packages of the libraries (YAFNET.Core, YAFNET.Data.*, ...) have in common, the projects only have
+       their title and description. The version is in Directory.Build.props, the dependencies are the references of the project. -->
+  <PropertyGroup>
+    <PackageId>$(MSBuildProjectName)</PackageId>
+    <Authors>Ingo Herbote</Authors>
+    <Company>YetAnotherForum.NET</Company>
+    <Copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</Copyright>
+    <PackageTags>forums yaf yaf.net YetAnotherForum.net forum</PackageTags>
+    <PackageProjectUrl>https://yetanotherforum.net/</PackageProjectUrl>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/YAFNET/YAFNET</RepositoryUrl>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>yaf.png</PackageIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\LICENSE.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)..\NOTICE" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)NuGet\README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)yaf.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

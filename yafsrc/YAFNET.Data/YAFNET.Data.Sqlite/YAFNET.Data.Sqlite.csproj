@@ -1,10 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\YAF-Package.props" />
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
 	<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 	<CopyRefAssembliesToPublishDirectory>true</CopyRefAssembliesToPublishDirectory>
-	  <NuspecFile>YAFNET.Data.Sqlite.nuspec</NuspecFile>
+	  <Title>YAFNET Data SQLite</Title>
+	  <Description>YAF.NET SQLite Data Layer.</Description>
 	  <RootNamespace>YAF.Data.Sqlite</RootNamespace>
 	  <AssemblyName>YAF.Data.Sqlite</AssemblyName>
   </PropertyGroup>

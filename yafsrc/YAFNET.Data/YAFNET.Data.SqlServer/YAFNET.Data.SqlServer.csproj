@@ -1,10 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\YAF-Package.props" />
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
 	<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 	<CopyRefAssembliesToPublishDirectory>true</CopyRefAssembliesToPublishDirectory>
-	  <NuspecFile>YAFNET.Data.SqlServer.nuspec</NuspecFile>
+	  <Title>YAFNET Data SqlServer</Title>
+	  <Description>YAF.NET MS SqlServer Data Layer.</Description>
 	  <RootNamespace>YAF.Data.SqlServer</RootNamespace>
 	  <AssemblyName>YAF.Data.SqlServer</AssemblyName>
   </PropertyGroup>
