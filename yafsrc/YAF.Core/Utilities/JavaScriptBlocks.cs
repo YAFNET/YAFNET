@@ -490,6 +490,7 @@ public static class JavaScriptBlocks
                      locale: '{{locale}}',
                      toolbar: '{{toolbar}}',
                      root: '{{root}}',
+                     sourceHighlight: true,
                      plugins: 'plaintext,dragdrop,undo,mentions,alternative-lists',
                      albumsPreviewUrl: '{{BoardInfo.ForumClientFileRoot}}resource.ashx?imgprv=',
                    	 styles: [{{styles}}],
