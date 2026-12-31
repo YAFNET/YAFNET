@@ -1,7 +1,7 @@
 ﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
- * Copyright (C) 2014-2026 Ingo Herbote
+ * Copyright (C) 2014-2027 Ingo Herbote
  * https://www.yetanotherforum.net/
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,7 +56,7 @@ public static class BoardInfo
     /// <summary>
     /// Gets the Current YAF Build Date
     /// </summary>
-    public static DateTime AppVersionDate => new(2026, 12, 31, 05, 05, 05, DateTimeKind.Utc);
+    public static DateTime AppVersionDate => new(2027, 12, 31, 05, 05, 05, DateTimeKind.Utc);
 
     /// <summary>
     /// Creates a string that is the YAF Application Version from a long value

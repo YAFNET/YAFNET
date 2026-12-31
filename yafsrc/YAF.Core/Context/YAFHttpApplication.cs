@@ -1,7 +1,7 @@
 ﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
- * Copyright (C) 2014-2026 Ingo Herbote
+ * Copyright (C) 2014-2027 Ingo Herbote
  * https://www.yetanotherforum.net/
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
