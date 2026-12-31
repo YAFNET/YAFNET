@@ -278,6 +278,9 @@ public sealed class HostApplication : IAsyncDisposable
     /// True if the application has its own frame of the forum pages (the views of this test project, see
     /// Areas/Forums/Pages/Shared/_SiteLayout.cshtml).
     /// </param>
+    /// <param name="hostOutputCache">
+    /// True if the own pipeline of the application (see <paramref name="areaScoped"/>) uses the output cache.
+    /// </param>
     public async static Task<HostApplication> StartAsync(
         HostIdentityMode mode,
         bool areaScoped = false,
@@ -285,7 +288,8 @@ public sealed class HostApplication : IAsyncDisposable
         IDictionary<string, string> configuration = null,
         bool productionErrors = false,
         string area = null,
-        bool hostViews = false)
+        bool hostViews = false,
+        bool hostOutputCache = false)
     {
         DeleteOldContentRoots();
 
@@ -442,12 +446,18 @@ public sealed class HostApplication : IAsyncDisposable
             // of the host, which use the forum services
             app.UseStaticFiles();
             app.UseRouting();
+
+            if (hostOutputCache)
+            {
+                app.UseOutputCache();
+            }
+
             app.UseAuthentication();
             app.UseAuthorization();
 
             app.UseYafCoreForArea(
                 BoardContext.Current.ServiceLocator,
-                context => YafRequestMatcher.IsYafRequest(context, null)
+                context => YafRequestMatcher.IsYafRequest(context, area)
                            || context.Request.Path.StartsWithSegments("/host"),
                 forum => forum.Use(
                     (context, next) =>

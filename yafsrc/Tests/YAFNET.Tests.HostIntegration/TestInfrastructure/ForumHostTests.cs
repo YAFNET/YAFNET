@@ -67,11 +67,17 @@ public abstract class ForumHostTests
     /// </summary>
     protected virtual bool HostViews => false;
 
+    /// <summary>
+    /// Gets a value indicating whether the host has its own pipeline (<c>UseYafCoreForArea</c>), with the output cache.
+    /// </summary>
+    protected virtual bool AreaScoped => false;
+
     [OneTimeSetUp]
     public async Task StartForumHost()
     {
         this.Host = await HostApplication.StartAsync(
             HostIdentityMode.Forum,
+            areaScoped: this.AreaScoped,
             configureContainer: builder =>
                 {
                     builder.RegisterInstance(this.Mails).As<IMailService>();
@@ -80,7 +86,8 @@ public abstract class ForumHostTests
                 },
             productionErrors: this.ProductionErrors,
             area: this.Area,
-            hostViews: this.HostViews);
+            hostViews: this.HostViews,
+            hostOutputCache: this.AreaScoped);
 
         using var browser = this.Host.CreateBrowser();
 

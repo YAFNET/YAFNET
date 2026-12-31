@@ -220,7 +220,12 @@ public static class IApplicationBuilderExtensions
             {
                 app.UseWhen(
                     context => YafRequestMatcher.IsForumPath(context.Request.Path, area),
-                    forum => forum.UseRewriter(rewriteOptions));
+                    forum =>
+                    {
+                        KeepRoutes(app, forum);
+
+                        forum.UseRewriter(rewriteOptions);
+                    });
             }
             else
             {
@@ -233,6 +238,8 @@ public static class IApplicationBuilderExtensions
                 isForumRequest,
                 forum =>
                 {
+                    KeepRoutes(app, forum);
+
                     forum.UseAntiXssMiddleware();
 
                     forum.UseSecurityHeader(boardConfiguration);
@@ -291,6 +298,24 @@ public static class IApplicationBuilderExtensions
         {
             return app.MapWhen(ctx => ctx.Request.Path.StartsWithSegments("/robots.txt"), b =>
                 b.UseMiddleware<RobotsTxtMiddleware>(env.EnvironmentName));
+        }
+    }
+
+    /// <summary>
+    /// Lets the middlewares of a branch (<c>UseWhen</c>) that execute a request again with an other path (the url
+    /// rewriting, the error page) find the endpoints of the application. <see cref="WebApplication"/> removes its
+    /// routes from the branches, the changed path was not routed then and the page was not found.
+    /// </summary>
+    /// <param name="app">The application builder.</param>
+    /// <param name="branch">The builder of the branch.</param>
+    private static void KeepRoutes(IApplicationBuilder app, IApplicationBuilder branch)
+    {
+        // the key is internal in ASP.NET Core (RerouteHelper.GlobalRouteBuilderKey)
+        const string routeBuilderKey = "__GlobalEndpointRouteBuilder";
+
+        if (app.Properties.TryGetValue(routeBuilderKey, out var routeBuilder))
+        {
+            branch.Properties[routeBuilderKey] = routeBuilder;
         }
     }
 
