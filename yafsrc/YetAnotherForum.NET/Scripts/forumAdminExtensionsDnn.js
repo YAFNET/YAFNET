@@ -3,229 +3,229 @@ var bootbox = function(e, t) {
         value: `Module`
     });
     var n = Object.create, r = Object.defineProperty, i = Object.getOwnPropertyDescriptor, a = Object.getOwnPropertyNames, o = Object.getPrototypeOf, s = Object.prototype.hasOwnProperty, c = (e, t, n, o) => {
-        if (t && typeof t == `object` || typeof t == `function`) for (var c = a(t), l = 0, u = c.length, d; l < u; l++) d = c[l], 
-        !s.call(e, d) && d !== n && r(e, d, {
-            get: (e => t[e]).bind(null, d),
-            enumerable: !(o = i(t, d)) || o.enumerable
-        });
+        if (t && typeof t == `object` || typeof t == `function`) for (let c of a(t)) !s.call(e, c) && c !== n && (o = i(t, c), 
+        r(e, c, {
+            get: o && o.get && !o.configurable ? o.get : () => t[c],
+            enumerable: !o || o.enumerable
+        }));
         return e;
     };
-    t = ((e, t, i) => (i = e == null ? {} : n(o(e)), c(t || !e || !e.__esModule || !s.call(e, `default`) ? r(i, `default`, {
+    t = ((e, t, i) => (i = e == null ? {} : n(o(e)), c(r(i, `default`, {
         value: e,
         enumerable: !0
-    }) : i, e)))(t, 1);
+    }), e)))(t, 1);
     var l = {
-        OK: `موافق`,
-        CANCEL: `الغاء`,
-        CONFIRM: `تأكيد`
+        ar: {
+            OK: `موافق`,
+            CANCEL: `الغاء`,
+            CONFIRM: `تأكيد`
+        },
+        az: {
+            OK: `OK`,
+            CANCEL: `İmtina et`,
+            CONFIRM: `Təsdiq et`
+        },
+        bgBG: {
+            OK: `Ок`,
+            CANCEL: `Отказ`,
+            CONFIRM: `Потвърждавам`
+        },
+        cs: {
+            OK: `OK`,
+            CANCEL: `Zrušit`,
+            CONFIRM: `Potvrdit`
+        },
+        da: {
+            OK: `OK`,
+            CANCEL: `Annuller`,
+            CONFIRM: `Accepter`
+        },
+        de: {
+            OK: `OK`,
+            CANCEL: `Abbrechen`,
+            CONFIRM: `Akzeptieren`
+        },
+        el: {
+            OK: `Εντάξει`,
+            CANCEL: `Ακύρωση`,
+            CONFIRM: `Επιβεβαίωση`
+        },
+        en: {
+            OK: `OK`,
+            CANCEL: `Cancel`,
+            CONFIRM: `OK`
+        },
+        es: {
+            OK: `OK`,
+            CANCEL: `Cancelar`,
+            CONFIRM: `Aceptar`
+        },
+        et: {
+            OK: `OK`,
+            CANCEL: `Katkesta`,
+            CONFIRM: `OK`
+        },
+        eu: {
+            OK: `OK`,
+            CANCEL: `Ezeztatu`,
+            CONFIRM: `Onartu`
+        },
+        fa: {
+            OK: `قبول`,
+            CANCEL: `لغو`,
+            CONFIRM: `تایید`
+        },
+        fi: {
+            OK: `OK`,
+            CANCEL: `Peruuta`,
+            CONFIRM: `OK`
+        },
+        fr: {
+            OK: `OK`,
+            CANCEL: `Annuler`,
+            CONFIRM: `Confirmer`
+        },
+        he: {
+            OK: `אישור`,
+            CANCEL: `ביטול`,
+            CONFIRM: `אישור`
+        },
+        hr: {
+            OK: `OK`,
+            CANCEL: `Odustani`,
+            CONFIRM: `Potvrdi`
+        },
+        hu: {
+            OK: `OK`,
+            CANCEL: `Mégsem`,
+            CONFIRM: `Megerősít`
+        },
+        id: {
+            OK: `OK`,
+            CANCEL: `Batal`,
+            CONFIRM: `OK`
+        },
+        it: {
+            OK: `OK`,
+            CANCEL: `Annulla`,
+            CONFIRM: `Conferma`
+        },
+        ja: {
+            OK: `OK`,
+            CANCEL: `キャンセル`,
+            CONFIRM: `OK`
+        },
+        ka: {
+            OK: `OK`,
+            CANCEL: `გაუქმება`,
+            CONFIRM: `დადასტურება`
+        },
+        ko: {
+            OK: `OK`,
+            CANCEL: `취소`,
+            CONFIRM: `확인`
+        },
+        lt: {
+            OK: `Gerai`,
+            CANCEL: `Atšaukti`,
+            CONFIRM: `Patvirtinti`
+        },
+        lv: {
+            OK: `Labi`,
+            CANCEL: `Atcelt`,
+            CONFIRM: `Apstiprināt`
+        },
+        nl: {
+            OK: `OK`,
+            CANCEL: `Annuleren`,
+            CONFIRM: `Accepteren`
+        },
+        no: {
+            OK: `OK`,
+            CANCEL: `Avbryt`,
+            CONFIRM: `OK`
+        },
+        pl: {
+            OK: `OK`,
+            CANCEL: `Anuluj`,
+            CONFIRM: `Potwierdź`
+        },
+        pt: {
+            OK: `OK`,
+            CANCEL: `Cancelar`,
+            CONFIRM: `Confirmar`
+        },
+        ptBR: {
+            OK: `OK`,
+            CANCEL: `Cancelar`,
+            CONFIRM: `Sim`
+        },
+        ru: {
+            OK: `OK`,
+            CANCEL: `Отмена`,
+            CONFIRM: `Применить`
+        },
+        sk: {
+            OK: `OK`,
+            CANCEL: `Zrušiť`,
+            CONFIRM: `Potvrdiť`
+        },
+        sl: {
+            OK: `OK`,
+            CANCEL: `Prekliči`,
+            CONFIRM: `Potrdi`
+        },
+        sq: {
+            OK: `OK`,
+            CANCEL: `Anulo`,
+            CONFIRM: `Prano`
+        },
+        sv: {
+            OK: `OK`,
+            CANCEL: `Avbryt`,
+            CONFIRM: `OK`
+        },
+        sw: {
+            OK: `Sawa`,
+            CANCEL: `Ghairi`,
+            CONFIRM: `Thibitisha`
+        },
+        ta: {
+            OK: `சரி`,
+            CANCEL: `ரத்து செய்`,
+            CONFIRM: `உறுதி செய்`
+        },
+        th: {
+            OK: `ตกลง`,
+            CANCEL: `ยกเลิก`,
+            CONFIRM: `ยืนยัน`
+        },
+        tr: {
+            OK: `Tamam`,
+            CANCEL: `İptal`,
+            CONFIRM: `Onayla`
+        },
+        uk: {
+            OK: `OK`,
+            CANCEL: `Відміна`,
+            CONFIRM: `Прийняти`
+        },
+        vi: {
+            OK: `OK`,
+            CANCEL: `Hủy bỏ`,
+            CONFIRM: `Xác nhận`
+        },
+        zhCN: {
+            OK: `OK`,
+            CANCEL: `取消`,
+            CONFIRM: `确认`
+        },
+        zhTW: {
+            OK: `OK`,
+            CANCEL: `取消`,
+            CONFIRM: `確認`
+        }
     }, u = {
-        OK: `OK`,
-        CANCEL: `İmtina et`,
-        CONFIRM: `Təsdiq et`
-    }, d = {
-        OK: `Ок`,
-        CANCEL: `Отказ`,
-        CONFIRM: `Потвърждавам`
-    }, f = {
-        OK: `OK`,
-        CANCEL: `Zrušit`,
-        CONFIRM: `Potvrdit`
-    }, p = {
-        OK: `OK`,
-        CANCEL: `Annuller`,
-        CONFIRM: `Accepter`
-    }, m = {
-        OK: `OK`,
-        CANCEL: `Abbrechen`,
-        CONFIRM: `Akzeptieren`
-    }, h = {
-        OK: `Εντάξει`,
-        CANCEL: `Ακύρωση`,
-        CONFIRM: `Επιβεβαίωση`
-    }, ee = {
-        OK: `OK`,
-        CANCEL: `Cancel`,
-        CONFIRM: `OK`
-    }, te = {
-        OK: `OK`,
-        CANCEL: `Cancelar`,
-        CONFIRM: `Aceptar`
-    }, ne = {
-        OK: `OK`,
-        CANCEL: `Katkesta`,
-        CONFIRM: `OK`
-    }, re = {
-        OK: `OK`,
-        CANCEL: `Ezeztatu`,
-        CONFIRM: `Onartu`
-    }, ie = {
-        OK: `قبول`,
-        CANCEL: `لغو`,
-        CONFIRM: `تایید`
-    }, ae = {
-        OK: `OK`,
-        CANCEL: `Peruuta`,
-        CONFIRM: `OK`
-    }, oe = {
-        OK: `OK`,
-        CANCEL: `Annuler`,
-        CONFIRM: `Confirmer`
-    }, se = {
-        OK: `אישור`,
-        CANCEL: `ביטול`,
-        CONFIRM: `אישור`
-    }, ce = {
-        OK: `OK`,
-        CANCEL: `Odustani`,
-        CONFIRM: `Potvrdi`
-    }, le = {
-        OK: `OK`,
-        CANCEL: `Mégsem`,
-        CONFIRM: `Megerősít`
-    }, ue = {
-        OK: `OK`,
-        CANCEL: `Batal`,
-        CONFIRM: `OK`
-    }, de = {
-        OK: `OK`,
-        CANCEL: `Annulla`,
-        CONFIRM: `Conferma`
-    }, fe = {
-        OK: `OK`,
-        CANCEL: `キャンセル`,
-        CONFIRM: `OK`
-    }, pe = {
-        OK: `OK`,
-        CANCEL: `გაუქმება`,
-        CONFIRM: `დადასტურება`
-    }, me = {
-        OK: `OK`,
-        CANCEL: `취소`,
-        CONFIRM: `확인`
-    }, he = {
-        OK: `Gerai`,
-        CANCEL: `Atšaukti`,
-        CONFIRM: `Patvirtinti`
-    }, ge = {
-        OK: `Labi`,
-        CANCEL: `Atcelt`,
-        CONFIRM: `Apstiprināt`
-    }, _e = {
-        OK: `OK`,
-        CANCEL: `Annuleren`,
-        CONFIRM: `Accepteren`
-    }, ve = {
-        OK: `OK`,
-        CANCEL: `Avbryt`,
-        CONFIRM: `OK`
-    }, ye = {
-        OK: `OK`,
-        CANCEL: `Anuluj`,
-        CONFIRM: `Potwierdź`
-    }, g = {
-        OK: `OK`,
-        CANCEL: `Cancelar`,
-        CONFIRM: `Confirmar`
-    }, _ = {
-        OK: `OK`,
-        CANCEL: `Cancelar`,
-        CONFIRM: `Sim`
-    }, v = {
-        OK: `OK`,
-        CANCEL: `Отмена`,
-        CONFIRM: `Применить`
-    }, y = {
-        OK: `OK`,
-        CANCEL: `Zrušiť`,
-        CONFIRM: `Potvrdiť`
-    }, b = {
-        OK: `OK`,
-        CANCEL: `Prekliči`,
-        CONFIRM: `Potrdi`
-    }, x = {
-        OK: `OK`,
-        CANCEL: `Anulo`,
-        CONFIRM: `Prano`
-    }, S = {
-        OK: `OK`,
-        CANCEL: `Avbryt`,
-        CONFIRM: `OK`
-    }, C = {
-        OK: `Sawa`,
-        CANCEL: `Ghairi`,
-        CONFIRM: `Thibitisha`
-    }, w = {
-        OK: `சரி`,
-        CANCEL: `ரத்து செய்`,
-        CONFIRM: `உறுதி செய்`
-    }, T = {
-        OK: `ตกลง`,
-        CANCEL: `ยกเลิก`,
-        CONFIRM: `ยืนยัน`
-    }, E = {
-        OK: `Tamam`,
-        CANCEL: `İptal`,
-        CONFIRM: `Onayla`
-    }, D = {
-        OK: `OK`,
-        CANCEL: `Відміна`,
-        CONFIRM: `Прийняти`
-    }, O = {
-        OK: `OK`,
-        CANCEL: `Hủy bỏ`,
-        CONFIRM: `Xác nhận`
-    }, k = {
-        OK: `OK`,
-        CANCEL: `取消`,
-        CONFIRM: `确认`
-    }, A = {
-        OK: `OK`,
-        CANCEL: `取消`,
-        CONFIRM: `確認`
-    }, j = `6.0.6`, M = {
-        ar: l,
-        az: u,
-        bgBG: d,
-        cs: f,
-        da: p,
-        de: m,
-        el: h,
-        en: ee,
-        es: te,
-        et: ne,
-        eu: re,
-        fa: ie,
-        fi: ae,
-        fr: oe,
-        he: se,
-        hr: ce,
-        hu: le,
-        id: ue,
-        it: de,
-        ja: fe,
-        ka: pe,
-        ko: me,
-        lt: he,
-        lv: ge,
-        nl: _e,
-        no: ve,
-        pl: ye,
-        pt: g,
-        ptBR: _,
-        ru: v,
-        sk: y,
-        sl: b,
-        sq: x,
-        sv: S,
-        sw: C,
-        ta: w,
-        th: T,
-        tr: E,
-        uk: D,
-        vi: O,
-        zhCN: k,
-        zhTW: A
-    }, N = {
         dialog: `<div class="bootbox modal" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><div class="bootbox-body"></div></div></div></div></div>`,
         header: `<div class="modal-header"><h5 class="modal-title"></h5></div>`,
         footer: `<div class="modal-footer"></div>`,
@@ -247,7 +247,7 @@ var bootbox = function(e, t) {
             password: `<input class="bootbox-input bootbox-input-password form-control" autocomplete="off" type="password" />`,
             range: `<input class="bootbox-input bootbox-input-range form-control-range" autocomplete="off" type="range" />`
         }
-    }, P = {
+    }, d = {
         locale: `en`,
         backdrop: `static`,
         animate: !0,
@@ -267,13 +267,13 @@ var bootbox = function(e, t) {
         size: null,
         id: null
     };
-    function F(e) {
+    function f(e) {
         return /([01][0-9]|2[0-3]):[0-5][0-9]?:[0-5][0-9]/.test(e);
     }
-    function I(e) {
+    function p(e) {
         return /(\d{4})-(\d{2})-(\d{2})/.test(e);
     }
-    function L(e, t) {
+    function m(e, t) {
         if (typeof t == `string` && typeof e[t] == `function`) e[t](); else {
             let n = typeof t == `string` ? new Event(t, {
                 bubbles: !0
@@ -281,53 +281,23 @@ var bootbox = function(e, t) {
             e.dispatchEvent(n);
         }
     }
-    var be = j, R = M, z = N, B = P;
-    function xe(e) {
-        return R[H(e)];
-    }
-    function Se() {
-        return R;
-    }
-    function V(e, t) {
-        [ `OK`, `CANCEL`, `CONFIRM` ].forEach((e, n) => {
-            if (!t[e]) throw Error(`Please supply a translation for "${e}"`);
-        }), R[e] = {
-            OK: t.OK,
-            CANCEL: t.CANCEL,
-            CONFIRM: t.CONFIRM
-        };
-    }
-    function Ce(e) {
-        if (e !== `en`) delete R[e]; else throw Error(`"en" is used as the default and fallback locale and cannot be removed.`);
-    }
-    function we(e) {
-        return e &&= H(e), U(`locale`, e);
-    }
-    function H(e) {
+    var h = l, g = u, _ = d;
+    function v(e) {
         return e.replace(/[-_]/g, ``);
     }
-    function U(...e) {
+    function y(...e) {
         let t = {};
-        e.length === 2 ? t[e[0]] = e[1] : t = e[0], Object.assign(B, t);
+        e.length === 2 ? t[e[0]] = e[1] : t = e[0], Object.assign(_, t);
     }
-    function Te() {
-        document.querySelectorAll(`.bootbox`).forEach(e => {
-            let n = t.Modal.getInstance(e);
-            n && n.hide();
-        });
-    }
-    function Ee(e) {
-        return e || t;
-    }
-    function W(e) {
+    function b(e) {
         if (t.Modal === void 0) throw Error(`"bootstrap.Modal" is not defined; please double check you have included the Bootstrap JavaScript library. See https://getbootstrap.com/docs/5.3/getting-started/introduction/ for more details.`);
-        e = Pe(e);
-        let n = Q(z.dialog), r = n.querySelector(`.modal-dialog`), i = n.querySelector(`.modal-body`), a = Q(z.header), o = Q(z.footer), s = e.buttons;
+        e = k(e);
+        let n = P(g.dialog), r = n.querySelector(`.modal-dialog`), i = n.querySelector(`.modal-body`), a = P(g.header), o = P(g.footer), s = e.buttons;
         e.messageForm ? i.querySelector(`.bootbox-body`).append(e.messageForm) : typeof e.message == `string` ? i.querySelector(`.bootbox-body`).innerHTML = e.message : i.querySelector(`.bootbox-body`).append(e.message);
         let c = {};
-        if (typeof e.onEscape == `function` && (c.onEscape = e.onEscape), X(e.buttons) > 0) {
+        if (typeof e.onEscape == `function` && (c.onEscape = e.onEscape), j(e.buttons) > 0) {
             for (let [ e, t ] of Object.entries(s)) {
-                let n = Q(z.button);
+                let n = P(g.button);
                 switch (n.dataset.bbHandler = e, t.className.split(` `).forEach(e => {
                     n.classList.add(e);
                 }), e) {
@@ -364,7 +334,7 @@ var bootbox = function(e, t) {
         if (e.scrollable && r.classList.add(`modal-dialog-scrollable`), e.title || e.closeButton) {
             if (e.title ? a.querySelector(`.modal-title`).innerHTML = e.title : a.classList.add(`border-0`), 
             e.closeButton) {
-                let e = Q(z.closeButton);
+                let e = P(g.closeButton);
                 a.append(e);
             }
             i.before(a);
@@ -373,31 +343,35 @@ var bootbox = function(e, t) {
             e.target === n && n.remove();
         }, {
             once: !0
-        }), e.onHide) if (typeof e.onHide == `function`) n.addEventListener(`hide.bs.modal`, e.onHide); else throw Error(`Argument supplied to "onHide" must be a function`);
-        if (e.onHidden) if (typeof e.onHidden == `function`) n.addEventListener(`hidden.bs.modal`, e.onHidden); else throw Error(`Argument supplied to "onHidden" must be a function`);
-        if (e.onShow) if (typeof e.onShow == `function`) $(n, `show.bs.modal`, e.onShow); else throw Error(`Argument supplied to "onShow" must be a function`);
-        if (n.addEventListener(`shown.bs.modal`, Y), e.onShown) if (typeof e.onShown == `function`) $(n, `shown.bs.modal`, e.onShown); else throw Error(`Argument supplied to "onShown" must be a function`);
+        }), e.onHide) {
+            if (typeof e.onHide == `function`) n.addEventListener(`hide.bs.modal`, e.onHide); else throw Error(`Argument supplied to "onHide" must be a function`);
+        }
+        if (e.onHidden) {
+            if (typeof e.onHidden == `function`) n.addEventListener(`hidden.bs.modal`, e.onHidden); else throw Error(`Argument supplied to "onHidden" must be a function`);
+        }
+        if (e.onShow) {
+            if (typeof e.onShow == `function`) F(n, `show.bs.modal`, e.onShow); else throw Error(`Argument supplied to "onShow" must be a function`);
+        }
+        if (n.addEventListener(`shown.bs.modal`, A), e.onShown) {
+            if (typeof e.onShown == `function`) F(n, `shown.bs.modal`, e.onShown); else throw Error(`Argument supplied to "onShown" must be a function`);
+        }
         if (e.backdrop === !0) {
             let e = !1;
-            $(n, `mousedown`, t => {
+            F(n, `mousedown`, t => {
                 t.stopPropagation(), e = !0;
-            }, `.modal-content`), $(n, `click`, t => {
-                e || t.target !== t.currentTarget || L(n, `escape.close.bb`);
+            }, `.modal-content`), F(n, `click`, t => {
+                e || t.target !== t.currentTarget || m(n, `escape.close.bb`);
             });
         }
         n.addEventListener(`escape.close.bb`, e => {
-            c.onEscape && Z(e, n, c.onEscape);
+            c.onEscape && M(e, n, c.onEscape);
         }), n.addEventListener(`click`, e => {
-            if (e.target.closest(`.bootbox-close-button`)) {
-                Z(e, n, c.onEscape);
-                return;
-            }
-            if (e.target.nodeName.toLowerCase() === `button` && !e.target.classList.contains(`disabled`)) {
+            if (e.target.closest(`.bootbox-close-button`)) M(e, n, c.onEscape); else if (e.target.nodeName.toLowerCase() === `button` && !e.target.classList.contains(`disabled`)) {
                 let t = e.target.dataset.bbHandler;
-                t !== void 0 && Z(e, n, c[t]);
+                t !== void 0 && M(e, n, c[t]);
             }
         }), n.addEventListener(`keyup`, e => {
-            (e.which === 27 || e.detail.which === 27) && L(n, `escape.close.bb`);
+            (e.which === 27 || e.detail.which === 27) && m(n, `escape.close.bb`);
         }), typeof e.container == `object` ? e.container.append(n) : document.querySelector(e.container)?.append(n);
         let l = new t.Modal(n, {
             backdrop: e.backdrop !== !1 && `static`,
@@ -410,36 +384,179 @@ var bootbox = function(e, t) {
             _options: e
         };
     }
-    function De(...e) {
-        let t = K(`alert`, [ `ok` ], [ `message`, `callback` ], e);
+    function x(...e) {
+        let t = {}, n = !1, r = 0, i = e.length;
+        Object.prototype.toString.call(e[0]) === `[object Boolean]` && (n = e[0], 
+        r++);
+        let a = e => {
+            for (let r in e) Object.prototype.hasOwnProperty.call(e, r) && (n && Object.prototype.toString.call(e[r]) === `[object Object]` ? t[r] = x(!0, t[r], e[r]) : t[r] = e[r]);
+        };
+        for (;r < i; r++) a(e[r]);
+        return t;
+    }
+    function S(e, t) {
+        let n = e.length, r = {};
+        if (n < 1 || n > 2) throw Error(`Invalid argument length`);
+        return n === 2 || typeof e[0] == `string` ? (r[t[0]] = e[0], r[t[1]] = e[1]) : r = e[0], 
+        r;
+    }
+    function C(e, t, n) {
+        return x({}, e, S(t, n));
+    }
+    function w(e, t, n, r) {
+        let i;
+        return r && r[0] && (i = r[0].locale || _.locale, r[0].swapButtonOrder || _.swapButtonOrder) && (t = t.reverse()), 
+        T(C({
+            className: `bootbox-${e}`,
+            buttons: E(t, i),
+            show: !0,
+            closeButton: !0,
+            animate: !0,
+            locale: `en`,
+            swapButtonOrder: !1,
+            scrollable: !1,
+            reusable: !1,
+            centerVertical: !1
+        }, r, n), t);
+    }
+    function T(e, t) {
+        let n = {};
+        for (let [ e, r ] of Object.entries(t)) n[r] = !0;
+        for (let [ r ] of Object.entries(e.buttons)) if (n[r] === void 0) throw Error(`button key "${r}" is not allowed (options are ${t.join(` `)})`);
+        return e;
+    }
+    function E(e, t) {
+        let n = {};
+        for (let r = 0, i = e.length; r < i; r++) {
+            let i = e[r], a = i.toLowerCase();
+            n[a] = {
+                label: O(i.toUpperCase(), t),
+                className: ``
+            };
+        }
+        return n;
+    }
+    function D(e, t) {
+        return {
+            label: O(e.toUpperCase(), t),
+            className: ``
+        };
+    }
+    function O(e, t) {
+        let n = h[t];
+        return n ? n[e] : h.en[e];
+    }
+    function k(e) {
+        let t, n;
+        if (!e.message && !e.messageForm) throw Error(`"message" option must not be null or an empty string.`);
+        (e = Object.assign({}, _, e)).backdrop ? e.backdrop = typeof e.backdrop == `string` && e.backdrop.toLowerCase() === `static` ? `static` : !0 : e.backdrop = e.backdrop === !1 || e.backdrop === 0 ? !1 : `static`, 
+        e.buttons || (e.buttons = {}), t = e.buttons, n = j(t);
+        let r = 0;
+        for (let [ i, a ] of Object.entries(t)) {
+            if (typeof a == `function` && (a = t[i] = {
+                callback: a,
+                label: ``,
+                className: ``
+            }), Object.prototype.toString.call(a).replace(/^\[object (.+)\]$/, `$1`).toLowerCase() !== `object`) throw Error(`button with key "${i}" must be an object`);
+            if (a.label || (a.label = i), !a.className) {
+                let t = !1;
+                t = e.swapButtonOrder ? r === 0 : r === n - 1, n <= 2 && t ? a.className = `btn-primary` : a.className = `btn-secondary`;
+            }
+            r++;
+        }
+        return e;
+    }
+    function A(e) {
+        let t = e.currentTarget.querySelector(`.bootbox-accept`);
+        t && m(t, `focus`);
+    }
+    function j(e) {
+        return Object.keys(e).length;
+    }
+    function M(e, n, r) {
+        e.stopPropagation(), e.preventDefault(), (typeof r != `function` || r.call(n, e) !== !1) && n && t.Modal.getInstance(n)?.hide();
+    }
+    function N(e, t, n) {
+        let r = !1, i = !0, a = !0;
+        if (e === `date`) t !== void 0 && !(i = p(t)) ? console.warn(`Invalid "min" date format for input type "date".`) : n !== void 0 && !(a = p(n)) && console.warn(`Invalid "max" date format for input type "date".`); else if (e === `time`) {
+            if (t !== void 0 && !(i = f(t))) throw Error(`"min" is not a valid time.`);
+            if (n !== void 0 && !(a = f(n))) throw Error(`"max" is not a valid time.`);
+        } else {
+            if (t !== void 0 && isNaN(Number(t))) throw i = !1, Error(`"min" must be a valid number.`);
+            if (n !== void 0 && isNaN(Number(n))) throw a = !1, Error(`"max" must be a valid number.`);
+        }
+        if (i && a) {
+            if (typeof t == `number` && typeof n == `number` && n < t || typeof t == `string` && typeof n == `string` && n < t) throw Error(`"max" must be greater than or equal to "min".`);
+            r = !0;
+        }
+        return r;
+    }
+    function P(e) {
+        let t = document.createElement(`template`);
+        return t.innerHTML = e.trim(), t.content.children[0];
+    }
+    function F(e, t, n, r) {
+        if (r) {
+            let i = e => {
+                if (!e.target) return;
+                let t = e.target.closest(r);
+                t && n.call(t, e);
+            };
+            return e.addEventListener(t, i), i;
+        }
+        {
+            let r = t => {
+                n.call(e, t);
+            };
+            return e.addEventListener(t, r), r;
+        }
+    }
+    return e.VERSION = `6.0.9`, e.addLocale = function(e, t) {
+        [ `OK`, `CANCEL`, `CONFIRM` ].forEach((e, n) => {
+            if (!t[e]) throw Error(`Please supply a translation for "${e}"`);
+        }), h[e] = {
+            OK: t.OK,
+            CANCEL: t.CANCEL,
+            CONFIRM: t.CONFIRM
+        };
+    }, e.alert = function(...e) {
+        let t = w(`alert`, [ `ok` ], [ `message`, `callback` ], e);
         if (t.callback && typeof t.callback != `function`) throw Error(`alert requires the "callback" property to be a function when provided`);
         return t.buttons.ok.callback = t.onEscape = function() {
             return typeof t.callback != `function` || t.callback.call(this);
-        }, W(t);
-    }
-    function Oe(...e) {
+        }, b(t);
+    }, e.confirm = function(...e) {
         let t;
-        if (t = K(`confirm`, [ `cancel`, `confirm` ], [ `message`, `callback` ], e), 
-        typeof t.callback != `function`) throw Error(`confirm requires a callback`);
+        if (typeof (t = w(`confirm`, [ `cancel`, `confirm` ], [ `message`, `callback` ], e)).callback != `function`) throw Error(`confirm requires a callback`);
         let n = t.buttons.cancel, r = t.buttons.confirm;
-        return r ||= (t.buttons.confirm = q(`confirm`, t.locale), t.buttons.confirm), 
-        n ||= (t.buttons.cancel = q(`cancel`, t.locale), t.buttons.cancel), n.callback = t.onEscape = function() {
+        return r ||= (t.buttons.confirm = D(`confirm`, t.locale), t.buttons.confirm), 
+        n ||= (t.buttons.cancel = D(`cancel`, t.locale), t.buttons.cancel), n.callback = t.onEscape = function() {
             return t.callback?.call(this, null);
         }, r.callback = function() {
             return t.callback?.call(this, !0);
-        }, t.buttons.cancel = n, t.buttons.confirm = r, W(t);
-    }
-    function ke(...e) {
+        }, t.buttons.cancel = n, t.buttons.confirm = r, b(t);
+    }, e.dialog = b, e.getAllLocales = function() {
+        return h;
+    }, e.getLocale = function(e) {
+        return h[v(e)];
+    }, e.hideAll = function() {
+        document.querySelectorAll(`.bootbox`).forEach(e => {
+            let n = t.Modal.getInstance(e);
+            n && n.hide();
+        });
+    }, e.init = function(e) {
+        return e || t;
+    }, e.prompt = function(...e) {
         let t, n, r, i, a, o;
-        r = Q(z.form), t = K(`prompt`, [ `cancel`, `confirm` ], [ `title`, `callback` ], e), 
-        t.value || (t.value = B.value), t.inputType || (t.inputType = B.inputType), 
-        a = t.show === void 0 ? B.show : t.show, t.show = !1;
+        r = P(g.form), (t = w(`prompt`, [ `cancel`, `confirm` ], [ `title`, `callback` ], e)).value || (t.value = _.value), 
+        t.inputType || (t.inputType = _.inputType), a = t.show === void 0 ? _.show : t.show, 
+        t.show = !1;
         var s = t.buttons.cancel;
-        s ||= (t.buttons.cancel = q(`cancel`, t.locale), t.buttons.cancel), s.callback = t.onEscape = function() {
+        s ||= (t.buttons.cancel = D(`cancel`, t.locale), t.buttons.cancel), s.callback = t.onEscape = function() {
             return t.callback?.call(this, null);
         }, t.buttons.cancel = s;
         var c = t.buttons.confirm;
-        if (c ||= (t.buttons.confirm = q(`confirm`, t.locale), t.buttons.confirm), 
+        if (c ||= (t.buttons.confirm = D(`confirm`, t.locale), t.buttons.confirm), 
         c.callback = function() {
             let e;
             if (r.classList.add(`was-validated`), t.inputType === `checkbox`) {
@@ -454,10 +571,10 @@ var bootbox = function(e, t) {
             return t.callback?.call(this, e);
         }, t.buttons.confirm = c, !t.title) throw Error(`prompt requires a title`);
         if (typeof t.callback != `function`) throw Error(`prompt requires a callback`);
-        var l = z.inputs;
+        var l = g.inputs;
         if (!l[t.inputType]) throw Error(`Invalid prompt type`);
-        switch (i = Q(l[t.inputType]), t.inputType !== `textarea` && i.addEventListener(`keydown`, function(e) {
-            e.key === `Enter` && (e.preventDefault(), L(n.querySelector(`.bootbox-accept`), `click`));
+        switch (i = P(l[t.inputType]), t.inputType !== `textarea` && i.addEventListener(`keydown`, function(e) {
+            e.key === `Enter` && (e.preventDefault(), m(n.querySelector(`.bootbox-accept`), `click`));
         }), t.inputType) {
           case `text`:
           case `textarea`:
@@ -474,8 +591,10 @@ var bootbox = function(e, t) {
           case `range`:
             if (i.value = t.value.toString(), t.placeholder && i.setAttribute(`placeholder`, t.placeholder), 
             t.pattern ? i.setAttribute(`pattern`, t.pattern) : t.inputType === `date` ? i.setAttribute(`pattern`, `\\d{4}-\\d{2}-\\d{2}`) : t.inputType === `time` && i.setAttribute(`pattern`, `\\d{2}:\\d{2}`), 
-            t.required && (i.required = !0), t.step) if (typeof t.step == `string` && (t.step === `any` || parseFloat(t.step) > 0)) i.setAttribute(`step`, t.step); else if (typeof t.step == `number` && !isNaN(t.step) && t.step > 0) i.setAttribute(`step`, t.step.toString()); else throw Error(`"step" must be a valid positive number or the value "any". See https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-step for more information.`);
-            Fe(t.inputType, t.min, t.max) && (t.min !== void 0 && i.setAttribute(`min`, t.min.toString()), 
+            t.required && (i.required = !0), t.step) {
+                if (typeof t.step == `string` && (t.step === `any` || parseFloat(t.step) > 0)) i.setAttribute(`step`, t.step); else if (typeof t.step == `number` && !isNaN(t.step) && t.step > 0) i.setAttribute(`step`, t.step.toString()); else throw Error(`"step" must be a valid positive number or the value "any". See https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-step for more information.`);
+            }
+            N(t.inputType, t.min, t.max) && (t.min !== void 0 && i.setAttribute(`min`, t.min.toString()), 
             t.max !== void 0 && i.setAttribute(`max`, t.max.toString()));
             break;
 
@@ -489,14 +608,14 @@ var bootbox = function(e, t) {
                 if (e.value === void 0 || e.text === void 0) throw Error(`each option needs a "value" property and a "text" property`);
                 if (e.group) {
                     if (!u[e.group]) {
-                        var d = Q(`<optgroup />`);
+                        var d = P(`<optgroup />`);
                         d.setAttribute(`label`, e.group), u[e.group] = {
                             Content: d
                         };
                     }
                     t = u[e.group].Content;
                 }
-                let n = Q(z.option);
+                let n = P(g.option);
                 n.setAttribute(`value`, e.value), n.textContent = e.text, t.append(n);
             }
             for (let [ e, t ] of Object.entries(u)) i.append(t.Content);
@@ -505,12 +624,13 @@ var bootbox = function(e, t) {
 
           case `checkbox`:
             var f = Array.isArray(t.value) ? t.value : [ t.value ];
-            if (o = t.inputOptions || [], !o.length) throw Error(`prompt with "inputType" set to "checkbox" requires at least one option`);
-            i = Q(`<div class="bootbox-checkbox-list"></div>`);
+            if (!(o = t.inputOptions || []).length) throw Error(`prompt with "inputType" set to "checkbox" requires at least one option`);
+            i = P(`<div class="bootbox-checkbox-list"></div>`);
             for (let [ e, n ] of Object.entries(o)) {
                 if (n.value === void 0 || n.text === void 0) throw Error(`each option needs a "value" property and a "text" property`);
-                let e = Q(z.inputs[t.inputType]);
-                e.querySelector(`input`)?.setAttribute(`value`, n.value), e.querySelector(`label`)?.append(`\n${n.text}`);
+                let e = P(g.inputs[t.inputType]);
+                e.querySelector(`input`)?.setAttribute(`value`, n.value), e.querySelector(`label`)?.append(`
+${n.text}`);
                 for (let [ t, r ] of Object.entries(f)) r === n.value && e.querySelector(`input`)?.setAttribute(`checked`, `true`);
                 i.append(e);
             }
@@ -518,14 +638,14 @@ var bootbox = function(e, t) {
 
           case `radio`:
             if (t.value !== void 0 && Array.isArray(t.value)) throw Error(`prompt with "inputType" set to "radio" requires a single, non-array value for "value"`);
-            if (o = t.inputOptions || [], !o.length) throw Error(`prompt with "inputType" set to "radio" requires at least one option`);
-            i = Q(`<div class="bootbox-radiobutton-list"></div>`);
+            if (!(o = t.inputOptions || []).length) throw Error(`prompt with "inputType" set to "radio" requires at least one option`);
+            i = P(`<div class="bootbox-radiobutton-list"></div>`);
             var p = !0;
             for (let [ e, n ] of Object.entries(o)) {
                 if (n.value === void 0 || n.text === void 0) throw Error(`each option needs a "value" property and a "text" property`);
-                let e = Q(z.inputs[t.inputType]);
-                e.querySelector(`input`)?.setAttribute(`value`, n.value), e.querySelector(`label`)?.append(`\n${n.text}`), 
-                t.value !== void 0 && n.value === t.value && (e.querySelector(`input`).checked = !0, 
+                let e = P(g.inputs[t.inputType]);
+                e.querySelector(`input`)?.setAttribute(`value`, n.value), e.querySelector(`label`)?.append(`
+${n.text}`), t.value !== void 0 && n.value === t.value && (e.querySelector(`input`).checked = !0, 
                 p = !1), i.append(e);
             }
             p && i.querySelector(`input[type="radio"]`)?.setAttribute(`checked`, `true`);
@@ -534,451 +654,402 @@ var bootbox = function(e, t) {
             e.preventDefault(), e.stopPropagation(), r.classList.remove(`was-validated`), 
             n.querySelector(`.bootbox-accept`)?.click();
         }), t.message && t.message.trim() !== ``) {
-            let e = Q(z.promptMessage).innerHTML = t.message;
-            r.prepend(e), t.messageForm = r;
+            let e = P(g.promptMessage);
+            e.innerHTML = t.message, r.prepend(e), t.messageForm = r;
         } else t.messageForm = r;
-        let m = W(t);
-        n = m._element, n.removeEventListener(`shown.bs.modal`, Y), n.addEventListener(`shown.bs.modal`, () => {
+        let h = b(t);
+        (n = h._element).removeEventListener(`shown.bs.modal`, A), n.addEventListener(`shown.bs.modal`, () => {
             i.focus();
         });
-        let h = m._modal;
-        return a === !0 && h.show(), m;
-    }
-    function G(...e) {
-        let t = {}, n = !1, r = 0, i = e.length;
-        Object.prototype.toString.call(e[0]) === `[object Boolean]` && (n = e[0], 
-        r++);
-        let a = e => {
-            for (let r in e) Object.prototype.hasOwnProperty.call(e, r) && (n && Object.prototype.toString.call(e[r]) === `[object Object]` ? t[r] = G(!0, t[r], e[r]) : t[r] = e[r]);
-        };
-        for (;r < i; r++) {
-            let t = e[r];
-            a(t);
-        }
-        return t;
-    }
-    function Ae(e, t) {
-        let n = e.length, r = {};
-        if (n < 1 || n > 2) throw Error(`Invalid argument length`);
-        return n === 2 || typeof e[0] == `string` ? (r[t[0]] = e[0], r[t[1]] = e[1]) : r = e[0], 
-        r;
-    }
-    function je(e, t, n) {
-        return G({}, e, Ae(t, n));
-    }
-    function K(e, t, n, r) {
-        let i;
-        return r && r[0] && (i = r[0].locale || B.locale, (r[0].swapButtonOrder || B.swapButtonOrder) && (t = t.reverse())), 
-        Me(je({
-            className: `bootbox-${e}`,
-            buttons: Ne(t, i),
-            show: !0,
-            closeButton: !0,
-            animate: !0,
-            locale: `en`,
-            swapButtonOrder: !1,
-            scrollable: !1,
-            reusable: !1,
-            centerVertical: !1
-        }, r, n), t);
-    }
-    function Me(e, t) {
-        let n = {};
-        for (let [ e, r ] of Object.entries(t)) n[r] = !0;
-        for (let [ r ] of Object.entries(e.buttons)) if (n[r] === void 0) throw Error(`button key "${r}" is not allowed (options are ${t.join(` `)})`);
-        return e;
-    }
-    function Ne(e, t) {
-        let n = {};
-        for (let r = 0, i = e.length; r < i; r++) {
-            let i = e[r], a = i.toLowerCase();
-            n[a] = {
-                label: J(i.toUpperCase(), t),
-                className: ``
-            };
-        }
-        return n;
-    }
-    function q(e, t) {
-        return {
-            label: J(e.toUpperCase(), t),
-            className: ``
-        };
-    }
-    function J(e, t) {
-        let n = R[t];
-        return n ? n[e] : R.en[e];
-    }
-    function Pe(e) {
-        let t, n;
-        if (!e.message && !e.messageForm) throw Error(`"message" option must not be null or an empty string.`);
-        e = Object.assign({}, B, e), e.backdrop ? e.backdrop = typeof e.backdrop == `string` && e.backdrop.toLowerCase() === `static` ? `static` : !0 : e.backdrop = e.backdrop === !1 || e.backdrop === 0 ? !1 : `static`, 
-        e.buttons || (e.buttons = {}), t = e.buttons, n = X(t);
-        let r = 0;
-        for (let [ i, a ] of Object.entries(t)) {
-            if (typeof a == `function` && (a = t[i] = {
-                callback: a,
-                label: ``,
-                className: ``
-            }), Object.prototype.toString.call(a).replace(/^\[object (.+)\]$/, `$1`).toLowerCase() !== `object`) throw Error(`button with key "${i}" must be an object`);
-            if (a.label || (a.label = i), !a.className) {
-                let t = !1;
-                t = e.swapButtonOrder ? r === 0 : r === n - 1, n <= 2 && t ? a.className = `btn-primary` : a.className = `btn-secondary`;
-            }
-            r++;
-        }
-        return e;
-    }
-    function Y(e) {
-        let t = e?.data?.dialog?.querySelector(`.bootbox-accept`);
-        t && L(t, `focus`);
-    }
-    function X(e) {
-        return Object.keys(e).length;
-    }
-    function Z(e, n, r) {
-        e.stopPropagation(), e.preventDefault(), (typeof r != `function` || r.call(n, e) !== !1) && n && t.Modal.getInstance(n)?.hide();
-    }
-    function Fe(e, t, n) {
-        let r = !1, i = !0, a = !0;
-        if (e === `date`) t !== void 0 && !(i = I(t)) ? console.warn(`Invalid "min" date format for input type "date".`) : n !== void 0 && !(a = I(n)) && console.warn(`Invalid "max" date format for input type "date".`); else if (e === `time`) {
-            if (t !== void 0 && !(i = F(t))) throw Error(`"min" is not a valid time.`);
-            if (n !== void 0 && !(a = F(n))) throw Error(`"max" is not a valid time.`);
-        } else {
-            if (t !== void 0 && isNaN(Number(t))) throw i = !1, Error(`"min" must be a valid number.`);
-            if (n !== void 0 && isNaN(Number(n))) throw a = !1, Error(`"max" must be a valid number.`);
-        }
-        if (i && a) {
-            if (typeof t == `number` && typeof n == `number` && n < t || typeof t == `string` && typeof n == `string` && n < t) throw Error(`"max" must be greater than or equal to "min".`);
-            r = !0;
-        }
-        return r;
-    }
-    function Q(e) {
-        let t = document.createElement(`template`);
-        return t.innerHTML = e.trim(), t.content.children[0];
-    }
-    function $(e, t, n, r) {
-        if (r) {
-            let i = e => {
-                if (!e.target) return;
-                let t = e.target.closest(r);
-                t && n.call(t, e);
-            };
-            return e.addEventListener(t, i), i;
-        }
-        {
-            let r = t => {
-                n.call(e, t);
-            };
-            return e.addEventListener(t, r), r;
-        }
-    }
-    return e.VERSION = be, e.addLocale = V, e.alert = De, e.confirm = Oe, e.dialog = W, 
-    e.getAllLocales = Se, e.getLocale = xe, e.hideAll = Te, e.init = Ee, e.prompt = ke, 
-    e.removeLocale = Ce, e.setDefaults = U, e.setLocale = we, e;
+        let v = h._modal;
+        return a === !0 && v.show(), h;
+    }, e.removeLocale = function(e) {
+        if (e !== `en`) delete h[e]; else throw Error(`"en" is used as the default and fallback locale and cannot be removed.`);
+    }, e.setDefaults = y, e.setLocale = function(e) {
+        return e &&= v(e), y(`locale`, e);
+    }, e;
 }({}, bootstrap);
 
-var Notify = function(c) {
-    "use strict";
-    var $ = Object.defineProperty;
-    var S = (c, o, d) => o in c ? $(c, o, {
-        enumerable: !0,
-        configurable: !0,
-        writable: !0,
-        value: d
-    }) : c[o] = d;
-    var m = (c, o, d) => S(c, typeof o != "symbol" ? o + "" : o, d);
-    var o = document.createElement("style");
-    o.textContent = `.animated{-webkit-animation-duration:1s;animation-duration:1s;-webkit-animation-fill-mode:both;animation-fill-mode:both}@media (print),(prefers-reduced-motion: reduce){.animated{-webkit-animation-duration:1ms!important;animation-duration:1ms!important;-webkit-transition-duration:1ms!important;transition-duration:1ms!important;-webkit-animation-iteration-count:1!important;animation-iteration-count:1!important}}@-webkit-keyframes fadeInDown{0%{opacity:0;-webkit-transform:translate3d(0,-100%,0);transform:translate3d(0,-100%,0)}to{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translateZ(0)}}@keyframes fadeInDown{0%{opacity:0;-webkit-transform:translate3d(0,-100%,0);transform:translate3d(0,-100%,0)}to{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translateZ(0)}}.fadeInDown{-webkit-animation-name:fadeInDown;animation-name:fadeInDown}@-webkit-keyframes fadeOutUp{0%{opacity:1}to{opacity:0;-webkit-transform:translate3d(0,-100%,0);transform:translate3d(0,-100%,0)}}@keyframes fadeOutUp{0%{opacity:1}to{opacity:0;-webkit-transform:translate3d(0,-100%,0);transform:translate3d(0,-100%,0)}}.fadeOutUp{-webkit-animation-name:fadeOutUp;animation-name:fadeOutUp}
-/*$vite$:1*/`, document.head.appendChild(o);
-    function d(n) {
-        const t = Object.create(null, {
-            [Symbol.toStringTag]: {
-                value: "Module"
-            }
-        });
-        if (n) {
-            for (const e in n) if (e !== "default") {
-                const s = Object.getOwnPropertyDescriptor(n, e);
-                Object.defineProperty(t, e, s.get ? s : {
-                    enumerable: !0,
-                    get: () => n[e]
-                });
-            }
-        }
-        return t.default = n, Object.freeze(t);
+var Notify = function(e) {
+    var t = Object.create, n = Object.defineProperty, r = Object.getOwnPropertyDescriptor, i = Object.getOwnPropertyNames, a = Object.getPrototypeOf, o = Object.prototype.hasOwnProperty, s = (e, t, a, s) => {
+        if (t && typeof t == `object` || typeof t == `function`) for (let c of i(t)) !o.call(e, c) && c !== a && (s = r(t, c), 
+        n(e, c, {
+            get: s && s.get && !s.configurable ? s.get : () => t[c],
+            enumerable: !s || s.enumerable
+        }));
+        return e;
+    };
+    e = ((e, r, i) => (i = e == null ? {} : t(a(e)), s(n(i, `default`, {
+        value: e,
+        enumerable: !0
+    }), e)))(e, 1);
+    var c = `.animated{animation-duration:1s;animation-fill-mode:both}@media (print),(prefers-reduced-motion:reduce){.animated{transition-duration:1ms!important;animation-duration:1ms!important;animation-iteration-count:1!important}}@keyframes fadeInDown{0%{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translate(0,0)}}.fadeInDown{animation-name:fadeInDown}@keyframes fadeOutUp{0%{opacity:1}to{opacity:0;transform:translateY(-100%)}}.fadeOutUp{animation-name:fadeOutUp}`, l = new WeakMap(), u = function(e) {
+        return e.Toast ?? e.default.Toast;
+    }(e);
+    function d() {
+        if (document.querySelector(`style[data-notify-styles]`)) return;
+        let e = document.createElement(`style`);
+        e.dataset.notifyStyles = ``, e.textContent = c, document.head.prepend(e);
     }
-    const w = d(c);
-    class v {
-        constructor(t, e) {
-            m(this, "$ele", document.createElement("div"));
-            m(this, "settings");
-            m(this, "_defaults");
-            m(this, "animations");
-            m(this, "notify");
-            const s = {
-                element: "body",
-                type: "info",
+    function f(e) {
+        return (e ?? ``).split(/\s+/).filter(Boolean);
+    }
+    function p(e) {
+        let t = getComputedStyle(e), n = e => e.split(`,`).map(e => parseFloat(e) || 0), r = (t.animationName || `none`).split(`,`).map(e => e.trim()), i = n(t.animationDuration), a = n(t.animationDelay), o = t.animationIterationCount.split(`,`).map(e => parseFloat(e));
+        return Math.max(...r.map((e, t) => {
+            if (e === `none`) return 0;
+            let n = o[t % o.length];
+            return (a[t % a.length] + i[t % i.length] * (Number.isFinite(n) ? n : 1)) * 1e3;
+        }));
+    }
+    function m(e) {
+        return Object.prototype.toString.call(e) === `[object Object]`;
+    }
+    function h(...e) {
+        let t = {};
+        for (let n of e) for (let [ e, r ] of Object.entries(n ?? {})) r === void 0 || r === null && m(t[e]) || (t[e] = m(r) ? h(m(t[e]) ? t[e] : {}, r) : r);
+        return t;
+    }
+    return class {
+        $ele = document.createElement(`div`);
+        settings;
+        _defaults;
+        animations;
+        notify;
+        toast;
+        timeout;
+        remaining = 0;
+        hovered = !1;
+        focused = !1;
+        closing = !1;
+        constructor(e, t) {
+            let n = {
+                element: `body`,
+                type: `info`,
                 allow_dismiss: !0,
                 allow_duplicates: !0,
                 newest_on_top: !0,
                 showProgressbar: !1,
                 placement: {
-                    from: "top",
-                    align: "right"
+                    from: `top`,
+                    align: `right`
                 },
                 delay: 5e3,
                 timer: 1e3,
-                mouse_over: "pause",
+                mouse_over: `pause`,
                 animate: {
-                    enter: "animated fadeInDown",
-                    exit: "animated fadeOutUp"
+                    enter: `animated fadeInDown`,
+                    exit: `animated fadeOutUp`
                 },
-                onShow: void 0,
+                onShow: null,
                 onShown: null,
-                onClose: void 0,
+                onClose: null,
                 onClosed: null,
                 onClick: null,
-                icon_type: "class",
+                icon_type: `class`,
                 offset: {
                     x: 0,
                     y: 0
                 },
-                template: [ '<div data-notify="container" class="toast fade m-3" role="alert" aria-live="assertive" aria-atomic="true">', '<div class="toast-header">', '<span data-notify="icon" class="me-2 text-{0}"></span>', '<strong class="me-auto fw-bold" data-notify="title">{1}</strong>', '<button type="button" class="ms-2 mb-1 btn-close" data-bs-dismiss="toast" data-notify="dismiss" aria-label="Close">', "</button>", "</div>", '<div class="toast-body" data-notify="message">', "{2}", '<div class="progress" role="progressbar" data-notify="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">', '<div class="progress-bar bg-{0}" style="width: 0%;"></div>', "</div>", "</div>" ].join("")
-            };
-            this.settings = s;
-            const i = {
+                template: `<div data-notify="container" class="toast fade m-3" role="alert" aria-live="assertive" aria-atomic="true"><div class="toast-header"><span data-notify="icon" class="me-2 text-{0}"></span><strong class="me-auto fw-bold" data-notify="title">{1}</strong><button type="button" class="ms-2 mb-1 btn-close" data-bs-dismiss="toast" data-notify="dismiss" aria-label="Close"></button></div><div class="toast-body" data-notify="message">{2}<div class="progress" role="progressbar" data-notify="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-{0}" style="width: 0%;"></div></div></div>`
+            }, r = {
                 content: {
-                    message: typeof t == "object" ? t.message : t,
-                    title: typeof t == "object" && t.title ? t.title : "",
-                    icon: typeof t == "object" && t.icon ? t.icon : ""
+                    message: (typeof e == `object` ? e.message : e) ?? ``,
+                    title: typeof e == `object` && e.title ? e.title : ``,
+                    icon: typeof e == `object` && e.icon ? e.icon : ``
                 }
             };
-            e = f({}, i, e), this.settings = f({}, s, e), this._defaults = s, this.animations = {
-                start: "webkitAnimationStart oanimationstart MSAnimationStart animationstart",
-                end: "webkitAnimationEnd oanimationend MSAnimationEnd animationend"
-            }, typeof this.settings.offset == "number" && (this.settings.offset = {
+            this.settings = h(n, r, t), this._defaults = n, this.settings.delay = Number(this.settings.delay) || 0, 
+            this.settings.timer = Number(this.settings.timer), this.settings.timer > 0 || (this.settings.timer = n.timer), 
+            this.animations = {
+                start: `webkitAnimationStart oanimationstart MSAnimationStart animationstart`,
+                end: `webkitAnimationEnd oanimationend MSAnimationEnd animationend`
+            }, typeof this.settings.offset == `number` && (this.settings.offset = {
                 x: this.settings.offset,
                 y: this.settings.offset
-            }), (this.settings.allow_duplicates || !this.settings.allow_duplicates && !this.isDuplicateNotification(this)) && this.init();
+            }), (this.settings.allow_duplicates || !this.isDuplicateNotification(this)) && this.init();
         }
-        isDuplicateNotification(t) {
-            let e = !1;
-            return document.querySelectorAll('[data-notify="container"]').forEach(s => {
-                var h, u, y, p, g, b;
-                const i = ((h = s.querySelector('[data-notify="title"]')) == null ? void 0 : h.innerHTML.trim()) ?? "", r = ((u = s.querySelector('[data-notify="message"]')) == null ? void 0 : u.innerHTML.trim()) ?? "", a = i === ((p = (y = t.settings.content) == null ? void 0 : y.title) == null ? void 0 : p.trim()), l = r === ((b = (g = t.settings.content) == null ? void 0 : g.message) == null ? void 0 : b.trim());
-                return a && l && (e = !0), !e;
-            }), e;
+        isDuplicateNotification(e) {
+            let {
+                type: t,
+                content: n
+            } = e.settings;
+            return Array.from(document.querySelectorAll(`[data-notify="container"]`)).some(e => {
+                let r = l.get(e);
+                return r !== void 0 && !r.closing && r.settings.type === t && r.settings.content.title.trim() === n.title.trim() && r.settings.content.message.trim() === n.message.trim();
+            });
         }
         init() {
-            var t = this;
-            this.buildNotify(), this.settings.content && this.settings.content.icon && this.setIcon(this.settings.content.icon), 
-            this.placement(), this.bind(), this.notify = {
+            d(), this.buildNotify(), this.settings.content.icon && this.setIcon(this.settings.content.icon), 
+            l.set(this.$ele, this), this.notify = {
                 $ele: this.$ele,
-                close() {
-                    t.close();
-                }
-            };
+                close: () => this.close()
+            }, this.bind(), this.placement(), this.remaining = this.settings.delay, 
+            this.startTimer();
         }
-        update(t, e) {
-            const s = typeof t == "string" ? {
-                [t]: e
-            } : t;
-            for (const i in s) {
-                const r = this.$ele.querySelector(`[data-notify="${i}"]`);
-                r && (r.innerHTML = s[i]);
+        update(e, t) {
+            let n = typeof e == `string` ? {
+                [e]: t
+            } : e;
+            for (let [ e, t ] of Object.entries(n)) {
+                let n = String(t ?? ``);
+                switch (e) {
+                  case `type`:
+                    this.updateType(n);
+                    break;
+
+                  case `icon`:
+                    this.setIcon(n);
+                    break;
+
+                  case `progress`:
+                    this.updateProgress(Number(t));
+                    break;
+
+                  default:
+                    this.updateElement(e, n);
+                }
             }
         }
         buildNotify() {
-            const t = this.settings.content, e = document.createElement("div");
-            if (e.innerHTML = this.formatTemplate(this.settings.template, this.settings.type, t.title, t.message), 
-            this.$ele = e.firstChild, this.$ele.dataset.notifyPosition = `${this.settings.placement.from}-${this.settings.placement.align}`, 
+            let e = this.settings.content, t = document.createElement(`div`);
+            if (t.innerHTML = this.formatTemplate(this.settings.template, this.settings.type, e.title, e.message), 
+            this.$ele = t.firstElementChild, this.$ele.dataset.notifyPosition = `${this.settings.placement.from}-${this.settings.placement.align}`, 
             this.$ele.dataset.bsDelay = this.settings.delay.toString(), !this.settings.allow_dismiss) {
-                const s = this.$ele.querySelector('[data-notify="dismiss"]');
-                s && (s.style.display = "none");
+                let e = this.$ele.querySelector(`[data-notify="dismiss"]`);
+                e && (e.style.display = `none`);
             }
-            (this.settings.delay <= 0 && !this.settings.showProgressbar || !this.settings.showProgressbar) && this.$ele.querySelector('[data-notify="progressbar"]') && this.$ele.querySelector('[data-notify="progressbar"]').remove();
+            this.settings.showProgressbar || this.$ele.querySelector(`[data-notify="progressbar"]`)?.remove();
         }
-        setIcon(t) {
-            if (this.settings.icon_type && this.settings.icon_type.toLowerCase() === "class") this.$ele.querySelector('[data-notify="icon"]').className += ` ${t}`; else if (this.$ele.querySelector('[data-notify="icon"]').nodeName === "IMG") {
-                const e = this.$ele.querySelector('[data-notify="icon"]');
-                e.src = this.settings.content.icon, e.className = "me-2";
-            } else {
-                const e = document.createElement("img");
-                e.src = `${this.settings.content.icon}`, e.alt = "Notify Icon", 
-                e.className = "me-2", this.$ele.querySelector('[data-notify="icon"]').append(e);
+        setIcon(e) {
+            let t = this.$ele.querySelector(`[data-notify="icon"]`), n = this.settings.content.icon;
+            if (this.settings.content.icon = e, !t) return;
+            if (this.settings.icon_type?.toLowerCase() === `class`) {
+                t.classList.remove(...f(n)), t.classList.add(...f(e));
+                return;
             }
+            let r = t instanceof HTMLImageElement ? t : t.querySelector(`img`);
+            r || (r = document.createElement(`img`), r.alt = `Notify Icon`, t.append(r)), 
+            r.src = e, r.classList.add(`me-2`);
         }
         placement() {
-            const t = this;
-            if (this.$ele.className += ` ${this.settings.animate.enter}`, new w.Toast(this.$ele).show(), 
-            document.querySelector(".toast-container") == null) {
-                const i = document.createElement("div");
-                switch (i.className = "toast-container position-fixed", this.settings.placement.from) {
-                  case "top":
-                    i.className += " top-0";
-                    break;
-
-                  case "bottom":
-                    i.className += " bottom-0";
-                    break;
-                }
-                switch (this.settings.placement.align) {
-                  case "left":
-                    i.className += " start-0";
-                    break;
-
-                  case "right":
-                    i.className += " end-0";
-                    break;
-
-                  case "center":
-                    i.className += " start-50 translate-middle-x";
-                    break;
-                }
-                document.querySelector(this.settings.element).append(i);
-            }
-            const s = document.querySelector(".toast-container");
-            s && (this.settings.newest_on_top ? s.prepend(this.$ele) : s.append(this.$ele)), 
-            typeof t.settings.onShow == "function" && t.settings.onShow.call(this.$ele);
+            let e = this.getContainer();
+            this.$ele.classList.add(...f(this.settings.animate.enter)), this.settings.newest_on_top ? e.prepend(this.$ele) : e.append(this.$ele), 
+            this.$ele.addEventListener(`shown.bs.toast`, () => {
+                setTimeout(() => {
+                    this.closing || this.settings.onShown?.call(this.$ele);
+                }, p(this.$ele));
+            }, {
+                once: !0
+            }), this.toast = new u(this.$ele, {
+                autohide: !1
+            }), this.toast.show(), this.settings.onShow?.call(this.$ele);
         }
         bind() {
-            var t = this;
-            const e = this.$ele.querySelector('[data-notify="dismiss"]');
-            if (e && e.addEventListener("click", () => {
-                t.close();
-            }), t.settings.onClick && this.$ele.addEventListener("click", i => {
-                i.target !== t.$ele.querySelector('[data-notify="dismiss"]') && t.settings.onClick.call(this);
-            }), this.$ele.addEventListener("mouseover", () => {
-                this.$ele.dataset.hover = "true";
-            }), this.$ele.addEventListener("mouseout", () => {
-                this.$ele.dataset.hover = "false";
-            }), this.$ele.dataset.hover = "false", this.settings.delay && this.settings.delay > 0) {
-                t.$ele.dataset.notifyDelay = t.settings.delay.toString();
-                var s = setInterval(() => {
-                    const i = this.settings.delay - this.settings.timer;
-                    if (this.$ele.dataset.hover === "false" && this.settings.mouse_over === "pause" || this.settings.mouse_over !== "pause") {
-                        const r = (this.settings.delay - i) / this.settings.delay * 100;
-                        if (this.$ele.dataset.notifyDelay = i.toString(), this.settings.showProgressbar) {
-                            const a = this.$ele.querySelector('[data-notify="progressbar"] > div');
-                            a.setAttribute("aria-valuenow", r.toString()), a.style.width = r + "%";
-                        }
-                    }
-                    i <= -t.settings.timer && (clearInterval(s), this.close());
-                }, t.settings.timer);
-            }
-        }
-        close() {
-            const t = this;
-            this.$ele.dataset.closing = "true", this.$ele.className = `toast ${this.settings.animate.exit}`, 
-            t.settings.onClose && t.settings.onClose.call(this.$ele), t.$ele.remove();
-        }
-        formatTemplate(...t) {
-            return t[0].replace(/(\{\{\d\}\}|\{\d\})/g, s => {
-                if (s.substring(0, 2) === "{{") return s;
-                const i = parseInt(s.match(/\d/)[0]);
-                return t[i + 1];
+            let e = Array.from(this.$ele.querySelectorAll(`[data-notify="dismiss"], [data-bs-dismiss="toast"]`));
+            e.forEach(e => {
+                e.closest(`.toast`) || e.removeAttribute(`data-bs-dismiss`), e.addEventListener(`click`, () => this.close());
+            }), this.$ele.addEventListener(`hide.bs.toast`, e => {
+                e.target === this.$ele && (e.preventDefault(), this.close());
+            }), this.settings.onClick && this.$ele.addEventListener(`click`, t => {
+                !this.closing && !e.some(e => e.contains(t.target)) && this.settings.onClick.call(this);
+            }), this.$ele.dataset.hover = `false`, this.$ele.addEventListener(`mouseenter`, () => this.setInteraction(!0, this.focused)), 
+            this.$ele.addEventListener(`mouseleave`, () => this.setInteraction(!1, this.focused)), 
+            this.$ele.addEventListener(`focusin`, () => this.setInteraction(this.hovered, !0)), 
+            this.$ele.addEventListener(`focusout`, e => {
+                this.setInteraction(this.hovered, this.$ele.contains(e.relatedTarget));
             });
         }
-    }
-    function f(...n) {
-        const t = {};
-        let e = !1, s = 0;
-        const i = n.length;
-        Object.prototype.toString.call(n[0]) === "[object Boolean]" && (e = n[0], 
-        s++);
-        const r = a => {
-            for (const l in a) Object.prototype.hasOwnProperty.call(a, l) && (e && Object.prototype.toString.call(a[l]) === "[object Object]" ? t[l] = f(!0, t[l], a[l]) : t[l] = a[l]);
-        };
-        for (;s < i; s++) {
-            const a = n[s];
-            r(a);
+        close() {
+            if (this.closing || !this.notify) return;
+            this.closing = !0, clearTimeout(this.timeout), this.$ele.dataset.closing = `true`, 
+            this.settings.onClose?.call(this.$ele);
+            let e = getComputedStyle(this.$ele).animationName;
+            this.$ele.classList.remove(...f(this.settings.animate.enter)), this.$ele.classList.add(...f(this.settings.animate.exit));
+            let t = getComputedStyle(this.$ele).animationName === e ? 0 : p(this.$ele);
+            t > 0 ? setTimeout(() => this.remove(), t) : this.remove();
         }
-        return t;
-    }
-    return v;
+        formatTemplate(...e) {
+            return e[0].replace(/(\{\{\d\}\}|\{\d\})/g, t => t.substring(0, 2) === `{{` ? t : e[parseInt(t.match(/\d/)[0]) + 1] ?? ``);
+        }
+        remove() {
+            let {
+                $ele: e,
+                toast: t
+            } = this;
+            e.dispatchEvent(new Event(`hidden.bs.toast`, {
+                bubbles: !0
+            })), e.remove();
+            let n = () => setTimeout(() => t?.dispose());
+            e.classList.contains(`showing`) ? e.addEventListener(`shown.bs.toast`, n, {
+                once: !0
+            }) : n(), this.settings.onClosed?.call(e);
+        }
+        getContainer() {
+            let {
+                from: e,
+                align: t
+            } = this.settings.placement, {
+                x: n,
+                y: r
+            } = this.settings.offset, i = document.querySelector(this.settings.element) ?? document.body, a = [ e, t, n, r ].join(` `), o = Array.from(i.children).find(e => e instanceof HTMLElement && e.dataset.notifyContainer === a);
+            if (o) return o;
+            let s = document.createElement(`div`);
+            switch (s.dataset.notifyContainer = a, s.classList.add(`toast-container`, i === document.body ? `position-fixed` : `position-absolute`), 
+            e) {
+              case `top`:
+                s.classList.add(`top-0`), r && (s.style.marginTop = `${r}px`);
+                break;
+
+              case `bottom`:
+                s.classList.add(`bottom-0`), r && (s.style.marginBottom = `${r}px`);
+            }
+            switch (t) {
+              case `left`:
+                s.classList.add(`start-0`), n && (s.style.marginLeft = `${n}px`);
+                break;
+
+              case `right`:
+                s.classList.add(`end-0`), n && (s.style.marginRight = `${n}px`);
+                break;
+
+              case `center`:
+                s.classList.add(`start-50`, `translate-middle-x`);
+            }
+            return i.append(s), s;
+        }
+        setInteraction(e, t) {
+            let n = this.hovered || this.focused;
+            this.hovered = e, this.focused = t, this.$ele.dataset.hover = String(e), 
+            n !== (e || t) && this.settings.mouse_over === `pause` && this.startTimer();
+        }
+        startTimer() {
+            let {
+                delay: e,
+                timer: t,
+                mouse_over: n
+            } = this.settings;
+            if (clearTimeout(this.timeout), this.closing || e <= 0 || n === `pause` && (this.hovered || this.focused)) return;
+            let r = t < e && this.remaining > 0 ? Math.min(t, this.remaining) : t;
+            this.$ele.dataset.notifyDelay = this.remaining.toString(), this.timeout = setTimeout(() => {
+                this.remaining -= r, this.renderProgress((e - this.remaining) / e * 100), 
+                this.remaining <= 0 ? this.close() : this.startTimer();
+            }, r);
+        }
+        renderProgress(e) {
+            let t = this.$ele.querySelector(`[data-notify="progressbar"]`), n = Math.min(100, Math.max(0, e)).toString();
+            t?.setAttribute(`aria-valuenow`, n);
+            let r = t?.querySelector(`:scope > div`);
+            r && (r.style.width = `${n}%`);
+        }
+        updateProgress(e) {
+            Number.isFinite(e) && (this.renderProgress(e), this.remaining = this.settings.delay * (1 - Math.min(100, Math.max(0, e)) / 100), 
+            this.startTimer());
+        }
+        updateElement(e, t) {
+            let n = this.settings.content;
+            (e === `title` || e === `message`) && (n[e] = t);
+            let r = this.$ele.querySelector(`[data-notify="${e}"]`);
+            if (!r) return;
+            let i = r.querySelector(`[data-notify="progressbar"]`);
+            r.innerHTML = t, i && r.append(i);
+        }
+        updateType(e) {
+            let t = this.settings.type;
+            this.settings.type = e;
+            let n = this.settings.template.replace(/\{\{\d\}\}/g, ``).match(/[^\s"'<>=]*\{0\}[^\s"'<>=]*/g) ?? [];
+            [ this.$ele, ...this.$ele.querySelectorAll(`*`) ].filter(e => !this.isUserContent(e)).forEach(r => {
+                n.forEach(n => {
+                    let i = f(n.split(`{0}`).join(t));
+                    i.length && i.every(e => r.classList.contains(e)) && (r.classList.remove(...i), 
+                    r.classList.add(...f(n.split(`{0}`).join(e))));
+                });
+            });
+        }
+        isUserContent(e) {
+            let t = e.parentElement?.closest(`[data-notify="title"], [data-notify="message"]`);
+            return !!t && this.$ele.contains(t) && !e.closest(`[data-notify="progressbar"]`);
+        }
+    };
 }(bootstrap);
 
-var DarkEditable = function(l) {
-    "use strict";
-    var h = document.createElement("style");
-    h.textContent = `.dark-editable-element{border-bottom:dashed 1px #0088cc;text-decoration:none;cursor:pointer}.dark-editable-element-disabled{border-bottom:none;cursor:default}.dark-editable-element-empty{font-style:italic;color:#d14}.dark-editable{max-width:none}.dark-editable-loader{font-size:5px;left:50%;top:50%;width:1em;height:1em;border-radius:50%;position:relative;text-indent:-9999em;-webkit-animation:load5 1.1s infinite ease;animation:load5 1.1s infinite ease;-webkit-transform:translateZ(0);transform:translateZ(0)}@-webkit-keyframes load5{0%,to{-webkit-box-shadow:0em -2.6em 0em 0em #000000,1.8em -1.8em 0 0em rgba(0,0,0,.2),2.5em 0em 0 0em rgba(0,0,0,.2),1.75em 1.75em 0 0em rgba(0,0,0,.2),0em 2.5em 0 0em rgba(0,0,0,.2),-1.8em 1.8em 0 0em rgba(0,0,0,.2),-2.6em 0em 0 0em rgba(0,0,0,.5),-1.8em -1.8em 0 0em rgba(0,0,0,.7);box-shadow:0 -2.6em #000,1.8em -1.8em #0003,2.5em 0 #0003,1.75em 1.75em #0003,0 2.5em #0003,-1.8em 1.8em #0003,-2.6em 0 #00000080,-1.8em -1.8em #000000b3}12.5%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.7),1.8em -1.8em 0 0em #000000,2.5em 0em 0 0em rgba(0,0,0,.2),1.75em 1.75em 0 0em rgba(0,0,0,.2),0em 2.5em 0 0em rgba(0,0,0,.2),-1.8em 1.8em 0 0em rgba(0,0,0,.2),-2.6em 0em 0 0em rgba(0,0,0,.2),-1.8em -1.8em 0 0em rgba(0,0,0,.5);box-shadow:0 -2.6em #000000b3,1.8em -1.8em #000,2.5em 0 #0003,1.75em 1.75em #0003,0 2.5em #0003,-1.8em 1.8em #0003,-2.6em 0 #0003,-1.8em -1.8em #00000080}25%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.5),1.8em -1.8em 0 0em rgba(0,0,0,.7),2.5em 0em 0 0em #000000,1.75em 1.75em 0 0em rgba(0,0,0,.2),0em 2.5em 0 0em rgba(0,0,0,.2),-1.8em 1.8em 0 0em rgba(0,0,0,.2),-2.6em 0em 0 0em rgba(0,0,0,.2),-1.8em -1.8em 0 0em rgba(0,0,0,.2);box-shadow:0 -2.6em #00000080,1.8em -1.8em #000000b3,2.5em 0 #000,1.75em 1.75em #0003,0 2.5em #0003,-1.8em 1.8em #0003,-2.6em 0 #0003,-1.8em -1.8em #0003}37.5%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.2),1.8em -1.8em 0 0em rgba(0,0,0,.5),2.5em 0em 0 0em rgba(0,0,0,.7),1.75em 1.75em 0 0em #000000,0em 2.5em 0 0em rgba(0,0,0,.2),-1.8em 1.8em 0 0em rgba(0,0,0,.2),-2.6em 0em 0 0em rgba(0,0,0,.2),-1.8em -1.8em 0 0em rgba(0,0,0,.2);box-shadow:0 -2.6em #0003,1.8em -1.8em #00000080,2.5em 0 #000000b3,1.75em 1.75em #000,0 2.5em #0003,-1.8em 1.8em #0003,-2.6em 0 #0003,-1.8em -1.8em #0003}50%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.2),1.8em -1.8em 0 0em rgba(0,0,0,.2),2.5em 0em 0 0em rgba(0,0,0,.5),1.75em 1.75em 0 0em rgba(0,0,0,.7),0em 2.5em 0 0em #000000,-1.8em 1.8em 0 0em rgba(0,0,0,.2),-2.6em 0em 0 0em rgba(0,0,0,.2),-1.8em -1.8em 0 0em rgba(0,0,0,.2);box-shadow:0 -2.6em #0003,1.8em -1.8em #0003,2.5em 0 #00000080,1.75em 1.75em #000000b3,0 2.5em #000,-1.8em 1.8em #0003,-2.6em 0 #0003,-1.8em -1.8em #0003}62.5%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.2),1.8em -1.8em 0 0em rgba(0,0,0,.2),2.5em 0em 0 0em rgba(0,0,0,.2),1.75em 1.75em 0 0em rgba(0,0,0,.5),0em 2.5em 0 0em rgba(0,0,0,.7),-1.8em 1.8em 0 0em #000000,-2.6em 0em 0 0em rgba(0,0,0,.2),-1.8em -1.8em 0 0em rgba(0,0,0,.2);box-shadow:0 -2.6em #0003,1.8em -1.8em #0003,2.5em 0 #0003,1.75em 1.75em #00000080,0 2.5em #000000b3,-1.8em 1.8em #000,-2.6em 0 #0003,-1.8em -1.8em #0003}75%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.2),1.8em -1.8em 0 0em rgba(0,0,0,.2),2.5em 0em 0 0em rgba(0,0,0,.2),1.75em 1.75em 0 0em rgba(0,0,0,.2),0em 2.5em 0 0em rgba(0,0,0,.5),-1.8em 1.8em 0 0em rgba(0,0,0,.7),-2.6em 0em 0 0em #000000,-1.8em -1.8em 0 0em rgba(0,0,0,.2);box-shadow:0 -2.6em #0003,1.8em -1.8em #0003,2.5em 0 #0003,1.75em 1.75em #0003,0 2.5em #00000080,-1.8em 1.8em #000000b3,-2.6em 0 #000,-1.8em -1.8em #0003}87.5%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.2),1.8em -1.8em 0 0em rgba(0,0,0,.2),2.5em 0em 0 0em rgba(0,0,0,.2),1.75em 1.75em 0 0em rgba(0,0,0,.2),0em 2.5em 0 0em rgba(0,0,0,.2),-1.8em 1.8em 0 0em rgba(0,0,0,.5),-2.6em 0em 0 0em rgba(0,0,0,.7),-1.8em -1.8em 0 0em #000000;box-shadow:0 -2.6em #0003,1.8em -1.8em #0003,2.5em 0 #0003,1.75em 1.75em #0003,0 2.5em #0003,-1.8em 1.8em #00000080,-2.6em 0 #000000b3,-1.8em -1.8em #000}}@keyframes load5{0%,to{-webkit-box-shadow:0em -2.6em 0em 0em #000000,1.8em -1.8em 0 0em rgba(0,0,0,.2),2.5em 0em 0 0em rgba(0,0,0,.2),1.75em 1.75em 0 0em rgba(0,0,0,.2),0em 2.5em 0 0em rgba(0,0,0,.2),-1.8em 1.8em 0 0em rgba(0,0,0,.2),-2.6em 0em 0 0em rgba(0,0,0,.5),-1.8em -1.8em 0 0em rgba(0,0,0,.7);box-shadow:0 -2.6em #000,1.8em -1.8em #0003,2.5em 0 #0003,1.75em 1.75em #0003,0 2.5em #0003,-1.8em 1.8em #0003,-2.6em 0 #00000080,-1.8em -1.8em #000000b3}12.5%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.7),1.8em -1.8em 0 0em #000000,2.5em 0em 0 0em rgba(0,0,0,.2),1.75em 1.75em 0 0em rgba(0,0,0,.2),0em 2.5em 0 0em rgba(0,0,0,.2),-1.8em 1.8em 0 0em rgba(0,0,0,.2),-2.6em 0em 0 0em rgba(0,0,0,.2),-1.8em -1.8em 0 0em rgba(0,0,0,.5);box-shadow:0 -2.6em #000000b3,1.8em -1.8em #000,2.5em 0 #0003,1.75em 1.75em #0003,0 2.5em #0003,-1.8em 1.8em #0003,-2.6em 0 #0003,-1.8em -1.8em #00000080}25%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.5),1.8em -1.8em 0 0em rgba(0,0,0,.7),2.5em 0em 0 0em #000000,1.75em 1.75em 0 0em rgba(0,0,0,.2),0em 2.5em 0 0em rgba(0,0,0,.2),-1.8em 1.8em 0 0em rgba(0,0,0,.2),-2.6em 0em 0 0em rgba(0,0,0,.2),-1.8em -1.8em 0 0em rgba(0,0,0,.2);box-shadow:0 -2.6em #00000080,1.8em -1.8em #000000b3,2.5em 0 #000,1.75em 1.75em #0003,0 2.5em #0003,-1.8em 1.8em #0003,-2.6em 0 #0003,-1.8em -1.8em #0003}37.5%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.2),1.8em -1.8em 0 0em rgba(0,0,0,.5),2.5em 0em 0 0em rgba(0,0,0,.7),1.75em 1.75em 0 0em #000000,0em 2.5em 0 0em rgba(0,0,0,.2),-1.8em 1.8em 0 0em rgba(0,0,0,.2),-2.6em 0em 0 0em rgba(0,0,0,.2),-1.8em -1.8em 0 0em rgba(0,0,0,.2);box-shadow:0 -2.6em #0003,1.8em -1.8em #00000080,2.5em 0 #000000b3,1.75em 1.75em #000,0 2.5em #0003,-1.8em 1.8em #0003,-2.6em 0 #0003,-1.8em -1.8em #0003}50%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.2),1.8em -1.8em 0 0em rgba(0,0,0,.2),2.5em 0em 0 0em rgba(0,0,0,.5),1.75em 1.75em 0 0em rgba(0,0,0,.7),0em 2.5em 0 0em #000000,-1.8em 1.8em 0 0em rgba(0,0,0,.2),-2.6em 0em 0 0em rgba(0,0,0,.2),-1.8em -1.8em 0 0em rgba(0,0,0,.2);box-shadow:0 -2.6em #0003,1.8em -1.8em #0003,2.5em 0 #00000080,1.75em 1.75em #000000b3,0 2.5em #000,-1.8em 1.8em #0003,-2.6em 0 #0003,-1.8em -1.8em #0003}62.5%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.2),1.8em -1.8em 0 0em rgba(0,0,0,.2),2.5em 0em 0 0em rgba(0,0,0,.2),1.75em 1.75em 0 0em rgba(0,0,0,.5),0em 2.5em 0 0em rgba(0,0,0,.7),-1.8em 1.8em 0 0em #000000,-2.6em 0em 0 0em rgba(0,0,0,.2),-1.8em -1.8em 0 0em rgba(0,0,0,.2);box-shadow:0 -2.6em #0003,1.8em -1.8em #0003,2.5em 0 #0003,1.75em 1.75em #00000080,0 2.5em #000000b3,-1.8em 1.8em #000,-2.6em 0 #0003,-1.8em -1.8em #0003}75%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.2),1.8em -1.8em 0 0em rgba(0,0,0,.2),2.5em 0em 0 0em rgba(0,0,0,.2),1.75em 1.75em 0 0em rgba(0,0,0,.2),0em 2.5em 0 0em rgba(0,0,0,.5),-1.8em 1.8em 0 0em rgba(0,0,0,.7),-2.6em 0em 0 0em #000000,-1.8em -1.8em 0 0em rgba(0,0,0,.2);box-shadow:0 -2.6em #0003,1.8em -1.8em #0003,2.5em 0 #0003,1.75em 1.75em #0003,0 2.5em #00000080,-1.8em 1.8em #000000b3,-2.6em 0 #000,-1.8em -1.8em #0003}87.5%{-webkit-box-shadow:0em -2.6em 0em 0em rgba(0,0,0,.2),1.8em -1.8em 0 0em rgba(0,0,0,.2),2.5em 0em 0 0em rgba(0,0,0,.2),1.75em 1.75em 0 0em rgba(0,0,0,.2),0em 2.5em 0 0em rgba(0,0,0,.2),-1.8em 1.8em 0 0em rgba(0,0,0,.5),-2.6em 0em 0 0em rgba(0,0,0,.7),-1.8em -1.8em 0 0em #000000;box-shadow:0 -2.6em #0003,1.8em -1.8em #0003,2.5em 0 #0003,1.75em 1.75em #0003,0 2.5em #0003,-1.8em 1.8em #00000080,-2.6em 0 #000000b3,-1.8em -1.8em #000}}
-/*$vite$:1*/`, document.head.appendChild(h);
-    class r {
+var DarkEditable = function(e) {
+    var t = document.createElement(`style`);
+    t.textContent = `.dark-editable-element{cursor:pointer;border-bottom:1px dashed #08c;text-decoration:none}.dark-editable-element-disabled{cursor:default;border-bottom:none}.dark-editable-element-empty{color:#d14;font-style:italic}.dark-editable{max-width:none}.dark-editable-loader{text-indent:-9999em;border-radius:50%;width:1em;height:1em;font-size:5px;animation:1.1s infinite load5;position:relative;top:50%;left:50%;transform:translateZ(0)}@keyframes load5{0%,to{box-shadow:0 -2.6em 0 0 #000,1.8em -1.8em 0 0 #0003,2.5em 0 0 0 #0003,1.75em 1.75em 0 0 #0003,0 2.5em 0 0 #0003,-1.8em 1.8em 0 0 #0003,-2.6em 0 0 0 #00000080,-1.8em -1.8em 0 0 #000000b3}12.5%{box-shadow:0 -2.6em 0 0 #000000b3,1.8em -1.8em 0 0 #000,2.5em 0 0 0 #0003,1.75em 1.75em 0 0 #0003,0 2.5em 0 0 #0003,-1.8em 1.8em 0 0 #0003,-2.6em 0 0 0 #0003,-1.8em -1.8em 0 0 #00000080}25%{box-shadow:0 -2.6em 0 0 #00000080,1.8em -1.8em 0 0 #000000b3,2.5em 0 0 0 #000,1.75em 1.75em 0 0 #0003,0 2.5em 0 0 #0003,-1.8em 1.8em 0 0 #0003,-2.6em 0 0 0 #0003,-1.8em -1.8em 0 0 #0003}37.5%{box-shadow:0 -2.6em 0 0 #0003,1.8em -1.8em 0 0 #00000080,2.5em 0 0 0 #000000b3,1.75em 1.75em 0 0 #000,0 2.5em 0 0 #0003,-1.8em 1.8em 0 0 #0003,-2.6em 0 0 0 #0003,-1.8em -1.8em 0 0 #0003}50%{box-shadow:0 -2.6em 0 0 #0003,1.8em -1.8em 0 0 #0003,2.5em 0 0 0 #00000080,1.75em 1.75em 0 0 #000000b3,0 2.5em 0 0 #000,-1.8em 1.8em 0 0 #0003,-2.6em 0 0 0 #0003,-1.8em -1.8em 0 0 #0003}62.5%{box-shadow:0 -2.6em 0 0 #0003,1.8em -1.8em 0 0 #0003,2.5em 0 0 0 #0003,1.75em 1.75em 0 0 #00000080,0 2.5em 0 0 #000000b3,-1.8em 1.8em 0 0 #000,-2.6em 0 0 0 #0003,-1.8em -1.8em 0 0 #0003}75%{box-shadow:0 -2.6em 0 0 #0003,1.8em -1.8em 0 0 #0003,2.5em 0 0 0 #0003,1.75em 1.75em 0 0 #0003,0 2.5em 0 0 #00000080,-1.8em 1.8em 0 0 #000000b3,-2.6em 0 0 0 #000,-1.8em -1.8em 0 0 #0003}87.5%{box-shadow:0 -2.6em 0 0 #0003,1.8em -1.8em 0 0 #0003,2.5em 0 0 0 #0003,1.75em 1.75em 0 0 #0003,0 2.5em 0 0 #0003,-1.8em 1.8em 0 0 #00000080,-2.6em 0 0 0 #000000b3,-1.8em -1.8em 0 0 #000}}
+/*$vite$:1*/`, document.head.appendChild(t);
+    var n = class e {
         context;
-        constructor(e) {
-            if (this.constructor === r) throw new Error("It's abstract class");
-            this.context = e;
+        constructor(t) {
+            if (this.constructor === e) throw Error(`It's abstract class`);
+            this.context = t;
         }
         event_show() {
-            if (this.context.typeElement.hideError(), !this.context.typeElement.element) throw new Error("Element is missing!");
-            this.context.typeElement.element.value = this.context.getValue(), this.context.element.dispatchEvent(new CustomEvent("show", {
+            if (this.context.typeElement.hideError(), !this.context.typeElement.element) throw Error(`Element is missing!`);
+            this.context.typeElement.element.value = this.context.getValue(), this.context.element.dispatchEvent(new CustomEvent(`show`, {
                 detail: {
                     DarkEditable: this.context
                 }
             }));
         }
         event_shown() {
-            this.context.element.dispatchEvent(new CustomEvent("shown", {
+            this.context.element.dispatchEvent(new CustomEvent(`shown`, {
                 detail: {
                     DarkEditable: this.context
                 }
             }));
         }
         event_hide() {
-            this.context.element.dispatchEvent(new CustomEvent("hide", {
+            this.context.element.dispatchEvent(new CustomEvent(`hide`, {
                 detail: {
                     DarkEditable: this.context
                 }
             }));
         }
         event_hidden() {
-            this.context.element.dispatchEvent(new CustomEvent("hidden", {
+            this.context.element.dispatchEvent(new CustomEvent(`hidden`, {
                 detail: {
                     DarkEditable: this.context
                 }
             }));
         }
         init() {
-            throw new Error("Method `init` not define!");
+            throw Error("Method `init` not define!");
         }
         enable() {
-            throw new Error("Method `enable` not define!");
+            throw Error("Method `enable` not define!");
         }
         disable() {
-            throw new Error("Method `disable` not define!");
+            throw Error("Method `disable` not define!");
         }
         hide() {
-            throw new Error("Method `hide` not define!");
+            throw Error("Method `hide` not define!");
         }
-    }
-    class d extends r {
+    }, r = class extends n {
         popover = null;
         init() {
-            const e = {
-                container: "body",
+            let t = {
+                container: `body`,
                 content: this.context.typeElement.create(),
                 html: !0,
-                customClass: "dark-editable",
+                customClass: `dark-editable`,
                 title: this.context.options.title
             };
-            this.popover = new l.Popover(this.context.element, Object.assign(e, this.context.options.popoverOptions)), 
-            this.context.element.addEventListener("show.bs.popover", () => {
+            this.popover = new e.Popover(this.context.element, Object.assign(t, this.context.options.popoverOptions)), 
+            this.context.element.addEventListener(`show.bs.popover`, () => {
                 this.event_show();
-            }), this.context.element.addEventListener("shown.bs.popover", () => {
+            }), this.context.element.addEventListener(`shown.bs.popover`, () => {
                 this.event_shown();
-            }), this.context.element.addEventListener("hide.bs.popover", () => {
+            }), this.context.element.addEventListener(`hide.bs.popover`, () => {
                 this.event_hide();
-            }), this.context.element.addEventListener("hidden.bs.popover", () => {
+            }), this.context.element.addEventListener(`hidden.bs.popover`, () => {
                 this.event_hidden();
-            }), document.addEventListener("click", t => {
-                const s = t.target;
-                if (this.popover && s === this.popover.tip || s === this.context.element) return;
-                let m = s.parentNode;
-                for (;m; ) {
-                    if (m === this.popover.tip) return;
-                    m = m.parentNode;
+            }), document.addEventListener(`click`, e => {
+                let t = e.target;
+                if (this.popover && t === this.popover.tip || t === this.context.element) return;
+                let n = t.parentNode;
+                for (;n; ) {
+                    if (n === this.popover.tip) return;
+                    n = n.parentNode;
                 }
                 this.hide();
             });
@@ -992,18 +1063,17 @@ var DarkEditable = function(l) {
         hide() {
             this.popover && this.popover.hide();
         }
-    }
-    class b extends r {
+    }, i = class extends n {
         init() {
-            const e = () => {
+            let e = () => {
                 if (!this.context.options.disabled) {
-                    const t = this.context.typeElement.create();
-                    this.event_show(), this.context.element.removeEventListener("click", e), 
-                    this.context.element.innerHTML = "", this.context.element.append(t), 
+                    let t = this.context.typeElement.create();
+                    this.event_show(), this.context.element.removeEventListener(`click`, e), 
+                    this.context.element.innerHTML = ``, this.context.element.append(t), 
                     this.event_shown();
                 }
             };
-            this.context.element.addEventListener("click", e);
+            this.context.element.addEventListener(`click`, e);
         }
         enable() {}
         disable() {}
@@ -1013,8 +1083,7 @@ var DarkEditable = function(l) {
                 this.init(), this.event_hidden();
             }, 100);
         }
-    }
-    class n {
+    }, a = class e {
         context;
         element = null;
         error = null;
@@ -1024,15 +1093,15 @@ var DarkEditable = function(l) {
             success: null,
             cancel: null
         };
-        constructor(e) {
-            if (this.constructor === n) throw new Error("It's abstract class");
-            this.context = e;
+        constructor(t) {
+            if (this.constructor === e) throw Error(`It's abstract class`);
+            this.context = t;
         }
         create() {
-            throw new Error("Method `create` not define!");
+            throw Error("Method `create` not define!");
         }
         createContainer(e) {
-            const t = document.createElement("div");
+            let t = document.createElement(`div`);
             return this.element = e, this.error = this.createContainerError(), this.form = this.createContainerForm(), 
             this.load = this.createContainerLoad(), this.form.append(e, this.load), 
             this.buttons.success = null, this.buttons.cancel = null, this.context.options.showbuttons && (this.buttons.success = this.createButtonSuccess(), 
@@ -1040,31 +1109,31 @@ var DarkEditable = function(l) {
             t.append(this.error, this.form), t;
         }
         createContainerError() {
-            const e = document.createElement("div");
-            return e.classList.add("text-danger", "fst-italic", "mb-2", "fw-bold"), 
-            e.style.display = "none", e;
+            let e = document.createElement(`div`);
+            return e.classList.add(`text-danger`, `fst-italic`, `mb-2`, `fw-bold`), 
+            e.style.display = `none`, e;
         }
         createContainerForm() {
-            const e = document.createElement("form");
-            return e.classList.add("d-flex", "align-items-start"), e.style.gap = "10px", 
-            e.addEventListener("submit", async t => {
-                t.preventDefault();
-                const s = this.getValue();
-                if (this.context.options.send && this.context.options.id && this.context.options.url && this.context.getValue() !== s) {
+            let e = document.createElement(`form`);
+            return e.classList.add(`d-flex`, `align-items-start`), e.style.gap = `10px`, 
+            e.addEventListener(`submit`, async e => {
+                e.preventDefault();
+                let t = this.getValue();
+                if (this.context.options.send && this.context.options.id && this.context.options.url && this.context.getValue() !== t) {
                     this.showLoad();
-                    let m;
+                    let e;
                     try {
-                        const o = await this.ajax(s);
-                        o.ok ? m = await this.context.success(o, s) : m = await this.context.error(o, s) || `${o.status} ${o.statusText}`;
-                    } catch (o) {
-                        console.error(o), m = o;
+                        let n = await this.ajax(t);
+                        e = n.ok ? await this.context.success(n, t) : await this.context.error(n, t) || `${n.status} ${n.statusText}`;
+                    } catch (t) {
+                        console.error(t), e = t;
                     }
-                    m ? (this.setError(m), this.showError()) : (this.setError(""), 
+                    e ? (this.setError(e), this.showError()) : (this.setError(``), 
                     this.hideError(), this.context.setValue(this.getValue()), this.context.modeElement.hide(), 
                     this.initText()), this.hideLoad();
                 } else this.context.setValue(this.getValue()), this.context.modeElement.hide(), 
                 this.initText();
-                this.context.element.dispatchEvent(new CustomEvent("save", {
+                this.context.element.dispatchEvent(new CustomEvent(`save`, {
                     detail: {
                         DarkEditable: this.context
                     }
@@ -1072,52 +1141,52 @@ var DarkEditable = function(l) {
             }), e;
         }
         createContainerLoad() {
-            const e = document.createElement("div");
-            e.style.display = "none", e.style.position = "absolute", e.style.background = "white", 
-            e.style.width = "100%", e.style.height = "100%", e.style.top = "0", 
-            e.style.left = "0";
-            const t = document.createElement("div");
-            return t.classList.add("dark-editable-loader"), e.append(t), e;
+            let e = document.createElement(`div`);
+            e.style.display = `none`, e.style.position = `absolute`, e.style.background = `white`, 
+            e.style.width = `100%`, e.style.height = `100%`, e.style.top = `0`, 
+            e.style.left = `0`;
+            let t = document.createElement(`div`);
+            return t.classList.add(`dark-editable-loader`), e.append(t), e;
         }
         createButton() {
-            const e = document.createElement("button");
-            return e.type = "button", e.classList.add("btn", "btn-sm"), e;
+            let e = document.createElement(`button`);
+            return e.type = `button`, e.classList.add(`btn`, `btn-sm`), e;
         }
         createButtonSuccess() {
-            const e = this.createButton();
-            return e.type = "submit", e.classList.add("btn-success"), e.innerHTML = '<i class="fa-solid fa-check"></i>', 
+            let e = this.createButton();
+            return e.type = `submit`, e.classList.add(`btn-success`), e.innerHTML = `<i class="fa-solid fa-check"></i>`, 
             e;
         }
         createButtonCancel() {
-            const e = this.createButton();
-            return e.classList.add("btn-danger"), e.innerHTML = '<i class="fa-solid fa-times"></i>', 
-            e.addEventListener("click", () => {
+            let e = this.createButton();
+            return e.classList.add(`btn-danger`), e.innerHTML = `<i class="fa-solid fa-times"></i>`, 
+            e.addEventListener(`click`, () => {
                 this.context.modeElement.hide();
             }), e;
         }
         hideLoad() {
-            this.load && (this.load.style.display = "none");
+            this.load && (this.load.style.display = `none`);
         }
         showLoad() {
-            this.load && (this.load.style.display = "block");
+            this.load && (this.load.style.display = `block`);
         }
         ajax(e) {
             let t = this.context.options.url;
-            if (!t) throw new Error("URL is required!");
-            if (!this.context.options.id) throw new Error("pk is required!");
-            if (!this.context.options.name) throw new Error("Name is required!");
-            const s = new FormData();
-            if (s.append("id", this.context.options.id), s.append("name", this.context.options.name), 
-            s.append("value", e), this.context.options.ajaxOptions?.method === "GET") {
-                const o = [];
-                s.forEach((a, f) => {
-                    o.push(`${f}=${a}`);
-                }), t += "?" + o.join("&");
-            }
-            const m = {
+            if (!t) throw Error(`URL is required!`);
+            if (!this.context.options.id) throw Error(`pk is required!`);
+            if (!this.context.options.name) throw Error(`Name is required!`);
+            let n = {
+                id: this.context.options.id,
+                name: this.context.options.name,
+                value: e
+            }, r = {
                 ...this.context.options.ajaxOptions
             };
-            return m.body = s, fetch(t, m);
+            if (r.method?.toUpperCase() === `GET`) delete r.body, t += (t.includes(`?`) ? `&` : `?`) + new URLSearchParams(n); else {
+                let e = new FormData();
+                Object.entries(n).forEach(([ t, n ]) => e.append(t, n)), r.body = e;
+            }
+            return fetch(t, r);
         }
         async successResponse(e, t) {}
         async errorResponse(e, t) {}
@@ -1125,97 +1194,92 @@ var DarkEditable = function(l) {
             this.error && (this.error.innerHTML = e);
         }
         showError() {
-            this.error && (this.error.style.display = "block");
+            this.error && (this.error.style.display = `block`);
         }
         hideError() {
-            this.error && (this.error.style.display = "none");
+            this.error && (this.error.style.display = `none`);
         }
         createElement(e) {
-            const t = document.createElement(e);
-            return t.classList.add("form-control"), this.context.options.required && (t.required = this.context.options.required), 
+            let t = document.createElement(e);
+            return t.classList.add(`form-control`), this.context.options.required && (t.required = this.context.options.required), 
             this.context.options.placeholder && (t.placeholder = this.context.options.placeholder), 
-            this.context.options.showbuttons || t.addEventListener("change", () => {
-                this.form && this.form.dispatchEvent(new Event("submit"));
+            this.context.options.showbuttons || t.addEventListener(`change`, () => {
+                this.form && this.form.dispatchEvent(new Event(`submit`));
             }), this.add_focus(t), t;
         }
         add_focus(e) {
-            this.context.element.addEventListener("shown", function() {
+            this.context.element.addEventListener(`shown`, function() {
                 e.focus();
             });
         }
         initText() {
-            return this.context.getValue() === "" ? (this.context.element.innerHTML = this.context.options.emptytext || "", 
+            return this.context.getValue() === `` ? (this.context.element.innerHTML = this.context.options.emptytext || ``, 
             !0) : (this.context.element.innerHTML = this.context.getValue(), !1);
         }
         initOptions() {}
         getValue() {
-            return this.element ? this.element.value : "";
+            return this.element ? this.element.value : ``;
         }
-    }
-    class p extends n {
+    }, o = class extends a {
         create() {
-            const e = this.createElement("input");
-            e.type = typeof this.context.options.type == "string" ? this.context.options.type : "text";
-            const {
+            let e = this.createElement(`input`);
+            e.type = typeof this.context.options.type == `string` ? this.context.options.type : `text`;
+            let {
                 options: t = {}
             } = this.context;
-            e.type = typeof t.type == "string" ? t.type : "text";
-            const s = t.attributes || {}, m = [ "step", "min", "max", "minlength", "maxlength", "pattern", "placeholder", "required", "readonly", "disabled", "autocomplete", "autofocus", "name", "value" ];
-            for (const [ o, a ] of Object.entries(s)) m.includes(o) && a !== void 0 && e.setAttribute(o, String(a));
+            e.type = typeof t.type == `string` ? t.type : `text`;
+            let n = t.attributes || {}, r = [ `step`, `min`, `max`, `minlength`, `maxlength`, `pattern`, `placeholder`, `required`, `readonly`, `disabled`, `autocomplete`, `autofocus`, `name`, `value` ];
+            for (let [ t, i ] of Object.entries(n)) r.includes(t) && i !== void 0 && e.setAttribute(t, String(i));
             return this.createContainer(e);
         }
-    }
-    class u extends n {
+    }, s = class extends a {
         create() {
-            const e = this.createElement("textarea");
+            let e = this.createElement(`textarea`);
             return this.createContainer(e);
         }
-    }
-    class x extends n {
+    }, c = class extends a {
         create() {
-            const e = this.createElement("select");
+            let e = this.createElement(`select`);
             return this.context.options.source && Array.isArray(this.context.options.source) && this.context.options.source.forEach(t => {
-                const s = document.createElement("option");
-                s.value = t.value, s.innerHTML = t.text, e.append(s);
+                let n = document.createElement(`option`);
+                n.value = t.value, n.innerHTML = t.text, e.append(n);
             }), this.createContainer(e);
         }
         initText() {
-            if (this.context.element.innerHTML = this.context.options.emptytext || "", 
-            this.context.getValue() !== "" && this.context.options.source && Array.isArray(this.context.options.source) && this.context.options.source.length > 0) for (let e = 0; e < this.context.options.source.length; e++) {
-                const t = this.context.options.source[e];
+            if (this.context.element.innerHTML = this.context.options.emptytext || ``, 
+            this.context.getValue() !== `` && this.context.options.source && Array.isArray(this.context.options.source) && this.context.options.source.length > 0) for (let e = 0; e < this.context.options.source.length; e++) {
+                let t = this.context.options.source[e];
                 if (t.value == this.context.getValue()) return this.context.element.innerHTML = t.text, 
                 !1;
             }
             return !0;
         }
         initOptions() {
-            this.context.get_opt("source", []), this.context.options && typeof this.context.options.source == "string" && this.context.options.source !== "" && (this.context.options.source = JSON.parse(this.context.options.source));
+            this.context.get_opt(`source`, []), this.context.options && typeof this.context.options.source == `string` && this.context.options.source !== `` && (this.context.options.source = JSON.parse(this.context.options.source));
         }
-    }
-    class c extends n {
+    }, l = class extends a {
         create() {
-            const e = this.createElement("input");
-            return e.type = "date", this.createContainer(e);
+            let e = this.createElement(`input`);
+            return e.type = `date`, this.createContainer(e);
         }
         initText() {
-            const e = this.context.getValue();
-            return e === "" ? (this.context.element.innerHTML = this.context.options.emptytext || "", 
+            let e = this.context.getValue();
+            return e === `` ? (this.context.element.innerHTML = this.context.options.emptytext || ``, 
             !0) : (this.context.element.innerHTML = e, !1);
         }
         initOptions() {
             this.context.setValue(this.context.getValue());
         }
-    }
-    class g extends c {
+    }, u = class extends l {
         create() {
-            const e = this.createElement("input");
-            return e.type = "datetime-local", this.createContainer(e);
+            let e = this.createElement(`input`);
+            return e.type = `datetime-local`, this.createContainer(e);
         }
         initOptions() {
             this.context.setValue(this.context.getValue());
         }
-    }
-    class w {
+    };
+    return class {
         element;
         options;
         typeElement;
@@ -1224,8 +1288,8 @@ var DarkEditable = function(l) {
             this.element = e, this.options = {
                 ...t
             }, this.init_options(), this.typeElement = this.route_type(), this.typeElement.initOptions(), 
-            this.modeElement = this.route_mode(), this.modeElement.init(), this.setValue(this.element.innerHTML), 
-            this.init_style(), this.options.disabled && this.disable(), this.element.dispatchEvent(new CustomEvent("init", {
+            this.modeElement = this.route_mode(), this.modeElement.init(), this.setValue(this.getValue()), 
+            this.init_style(), this.options.disabled && this.disable(), this.element.dispatchEvent(new CustomEvent(`init`, {
                 detail: {
                     DarkEditable: this
                 }
@@ -1235,12 +1299,12 @@ var DarkEditable = function(l) {
             return this.options[e] = this.element.dataset?.[e] ?? this.options?.[e] ?? t;
         }
         get_opt_bool(e, t) {
-            if (this.get_opt(e, t), typeof this.options[e] != "boolean") {
-                if (this.options[e] === "true") {
+            if (this.get_opt(e, t), typeof this.options[e] != `boolean`) {
+                if (this.options[e] === `true`) {
                     this.options[e] = !0;
                     return;
                 }
-                if (this.options[e] === "false") {
+                if (this.options[e] === `false`) {
                     this.options[e] = !1;
                     return;
                 }
@@ -1248,67 +1312,67 @@ var DarkEditable = function(l) {
             }
         }
         init_options() {
-            this.get_opt("value", this.element.innerHTML), this.get_opt("name", this.element.id), 
-            this.get_opt("id", null), this.get_opt("title", ""), this.get_opt("type", "text"), 
-            this.get_opt("emptytext", "Empty"), this.get_opt("placeholder", this.element.getAttribute("placeholder")), 
-            this.get_opt("mode", "popup"), this.get_opt("url", null), this.get_opt("ajaxOptions", {}), 
+            this.get_opt(`value`, this.element.innerHTML), this.get_opt(`name`, this.element.id), 
+            this.get_opt(`id`, null), this.get_opt(`title`, ``), this.get_opt(`type`, `text`), 
+            this.get_opt(`emptytext`, `Empty`), this.get_opt(`placeholder`, this.element.getAttribute(`placeholder`)), 
+            this.get_opt(`mode`, `popup`), this.get_opt(`url`, null), this.get_opt(`ajaxOptions`, {}), 
             this.options.ajaxOptions = Object.assign({
-                method: "POST",
-                dataType: "text",
+                method: `POST`,
+                dataType: `text`,
                 headers: {
-                    RequestVerificationToken: document.querySelector('input[name="__RequestVerificationToken"]')?.value
+                    RequestVerificationToken: document.querySelector(`input[name="__RequestVerificationToken"]`)?.value
                 }
-            }, this.options.ajaxOptions), this.get_opt_bool("send", !0), this.get_opt_bool("disabled", !1), 
-            this.get_opt_bool("required", !1), this.get_opt_bool("showbuttons", !0), 
-            this.options?.success && typeof this.options?.success == "function" && (this.success = this.options.success), 
-            this.options?.error && typeof this.options?.error == "function" && (this.error = this.options.error), 
-            this.get_opt("attributes", {}), this.get_opt("popoverOptions", {});
+            }, this.options.ajaxOptions), this.get_opt_bool(`send`, !0), this.get_opt_bool(`disabled`, !1), 
+            this.get_opt_bool(`required`, !1), this.get_opt_bool(`showbuttons`, !0), 
+            this.options?.success && typeof this.options?.success == `function` && (this.success = this.options.success), 
+            this.options?.error && typeof this.options?.error == `function` && (this.error = this.options.error), 
+            this.get_opt(`attributes`, {}), this.get_opt(`popoverOptions`, {});
         }
         init_text() {
-            const e = "dark-editable-element-empty";
+            let e = `dark-editable-element-empty`;
             this.element.classList.remove(e), this.typeElement.initText() && this.element.classList.add(e);
         }
         init_style() {
-            this.element.classList.add("dark-editable-element");
+            this.element.classList.add(`dark-editable-element`);
         }
         route_mode() {
             switch (this.options.mode) {
               default:
-                throw new Error(`Mode ${this.options.mode} not found!`);
+                throw Error(`Mode ${this.options.mode} not found!`);
 
-              case "popup":
-                return new d(this);
+              case `popup`:
+                return new r(this);
 
-              case "inline":
-                return new b(this);
+              case `inline`:
+                return new i(this);
             }
         }
         route_type() {
-            if (this.options.type && typeof this.options.type != "string") return new this.options.type(this);
+            if (this.options.type && typeof this.options.type != `string`) return new this.options.type(this);
             switch (this.options.type) {
-              case "text":
-              case "password":
-              case "email":
-              case "url":
-              case "tel":
-              case "number":
-              case "range":
-              case "time":
-                return new p(this);
+              case `text`:
+              case `password`:
+              case `email`:
+              case `url`:
+              case `tel`:
+              case `number`:
+              case `range`:
+              case `time`:
+                return new o(this);
 
-              case "textarea":
-                return new u(this);
+              case `textarea`:
+                return new s(this);
 
-              case "select":
-                return new x(this);
-
-              case "date":
+              case `select`:
                 return new c(this);
 
-              case "datetime":
-                return new g(this);
+              case `date`:
+                return new l(this);
+
+              case `datetime`:
+                return new u(this);
             }
-            throw new Error("Undefined type");
+            throw Error(`Undefined type`);
         }
         async success(e, t) {
             return await this.typeElement.successResponse(e, t);
@@ -1317,24 +1381,23 @@ var DarkEditable = function(l) {
             return await this.typeElement.errorResponse(e, t);
         }
         enable() {
-            this.options.disabled = !1, this.element.classList.remove("dark-editable-element-disabled"), 
+            this.options.disabled = !1, this.element.classList.remove(`dark-editable-element-disabled`), 
             this.modeElement.enable();
         }
         disable() {
-            this.options.disabled = !0, this.element.classList.add("dark-editable-element-disabled"), 
+            this.options.disabled = !0, this.element.classList.add(`dark-editable-element-disabled`), 
             this.modeElement.disable();
         }
         setValue(e) {
             this.options.value = e, this.init_text();
         }
         getValue() {
-            return this.options.value ?? "";
+            return this.options.value ?? ``;
         }
         getOption(e) {
             return this.options[e] ?? null;
         }
-    }
-    return w;
+    };
 }(bootstrap);
 
 document.addEventListener("DOMContentLoaded", function() {
