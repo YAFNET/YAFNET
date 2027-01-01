@@ -22,6 +22,7 @@
 namespace YAF.Core.Services;
 
 using System;
+using System.Collections.Generic;
 
 using Microsoft.Extensions.Logging;
 
@@ -100,6 +101,23 @@ public class BoardSettingsService(
                 });
 
         return new BoardSettings(boardId, board.Name, board.Description, registry, registryBoard);
+    }
+
+    /// <summary>
+    /// Saves only some settings of the board and resets the cached board settings, for the values the forum changes
+    /// itself (e.g. a background task): the other settings are not written, so a setting an admin saves at the same time
+    /// does not get its old value back.
+    /// </summary>
+    /// <param name="boardSettings">The board settings.</param>
+    /// <param name="names">The names of the settings (settings of the board, not of the installation).</param>
+    public void SaveValues(BoardSettings boardSettings, params string[] names)
+    {
+        foreach (var name in names)
+        {
+            registryRepository.Save(name, boardSettings.RegistryBoard.GetValueOrDefault(name), boardSettings.BoardId);
+        }
+
+        currentBoardSettings.Reset();
     }
 
     /// <summary>

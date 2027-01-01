@@ -85,6 +85,35 @@ public class SettingsHistoryTests
     }
 
     [Test]
+    [Description("The values the forum saves itself (e.g. the search index task) don't overwrite a setting that was saved in the meantime, and the state of the tasks is not in the history")]
+    public void SaveValues_Keeps_The_Other_Settings_Test()
+    {
+        // the settings a task loaded before the admin saves
+        var loaded = this.Load();
+        var settings = this.Load();
+
+        settings.AppealDays = 30;
+        settings.SearchIndexFormat = "new format";
+        this.service.SaveRegistry(settings, "Admin_HostSettings");
+
+        var version = this.board.Current.GetRepository<SettingsVersion>().GetSingle(v => v.BoardID == TestDatabase.BoardId);
+
+        this.Changes(version.ID).Select(c => c.Name).Should().BeEquivalentTo("appealdays");
+
+        loaded.AppealDays = 7;
+        loaded.LastSearchIndexUpdated = "01/02/2027 03:04:05";
+        loaded.ForceUpdateSearchIndex = false;
+        this.service.SaveValues(loaded, nameof(loaded.LastSearchIndexUpdated), nameof(loaded.ForceUpdateSearchIndex));
+
+        var saved = this.Load();
+
+        saved.AppealDays.Should().Be(30);
+        saved.LastSearchIndexUpdated.Should().Be("01/02/2027 03:04:05");
+        saved.ForceUpdateSearchIndex.Should().BeFalse();
+        saved.SearchIndexFormat.Should().Be("new format");
+    }
+
+    [Test]
     [Description("A save of a settings page keeps the changed values (a value that was never saved had its default), not the unchanged values, the statistics and the saves of the forum itself")]
     public void SaveRegistry_Records_The_Changed_Values_Test()
     {

@@ -21,6 +21,8 @@ YetAnotherForum.NET Changelog
 * Reported posts: the author had always the generated avatar with the initials, not the own one
 * Accounts with a user name the forum does not allow anymore (e.g. with a space or an umlaut, of an upgraded forum or after the setting was changed) can be saved again: ASP.NET Core Identity checked the name with every change, so the profile was not saved although the forum said so, the password could not be changed and wrong passwords were not counted (no lockout). The name and the e-mail address are only checked if they are new
 * Admin > BB Code Extensions: the title of the page for a new BB code was "Edit"
+* Settings: a setting that was saved while a background task was running (search index, digest, mail with the errors of the event log) could get its old value back; the tasks save only their own values now
+* Settings history: the format of the search index was listed as a change of the admin who saved the settings next
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

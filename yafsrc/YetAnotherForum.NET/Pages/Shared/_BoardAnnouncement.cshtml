@@ -22,7 +22,7 @@
         boardSettings.BoardAnnouncement = string.Empty;
 
         // save the settings to the database
-        Current.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+        Current.Get<BoardSettingsService>().SaveValues(boardSettings, nameof(boardSettings.BoardAnnouncementUntil), nameof(boardSettings.BoardAnnouncement));
 
         // delete no show
         visible = false;

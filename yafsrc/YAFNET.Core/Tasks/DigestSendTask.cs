@@ -114,7 +114,8 @@ public class DigestSendTask : IntermittentBackgroundTask
         boardSettings.LastDigestSend = now.ToString(CultureInfo.InvariantCulture);
         boardSettings.ForceDigestSend = false;
 
-        BoardContext.Current.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+        BoardContext.Current.Get<BoardSettingsService>()
+            .SaveValues(boardSettings, nameof(BoardSettings.LastDigestSend), nameof(BoardSettings.ForceDigestSend));
 
         return true;
     }

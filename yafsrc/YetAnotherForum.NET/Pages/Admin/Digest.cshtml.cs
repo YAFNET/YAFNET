@@ -81,7 +81,9 @@ public class DigestModel : AdminPage
     public IActionResult OnPostForceSend()
     {
         this.PageBoardContext.BoardSettings.ForceDigestSend = true;
-        this.Get<BoardSettingsService>().SaveRegistry(this.PageBoardContext.BoardSettings);
+        this.Get<BoardSettingsService>().SaveValues(
+            this.PageBoardContext.BoardSettings,
+            nameof(YAF.Configuration.BoardSettings.ForceDigestSend));
 
         this.BindData();
 

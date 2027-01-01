@@ -182,7 +182,7 @@ public class EventLogDigestTask : IntermittentBackgroundTask
         var since = lastSend > now - (2 * Period) ? lastSend.Value : now - Period;
 
         boardSettings.LastEventLogDigestSend = now.ToString("o", CultureInfo.InvariantCulture);
-        this.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+        this.Get<BoardSettingsService>().SaveValues(boardSettings, nameof(BoardSettings.LastEventLogDigestSend));
 
         var boardId = BoardContext.Current.PageBoardID;
         int[] types = [(int)EventLogTypes.Error, (int)EventLogTypes.SqlError, (int)EventLogTypes.Warning];

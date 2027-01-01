@@ -51,7 +51,8 @@ public class SettingsHistory(
     private readonly static HashSet<string> InternalSettings = new(StringComparer.OrdinalIgnoreCase)
     {
         "deniedregistrations", "bannedusers", "reportedspammers", "maxusers", "maxuserswhen", "lastdigestsend",
-        "forcedigestsend", "lastsearchindexupdated", "forceupdatesearchindex"
+        "forcedigestsend", "lastsearchindexupdated", "forceupdatesearchindex", "searchindexformat", "lasteventlogdigestsend",
+        "lastdatabasebackup"
     };
 
     /// <summary>

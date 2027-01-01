@@ -228,7 +228,9 @@ public class HostSettingsModel : AdminPage
     {
         this.PageBoardContext.BoardSettings.ForceUpdateSearchIndex = true;
 
-        this.Get<BoardSettingsService>().SaveRegistry(this.PageBoardContext.BoardSettings);
+        this.Get<BoardSettingsService>().SaveValues(
+            this.PageBoardContext.BoardSettings,
+            nameof(BoardSettings.ForceUpdateSearchIndex));
 
         await this.BindDataAsync(this.Input.LastTabId);
 

@@ -223,7 +223,20 @@ public class UpdateSearchIndexTask : IntermittentBackgroundTask
         boardSettings.LastSearchIndexUpdated = lastUpdate;
         boardSettings.ForceUpdateSearchIndex = forceUpdate;
 
-        BoardContext.Current.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+        SaveState(boardSettings);
+    }
+
+    /// <summary>
+    /// Saves the state of the index, not the other settings (an admin may save them at the same time).
+    /// </summary>
+    /// <param name="boardSettings">The board settings.</param>
+    private static void SaveState(BoardSettings boardSettings)
+    {
+        BoardContext.Current.Get<BoardSettingsService>().SaveValues(
+            boardSettings,
+            nameof(BoardSettings.LastSearchIndexUpdated),
+            nameof(BoardSettings.ForceUpdateSearchIndex),
+            nameof(BoardSettings.SearchIndexFormat));
     }
 
     /// <summary>
@@ -263,7 +276,7 @@ public class UpdateSearchIndexTask : IntermittentBackgroundTask
             boardSettings.LastSearchIndexUpdated = now.ToString(CultureInfo.InvariantCulture);
             boardSettings.ForceUpdateSearchIndex = false;
 
-            BoardContext.Current.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+            SaveState(boardSettings);
 
             return true;
         }
@@ -279,7 +292,7 @@ public class UpdateSearchIndexTask : IntermittentBackgroundTask
 
         boardSettings.LastSearchIndexUpdated = now.ToString(CultureInfo.InvariantCulture);
 
-        BoardContext.Current.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+        SaveState(boardSettings);
 
         return true;
     }
