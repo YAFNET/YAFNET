@@ -154,10 +154,15 @@ public class ForumPageFilterTests
     public async Task Registered_Page_Test()
     {
         this.board.Current.MembershipUser = null;
+        this.board.User.IsGuest = true;
 
         (await this.RunAsync(new TestPage(ForumPages.MyTopics, registered: true))).Result.Should().BeSameAs(this.loginRedirect);
 
+        // an account the forum has no member for (no roles) is the guest user of the forum
         this.board.Current.MembershipUser = new AspNetUsers { Id = "alice" };
+        (await this.RunAsync(new TestPage(ForumPages.MyTopics, registered: true))).Result.Should().BeSameAs(this.loginRedirect);
+
+        this.board.User.IsGuest = false;
         (await this.RunAsync(new TestPage(ForumPages.MyTopics, registered: true))).Result.Should().BeNull();
     }
 

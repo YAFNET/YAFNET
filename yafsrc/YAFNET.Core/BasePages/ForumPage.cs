@@ -129,9 +129,9 @@ public abstract class ForumPage : PageModel,
             }
         }
 
-        // check if it's a "registered user only page" and check permissions.
+        // check if it's a "registered user only page" and check permissions; an account without roles is the guest user of the forum
         if (BoardContext.Current.CurrentForumPage.IsRegisteredPage &&
-            BoardContext.Current.CurrentForumPage.AspNetUser == null)
+            (BoardContext.Current.CurrentForumPage.AspNetUser == null || BoardContext.Current.IsGuest))
         {
             var result = this.Get<IPermissions>().HandleRequest(ViewPermissions.RegisteredUsers);
 
