@@ -54,6 +54,7 @@ YetAnotherForum.NET Changelog
 * Admin > Spam protection: after an entry was deleted the searched text was still in the field, but the list showed all entries (only the spam words kept the search). The search stays now
 * Admin > Banned IPs: deleting a ban that another admin had already deleted ended on an "access denied" page
 * Admin > Banned Names, Banned User Agents: the exported file was called BannedEmailsExport.txt
+* Admin > Banned Countries: saving without a country failed with an error
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

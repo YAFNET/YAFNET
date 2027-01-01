@@ -56,6 +56,14 @@ public class BannedCountryController : ForumBaseController
             model.Id = null;
         }
 
+        if (model.Country.IsNotSet())
+        {
+            return this.Ok(
+                new MessageModalNotification(
+                    this.GetText("ADMIN_BANNED_COUNTRIES_EDIT", "NEED_MASK"),
+                    MessageTypes.warning));
+        }
+
         if (!this.GetRepository<BannedCountry>().Save(
                 model.Id,
                 model.Country.Trim()))
