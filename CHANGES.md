@@ -70,6 +70,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit Role: a new role could get an access mask of another board with a changed form
 * Admin > Roles: adding a role twice (e.g. a double click) showed an error page
 * Admin > New Board: the page did not wait until the default BB codes were imported
+* Admin > Edit Medal: the mail about an award took the name of the medal from the sent form
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

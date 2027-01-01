@@ -92,7 +92,9 @@ public class MedalController : ForumBaseController
 
             if (this.PageBoardContext.BoardSettings.EmailUserOnMedalAward)
             {
-                await this.Get<ISendNotification>().ToUserWithNewMedalAsync(model.UserID, model.MedalName);
+                await this.Get<ISendNotification>().ToUserWithNewMedalAsync(
+                    model.UserID,
+                    (await this.GetRepository<Medal>().GetByIdAsync(model.MedalId)).Name);
             }
         }
 
