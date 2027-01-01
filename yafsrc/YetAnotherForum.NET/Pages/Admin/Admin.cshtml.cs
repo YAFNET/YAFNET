@@ -494,9 +494,13 @@ public class AdminModel : AdminPage
     /// </summary>
     private async Task BindDataAsync(int p, int p2)
     {
-        this.Input = new AdminInputModel {
-                                        UnverifiedPageSize = this.PageBoardContext.PageUser.PageSize
-                                    };
+        // the chosen number of the list, or the page size of the user
+        var unverifiedPageSize = this.Input?.UnverifiedPageSize ?? 0;
+
+        this.Input = new AdminInputModel
+                     {
+                         UnverifiedPageSize = unverifiedPageSize is > 0 and <= 100 ? unverifiedPageSize : this.PageBoardContext.PageUser.PageSize
+                     };
 
         this.PageSizeList = new SelectList(
             StaticDataHelper.PageEntries(),

@@ -64,6 +64,7 @@ YetAnotherForum.NET Changelog
 * Admin dashboard: an IP address that is banned in another board could not be banned, and the ban was not in the event log
 * Admin dashboard: "Approve all" was not in the event log
 * Dashboard: "Edit" in the menu of a banned visitor opened an empty dialog for a new ban
+* Dashboard: the chosen number of entries of the unverified users was ignored, always the page size of the user was used
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
