@@ -8,6 +8,8 @@ YetAnotherForum.NET Changelog
 * Unapproved posts: "Delete" erased a post that another moderator had approved in the meantime
 * Login: the verification mail was not sent again when the email address has capital letters
 * Edit settings: a new email address with capital letters could not be confirmed, the link of the mail was always refused
+* Edit profile, Admin > Edit User > Profile: when another country was selected, the genders and the names of the custom fields were missing (own profile), and the page failed with an error (admin)
+* Admin > Edit User > Profile: saving the profile restored the old password, email address and lock of the user if they were changed while the editor was open
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

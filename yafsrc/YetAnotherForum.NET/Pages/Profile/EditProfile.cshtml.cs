@@ -137,12 +137,9 @@ public class EditProfileModel : ProfilePage
     /// <summary>
     /// Update Country
     /// </summary>
-    public void OnPost()
+    public Task OnPostAsync()
     {
-        this.UserProfileCustom = this.GetRepository<ProfileCustom>()
-            .Get(p => p.UserID == this.PageBoardContext.PageUserID);
-
-        this.LoadCountriesAndRegions(this.Input.Country);
+        return this.ShowPostedFormAsync();
     }
 
     /// <summary>

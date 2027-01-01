@@ -314,6 +314,38 @@ public class UsersProfileModel : AdminPage
             }
         }
 
+        await this.ShowPostedFormAsync();
+
+        return userIpLocator is null
+                   ? this.PageBoardContext.Notify(this.GetText("EDIT_PROFILE", "LOCATION_NOT_FOUND"), MessageTypes.warning)
+                   : this.Page();
+    }
+
+    /// <summary>
+    /// Another country was selected (the form is sent without a button): shows the regions of the country, the entered
+    /// values stay.
+    /// </summary>
+    /// <returns>IActionResult.</returns>
+    public async Task<IActionResult> OnPostAsync()
+    {
+        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
+            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
+        }
+
+        this.EditUser = user;
+
+        await this.ShowPostedFormAsync();
+
+        return this.Page();
+    }
+
+    /// <summary>
+    /// Loads the lists and the custom fields for the posted values.
+    /// </summary>
+    private async Task ShowPostedFormAsync()
+    {
         // the custom fields are posted without their definitions (name, type, required)
         this.UserProfileCustom =
         [
@@ -326,10 +358,6 @@ public class UsersProfileModel : AdminPage
         this.LoadCountriesAndRegions(this.Input.Country);
 
         this.LoadGenders(Math.Max(0, StaticDataHelper.Gender().ToList().FindIndex(g => g.Value == this.Input.Gender)));
-
-        return userIpLocator is null
-                   ? this.PageBoardContext.Notify(this.GetText("EDIT_PROFILE", "LOCATION_NOT_FOUND"), MessageTypes.warning)
-                   : this.Page();
     }
 
     /// <summary>
@@ -478,8 +506,16 @@ public class UsersProfileModel : AdminPage
     /// <summary>
     /// Update user Profile Info.
     /// </summary>
-    private Task<IdentityResult> UpdateUserProfileAsync()
+    private async Task UpdateUserProfileAsync()
     {
+        // the account as it is now: the one of the editor is older, saving it would restore the old password, address, ...
+        var account = await this.Get<IAspNetUsersHelper>().GetUserAsync(this.EditUser.Item1.ProviderUserKey);
+
+        if (account is null)
+        {
+            return;
+        }
+
         var genders = StaticDataHelper.Gender().ToList();
 
         // only known countries and regions are saved, the values are sent by the client
@@ -523,19 +559,19 @@ public class UsersProfileModel : AdminPage
             userProfile.Birthday = userBirthdate.Date;
         }
 
-        this.EditUser.Item2.Profile_Birthday = userProfile.Birthday;
-        this.EditUser.Item2.Profile_Blog = userProfile.Blog;
-        this.EditUser.Item2.Profile_Gender = userProfile.Gender;
-        this.EditUser.Item2.Profile_Homepage = userProfile.Homepage;
-        this.EditUser.Item2.Profile_Interests = userProfile.Interests;
-        this.EditUser.Item2.Profile_Location = userProfile.Location;
-        this.EditUser.Item2.Profile_Country = userProfile.Country;
-        this.EditUser.Item2.Profile_Region = userProfile.Region;
-        this.EditUser.Item2.Profile_City = userProfile.City;
-        this.EditUser.Item2.Profile_Occupation = userProfile.Occupation;
-        this.EditUser.Item2.Profile_RealName = userProfile.RealName;
+        account.Profile_Birthday = userProfile.Birthday;
+        account.Profile_Blog = userProfile.Blog;
+        account.Profile_Gender = userProfile.Gender;
+        account.Profile_Homepage = userProfile.Homepage;
+        account.Profile_Interests = userProfile.Interests;
+        account.Profile_Location = userProfile.Location;
+        account.Profile_Country = userProfile.Country;
+        account.Profile_Region = userProfile.Region;
+        account.Profile_City = userProfile.City;
+        account.Profile_Occupation = userProfile.Occupation;
+        account.Profile_RealName = userProfile.RealName;
 
-        return this.Get<IAspNetUsersHelper>().UpdateUserAsync(this.EditUser.Item2);
+        await this.Get<IAspNetUsersHelper>().UpdateUserAsync(account);
     }
 
     /// <summary>
