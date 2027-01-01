@@ -97,6 +97,11 @@ public partial class ScenarioTests
             this.Scalar($"select Flags & 12 from yaf_Poll where PollID = {pollId}").Should().Be(0, "no multiple choices and no hidden results");
             this.Value($"select ObjectPath from yaf_Poll where PollID = {pollId}").Should().BeOfType<DBNull>("no image");
 
+            // the editor shows the entered days and all fields for the choices
+            (_, body) = await HtmlForms.GetAsync(admin, $"/PollEdit?pollId={pollId}&t={topicId}&f={forumId}");
+
+            System.Text.RegularExpressions.Regex.Match(body, @"<input[^>]*name=""Input.PollExpire""[^>]*>").Value.Should().Contain("value=\"3\"", "a save must not extend the poll");
+
             // a second poll for the topic
             (response, _) = await HtmlForms.GetAsync(member, $"/PollEdit?t={topicId}&f={forumId}");
 

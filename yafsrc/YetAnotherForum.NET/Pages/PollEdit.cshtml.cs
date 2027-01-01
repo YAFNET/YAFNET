@@ -146,16 +146,10 @@ public class PollEditModel : ForumPage
 
             choices = [.. pollAndChoices.Select(c => c.Item2)];
 
-            var count = this.PageBoardContext.BoardSettings.AllowedPollChoiceNumber - 1 - choices.Count;
-
-            if (count > 0)
+            // the empty fields for more choices
+            while (choices.Count < this.PageBoardContext.BoardSettings.AllowedPollChoiceNumber)
             {
-                for (var i = 0; i <= count; i++)
-                {
-                    var choice = new Choice {ID = 0};
-
-                    choices.Add(choice);
-                }
+                choices.Add(new Choice { ID = 0 });
             }
         }
         else
