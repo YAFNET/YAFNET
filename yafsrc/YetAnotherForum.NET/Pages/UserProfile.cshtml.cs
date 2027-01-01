@@ -455,7 +455,17 @@ public class UserProfileModel : ForumPage
         var isFriend = this.GetRepository<Buddy>().Exists(
             b => b.FromUserID == this.CombinedUser.Item1.ID && b.ToUserID == this.PageBoardContext.PageUserID && b.Approved);
 
+        // the pages refuse a message or an email to a member who ignores the user
+        var isIgnored = !this.PageBoardContext.IsAdmin && this.GetRepository<IgnoreUser>().Exists(
+                            i => i.UserID == this.CombinedUser.Item1.ID && i.IgnoredUserID == this.PageBoardContext.PageUserID);
+
+        if (isIgnored)
+        {
+            return;
+        }
+
         this.ShowPmLink = !this.CombinedUser.Item1.UserFlags.IsGuest &&
+                          (this.PageBoardContext.IsAdmin || !NewMemberHelper.PrivateMessagesBlocked(this.PageBoardContext)) &&
                           this.PageBoardContext.BoardSettings.AllowPrivateMessages;
 
         if (this.ShowPmLink)

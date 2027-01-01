@@ -18,11 +18,19 @@
             return (false, false);
         }
 
+        // the pages refuse a message or an email to a member who ignores the user
+        if (!Model.PageBoardContext.IsAdmin && await Model.GetRepository<YAF.Types.Models.IgnoreUser>().ExistsAsync(
+                i => i.UserID == userId && i.IgnoredUserID == Model.PageBoardContext.PageUserID))
+        {
+            return (false, false);
+        }
+
         // the user has the current user in the friend list (not just a request)
         var isFriend = await Model.GetRepository<YAF.Types.Models.Buddy>().ExistsAsync(
                            b => b.FromUserID == userId && b.ToUserID == Model.PageBoardContext.PageUserID && b.Approved);
 
         var pm = Model.PageBoardContext.BoardSettings.AllowPrivateMessages
+                 && (Model.PageBoardContext.IsAdmin || !YAF.Core.Helpers.NewMemberHelper.PrivateMessagesBlocked(Model.PageBoardContext))
                  && (!blockPms || Model.PageBoardContext.IsAdmin || isFriend);
 
         var email = Model.PageBoardContext.BoardSettings.AllowEmailSending
