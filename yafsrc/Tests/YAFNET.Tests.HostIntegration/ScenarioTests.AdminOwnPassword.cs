@@ -20,20 +20,16 @@
  */
 namespace YAF.Tests.HostIntegration;
 
-using Microsoft.Extensions.DependencyInjection;
-
 using YAF.Tests.HostIntegration.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
 
 /// <summary>
 /// Admin > Edit User > Change password: the admin who changes the own password stays signed in (with the new
-/// password), a post after the data of the editor expired goes back to the editor of the user.
+/// password).
 /// </summary>
 public partial class ScenarioTests
 {
     [Test]
-    public async Task Admin_Changes_The_Own_Password_And_Expired_Editor()
+    public async Task Admin_Changes_The_Own_Password()
     {
         using var admin = await this.SignInAsync(HostApplication.AdminName);
 
@@ -43,11 +39,6 @@ public partial class ScenarioTests
 
         async Task ChangeAsync(string password)
         {
-            // the tabs edit the user that the editor loaded
-            using (await admin.GetAsync($"/Admin/EditUser/{adminId}"))
-            {
-            }
-
             var (response, body) = await HtmlForms.SubmitAsync(
                 admin,
                 page,
@@ -73,30 +64,10 @@ public partial class ScenarioTests
 
         (await this.WhoAmIAsync(admin)).Should().Be(HostApplication.AdminName);
 
-        // the data of the editor expired
-        using (await admin.GetAsync($"/Admin/EditUser/{adminId}"))
-        {
-        }
-
-        var form = await AntiforgeryAsync(admin, page);
-
-        form["Input.UserId"] = adminId.ToString();
-        form["Input.NewPassword"] = NewPassword;
-        form["Input.NewPasswordConfirm"] = NewPassword;
-
-        this.Host.App.Services.GetRequiredService<IDataCache>()
-            .Remove(string.Format(Constants.Cache.EditUser, $"{adminId}-{adminId}"));
-
-        using var content = new FormUrlEncodedContent(form);
-        using var expired = await admin.PostAsync($"{page}&handler=ChangePassword", content);
-
-        expired.StatusCode.Should().Be(HttpStatusCode.Redirect);
-        expired.Headers.Location!.OriginalString.Should().BeEquivalentTo($"/Admin/EditUser/{adminId}", "back to the editor (a save opens the tab)");
-
         using var check = this.Host.CreateBrowser();
 
         await this.LoginBodyAsync(check, HostApplication.AdminName, HostApplication.Password);
 
-        (await this.WhoAmIAsync(check)).Should().Be(HostApplication.AdminName, "the password is unchanged");
+        (await this.WhoAmIAsync(check)).Should().Be(HostApplication.AdminName, "the old password is set again");
     }
 }

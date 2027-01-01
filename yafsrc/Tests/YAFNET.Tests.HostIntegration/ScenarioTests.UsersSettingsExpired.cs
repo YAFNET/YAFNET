@@ -22,11 +22,8 @@ namespace YAF.Tests.HostIntegration;
 
 using System.Net;
 
-using Microsoft.Extensions.DependencyInjection;
 
 using YAF.Tests.HostIntegration.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
 
 /// <summary>
 /// Admin > Edit User > Settings without the opened editor (the cached user expired) goes back to the editor, a user
@@ -40,39 +37,31 @@ public partial class ScenarioTests
         HostDatabase.RequiresSqlite("the test changes the id of the user, the others have the foreign keys");
 
         var userId = await this.RegisterAsync("SettingsExpired");
-        var adminId = this.UserId(HostApplication.AdminName);
         var page = $"/Admin/EditUser/UsersSettings?userId={userId}";
-        var cacheKey = string.Format(Constants.Cache.EditUser, $"{userId}-{adminId}");
-        var cache = this.Host.App.Services.GetRequiredService<IDataCache>();
 
         using var admin = await this.SignInAsync(HostApplication.AdminName);
 
         // the tab without the editor
         using (var tab = await admin.GetAsync(page))
         {
-            tab.StatusCode.Should().Be(HttpStatusCode.Redirect);
-            tab.Headers.Location!.OriginalString.Should().BeEquivalentTo($"/Admin/EditUser/{userId}", "the editor is opened first");
+            tab.StatusCode.Should().Be(HttpStatusCode.OK, "the tab checks the access itself");
         }
 
-        // saved after the cached user expired
-        await this.OpenEditUserAsync(userId, admin);
+        // saved without the editor (the changes were lost when the cached user of the editor had expired)
+        this.Scalar($"update yaf_User set Activity = 1 where UserID = {userId}; select 1");
 
-        var form = await AntiforgeryAsync(admin, page);
+        var (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            page,
+            "Save",
+            new Dictionary<string, string> { ["Input.Activity"] = "false" });
 
-        form["Input.UserId"] = userId.ToString();
+        OkPage(response, body);
 
-        cache.Remove(cacheKey);
-
-        using (var expired = await admin.PostAsync($"{page}&handler=Save", new FormUrlEncodedContent(form)))
-        {
-            expired.StatusCode.Should().Be(HttpStatusCode.Redirect);
-            expired.Headers.Location!.OriginalString.Should().BeEquivalentTo($"/Admin/EditUser/{userId}", "back to the editor");
-        }
+        this.Scalar($"select Activity from yaf_User where UserID = {userId}").Should().Be(0, "the changes are saved");
 
         // deleted in the meantime
-        await this.OpenEditUserAsync(userId, admin);
-
-        form = await AntiforgeryAsync(admin, page);
+        var form = await AntiforgeryAsync(admin, page);
 
         form["Input.UserId"] = userId.ToString();
 
@@ -83,12 +72,13 @@ public partial class ScenarioTests
             using var deleted = await admin.PostAsync($"{page}&handler=Save", new FormUrlEncodedContent(form));
 
             deleted.StatusCode.Should().Be(HttpStatusCode.Redirect);
-            deleted.Headers.Location!.OriginalString.Should().StartWith("/Info", "the user does not exist");
+            deleted.Headers.Location!.OriginalString.Should().BeEquivalentTo(
+                $"/Admin/EditUser/{userId}",
+                "the editor shows that the user does not exist");
         }
         finally
         {
             this.Scalar($"update yaf_User set UserID = UserID - 100000 where UserID = {userId + 100000}; select 1");
-            cache.Remove(cacheKey);
         }
     }
 }

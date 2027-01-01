@@ -37,27 +37,19 @@ public partial class ScenarioTests
 
         long Points() => this.Scalar($"select Points from yaf_User where UserID = {userId}");
 
-        // the user is not opened
+        // a user that does not exist
         using (var fresh = await this.SignInAsync(HostApplication.AdminName))
         {
-            // a post without the opened user changes nothing
             var token = await AntiforgeryAsync(fresh, "/Admin/Admin");
 
-            token["Input.UserId"] = userId.ToString();
+            token["Input.UserId"] = "999999";
             token["Input.UserPoints"] = "500";
 
             using var content = new FormUrlEncodedContent(token);
             using var refused = await fresh.PostAsync("/Admin/EditUser/UsersPoints?handler=SetUserPoints", content);
 
-            refused.Headers.Location!.ToString().Should().ContainEquivalentOf("/Admin/Users");
-
-            // the page goes to the user (that opens the user)
-            var (notOpened, _) = await HtmlForms.GetAsync(fresh, page);
-
-            notOpened.RequestMessage!.RequestUri!.PathAndQuery.Should().ContainEquivalentOf($"/Admin/EditUser/{userId}");
+            refused.Headers.Location!.ToString().Should().BeEquivalentTo("/Admin/EditUser/999999", "the editor shows that the user does not exist");
         }
-
-        Points().Should().NotBe(500);
 
         using var admin = await this.OpenEditUserAsync(userId);
 

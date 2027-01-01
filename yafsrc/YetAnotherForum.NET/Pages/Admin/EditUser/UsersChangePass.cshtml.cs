@@ -72,7 +72,7 @@ public class UsersChangePassModel : AdminPage
     /// </summary>
     /// <param name="userId">The user identifier.</param>
     /// <returns>IActionResult.</returns>
-    public IActionResult OnGet(int userId)
+    public async Task<IActionResult> OnGetAsync(int userId)
     {
         // the host application manages the accounts (and the passwords)
         if (this.Get<BoardConfiguration>().HostManagesAccounts)
@@ -85,7 +85,7 @@ public class UsersChangePassModel : AdminPage
             UserId = userId
         };
 
-        return this.BindData(userId);
+        return await this.BindDataAsync(userId);
     }
 
     /// <summary>
@@ -100,8 +100,7 @@ public class UsersChangePassModel : AdminPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(this.Input.UserId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -205,9 +204,9 @@ public class UsersChangePassModel : AdminPage
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View7" });
     }
 
-    private IActionResult BindData(int userId)
+    private async Task<IActionResult> BindDataAsync(int userId)
     {
-       if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+       if (await this.GetEditUserAsync(userId) is not { } user)
        {
            return this.Get<ILinkBuilder>().Redirect(
                ForumPages.Admin_EditUser,

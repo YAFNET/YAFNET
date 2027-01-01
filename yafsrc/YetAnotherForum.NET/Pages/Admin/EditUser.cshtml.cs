@@ -130,9 +130,6 @@ public class EditUserModel : AdminPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        // the tabs edit the user of this cache entry: only after the check, and only for this admin
-        this.Get<IDataCache>().Set(string.Format(Constants.Cache.EditUser, $"{u}-{this.PageBoardContext.PageUserID}"), editUser);
-
         this.EditUser = editUser;
 
         // current page label (no link)

@@ -78,13 +78,13 @@ public class UsersAttachmentsModel : AdminPage
     /// </summary>
     /// <param name="userId">The user identifier.</param>
     /// <returns>IActionResult.</returns>
-    public IActionResult OnGet(int userId, int p)
+    public async Task<IActionResult> OnGetAsync(int userId, int p)
     {
         this.Input = new UsersSignatureInputModel {
             UserId = userId
         };
 
-        if (!this.CanEditUser())
+        if (!await this.CanEditUserAsync())
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = userId });
         }
@@ -97,7 +97,7 @@ public class UsersAttachmentsModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostDeleteSelectedAsync()
     {
-        if (!this.CanEditUser())
+        if (!await this.CanEditUserAsync())
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input?.UserId });
         }
@@ -160,15 +160,13 @@ public class UsersAttachmentsModel : AdminPage
     /// Binds the data.
     /// </summary>
     /// <summary>
-    /// Checks if the user can be edited: the edit user page checked the user (board, host admin) and keeps it
-    /// for the admin in the cache, the user id of the form is sent by the client.
+    /// Checks if the user can be edited: the user must be in the board and a host admin is only edited by a host admin,
+    /// the user id of the form is sent by the client.
     /// </summary>
     /// <returns>Returns if the user can be edited</returns>
-    private bool CanEditUser()
+    private async Task<bool> CanEditUserAsync()
     {
-        return this.Get<IDataCache>()[string.Format(
-                   Constants.Cache.EditUser,
-                   $"{this.Input?.UserId}-{this.PageBoardContext.PageUserID}")] is Tuple<User, AspNetUsers, Rank, VAccess>;
+        return this.Input is not null && await this.GetEditUserAsync(this.Input.UserId) is not null;
     }
 
     private PageResult BindData(int userId, int page)

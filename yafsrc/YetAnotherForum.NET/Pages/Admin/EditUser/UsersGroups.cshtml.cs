@@ -90,8 +90,7 @@ public class UsersGroupsModel : AdminPage
         var addedRoles = new List<string>();
         var removedRoles = new List<string>();
 
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(this.Input.UserId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,

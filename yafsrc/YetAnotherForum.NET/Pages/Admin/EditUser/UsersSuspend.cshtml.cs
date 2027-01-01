@@ -75,13 +75,13 @@ public class UsersSuspendModel : AdminPage
     /// </summary>
     /// <param name="userId">The user identifier.</param>
     /// <returns>IActionResult.</returns>
-    public IActionResult OnGet(int userId)
+    public Task<IActionResult> OnGetAsync(int userId)
     {
         this.Input = new UsersSuspendInputModel {
             UserId = userId
         };
 
-        return this.BindData(userId);
+        return this.BindDataAsync(userId);
     }
 
     /// <summary>
@@ -89,8 +89,7 @@ public class UsersSuspendModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostRemoveSuspensionAsync()
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(this.Input.UserId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -134,8 +133,7 @@ public class UsersSuspendModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSuspendAsync()
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(this.Input.UserId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -228,7 +226,7 @@ public class UsersSuspendModel : AdminPage
         this.Input.SuspendedReason = string.Empty;
 
         // re-bind data
-        this.BindData(this.Input.UserId);
+        await this.BindDataAsync(this.Input.UserId);
 
         this.PageBoardContext.SessionNotify(
             $"User {this.HtmlEncode(this.EditUser.Item1.DisplayOrUserName())} was suspended by {this.HtmlEncode(this.PageBoardContext.PageUser.DisplayOrUserName())} until: {suspend} (UTC)",
@@ -240,9 +238,9 @@ public class UsersSuspendModel : AdminPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private IActionResult BindData(int userId)
+    private async Task<IActionResult> BindDataAsync(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(userId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,

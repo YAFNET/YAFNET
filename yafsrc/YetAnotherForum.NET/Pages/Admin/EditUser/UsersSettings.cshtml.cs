@@ -87,13 +87,13 @@ public class UsersSettingsModel : AdminPage
     /// </summary>
     /// <param name="userId">The user identifier.</param>
     /// <returns>IActionResult.</returns>
-    public IActionResult OnGet(int userId)
+    public Task<IActionResult> OnGetAsync(int userId)
     {
         this.Input = new UsersSettingsInputModel {
             UserId = userId
         };
 
-        return this.BindData(userId);
+        return this.BindDataAsync(userId);
     }
 
     /// <summary>
@@ -101,8 +101,7 @@ public class UsersSettingsModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(this.Input.UserId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -232,9 +231,9 @@ public class UsersSettingsModel : AdminPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private IActionResult BindData(int userId)
+    private async Task<IActionResult> BindDataAsync(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(userId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,

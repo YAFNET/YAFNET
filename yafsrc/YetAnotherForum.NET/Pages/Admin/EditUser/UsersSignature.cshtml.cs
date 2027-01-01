@@ -27,6 +27,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Context;
+using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Pages.Profile;
@@ -92,8 +93,13 @@ public class UsersSignatureModel : AdminPage
     /// <summary>
     /// Preview Signature
     /// </summary>
-    public IActionResult OnPostPreview()
+    public async Task<IActionResult> OnPostPreviewAsync()
     {
+        if (await this.GetEditUserAsync(this.Input.UserId) is null)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
+        }
+
         this.ValidateSignature();
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new {u = this.Input.UserId, tab = "View5"});
@@ -104,8 +110,7 @@ public class UsersSignatureModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(this.Input.UserId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -172,7 +177,7 @@ public class UsersSignatureModel : AdminPage
     /// </summary>
     private async Task<IActionResult> BindDataAsync(int userId, bool loadSignature)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(userId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,

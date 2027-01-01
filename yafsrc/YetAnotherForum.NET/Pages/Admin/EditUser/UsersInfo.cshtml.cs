@@ -75,11 +75,11 @@ public class UsersInfoModel : AdminPage
     /// </summary>
     /// <param name="userId">The user identifier.</param>
     /// <returns>IActionResult.</returns>
-    public IActionResult OnGet(int userId)
+    public Task<IActionResult> OnGetAsync(int userId)
     {
         this.Input = new UsersInfoInputModel();
 
-        return this.BindData(userId);
+        return this.BindDataAsync(userId);
     }
 
     /// <summary>
@@ -87,8 +87,7 @@ public class UsersInfoModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(userId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -143,10 +142,9 @@ public class UsersInfoModel : AdminPage
     public async Task<IActionResult> OnPostApproveUserAsync(int id)
     {
         // only the user that is edited (checked by the edit user page) can be approved
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{id}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(id) is not { } user)
         {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = id });
         }
 
         await this.Get<IAspNetUsersHelper>().ApproveUserAsync(id);
@@ -166,10 +164,9 @@ public class UsersInfoModel : AdminPage
     public async Task<IActionResult> OnPostUnlockUserAsync(int id)
     {
         // only the user that is edited (checked by the edit user page) can be unlocked
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{id}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user || user.Item2 is null)
+        if (await this.GetEditUserAsync(id) is not { } user || user.Item2 is null)
         {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = id });
         }
 
         // the cached account can be outdated, the current one is taken from the database
@@ -189,9 +186,9 @@ public class UsersInfoModel : AdminPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private IActionResult BindData(int userId)
+    private async Task<IActionResult> BindDataAsync(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(userId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -202,7 +199,7 @@ public class UsersInfoModel : AdminPage
 
         this.EditUser = user;
 
-        this.Ranks = new SelectList(this.GetRepository<Rank>().GetByBoardId(), nameof(Rank.ID), nameof(Rank.Name));
+        this.Ranks = new SelectList(await this.GetRepository<Rank>().GetByBoardIdAsync(), nameof(Rank.ID), nameof(Rank.Name));
 
         this.Input.Name = this.EditUser.Item1.Name;
         this.Input.DisplayName = this.EditUser.Item1.DisplayName;

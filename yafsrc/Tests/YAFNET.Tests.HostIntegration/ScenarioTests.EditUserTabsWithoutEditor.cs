@@ -29,11 +29,22 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 public partial class ScenarioTests
 {
     [Test]
-    public async Task Edit_User_Tabs_Need_The_Opened_Editor()
+    public async Task Edit_User_Tabs_Refuse_A_Host_Admin_For_A_Board_Admin()
     {
         var userId = await this.RegisterAsync("TabsWithoutEditor");
 
-        using var admin = await this.SignInAsync(HostApplication.AdminName);
+        var boardAdminId = await this.RegisterAsync("TabsBoardAdmin");
+
+        // an admin with the access to the users, and a host admin
+        this.Scalar(
+            $"""
+             insert into yaf_UserGroup (UserID, GroupID) values ({boardAdminId}, {this.AdministratorsGroupId()});
+             insert into yaf_AdminPageUserAccess (UserID, PageName) values ({boardAdminId}, 'Admin_EditUser');
+             update yaf_User set Flags = Flags + 1 where UserID = {userId};
+             select 1
+             """);
+
+        using var admin = await this.SignInAsync("TabsBoardAdmin");
 
         var editor = $"/Admin/EditUser/{userId}";
 
@@ -60,9 +71,9 @@ public partial class ScenarioTests
         {
             using (var page = await admin.GetAsync($"/Admin/EditUser/{tab}?userId={userId}"))
             {
-                // (the lists of the attachments and of the roles are shown without the editor)
+                // (the list of the roles is empty)
                 page.StatusCode.Should().BeOneOf([HttpStatusCode.OK, HttpStatusCode.Redirect], tab);
-                page.Headers.Location?.OriginalString.Should().BeEquivalentTo(editor, $"{tab} needs the editor");
+                page.Headers.Location?.OriginalString.Should().BeEquivalentTo(editor, $"{tab} can't be used");
             }
 
             foreach (var handler in handlers)
@@ -70,11 +81,11 @@ public partial class ScenarioTests
                 using var content = new FormUrlEncodedContent(form);
                 using var response = await admin.PostAsync($"/Admin/EditUser/{tab}?handler={handler}&userId={userId}&id={userId}", content);
 
-                // back to the editor (the preview of the signature with its tab) or to the list of the users
+                // back to the editor, which refuses the user, or to the list of the users
                 var location = response.Headers.Location?.OriginalString.ToLowerInvariant() ?? string.Empty;
 
-                (location == "/admin/users" || location.StartsWith(editor.ToLowerInvariant(), StringComparison.Ordinal))
-                    .Should().BeTrue($"{tab} {handler} needs the editor ({location})");
+                (location == "/admin/users" || location == editor.ToLowerInvariant())
+                    .Should().BeTrue($"{tab} {handler} is refused ({location})");
             }
         }
 

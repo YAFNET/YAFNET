@@ -57,6 +57,7 @@ YetAnotherForum.NET Changelog
 * Admin > Banned Countries: saving without a country failed with an error
 * Admin > Banned IPs: the log entry of a saved ban had no user (the one of a deleted ban had)
 * Admin > Replace Words: the import took words that are no valid regular expression
+* Admin > Edit User: when the editor was open for a long time, the changes of a tab were lost (the editor was only opened again)
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

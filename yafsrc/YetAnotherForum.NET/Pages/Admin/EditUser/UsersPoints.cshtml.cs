@@ -26,6 +26,7 @@ namespace YAF.Pages.Admin.EditUser;
 using Microsoft.AspNetCore.Mvc;
 
 using YAF.Core.Context;
+using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
@@ -61,13 +62,13 @@ public class UsersPointsModel : AdminPage
     /// </summary>
     /// <param name="userId">The user identifier.</param>
     /// <returns>IActionResult.</returns>
-    public IActionResult OnGet(int userId)
+    public Task<IActionResult> OnGetAsync(int userId)
     {
         this.Input = new UsersPointsInputModel {
             UserId = userId
         };
 
-        return this.BindData(userId);
+        return this.BindDataAsync(userId);
     }
 
     /// <summary>
@@ -75,10 +76,9 @@ public class UsersPointsModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostAddPointsAsync()
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess>)
+        if (await this.GetEditUserAsync(this.Input.UserId) is null)
         {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
         }
 
         await this.GetRepository<User>().AddPointsAsync(this.Input.UserId, null, this.Input.AddPoints);
@@ -91,10 +91,9 @@ public class UsersPointsModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostRemovePointsAsync()
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess>)
+        if (await this.GetEditUserAsync(this.Input.UserId) is null)
         {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
         }
 
         await this.GetRepository<User>().RemovePointsAsync(this.Input.UserId, null, this.Input.RemovePoints);
@@ -108,10 +107,9 @@ public class UsersPointsModel : AdminPage
     public async Task<IActionResult> OnPostSetUserPointsAsync()
     {
         // only the user that is edited (checked by the edit user page) can be changed
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess>)
+        if (await this.GetEditUserAsync(this.Input.UserId) is null)
         {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
         }
 
         await this.GetRepository<User>().SetPointsAsync(this.Input.UserId, this.Input.UserPoints);
@@ -122,9 +120,9 @@ public class UsersPointsModel : AdminPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private IActionResult BindData(int userId)
+    private async Task<IActionResult> BindDataAsync(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(userId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,

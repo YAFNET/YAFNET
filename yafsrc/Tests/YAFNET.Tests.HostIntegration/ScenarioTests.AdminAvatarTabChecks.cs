@@ -46,10 +46,10 @@ public partial class ScenarioTests
         var avatar = $"select Avatar from yaf_User where UserID = {userId}";
         var avatarFile = Path.Combine(this.Host.App.Environment.WebRootPath, "uploads", $"{userId}.webp");
 
-        // without the opened editor the tab and its buttons go to the editor
+        // the tab checks the access itself, an avatar that is not in the gallery and an upload without a file are refused
         using (var tab = await admin.GetAsync(page))
         {
-            tab.Headers.Location!.OriginalString.Should().BeEquivalentTo($"/Admin/EditUser/{userId}", "the tab needs the editor");
+            tab.StatusCode.Should().Be(HttpStatusCode.OK);
         }
 
         var form = await AntiforgeryAsync(admin, "/Admin/Admin");
@@ -62,7 +62,7 @@ public partial class ScenarioTests
             using var content = new FormUrlEncodedContent(form);
             using var response = await admin.PostAsync($"/Admin/EditUser/UsersAvatar?handler={handler}", content);
 
-            response.Headers.Location!.OriginalString.Should().BeEquivalentTo($"/Admin/EditUser/{userId}", handler);
+            response.Headers.Location!.OriginalString.Should().BeEquivalentTo($"/Admin/EditUser/{userId}/View4", handler);
         }
 
         this.Value(avatar).Should().BeOfType<DBNull>("nothing was changed");

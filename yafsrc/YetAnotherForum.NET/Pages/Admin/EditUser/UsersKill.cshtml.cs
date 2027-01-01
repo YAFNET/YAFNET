@@ -102,14 +102,14 @@ public class UsersKillModel : AdminPage
     /// </summary>
     /// <param name="userId">The user identifier.</param>
     /// <returns>IActionResult.</returns>
-    public IActionResult OnGet(int userId)
+    public Task<IActionResult> OnGetAsync(int userId)
     {
         this.Input = new UsersKillInputModel
         {
                          UserId = userId
                      };
 
-        return this.BindData(userId);
+        return this.BindDataAsync(userId);
     }
 
     /// <summary>
@@ -117,13 +117,11 @@ public class UsersKillModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostKillAsync()
     {
-        var user =
-            this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] as
-                Tuple<User, AspNetUsers, Rank, VAccess>;
+        var user = await this.GetEditUserAsync(this.Input.UserId);
 
         if (user is null)
         {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
         }
 
         this.EditUser = user.Item1;
@@ -224,10 +222,9 @@ public class UsersKillModel : AdminPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private IActionResult BindData(int userId)
+    private async Task<IActionResult> BindDataAsync(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(userId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = userId });
         }

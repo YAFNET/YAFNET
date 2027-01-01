@@ -37,6 +37,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Context;
+using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Services;
 using YAF.Pages.Profile;
@@ -102,13 +103,13 @@ public class UsersAvatarModel : AdminPage
     /// <summary>Called when [get].</summary>
     /// <param name="userId">The user identifier.</param>
     /// <returns>IActionResult.</returns>
-    public IActionResult OnGet(int userId)
+    public Task<IActionResult> OnGetAsync(int userId)
     {
         this.Input = new UsersSignatureInputModel {
             UserId = userId
         };
 
-        return this.BindData(userId);
+        return this.BindDataAsync(userId);
     }
 
     /// <summary>
@@ -117,7 +118,7 @@ public class UsersAvatarModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteAvatarAsync()
     {
-        if (!this.CanEditUser())
+        if (!await this.CanEditUserAsync())
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
         }
@@ -136,7 +137,7 @@ public class UsersAvatarModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostGalleryAsync()
     {
-        if (!this.CanEditUser())
+        if (!await this.CanEditUserAsync())
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
         }
@@ -172,7 +173,7 @@ public class UsersAvatarModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostUploadUpdateAsync()
     {
-        if (!this.CanEditUser())
+        if (!await this.CanEditUserAsync())
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
         }
@@ -259,9 +260,9 @@ public class UsersAvatarModel : AdminPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private IActionResult BindData(int userId)
+    private async Task<IActionResult> BindDataAsync(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (await this.GetEditUserAsync(userId) is not { } user)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -329,15 +330,13 @@ public class UsersAvatarModel : AdminPage
     }
 
     /// <summary>
-    /// Checks if the user can be edited: the edit user page checked the user (board, host admin) and keeps it
-    /// for the admin in the cache, the user id of the form is sent by the client.
+    /// Checks if the user can be edited: the user must be in the board and a host admin is only edited by a host admin,
+    /// the user id of the form is sent by the client.
     /// </summary>
     /// <returns>Returns if the user can be edited</returns>
-    private bool CanEditUser()
+    private async Task<bool> CanEditUserAsync()
     {
-        return this.Get<IDataCache>()[string.Format(
-                   Constants.Cache.EditUser,
-                   $"{this.Input?.UserId}-{this.PageBoardContext.PageUserID}")] is Tuple<User, AspNetUsers, Rank, VAccess>;
+        return this.Input is not null && await this.GetEditUserAsync(this.Input.UserId) is not null;
     }
 
     /// <summary>

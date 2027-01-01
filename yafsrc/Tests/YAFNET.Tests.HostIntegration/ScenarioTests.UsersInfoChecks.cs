@@ -71,15 +71,15 @@ public partial class ScenarioTests
         OkPage(response, body);
         this.Scalar($"{Approved}{userId}").Should().Be(2, "the user is approved");
 
-        // only the user that is edited
+        // a user that does not exist
         var form = await AntiforgeryAsync(admin, tab);
 
         foreach (var handler in new[] { "ApproveUser", "UnlockUser" })
         {
-            using var post = await admin.PostAsync($"/Admin/EditUser/UsersInfo?handler={handler}&id={otherId}", new FormUrlEncodedContent(form));
+            using var post = await admin.PostAsync($"/Admin/EditUser/UsersInfo?handler={handler}&id=999999", new FormUrlEncodedContent(form));
 
             post.StatusCode.Should().Be(HttpStatusCode.Redirect, handler);
-            post.Headers.Location!.ToString().Should().Contain("Admin/Users", handler);
+            post.Headers.Location!.ToString().Should().Contain("Admin/EditUser/999999", handler);
         }
 
         this.Scalar($"{Approved}{otherId}").Should().Be(0, "the other user is not approved");
