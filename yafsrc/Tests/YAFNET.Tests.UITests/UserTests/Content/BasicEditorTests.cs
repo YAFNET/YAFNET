@@ -459,6 +459,36 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// The preview of a new topic saves the draft, also right after the last change (it was not saved then, the text was lost
+    /// when the page was closed).
+    /// </summary>
+    [Test]
+    [Description("The preview of a new topic saves the draft")]
+    public Task PreviewSavesDraftTest()
+    {
+        return this.WithBasicEditorAsync(
+            async page =>
+            {
+                var editor = await this.OpenPostTopicAsync(page);
+                var text = $"Draft {Random.Shared.Next()}";
+
+                // in one step: the draft is saved a moment after the last change
+                await editor.EvaluateAsync(
+                    "(t, text) => { t.value = text; document.querySelector('button[formaction*=\"Preview\"]').click(); }",
+                    text);
+
+                await Assertions.Expect(page.Locator(".post-editor-preview")).ToContainTextAsync(text);
+
+                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+
+                await Assertions.Expect(editor).ToHaveValueAsync(text);
+
+                await page.Locator("[data-draft-discard]").ClickAsync();
+                await Assertions.Expect(editor).ToHaveValueAsync(string.Empty);
+            });
+    }
+
+    /// <summary>
     /// The font menu has one item for each font (two items were "Georgia,Impact" and
     /// "Times New Roman,Trebuchet MS").
     /// </summary>

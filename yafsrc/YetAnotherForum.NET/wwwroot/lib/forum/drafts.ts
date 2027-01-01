@@ -19,6 +19,10 @@ interface DraftValues {
 	message: string;
 }
 
+/** Whether the address of a button is the one of a page handler: "?handler=Preview", or "/PostTopic/1/Preview". */
+const isHandler = (address: string, handler: string): boolean =>
+	new RegExp(`(?:[?&]handler=|/)${handler}(?:[?&#]|$)`, 'i').test(address);
+
 class DraftForm {
 	private readonly form: HTMLFormElement;
 	private readonly saveUrl: string;
@@ -58,13 +62,13 @@ class DraftForm {
 			const action = event.submitter?.getAttribute('formaction') ?? '';
 
 			// offline the text can not be posted: it is kept and saved as a draft when the user is online again
-			if (!navigator.onLine && !/handler=Cancel/i.test(action)) {
+			if (!navigator.onLine && !isHandler(action, 'Cancel')) {
 				event.preventDefault();
 				this.keepOffline(this.values());
 				return;
 			}
 
-			if (/handler=Preview/i.test(action)) {
+			if (isHandler(action, 'Preview')) {
 				this.save(true);
 			} else {
 				this.stop();

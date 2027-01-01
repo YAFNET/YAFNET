@@ -77,6 +77,7 @@ YetAnotherForum.NET Changelog
 * The pages of a topic no longer save all shown posts in the session of the user
 * Topic: a member saw the buttons edit and delete at a guest post that was written from the same IP address, but the edit page refused the access
 * The name of a guest (e.g. above a post, in the last posts below a reply) is no longer a link to the profile of the guest account
+* New topic: the preview didn't save the draft, a text entered just before was lost when the page was closed; offline, "Cancel" was blocked
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
