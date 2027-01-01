@@ -134,7 +134,7 @@ public class BannedUserAgentsModel : AdminPage
         var bannedUserAgents = this.GetRepository<BannedUserAgent>()
             .Get(x => x.BoardID == this.PageBoardContext.PageBoardID);
 
-        const string fileName = "BannedEmailsExport.txt";
+        const string fileName = "BannedUserAgentsExport.txt";
 
         var stream = new MemoryStream();
         var streamWriter = new StreamWriter(stream);
