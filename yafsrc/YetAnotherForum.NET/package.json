@@ -66,6 +66,6 @@
 		"webp": "node build.js webp",
 		"syncLanguages": "@echo off && echo update languages && yaf-langmgr %CD%\\wwwroot\\languages\\ -sync",
 		"translateLanguages": "@echo off && echo translate languages && yaf-langmgr %CD%\\wwwroot\\languages\\ -translateGoogle",
-		"updateWebsiteScreenshots": "set YAF_MOCKUP_OUTPUT=%CD%\\..\\..\\..\\YAF.Website\\YAF.Website\\wwwroot\\images\\Img1.png&& dotnet test ..\\Tests\\YAFNET.Tests.UITests --filter Category=Mockup"
+		"updateWebsiteScreenshots": "set YAF_MOCKUP_OUTPUT=%CD%\\..\\..\\..\\YAF.Website\\YAF.Website\\wwwroot\\images\\Img1.png&& set YAF_MOCKUP_THEMEBUILDER=%CD%\\..\\..\\..\\YAF.Website\\YAF.Website\\wwwroot\\images\\ThemeBuilder.webp&& dotnet test ..\\Tests\\YAFNET.Tests.UITests --filter Category=Mockup"
 	}
 }

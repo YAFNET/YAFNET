@@ -45,6 +45,8 @@ namespace YAF.Tests.UITests.Mockup;
 /// written to the folders in wwwroot/css/themes of YetAnotherForum.NET, with the css files of these folders.
 /// With the YAF_MOCKUP_PAGES environment variable (an existing folder) no images are created, the pages for the preview
 /// of the theme builder (https://github.com/YAFNET/YAFNET.ThemeBuilder) are saved in that folder instead.
+/// The image of the theme builder (ThemeBuilder.webp, 1360x850) is taken from its website, without docker. It is written to
+/// the file of the YAF_MOCKUP_THEMEBUILDER environment variable, without it to <c>mockup-output/ThemeBuilder.webp</c>.
 /// The scenario (database) is Sqlite, set YAF_MOCKUP_SCENARIO to use another one (e.g. SqlServer).
 /// Uses the same port as the ui tests, so it can not run at the same time.
 /// </para>
@@ -59,6 +61,22 @@ public class WebsiteMockupGenerator
     /// </summary>
     private const string Password = "Mockup1234!Demo";
 
+    /// <summary>
+    /// The website of the theme builder.
+    /// </summary>
+    private const string ThemeBuilderUrl = "https://yafnet.github.io/YAFNET.ThemeBuilder/";
+
+    /// <summary>
+    /// The colors of the demo theme in the image of the theme builder (the ids of the settings without the prefix).
+    /// </summary>
+    private static readonly (string Setting, string Color)[] ThemeBuilderColors =
+    [
+        ("primary", "#0f766e"),
+        ("dark", "#134e4a"),
+        ("bodyBg", "#fdfbf7"),
+        ("bodyBgDark", "#0c1917")
+    ];
+
     private readonly Dictionary<string, IPage> userPages = new(StringComparer.OrdinalIgnoreCase);
 
     private DatabaseFixture fixture;
@@ -72,9 +90,7 @@ public class WebsiteMockupGenerator
     {
         this.settings = LoadSettings();
 
-        // not "mockup", that is the folder of the template (the same folder on windows)
-        this.workDirectory = Path.Combine(TestContext.CurrentContext.WorkDirectory, "mockup-output");
-        Directory.CreateDirectory(this.workDirectory);
+        this.CreateWorkDirectory();
 
         this.fixture = CreateFixture();
 
@@ -111,6 +127,91 @@ public class WebsiteMockupGenerator
 
             await this.fixture.DisposeAsync();
         }
+    }
+
+    /// <summary>
+    /// Creates the image of the theme builder: the board index with a demo theme in the light and the dark mode.
+    /// </summary>
+    [Test]
+    public async Task CreateThemeBuilderImageAsync()
+    {
+        if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("YAF_MOCKUP_PAGES")))
+        {
+            Assert.Ignore("Only the pages for the preview of the theme builder are saved");
+        }
+
+        this.CreateWorkDirectory();
+
+        using var playwright = await Playwright.CreateAsync();
+        await using var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
+
+        var page = await browser.NewPageAsync(
+                       new BrowserNewPageOptions
+                       {
+                           ViewportSize = new ViewportSize { Width = 1360, Height = 850 },
+                           ColorScheme = ColorScheme.Light,
+                           Locale = "en-US"
+                       });
+
+        await page.GotoAsync(ThemeBuilderUrl);
+
+        // the summary gets its text after the theme was compiled and the preview is shown
+        var summary = page.Locator("#contrastSummary");
+        await Assertions.Expect(summary).ToContainTextAsync("Readability:", new() { Timeout = 60_000 });
+
+        foreach (var (setting, color) in ThemeBuilderColors)
+        {
+            var hex = page.Locator($".color:has(#setting-{setting}) .hex");
+
+            await hex.FillAsync(color);
+            await hex.BlurAsync();
+        }
+
+        // the preview has the colors after the theme was compiled again
+        foreach (var (mode, background) in new[] { ("light", "bodyBg"), ("dark", "bodyBgDark") })
+        {
+            var root = page.FrameLocator($"iframe[data-mode='{mode}']").Locator("html");
+
+            await Assertions.Expect(root).ToHaveCSSAsync(
+                "--bs-primary",
+                ThemeBuilderColors.First(c => c.Setting == "primary").Color,
+                new() { Timeout = 60_000 });
+            await Assertions.Expect(root).ToHaveCSSAsync(
+                "--bs-body-bg",
+                ThemeBuilderColors.First(c => c.Setting == background).Color,
+                new() { Timeout = 60_000 });
+        }
+
+        await Assertions.Expect(page.Locator("#status")).ToBeEmptyAsync();
+
+        // the settings were scrolled to the last color
+        await page.Locator("#settings").EvaluateAsync("e => e.scrollTo(0, 0)");
+
+        // the readability is checked 400 ms after the last change
+        await page.WaitForTimeoutAsync(1500);
+        await page.EvaluateAsync("() => document.fonts.ready");
+
+        var png = Path.Combine(this.workDirectory, "themebuilder.png");
+
+        await page.ScreenshotAsync(new PageScreenshotOptions { Path = png, Animations = ScreenshotAnimations.Disabled });
+
+        var output = Environment.GetEnvironmentVariable("YAF_MOCKUP_THEMEBUILDER");
+
+        if (string.IsNullOrWhiteSpace(output))
+        {
+            output = Path.Combine(this.workDirectory, "ThemeBuilder.webp");
+        }
+
+        await SaveAsWebpAsync(browser, png, output);
+
+        await TestContext.Progress.WriteLineAsync($"🎨 Theme builder image created: {output}");
+    }
+
+    private void CreateWorkDirectory()
+    {
+        // not "mockup", that is the folder of the template (the same folder on windows)
+        this.workDirectory = Path.Combine(TestContext.CurrentContext.WorkDirectory, "mockup-output");
+        Directory.CreateDirectory(this.workDirectory);
     }
 
     /// <summary>
@@ -564,7 +665,8 @@ public class WebsiteMockupGenerator
                             "The color mode was not set");
                     });
 
-                await this.SaveAsWebpAsync(
+                await SaveAsWebpAsync(
+                    this.fixture.Context.Browser!,
                     Path.Combine(this.workDirectory, png),
                     Path.Combine(theme, $"preview-{mode}.webp"),
                     800);
@@ -627,7 +729,10 @@ public class WebsiteMockupGenerator
                 async page => await page.GotoAsync(url),
                 2);
 
-            await this.SaveAsWebpAsync(Path.Combine(this.workDirectory, $"{name}.png"), Path.Combine(assets, $"{name}.webp"));
+            await SaveAsWebpAsync(
+                this.fixture.Context.Browser!,
+                Path.Combine(this.workDirectory, $"{name}.png"),
+                Path.Combine(assets, $"{name}.webp"));
         }
 
         await TestContext.Progress.WriteLineAsync($"📸 screenshots of the app saved in {assets}");
@@ -636,12 +741,13 @@ public class WebsiteMockupGenerator
     /// <summary>
     /// Converts a png to webp with the browser (Playwright only takes png and jpeg screenshots).
     /// </summary>
+    /// <param name="browser">The browser.</param>
     /// <param name="png">The path of the png.</param>
     /// <param name="webp">The path of the webp.</param>
     /// <param name="width">The width of the webp, the width of the png if it is not set.</param>
-    private async Task SaveAsWebpAsync(string png, string webp, int? width = null)
+    private static async Task SaveAsWebpAsync(IBrowser browser, string png, string webp, int? width = null)
     {
-        await using var context = await this.fixture.Context.Browser!.NewContextAsync();
+        await using var context = await browser.NewContextAsync();
 
         var page = await context.NewPageAsync();
 
