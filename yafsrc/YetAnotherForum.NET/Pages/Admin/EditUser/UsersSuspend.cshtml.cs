@@ -100,13 +100,16 @@ public class UsersSuspendModel : AdminPage
 
         this.EditUser = user;
 
+        // the page was sent twice: the suspension is over already, the user gets no second mail
+        if (!await this.GetRepository<User>().ExistsAsync(u => u.ID == this.Input.UserId && u.Suspended != null))
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View8" });
+        }
+
         // un-suspend user
         await this.GetRepository<User>().SuspendAsync(this.Input.UserId);
 
-        if (this.EditUser.Item1.Suspended.HasValue)
-        {
-            await this.Get<IModerationLog>().AddAsync(ModerationActionType.Unsuspend, this.Input.UserId);
-        }
+        await this.Get<IModerationLog>().AddAsync(ModerationActionType.Unsuspend, this.Input.UserId);
 
         if (this.PageBoardContext.BoardSettings.LogUserSuspendedUnsuspended)
         {
@@ -122,7 +125,7 @@ public class UsersSuspendModel : AdminPage
         await this.Get<ISendNotification>().SendUserSuspensionEndedNotificationAsync(this.EditUser.Item1);
 
         this.PageBoardContext.SessionNotify(
-            $"User {this.HtmlEncode(this.EditUser.Item1.DisplayOrUserName())} was un-suspended by {this.HtmlEncode(this.PageBoardContext.PageUser.DisplayOrUserName())}.",
+            string.Format(this.GetText("ADMIN_USERS", "BULK_UNSUSPENDED"), 1),
             MessageTypes.success);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View8" });
@@ -229,7 +232,7 @@ public class UsersSuspendModel : AdminPage
         await this.BindDataAsync(this.Input.UserId);
 
         this.PageBoardContext.SessionNotify(
-            $"User {this.HtmlEncode(this.EditUser.Item1.DisplayOrUserName())} was suspended by {this.HtmlEncode(this.PageBoardContext.PageUser.DisplayOrUserName())} until: {suspend} (UTC)",
+            string.Format(this.GetText("ADMIN_USERS", "BULK_SUSPENDED"), 1),
             MessageTypes.success);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View8" });
