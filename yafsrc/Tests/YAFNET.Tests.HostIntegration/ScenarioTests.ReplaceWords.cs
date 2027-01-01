@@ -71,6 +71,15 @@ public partial class ScenarioTests
         response.StatusCode.Should().Be(HttpStatusCode.OK, body);
         this.Value($"select BadWord from yaf_Replace_Words where ID = {id}").Should().Be("darned", body);
 
+        // without a good word the bad word is removed
+        await SaveAsync($"{Page}/Edit?id={id}", "darned", null);
+
+        (_, body) = await HtmlForms.SubmitAsync(admin, Page, "Test", new Dictionary<string, string> { ["TestInput"] = "a darned word" });
+
+        body.Should().Contain("replace-test-text\">a  word<");
+
+        await SaveAsync($"{Page}/Edit?id={id}", "darned", "gosh");
+
         // the export
         (response, body) = await HtmlForms.SubmitAsync(admin, Page, "Export");
 

@@ -140,7 +140,8 @@ public class BadWordReplace(
                     {
                         if (item.BadWordRegEx != null && item.Active)
                         {
-                            strReturn = item.BadWordRegEx.Replace(strReturn, replacement(item));
+                            // without a good word the bad word is removed
+                            strReturn = item.BadWordRegEx.Replace(strReturn, replacement(item) ?? string.Empty);
                         }
                     }
 

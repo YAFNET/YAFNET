@@ -14,6 +14,8 @@ YetAnotherForum.NET Changelog
 * Passkeys: a new passkey and the login with a passkey always failed in a browser with the default settings (the browser hides the origin of the form because of the referrer policy `no-referrer`)
 * Admin > Prune Topics: "{0} days" was shown behind the number of days
 * Admin > Edit Forum: on a board without a category the page for a new forum was an error page
+* Replace words: a word without a replacement (it should only be removed) was never replaced
+* Banned names, email addresses, user agents and countries: the question before an entry is deleted showed only the name of the text
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

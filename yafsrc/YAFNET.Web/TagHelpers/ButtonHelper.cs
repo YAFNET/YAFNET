@@ -108,6 +108,12 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
     public string ReturnConfirmTag { get; set; }
 
     /// <summary>
+    /// Gets or sets the page of the language file with the question, without it the one of the current page.
+    /// </summary>
+    /// <value>The page.</value>
+    public string ReturnConfirmPage { get; set; }
+
+    /// <summary>
     /// Gets or sets the text of the button (HTML, not encoded).
     /// </summary>
     /// <value>The text.</value>
@@ -250,7 +256,9 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
         if (this.ReturnConfirmTag.IsSet())
         {
             this.BsToggle = "confirm";
-            output.Attributes.SetAttribute("data-title", this.Get<ILocalization>().GetText(this.ReturnConfirmTag));
+            output.Attributes.SetAttribute("data-title", this.ReturnConfirmPage.IsSet()
+                    ? this.Get<ILocalization>().GetText(this.ReturnConfirmPage, this.ReturnConfirmTag)
+                    : this.Get<ILocalization>().GetText(this.ReturnConfirmTag));
             output.Attributes.SetAttribute("data-yes", this.Get<ILocalization>().GetText("YES"));
             output.Attributes.SetAttribute("data-no", this.Get<ILocalization>().GetText("NO"));
         }
