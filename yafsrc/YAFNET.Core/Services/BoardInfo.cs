@@ -70,7 +70,7 @@ public class BoardInfo(
             Major = 4,
             Minor = 2,
             Build = 4,
-            ReleaseType = ReleaseType.BETA,
+            ReleaseType = ReleaseType.Regular,
             ReleaseNumber = 0
         };
 
