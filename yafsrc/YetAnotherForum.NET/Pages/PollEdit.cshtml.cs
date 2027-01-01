@@ -22,6 +22,7 @@
 namespace YAF.Pages;
 
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 using YAF.Core.Extensions;
@@ -133,9 +134,10 @@ public class PollEditModel : ForumPage
 
             if (poll.Closes.HasValue)
             {
-                var closing = poll.Closes.Value - DateTime.UtcNow;
+                // the days that are left, a started day counts: the 5 days entered a moment before are 5 days again
+                var days = Math.Ceiling((poll.Closes.Value - DateTime.UtcNow).TotalDays);
 
-                this.Input.PollExpire = (closing.TotalDays + 1).ToType<int>().ToString();
+                this.Input.PollExpire = days.ToString("0", CultureInfo.InvariantCulture);
             }
             else
             {

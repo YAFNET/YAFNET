@@ -33,6 +33,7 @@ YetAnotherForum.NET Changelog
 * Move a post into a new topic: the title was not checked like the title of other topics (bad words, spaces at the start and end, at most 100 characters)
 * Post history: an older version restored by a moderator was not in the moderation log
 * Moderate forum, move topics: the warnings that no forum is selected or that the days of the link are missing were shown as an internal name instead of a text
+* Edit poll: the field "days" showed one day more than left (5 days entered were 6), each save extended the poll
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
