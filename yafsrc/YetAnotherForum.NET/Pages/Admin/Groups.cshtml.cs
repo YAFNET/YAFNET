@@ -107,6 +107,15 @@ public class GroupsModel : AdminPage
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
 
+        // added in the meantime (or sent twice), the database refuses a second one
+        var existing = await this.GetRepository<Group>().GetSingleAsync(
+            g => g.BoardID == this.PageBoardContext.PageBoardID && g.Name == role);
+
+        if (existing is not null)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditGroup, new { i = existing.ID });
+        }
+
         // save role and get its ID
         var groupFlags = new GroupFlags();
 

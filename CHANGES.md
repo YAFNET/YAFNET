@@ -68,6 +68,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit Forum: with a changed form an admin could give a role of another board, or an access mask of another board, access to a forum
 * Admin > Edit Forum: a forum without a description could not be saved
 * Admin > Edit Role: a new role could get an access mask of another board with a changed form
+* Admin > Roles: adding a role twice (e.g. a double click) showed an error page
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

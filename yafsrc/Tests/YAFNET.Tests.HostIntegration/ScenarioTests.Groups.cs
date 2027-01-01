@@ -20,6 +20,8 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using System.Net;
+
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
@@ -60,6 +62,17 @@ public partial class ScenarioTests
 
         groupId.Should().BeGreaterThan(0, $"the group is created: {Shorten(body)}");
         response.RequestMessage!.RequestUri!.ToString().Should().Contain("EditGroup", "the new group is edited");
+
+        // a double click adds it only once
+        using (var twice = await admin.PostAsync(
+                   $"{Page}/Add?role=LinkedRole",
+                   new FormUrlEncodedContent(await AntiforgeryAsync(admin, Page))))
+        {
+            twice.StatusCode.Should().Be(HttpStatusCode.Redirect);
+            twice.Headers.Location!.OriginalString.Should().ContainEquivalentOf($"EditGroup/{groupId}");
+        }
+
+        this.Scalar("select count(*) from yaf_Group where Name = 'LinkedRole'").Should().Be(1);
 
         // a role is deleted
         (response, body) = await HtmlForms.SubmitAsync(admin, Page, "DeleteNet", button: b => ButtonOf(b, "role=RemovedRole"));
