@@ -36,6 +36,7 @@ YetAnotherForum.NET Changelog
 * Edit poll: the field "days" showed one day more than left (5 days entered were 6), each save extended the poll
 * Edit poll: with one free choice left the field for it was missing
 * Private messages: the number of unread messages in the menu was up to 10 minutes late for the recipient, also for the welcome message and the message of a warning
+* My drafts: the name of a topic or forum was still shown after the user lost the access to the forum
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

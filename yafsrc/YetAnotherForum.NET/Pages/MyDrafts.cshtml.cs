@@ -22,6 +22,7 @@
 namespace YAF.Pages;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
@@ -73,9 +74,9 @@ public class MyDraftsModel : ForumPageRegistered
     /// Shows the drafts of the user.
     /// </summary>
     /// <returns>The page.</returns>
-    public IActionResult OnGet()
+    public async Task<IActionResult> OnGetAsync()
     {
-        this.BindData();
+        await this.BindDataAsync();
 
         return this.Page();
     }
@@ -92,7 +93,7 @@ public class MyDraftsModel : ForumPageRegistered
 
         this.PageBoardContext.Notify(this.GetText("DELETED"), MessageTypes.success);
 
-        this.BindData();
+        await this.BindDataAsync();
 
         return this.Page();
     }
@@ -114,7 +115,7 @@ public class MyDraftsModel : ForumPageRegistered
 
         if (message is null)
         {
-            this.BindData();
+            await this.BindDataAsync();
 
             return this.PageBoardContext.Notify(this.GetText("PUBLISH_FAILED"), MessageTypes.warning);
         }
@@ -134,7 +135,7 @@ public class MyDraftsModel : ForumPageRegistered
 
         if (scheduled is null)
         {
-            this.BindData();
+            await this.BindDataAsync();
 
             return this.Page();
         }
@@ -162,13 +163,18 @@ public class MyDraftsModel : ForumPageRegistered
         await this.GetRepository<ScheduledTopic>().DeleteAsync(
             s => s.ID == id && s.UserID == this.PageBoardContext.PageUserID);
 
-        this.BindData();
+        await this.BindDataAsync();
 
         return this.PageBoardContext.Notify(this.GetText("SCHEDULED_DELETED"), MessageTypes.success);
     }
 
-    private void BindData()
+    private async Task BindDataAsync()
     {
+        // the name of a topic or forum the user can't read any more is not shown, the own text stays
+        var readable = (await this.GetRepository<VAccess>().GetAsync(access => access.UserID == this.PageBoardContext.PageUserID && access.ReadAccess > 0))
+            .Select(access => access.ForumID)
+            .ToHashSet();
+
         var linkBuilder = this.Get<ILinkBuilder>();
 
         this.Scheduled = this.GetRepository<ScheduledTopic>().ListByUser(this.PageBoardContext.PageUserID);
@@ -181,7 +187,7 @@ public class MyDraftsModel : ForumPageRegistered
 
             if (draft.TopicID.HasValue)
             {
-                var topic = this.GetRepository<Topic>().GetById(draft.TopicID.Value);
+                var topic = await this.GetRepository<Topic>().GetByIdAsync(draft.TopicID.Value);
 
                 if (topic is null)
                 {
@@ -189,6 +195,15 @@ public class MyDraftsModel : ForumPageRegistered
                 }
 
                 item.IsReply = true;
+
+                if (!readable.Contains(topic.ForumID) || topic.TopicFlags.IsDeleted)
+                {
+                    item.Title = draft.Subject;
+                    this.Drafts.Add(item);
+
+                    continue;
+                }
+
                 item.Title = topic.TopicName;
                 item.ContextName = topic.TopicName;
                 item.ContextLink = linkBuilder.GetTopicLink(topic);
@@ -196,7 +211,7 @@ public class MyDraftsModel : ForumPageRegistered
             }
             else if (draft.ForumID.HasValue)
             {
-                var forum = this.GetRepository<Forum>().GetById(draft.ForumID.Value);
+                var forum = await this.GetRepository<Forum>().GetByIdAsync(draft.ForumID.Value);
 
                 if (forum is null)
                 {
@@ -204,6 +219,14 @@ public class MyDraftsModel : ForumPageRegistered
                 }
 
                 item.Title = draft.Subject;
+
+                if (!readable.Contains(forum.ID))
+                {
+                    this.Drafts.Add(item);
+
+                    continue;
+                }
+
                 item.ContextName = forum.Name;
                 item.ContextLink = linkBuilder.GetForumLink(forum);
                 item.ContinueLink = linkBuilder.GetLink(ForumPages.PostTopic, new { f = forum.ID });
