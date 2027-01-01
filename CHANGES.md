@@ -78,6 +78,7 @@ YetAnotherForum.NET Changelog
 * Topic: a member saw the buttons edit and delete at a guest post that was written from the same IP address, but the edit page refused the access
 * The name of a guest (e.g. above a post, in the last posts below a reply) is no longer a link to the profile of the guest account
 * New topic: the preview didn't save the draft, a text entered just before was lost when the page was closed; offline, "Cancel" was blocked
+* BB code editor: the menu of the fonts was inside of its button (invalid HTML)
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

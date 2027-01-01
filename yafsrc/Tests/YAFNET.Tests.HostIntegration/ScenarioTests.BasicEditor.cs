@@ -50,7 +50,8 @@ public partial class ScenarioTests
 
             ShouldShowTheBBCodeEditor(newTopic);
 
-            newTopic.Should().Contain("AlbumsListMenu", "the user has an album");
+            newTopic.Should().Contain("AlbumsListMenu", "the user has an album").And
+                .MatchRegex("title=\"Font Name\"[^>]*>(?:(?!dropdown-menu).)*</button><div class=\"dropdown-menu\">", "the menu is not inside of its button");
 
             var messageId = await this.PostTopicAsync(
                 HostApplication.AdminName,

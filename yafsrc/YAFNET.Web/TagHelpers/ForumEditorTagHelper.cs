@@ -889,6 +889,8 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
 
         RenderStackButton(content, "font", "font");
 
+        content.AppendHtml(toggleButtonFontNames.RenderEndTag());
+
         var dropDownMenuFontName = new TagBuilder(HtmlTag.Div) { Attributes = { [HtmlAttribute.Class] = "dropdown-menu" } };
         content.AppendHtml(dropDownMenuFontName.RenderStartTag());
 
