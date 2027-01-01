@@ -40,6 +40,31 @@ public static class PasskeyHelper
     public const int MaxPasskeys = 20;
 
     /// <summary>
+    /// Checks if the browser used the passkey on a page of this forum (the origin is signed by the device).
+    /// </summary>
+    /// <param name="context">The origin and the request.</param>
+    /// <returns>Whether the origin is the one of the forum.</returns>
+    /// <remarks>
+    /// The default of Identity compares it with the Origin header, which is "null" for the forms of the forum: the
+    /// browser hides it because of the referrer policy "no-referrer" (<see cref="YAF.Types.Objects.BoardConfiguration.ReferrerPolicy"/>).
+    /// Then the host of the request counts. Its scheme and port do not, they can be other ones behind a proxy.
+    /// </remarks>
+    public static bool IsOwnOrigin(PasskeyOriginValidationContext context)
+    {
+        if (context.CrossOrigin || !Uri.TryCreate(context.Origin, UriKind.Absolute, out var origin))
+        {
+            return false;
+        }
+
+        var request = context.HttpContext.Request;
+        var header = request.Headers.Origin.ToString();
+
+        return header is "" or "null"
+                   ? origin.Host.Equals(request.Host.Host, StringComparison.OrdinalIgnoreCase)
+                   : Uri.TryCreate(header, UriKind.Absolute, out var sender) && origin.Equals(sender);
+    }
+
+    /// <summary>
     /// Gets a value indicating whether the forum offers passkeys: the forum signs in its members itself (not the
     /// host application) and the user store keeps passkeys.
     /// </summary>

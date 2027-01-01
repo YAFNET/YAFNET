@@ -22,6 +22,7 @@
 using System;
 using System.IO.Compression;
 using System.Threading.RateLimiting;
+using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -143,6 +144,9 @@ public static class ServiceCollectionExtensionsExtensions
                     })
                 .AddSignInManager()
                 .AddUserManager<AspNetUserManager<AspNetUsers>>().AddRoles<AspNetRoles>().AddDefaultTokenProviders();
+
+            services.Configure<IdentityPasskeyOptions>(
+                options => options.ValidateOrigin = context => ValueTask.FromResult(PasskeyHelper.IsOwnOrigin(context)));
 
             services.AddYafLoginPaths(IdentityConstants.ApplicationScheme);
 

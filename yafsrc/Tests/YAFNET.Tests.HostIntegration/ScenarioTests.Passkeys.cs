@@ -122,10 +122,10 @@ public partial class ScenarioTests
     /// </summary>
     private async static Task<JsonNode> PostOptionsAsync(HttpClient browser, string page, string url)
     {
-        // a browser sends the origin with a POST, Identity compares it with the origin the authenticator signed
+        // the origin of the forms is hidden by the referrer policy of the forum (no-referrer)
         if (!browser.DefaultRequestHeaders.Contains("Origin"))
         {
-            browser.DefaultRequestHeaders.Add("Origin", "https://localhost");
+            browser.DefaultRequestHeaders.Add("Origin", "null");
         }
 
         var (_, html) = await HtmlForms.GetAsync(browser, page);
