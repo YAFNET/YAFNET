@@ -45,6 +45,7 @@ using OEmbed.Core.Extensions;
 using UAParser.Extensions;
 
 using YAF.Core.Hubs;
+using YAF.Core.Identity;
 using YAF.Core.Plugins;
 using YAF.Core.Pwa;
 using YAF.Core.Tasks;
@@ -135,6 +136,9 @@ public static class ServiceCollectionExtensionsExtensions
                     options.DefaultScheme = IdentityConstants.ApplicationScheme;
                     options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
                 }).AddIdentityCookies();
+
+            // before the validator of Identity, it is only added if there is none
+            services.TryAddScoped<IUserValidator<AspNetUsers>, ForumUserValidator>();
 
             services.AddIdentityCore<AspNetUsers>(
                     options =>
