@@ -408,10 +408,10 @@ public class UserProfileModel : ForumPage
                 this.ShowRemoveBuddyLink = false;
             }
 
+            // no new requests, a friend can still be removed
             if (this.CombinedUser.Item1.Block.BlockFriendRequests)
             {
                 this.ShowAddBuddyLink = false;
-                this.ShowRemoveBuddyLink = false;
             }
         }
 
