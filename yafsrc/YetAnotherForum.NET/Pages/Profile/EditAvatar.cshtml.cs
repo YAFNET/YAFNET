@@ -136,6 +136,9 @@ public class EditAvatarModel : ProfilePage
             return this.LoadPage();
         }
 
+        // the file of an uploaded avatar is not used any more
+        await this.Get<IAvatars>().DeleteAvatarAsync(this.PageBoardContext.PageUserID);
+
         // save the avatar right now...
         await this.GetRepository<User>()
             .SaveAvatarAsync(this.PageBoardContext.PageUserID, this.AvatarGallery, null, null);

@@ -150,6 +150,9 @@ public class UsersAvatarModel : AdminPage
                 new {u = this.Input.UserId, tab = "View4"});
         }
 
+        // the file of an uploaded avatar is not used any more
+        await this.Get<IAvatars>().DeleteAvatarAsync(this.Input.UserId);
+
         // save the avatar right now...
         await this.GetRepository<User>().SaveAvatarAsync(
             this.Input.UserId,
