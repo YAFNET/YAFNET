@@ -82,6 +82,7 @@ YetAnotherForum.NET Changelog
 * Notifications, account: a filter that was changed while the list was still loading was ignored
 * Account: the list of the own activities had empty entries when another member had mentioned the user
 * Conversation of a post: the buttons of the editor (bold, link ...) in the dialog of the quick reply did nothing
+* Moderation log: the tabs (all, about me, open appeals) on the second or a later page kept the page number and could show an empty list
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

@@ -106,6 +106,12 @@ public partial class ScenarioTests
         this.Scalar($"select AppealStatus from yaf_ModerationAction where ModerationActionID = {actionId}").Should().Be(1);
         body.Should().Contain("Appeal open").And.Contain("It was on topic").And.NotContain($"AppealToggle{actionId}");
 
+        // the tabs of another page of the log start with the first page
+        (response, body) = await HtmlForms.GetAsync(admin, $"{Log}/2");
+
+        OkPage(response, body);
+        body.Should().Contain($"href=\"{Log}?mine=true\"").And.Contain($"href=\"{Log}?open=true\"").And.NotContain($"href=\"{Log}/2?");
+
         // the moderator sees the open appeal
         (response, body) = await HtmlForms.GetAsync(admin, "/Moderate/Moderate");
 

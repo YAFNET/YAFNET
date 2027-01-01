@@ -19,14 +19,14 @@
                 {
                     <li class="nav-item">
                         <a class="@(Model.Mine || Model.OpenAppeals ? "nav-link" : "nav-link active")" id="LogAll"
-                           asp-page="@ForumPages.ModerationLog.GetPageName()">
+                           asp-page="@ForumPages.ModerationLog.GetPageName()" asp-route-p="1">
                             @Html.LocalizedText("MODERATION_LOG", "ALL")
                         </a>
                     </li>
                 }
                 <li class="nav-item">
                     <a class="@(Model.Mine ? "nav-link active" : "nav-link")" id="LogMine"
-                       asp-page="@ForumPages.ModerationLog.GetPageName()" asp-route-mine="true">
+                       asp-page="@ForumPages.ModerationLog.GetPageName()" asp-route-p="1" asp-route-mine="true">
                         @Html.LocalizedText("MODERATION_LOG", "MINE")
                     </a>
                 </li>
@@ -34,7 +34,7 @@
                 {
                     <li class="nav-item">
                         <a class="@(Model.OpenAppeals ? "nav-link active" : "nav-link")" id="LogOpenAppeals"
-                           asp-page="@ForumPages.ModerationLog.GetPageName()" asp-route-open="true">
+                           asp-page="@ForumPages.ModerationLog.GetPageName()" asp-route-p="1" asp-route-open="true">
                             @Html.LocalizedText("MODERATION_LOG", "OPEN_APPEALS")
                         </a>
                     </li>
