@@ -56,6 +56,7 @@ YetAnotherForum.NET Changelog
 * Admin > Banned Names, Banned User Agents: the exported file was called BannedEmailsExport.txt
 * Admin > Banned Countries: saving without a country failed with an error
 * Admin > Banned IPs: the log entry of a saved ban had no user (the one of a deleted ban had)
+* Admin > Replace Words: the import took words that are no valid regular expression
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

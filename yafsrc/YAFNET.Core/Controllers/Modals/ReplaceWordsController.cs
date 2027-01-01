@@ -104,7 +104,8 @@ public class ReplaceWordsController : ForumBaseController
                               && w.GoodWord == HtmlTagHelper.StripHtml(row["goodword"].ToString()))))
             {
                 // add this (a bad word that is already a replace word is skipped)...
-                if (await this.GetRepository<ReplaceWords>().SaveAsync(
+                // or is no valid regular expression (like in the editor)
+                if (ValidationHelper.IsValidRegex(row["badword"].ToString().Trim()) && await this.GetRepository<ReplaceWords>().SaveAsync(
                         null,
                         row["badword"].ToString().Trim(),
                         HtmlTagHelper.StripHtml(row["goodword"].ToString())))

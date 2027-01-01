@@ -134,7 +134,7 @@ public class AdminImportControllerTests
         Notification(
                 await this.board.CreateController<ReplaceWordsController>().Import(
                     File(
-                        "<YafReplaceWordsList><YafReplaceWords><BadWord>darn</BadWord><GoodWord>d**n</GoodWord></YafReplaceWords></YafReplaceWordsList>",
+                        "<YafReplaceWordsList><YafReplaceWords><BadWord>darn</BadWord><GoodWord>d**n</GoodWord></YafReplaceWords><YafReplaceWords><BadWord>(broken</BadWord><GoodWord>x</GoodWord></YafReplaceWords></YafReplaceWordsList>",
                         "application/xml")))
             .MessageType.Should().Be(MessageTypes.success.ToString());
 
