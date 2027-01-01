@@ -28,6 +28,7 @@ YetAnotherForum.NET Changelog
 * Scheduled topics were not checked for spam; a scheduled topic that is found as spam is refused when the host setting is to reject it or to flag it as unapproved
 * Scheduled topics that need the approval of a moderator: the moderators got no email when the topic was published
 * A guest could watch a topic with a changed form (all guests are the same user)
+* The page of a single post (the link of a post, e.g. in a notification) didn't show which posts were changed since the last visit
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

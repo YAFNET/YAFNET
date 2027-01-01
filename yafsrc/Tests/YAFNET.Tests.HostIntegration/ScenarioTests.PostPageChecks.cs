@@ -217,4 +217,28 @@ public partial class ScenarioTests
 
         Checkbox(page).Should().NotBeEmpty().And.NotContain("checked", "the topic page cleared the multi quote of the other topic");
     }
+
+    [Test]
+    public async Task Post_Page_Shows_The_Change_Since_The_Last_Visit()
+    {
+        await this.RegisterAsync("PostPageVisitor");
+
+        var forumId = this.Scalar("select min(ForumID) from yaf_Forum");
+        var post = await this.PostTopicInForumAsync(HostApplication.AdminName, forumId, "Post page changed topic");
+
+        this.Scalar($"update yaf_Message set Posted = '{SqlDate(DateTime.UtcNow.AddDays(-2))}' where MessageID = {post}");
+
+        using var member = await this.SignInAsync("PostPageVisitor");
+
+        var (_, page) = await HtmlForms.GetAsync(member, $"/Post/{post}/topic");
+
+        page.Should().NotContain("class=\"post-changed\"", "the post was not changed");
+
+        // the edit is newer than the first visit
+        this.Scalar($"update yaf_Message set Edited = '{SqlDate(DateTime.UtcNow.AddMinutes(5))}', EditedBy = UserID where MessageID = {post}");
+
+        (_, page) = await HtmlForms.GetAsync(member, $"/Post/{post}/topic");
+
+        page.Should().Contain("class=\"post-changed\"", "the page of a post shows the change like the page of the topic");
+    }
 }
