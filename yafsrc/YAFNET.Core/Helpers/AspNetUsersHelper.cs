@@ -1304,15 +1304,13 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                     // only users with an identity
                     expression.And<User>(u => u.ProviderUserKey != null);
 
-                    if (startLetter == char.MinValue)
+                    // filter by name
+                    if (name.IsSet())
                     {
-                        // filter by name
-                        if (name.IsSet())
-                        {
-                            expression.And<User>(u => u.Name.Contains(name) || u.DisplayName.Contains(name));
-                        }
+                        expression.And<User>(u => u.Name.Contains(name) || u.DisplayName.Contains(name));
                     }
-                    else if (startLetter == '#')
+
+                    if (startLetter == '#')
                     {
                         // the names that are listed under none of the letters
                         var noLetter = StartsWithNoneOf(this.Get<ILocalization>().GetText("LANGUAGE", "CHARSET"));
@@ -1322,7 +1320,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                             expression.And(noLetter);
                         }
                     }
-                    else
+                    else if (startLetter != char.MinValue)
                     {
                         // both cases, "like" is case-sensitive on PostgreSQL (and on SQLite for letters that aren't ASCII)
                         var upper = char.ToUpperInvariant(startLetter).ToString();
