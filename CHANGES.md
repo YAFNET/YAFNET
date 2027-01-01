@@ -25,6 +25,7 @@ YetAnotherForum.NET Changelog
 * Settings history: the format of the search index was listed as a change of the admin who saved the settings next
 * Admin > Edit Language: saving a page with many texts (e.g. the host settings) ended with the error 400, the form had too many fields
 * Spam check of posts: the address of a link or an image in BB code ([url=address]text[/url]) was not checked in a new topic, a reply and an edited post, only in a quick reply
+* Scheduled topics were not checked for spam; a scheduled topic that is found as spam is refused when the host setting is to reject it or to flag it as unapproved
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

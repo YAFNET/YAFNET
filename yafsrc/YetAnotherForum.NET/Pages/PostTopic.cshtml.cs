@@ -376,12 +376,9 @@ public class PostTopicModel : ForumPage
         }
 
         // a topic that is published later (the time between two posts does not apply)
-        if (this.CanSchedule && this.Input.PublishAt.HasValue)
-        {
-            return await this.ScheduleAsync();
-        }
+        var isScheduled = this.CanSchedule && this.Input.PublishAt.HasValue;
 
-        if (this.IsPostReplyDelay())
+        if (!isScheduled && this.IsPostReplyDelay())
         {
             return this.Page();
         }
@@ -438,6 +435,14 @@ public class PostTopicModel : ForumPage
 
                     return this.Page();
             }
+        }
+
+        if (isScheduled)
+        {
+            // it can't wait for the approval before it is published, it is refused
+            return isPossibleSpamMessage
+                       ? this.PageBoardContext.Notify(this.GetText("SPAM_MESSAGE"), MessageTypes.danger)
+                       : await this.ScheduleAsync();
         }
 
         // New Topic
