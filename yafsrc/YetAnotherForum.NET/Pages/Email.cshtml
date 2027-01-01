@@ -41,9 +41,7 @@
     </div>
 
     <div class="post-action-bar">
-        <a asp-page="@ForumPages.UserProfile.GetPageName()"
-           asp-route-u="@Model.EmailUser.ID"
-           asp-route-name="@Model.EmailUser.DisplayOrUserName()"
+        <a href="@Html.Raw(Model.Get<ILinkBuilder>().GetUserProfileLink(Model.EmailUser))"
            button-style="Secondary"
            icon="reply"
            text-localized-page="COMMON"

@@ -43,6 +43,7 @@ YetAnotherForum.NET Changelog
 * Members: the name of the filter was ignored when a letter was selected
 * Profile: a friend who doesn't accept friend requests any more could not be removed on the profile page
 * Active users: the word "Country" was shown instead of the name of the country
+* Email to a member: the address of "Cancel" had the unchanged user name in it
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
