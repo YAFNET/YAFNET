@@ -69,7 +69,9 @@ public partial class ScenarioTests
 
         var page = $"/Moderate/ReportedPosts/{forumId}";
 
-        (await HtmlForms.GetAsync(admin, page)).Body.Should().Contain($"Rude post {first}").And.Contain($"Rude post {second}");
+        this.Scalar($"update yaf_User set Avatar = '/images/reported-author.webp' where UserID = (select UserID from yaf_Message where MessageID = {first}); select 1");
+
+        (await HtmlForms.GetAsync(admin, page)).Body.Should().Contain($"Rude post {first}").And.Contain($"Rude post {second}").And.Contain("src=\"/images/reported-author.webp\"");
 
         Task<(HttpResponseMessage Response, string Body)> PressAsync(string handler, long messageId) =>
             HtmlForms.SubmitAsync(

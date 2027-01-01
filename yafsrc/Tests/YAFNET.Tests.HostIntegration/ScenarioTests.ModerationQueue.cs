@@ -65,7 +65,7 @@ public partial class ScenarioTests
 
         this.Scalar(
             $"""
-             update yaf_Message set IP = '192.0.2.7' where MessageID = {first};
+             update yaf_Message set IP = '192.0.2.7', Message = 'A [b]bold[/b] <i>word</i>' where MessageID = {first};
              insert into yaf_UserNote (UserID, AuthorID, Note, Created) values ({this.UserId("Queued1")}, {this.UserId(HostApplication.AdminName)}, 'Seen before', '2026-12-01 10:00:00Z');
              select 1
              """);
@@ -78,6 +78,7 @@ public partial class ScenarioTests
         queueBody.Should().Contain("moderate-author-info").And.Contain("joined ").And.Contain("id=\"BulkBar\"")
             .And.Contain("192.0.2.7").And.Contain("1 note(s)");
         queueBody.Should().Contain($"name=\"selected\" value=\"{first}\"");
+        queueBody.Should().Contain("<strong>bold</strong>", "the text is formatted").And.NotContain("&lt;strong&gt;").And.NotContain("<i>word</i>");
 
         // approve two at once
         (response, body) = await SubmitSelectedAsync(admin, page, "ApproveSelected", first, second);

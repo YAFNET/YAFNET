@@ -16,6 +16,9 @@ YetAnotherForum.NET Changelog
 * Admin > Edit Forum: on a board without a category the page for a new forum was an error page
 * Replace words: a word without a replacement (it should only be removed) was never replaced
 * Banned names, email addresses, user agents and countries: the question before an entry is deleted showed only the name of the text
+* Unapproved posts: the text of a post was shown as HTML code instead of formatted
+* Moderate forum: the button that removes a member was called "Remove bookmark"
+* Reported posts: the author had always the generated avatar with the initials, not the own one
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

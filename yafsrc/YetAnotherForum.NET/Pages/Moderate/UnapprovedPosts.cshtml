@@ -87,7 +87,7 @@
                         }
                     </div>
                     <div class="moderate-post-message">
-                        @await Model.FormatMessageAsync(message)
+                        @Html.Raw(await Model.FormatMessageAsync(message))
                     </div>
                 </div>
                 <div class="card-footer d-flex flex-wrap justify-content-end gap-2">

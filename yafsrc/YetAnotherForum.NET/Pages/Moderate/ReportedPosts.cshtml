@@ -31,6 +31,7 @@
         @foreach (var report in Model.Reported)
         {
             var changed = report.OriginalMessage != report.Message;
+            var author = Model.Authors.GetValueOrDefault(report.UserID);
             var authorName = Model.PageBoardContext.BoardSettings.EnableDisplayName ? report.UserDisplayName : report.UserName;
 
             <div class="card mb-3 moderate-post" data-message-id="@report.MessageID">
@@ -48,13 +49,13 @@
                 <div class="card-body">
                     <div class="moderate-post-author">
                         <img class="moderate-post-avatar" alt=""
-                             src="@(Model.Get<IAvatars>().GetAvatarUrlForUser(report.UserID, null, false))" />
+                             src="@(author is null ? Model.Get<IAvatars>().GetAvatarUrlForUser(report.UserID, null, false) : Model.Get<IAvatars>().GetAvatarUrlForUser(author))" />
                         <div>
                             @Html.UserLink(report.UserID, authorName, report.Suspended, report.UserStyle)
                             <div class="small text-body-secondary">
                                 @Html.Icon("clock")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(report.Posted))
                             </div>
-                            @await Html.PartialAsync("_ModerateAuthorInfo", (Model.Authors.GetValueOrDefault(report.UserID), (string)null))
+                            @await Html.PartialAsync("_ModerateAuthorInfo", (author, (string)null))
                         </div>
                         @if (Model.PageBoardContext.IsAdmin)
                         {
