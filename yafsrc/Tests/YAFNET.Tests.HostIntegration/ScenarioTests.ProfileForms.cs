@@ -115,4 +115,25 @@ public partial class ScenarioTests
         this.Value("select Profile_City from yaf_AspNetUsers where UserName = 'PasswordKeeper'").Should().Be("Vienna");
         this.Value("select PasswordHash from yaf_AspNetUsers where UserName = 'PasswordKeeper'").Should().Be("new hash");
     }
+
+    [Test]
+    public async Task Admin_Avatar_Upload_Says_Why_A_File_Is_Refused()
+    {
+        var userId = await this.RegisterAsync("NoAvatarFile");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AvatarUpload"] = "true" });
+        await this.OpenEditUserAsync(userId, admin);
+
+        var (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            $"/Admin/EditUser/UsersAvatar?userId={userId}",
+            "UploadUpdate",
+            files: new Dictionary<string, HtmlForms.FormFile> { ["Upload"] = new("notes.txt", "text"u8.ToArray(), "text/plain") });
+
+        OkPage(response, body);
+
+        body.Should().Contain("The file uploaded is not a proper image file.");
+    }
 }

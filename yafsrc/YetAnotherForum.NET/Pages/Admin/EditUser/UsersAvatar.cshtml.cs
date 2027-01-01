@@ -175,9 +175,19 @@ public class UsersAvatarModel : AdminPage
         }
 
         // the upload form is only shown with the avatar upload enabled
-        if (!this.PageBoardContext.BoardSettings.AvatarUpload || this.Upload is null || this.Upload.FileName.Trim().Length <= 0
-            || !this.Upload.FileName.Trim().IsImageName())
+        if (!this.PageBoardContext.BoardSettings.AvatarUpload)
         {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View4" });
+        }
+
+        var hasFile = this.Upload is not null && this.Upload.FileName.Trim().Length > 0;
+
+        if (!hasFile || !this.Upload.FileName.Trim().IsImageName())
+        {
+            this.PageBoardContext.SessionNotify(
+                this.GetText("EDIT_AVATAR", hasFile ? "INVALID_FILE" : "NO_FILE"),
+                MessageTypes.warning);
+
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View4" });
         }
 
