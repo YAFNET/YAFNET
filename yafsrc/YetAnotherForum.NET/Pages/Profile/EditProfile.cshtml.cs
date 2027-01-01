@@ -348,11 +348,11 @@ public class EditProfileModel : ProfilePage
     /// </summary>
     private async Task ShowPostedFormAsync()
     {
-        // the custom fields are posted without their definitions (name, type, required)
+        // the custom fields are posted without their definitions (name, type, required), an empty field stays empty
+        // (its default value was shown)
         this.UserProfileCustom =
         [
-            .. (this.Input.CustomProfile ?? []).Where(p => p.Value.IsSet())
-                .Select(p => new ProfileCustom { ProfileDefinitionID = p.ID, Value = p.Value })
+            .. (this.Input.CustomProfile ?? []).Select(p => new ProfileCustom { ProfileDefinitionID = p.ID, Value = p.Value })
         ];
 
         await this.LoadCustomProfileAsync();

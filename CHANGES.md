@@ -48,6 +48,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit User > Avatar: nothing was shown when the file is no image or no file was selected
 * Admin > Edit User > Settings: an email address that another user has was called invalid
 * Edit profile: the address of the blog was not checked for spam words, only the one of the home page
+* Edit profile: a custom field with a default value could not be shown empty again after an entry was refused
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
