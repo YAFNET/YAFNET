@@ -162,7 +162,10 @@ public class BannedIpsModel : AdminPage
         // only bans of the board
         if (!await this.GetRepository<BannedIP>().ExistsAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
         {
-            return this.Get<ILinkBuilder>().AccessDenied();
+            // another admin has deleted it, the list is shown again
+            this.BindData();
+
+            return this.Page();
         }
 
         var ipAddress = this.GetIpFromId(id);

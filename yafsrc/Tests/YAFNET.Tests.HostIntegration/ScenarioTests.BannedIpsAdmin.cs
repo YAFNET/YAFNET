@@ -83,8 +83,8 @@ public partial class ScenarioTests
 
             using (var unknown = await PostAsync($"Delete?id={ban}"))
             {
-                unknown.StatusCode.Should().Be(HttpStatusCode.Redirect);
-                unknown.Headers.Location!.ToString().Should().StartWith("/Info");
+                unknown.StatusCode.Should().Be(HttpStatusCode.OK, "another admin has deleted it, the list is shown");
+                (await unknown.Content.ReadAsStringAsync()).Should().NotContain("203.0.113.77");
             }
         }
         finally

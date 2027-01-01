@@ -52,6 +52,7 @@ YetAnotherForum.NET Changelog
 * Edit signature: a signature that is too long after the bad words were replaced was saved, only the admin page refused it
 * Avatar: the uploaded file stayed on the server when an image of the gallery was selected afterwards
 * Admin > Spam protection: after an entry was deleted the searched text was still in the field, but the list showed all entries (only the spam words kept the search). The search stays now
+* Admin > Banned IPs: deleting a ban that another admin had already deleted ended on an "access denied" page
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
