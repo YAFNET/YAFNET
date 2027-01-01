@@ -35,7 +35,7 @@
     <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
     <PackageVersion Include="MimeKit" Version="4.18.2" />
     <PackageVersion Include="MySqlBackup.NET.MySqlConnector" Version="2.7.1" />
-    <PackageVersion Include="MySqlConnector" Version="3.1.0" />
+    <PackageVersion Include="MySqlConnector" Version="3.1.1" />
     <PackageVersion Include="Npgsql" Version="11.0.0" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="NUnit" Version="5.1.0" />
