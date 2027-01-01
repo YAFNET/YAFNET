@@ -332,7 +332,9 @@ public class PostMessageModel : ForumPage
         var messageFlags = new MessageFlags {
                                                 IsHtml = false,
                                                 IsBBCode = true,
-                                                IsPersistent = this.Input.Persistent,
+                                                // the option is only shown to admins and moderators
+                                                IsPersistent = (this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess)
+                                                               && this.Input.Persistent,
                                                 IsApproved = isSpamApproved
                                             };
 

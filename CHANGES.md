@@ -1,6 +1,10 @@
 YetAnotherForum.NET Changelog
 ====================
 
+# YetAnotherForum.NET v4.2.5
+## 🐞 Bug fixes
+* New topic, reply: a member could make the own topic or reply persistent with a changed form (the option is only shown to admins and moderators), the prune of the forum did not delete the topic then
+
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
 * Topic status: a topic can have a status, e.g. "Resolved" in a support forum or "Implemented" for a feature request, shown as a badge next to the title in the topic lists and in the topic. The administrator defines the statuses of the board in Admin > Settings > Topic Statuses (name, color and icon of the badge, order); the member who started the topic and the moderators set it with "Edit Topic" or when editing the first post, a status can be for moderators only (the starter can then neither set nor remove it)
