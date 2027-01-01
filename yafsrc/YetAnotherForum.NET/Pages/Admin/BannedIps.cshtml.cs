@@ -169,8 +169,6 @@ public class BannedIpsModel : AdminPage
 
         await this.GetRepository<BannedIP>().DeleteByIdAsync(id);
 
-        this.SearchInput = string.Empty;
-
         this.BindData();
 
         if (this.PageBoardContext.BoardSettings.LogBannedIP)

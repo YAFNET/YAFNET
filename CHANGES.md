@@ -51,6 +51,7 @@ YetAnotherForum.NET Changelog
 * Edit profile: a custom field with a default value could not be shown empty again after an entry was refused
 * Edit signature: a signature that is too long after the bad words were replaced was saved, only the admin page refused it
 * Avatar: the uploaded file stayed on the server when an image of the gallery was selected afterwards
+* Admin > Spam protection: after an entry was deleted the searched text was still in the field, but the list showed all entries (only the spam words kept the search). The search stays now
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

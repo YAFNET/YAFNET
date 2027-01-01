@@ -160,8 +160,6 @@ public class BannedNamesModel : AdminPage
     {
         await this.GetRepository<BannedName>().DeleteAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID);
 
-        this.SearchInput = string.Empty;
-
         this.BindData();
 
         return this.PageBoardContext.Notify(

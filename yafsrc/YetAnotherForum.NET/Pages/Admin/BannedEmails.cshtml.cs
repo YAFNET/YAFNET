@@ -107,8 +107,6 @@ public class BannedEmailsModel : AdminPage
     {
         await this.GetRepository<BannedEmail>().DeleteAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID);
 
-        this.SearchInput = string.Empty;
-
         this.BindData();
 
         return this.PageBoardContext.Notify(
