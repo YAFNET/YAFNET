@@ -44,6 +44,7 @@ YetAnotherForum.NET Changelog
 * Profile: a friend who doesn't accept friend requests any more could not be removed on the profile page
 * Active users: the word "Country" was shown instead of the name of the country
 * Email to a member: the address of "Cancel" had the unchanged user name in it
+* Albums: the title and the captions of an own album could still be changed with a changed form after the albums were turned off
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

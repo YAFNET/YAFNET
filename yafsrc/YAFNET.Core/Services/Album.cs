@@ -107,7 +107,7 @@ public class Album(
         var album = userAlbumRepository.GetById(imageId);
 
         // unknown album or not the own one
-        if (album is null || album.UserID != boardContext.PageUserID)
+        if (!this.CanChangeAlbums() || album is null || album.UserID != boardContext.PageUserID)
         {
             return;
         }
@@ -130,8 +130,8 @@ public class Album(
     {
         var image = userAlbumImageRepository.GetById(imageId, true);
 
-        // unknown image or not in an own album
-        if (image?.UserAlbum is null || image.UserAlbum.UserID != boardContext.PageUserID)
+        // the albums are off, unknown image or not in an own album
+        if (!this.CanChangeAlbums() || image?.UserAlbum is null || image.UserAlbum.UserID != boardContext.PageUserID)
         {
             return;
         }
@@ -139,6 +139,14 @@ public class Album(
         image.Caption = newCaption;
 
         userAlbumImageRepository.Update(image);
+    }
+
+    /// <summary>
+    /// Checks whether the albums are turned on and the user is a member.
+    /// </summary>
+    private bool CanChangeAlbums()
+    {
+        return boardContext.BoardSettings.EnableAlbum && !boardContext.IsGuest;
     }
 
     /// <summary>
