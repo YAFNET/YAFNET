@@ -62,6 +62,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit User > Suspend: the message was always in English, and the user got the mail about the end of the suspension again when the page was sent twice
 * Admin > Edit User > Roles: with a changed form a user could lose the last role of the board
 * Admin dashboard: an IP address that is banned in another board could not be banned, and the ban was not in the event log
+* Admin dashboard: "Approve all" was not in the event log
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

@@ -337,6 +337,12 @@ public class AdminModel : AdminPage
 
         await this.Get<IAspNetUsersHelper>().ApproveAllAsync(this.PageBoardContext.PageBoardID);
 
+        this.Get<ILogger<AdminModel>>().Log(
+            this.PageBoardContext.PageUserID,
+            "YAF.Pages.Admin.Admin",
+            $"All users that waited for the approval were approved by {this.PageBoardContext.PageUser.DisplayOrUserName()}.",
+            EventLogTypes.Information);
+
         await this.BindDataAsync(p, p2);
     }
 
