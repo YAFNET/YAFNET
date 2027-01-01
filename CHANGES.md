@@ -55,6 +55,7 @@ YetAnotherForum.NET Changelog
 * Admin > Banned IPs: deleting a ban that another admin had already deleted ended on an "access denied" page
 * Admin > Banned Names, Banned User Agents: the exported file was called BannedEmailsExport.txt
 * Admin > Banned Countries: saving without a country failed with an error
+* Admin > Banned IPs: the log entry of a saved ban had no user (the one of a deleted ban had)
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

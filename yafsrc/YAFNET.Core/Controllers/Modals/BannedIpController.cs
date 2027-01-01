@@ -139,6 +139,8 @@ public class BannedIpController : ForumBaseController
         if (this.PageBoardContext.BoardSettings.LogBannedIP)
         {
             this.Get<ILogger<BannedIpController>>().Log(
+                this.PageBoardContext.PageUserID,
+                " YAF.Pages.Admin.bannedip",
                 $"IP or mask {model.Mask} was saved by {this.PageBoardContext.PageUser.DisplayOrUserName()}.",
                 EventLogTypes.IpBanSet);
         }
