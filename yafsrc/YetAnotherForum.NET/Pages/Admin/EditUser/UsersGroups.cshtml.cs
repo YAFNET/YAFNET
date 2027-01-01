@@ -101,7 +101,10 @@ public class UsersGroupsModel : AdminPage
 
         // a user keeps at least one role (without a role the user could not read any forum; the bulk
         // action of the users list keeps the last role too)
-        if (!this.UserGroups.Exists(item => item.Selected))
+        // only the roles of the board count (the ids are sent by the client)
+        var boardRoles = (await this.GetRepository<Group>().GetByBoardIdAsync()).Select(role => role.ID).ToHashSet();
+
+        if (!this.UserGroups.Exists(item => item.Selected && boardRoles.Contains(item.GroupID)))
         {
             this.PageBoardContext.SessionNotify(this.GetText("ADMIN_USERS", "BULK_LAST_ROLE"), MessageTypes.warning);
 

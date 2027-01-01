@@ -60,6 +60,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit User: when the editor was open for a long time, the changes of a tab were lost (the editor was only opened again)
 * Admin > Edit User > Kill User: a suspended user was not in the moderation log and the event log
 * Admin > Edit User > Suspend: the message was always in English, and the user got the mail about the end of the suspension again when the page was sent twice
+* Admin > Edit User > Roles: with a changed form a user could lose the last role of the board
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
