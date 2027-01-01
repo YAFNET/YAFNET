@@ -239,7 +239,8 @@ public class EditSignatureModel : ProfilePage
             return false;
         }
 
-        if (this.Signature.Length <= this.AllowedNumberOfCharacters)
+        // the bad words can be replaced by longer ones
+        if (Math.Max(this.Signature.Length, this.Get<IBadWordReplace>().Replace(body).Length) <= this.AllowedNumberOfCharacters)
         {
             this.Signature = this.Get<IBadWordReplace>().Replace(body);
             return true;
