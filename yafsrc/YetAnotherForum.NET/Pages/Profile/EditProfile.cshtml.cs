@@ -162,46 +162,49 @@ public class EditProfileModel : ProfilePage
             {
                 return await this.ShowInvalidAsync(this.GetText("PROFILE", "BAD_HOME"));
             }
-
-            // Check for spam
-            if (this.PageBoardContext.PageUser.NumPosts <
-                this.PageBoardContext.BoardSettings.IgnoreSpamWordCheckPostCount &&
-                this.Get<ISpamWordCheck>().CheckForSpamWord(this.Input.HomePage, out _))
-            {
-                switch (this.PageBoardContext.BoardSettings.BotHandlingOnRegister)
-                {
-                    // Log and Send Message to Admins
-                    case 1:
-                        this.Get<ILogger<EditProfileModel>>().Log(
-                            null,
-                            "Bot Detected",
-                            $"Internal Spam Word Check detected a SPAM BOT: (user name : '{userName}', user id : '{this.PageBoardContext.PageUserID}') after the user changed the profile Homepage url to: {this.Input.HomePage}",
-                            EventLogTypes.SpamBotDetected);
-                        break;
-                    case 2:
-                    {
-                        this.Get<ILogger<EditProfileModel>>().Log(
-                            null,
-                            "Bot Detected",
-                            $"Internal Spam Word Check detected a SPAM BOT: (user name : '{userName}', user id : '{this.PageBoardContext.PageUserID}') after the user changed the profile Homepage url to: {this.Input.HomePage}, user was deleted and the name, email and IP Address are banned.",
-                            EventLogTypes.SpamBotDetected);
-
-                        // Kill user
-                        await this.Get<IAspNetUsersHelper>().DeleteAndBanUserAsync(
-                            this.PageBoardContext.PageUser,
-                            this.PageBoardContext.MembershipUser,
-                            this.PageBoardContext.PageUser.IP);
-
-                        // the user is deleted and logged out, nothing is saved
-                        return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
-                    }
-                }
-            }
         }
 
         if (this.Input.Blog.IsSet() && !ValidationHelper.IsValidUrl(this.Input.Blog.Trim()))
         {
             return await this.ShowInvalidAsync(this.GetText("PROFILE", "BAD_WEBLOG"));
+        }
+
+        // Check for spam
+        var spamAddress = this.PageBoardContext.PageUser.NumPosts < this.PageBoardContext.BoardSettings.IgnoreSpamWordCheckPostCount
+                              ? new[] { this.Input.HomePage, this.Input.Blog }.FirstOrDefault(
+                                  address => address.IsSet() && this.Get<ISpamWordCheck>().CheckForSpamWord(address, out _))
+                              : null;
+
+        if (spamAddress is not null)
+        {
+            switch (this.PageBoardContext.BoardSettings.BotHandlingOnRegister)
+            {
+                // Log and Send Message to Admins
+                case 1:
+                    this.Get<ILogger<EditProfileModel>>().Log(
+                        null,
+                        "Bot Detected",
+                        $"Internal Spam Word Check detected a SPAM BOT: (user name : '{userName}', user id : '{this.PageBoardContext.PageUserID}') after the user changed the address of the home page or the blog in the profile to: {spamAddress}",
+                        EventLogTypes.SpamBotDetected);
+                    break;
+                case 2:
+                {
+                    this.Get<ILogger<EditProfileModel>>().Log(
+                        null,
+                        "Bot Detected",
+                        $"Internal Spam Word Check detected a SPAM BOT: (user name : '{userName}', user id : '{this.PageBoardContext.PageUserID}') after the user changed the address of the home page or the blog in the profile to: {spamAddress}, user was deleted and the name, email and IP Address are banned.",
+                        EventLogTypes.SpamBotDetected);
+
+                    // Kill user
+                    await this.Get<IAspNetUsersHelper>().DeleteAndBanUserAsync(
+                        this.PageBoardContext.PageUser,
+                        this.PageBoardContext.MembershipUser,
+                        this.PageBoardContext.PageUser.IP);
+
+                    // the user is deleted and logged out, nothing is saved
+                    return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
+                }
+            }
         }
 
         string displayName = null;

@@ -47,6 +47,7 @@ YetAnotherForum.NET Changelog
 * Albums: the title and the captions of an own album could still be changed with a changed form after the albums were turned off
 * Admin > Edit User > Avatar: nothing was shown when the file is no image or no file was selected
 * Admin > Edit User > Settings: an email address that another user has was called invalid
+* Edit profile: the address of the blog was not checked for spam words, only the one of the home page
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
