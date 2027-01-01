@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2027 Ingo Herbote
@@ -36,8 +36,8 @@ using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
 
 /// <summary>
-/// The buttons of a post find the post in the page data of the session. When the session is expired there is no page
-/// data, the user comes back to the post.
+/// The buttons of a post need no page data of the session (it can be expired). Without such a post the user comes back
+/// to it, the page shows the error.
 /// </summary>
 [TestFixture]
 [NonParallelizable]
@@ -49,7 +49,11 @@ public class ExpiredSessionTests
     public void SetUp()
     {
         this.board = new TestBoardContext(
-            b => b.RegisterInstance(Substitute.For<ISessionService>()).As<ISessionService>(),
+            b =>
+                {
+                    b.RegisterInstance(Substitute.For<ISessionService>()).As<ISessionService>();
+                    b.RegisterInstance(Substitute.For<IAchievementService>()).As<IAchievementService>();
+                },
             useDatabase: true);
 
         this.board.LoginAs(this.board.Database.AddUser("Alice"));

@@ -26,11 +26,12 @@ using Microsoft.AspNetCore.Authorization;
 namespace YAF.Core.Controllers;
 
 using System;
-using System.Collections.Generic;
 
 using YAF.Core.BasePages;
+using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Types.Constants;
+using YAF.Types.Flags;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
@@ -58,10 +59,7 @@ public class ReputationController : ForumBaseController
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
 
-        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-        // no page data: the session is expired
-        var source = messages?.Find(message => message.MessageID == m);
+        var source = this.GetPostOfButton(m);
 
         if (source == null)
         {
@@ -104,10 +102,7 @@ public class ReputationController : ForumBaseController
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
 
-        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-        // no page data: the session is expired
-        var source = messages?.Find(message => message.MessageID == m);
+        var source = this.GetPostOfButton(m);
 
         if (source == null)
         {
@@ -141,6 +136,12 @@ public class ReputationController : ForumBaseController
     private async Task<bool> CanVoteAsync(PagedMessage source, bool voteDown)
     {
         var settings = this.PageBoardContext.BoardSettings;
+
+        // a deleted post and a post that waits for the approval
+        if (new MessageFlags(source.Flags).IsDeleted || !new MessageFlags(source.Flags).IsApproved)
+        {
+            return false;
+        }
 
         if (!settings.EnableUserReputation || source.IsGuest || source.UserID == this.PageBoardContext.PageUserID)
         {

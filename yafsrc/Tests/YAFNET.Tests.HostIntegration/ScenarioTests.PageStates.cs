@@ -581,7 +581,7 @@ public partial class ScenarioTests
             vote.StatusCode.Should().Be(HttpStatusCode.NotFound);
         }
 
-        // the reputation: a visitor, a member who has not opened the topic
+        // the reputation: a visitor can't vote, a member can vote once (also without the opened topic)
         var points = this.Scalar($"select Points from yaf_User where Name = '{HostApplication.AdminName}'");
         var visitorForm = await AntiforgeryAsync(visitor, $"/topic/{topicId}/x");
 
@@ -595,7 +595,7 @@ public partial class ScenarioTests
             }
         }
 
-        this.Scalar($"select Points from yaf_User where Name = '{HostApplication.AdminName}'").Should().Be(points);
+        this.Scalar($"select Points from yaf_User where Name = '{HostApplication.AdminName}'").Should().Be(points + 1, "only the first vote of the member counts");
     }
 
     /// <summary>

@@ -278,13 +278,13 @@ public class NotifyFriendsBanControllerTests
     public void AddFriend_From_Post_Refused_Test()
     {
         var blocking = this.db.AddUser("Blocking", u => u.BlockFlags = new UserBlockFlags { BlockFriendRequests = true }.BitValue);
-        this.ShowPost(blocking, "Blocking");
+        this.ShowPost(blocking);
 
         this.board.CreateController<FriendsController>().AddFriend(this.message);
 
         this.Buddies().Should().BeEmpty();
 
-        this.ShowPost(this.mallory, "Mallory");
+        this.ShowPost(this.mallory);
         this.board.CreateController<FriendsController>().AddFriend(this.message);
 
         this.Buddies().Should().ContainSingle().Which.ToUserID.Should().Be(this.mallory);
@@ -320,7 +320,7 @@ public class NotifyFriendsBanControllerTests
 
         // Mallory asked first, adding Mallory makes both friends
         this.db.Open().Insert(new Buddy { FromUserID = this.mallory, ToUserID = this.alice, Approved = false, Requested = DateTime.UtcNow });
-        this.ShowPost(this.mallory, EvilName);
+        this.ShowPost(this.mallory);
 
         this.board.CreateController<FriendsController>().AddFriend(this.message);
 
@@ -340,7 +340,7 @@ public class NotifyFriendsBanControllerTests
     public void Remove_Friend_Notification_Encoded_Test()
     {
         this.board.Localization.Add("COMMON", "REMOVEBUDDY_NOTIFICATION", "{0} removed");
-        this.ShowPost(this.mallory, EvilName);
+        this.ShowPost(this.mallory);
 
         this.db.Open().Insert(new Buddy { FromUserID = this.alice, ToUserID = this.mallory, Approved = true, Requested = DateTime.UtcNow });
         this.board.CreateController<FriendsController>().RemoveFriend(this.message);
@@ -358,7 +358,7 @@ public class NotifyFriendsBanControllerTests
     [Description("Friend actions for a post that is not shown on the page do nothing")]
     public void Friend_Unknown_Post_Test()
     {
-        this.ShowPost(this.mallory, EvilName);
+        this.ShowPost(this.mallory);
 
         this.board.CreateController<FriendsController>().AddFriend(99999);
         this.board.CreateController<FriendsController>().RemoveFriend(99999);
@@ -495,15 +495,10 @@ public class NotifyFriendsBanControllerTests
             });
     }
 
-    private void ShowPost(int userId, string displayName)
+    private void ShowPost(int userId)
     {
-        this.board.Resolve<ISessionService>().GetPageData<List<PagedMessage>>().Returns(
-        [
-            new PagedMessage
-            {
-                MessageID = this.message, UserID = userId, DisplayName = displayName, UserName = "mallory", Topic = "Thread"
-            }
-        ]);
+        this.board.RefreshActiveAccess(this.alice);
+        this.message = this.db.AddMessage(this.topic, userId);
     }
 
     private string LastNotification()

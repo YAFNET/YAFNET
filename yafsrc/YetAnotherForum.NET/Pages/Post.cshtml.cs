@@ -125,8 +125,6 @@ public class PostModel : ForumPage
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
 
-        this.Get<ISessionService>().SetPageData(new List<PagedMessage>());
-
         if (!this.PageBoardContext.IsGuest && this.PageBoardContext.PageUser.Activity)
         {
             this.GetRepository<Activity>().UpdateTopicNotification(
@@ -288,8 +286,6 @@ public class PostModel : ForumPage
         }
 
         this.Messages = postList;
-
-        this.Get<ISessionService>().SetPageData(this.Messages);
 
         return this.Page();
     }

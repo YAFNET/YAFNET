@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2027 Ingo Herbote
@@ -31,6 +31,7 @@ using YAF.Core.Controllers;
 using YAF.Core.Extensions;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
+using YAF.Types.Flags;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
@@ -45,8 +46,6 @@ public class ReputationControllerTests
 {
     private TestBoardContext board;
 
-    private ISessionService session;
-
     private int voter;
 
     private int author;
@@ -56,12 +55,10 @@ public class ReputationControllerTests
     [SetUp]
     public void SetUp()
     {
-        this.session = Substitute.For<ISessionService>();
-
         this.board = new TestBoardContext(
             b =>
             {
-                b.RegisterInstance(this.session).As<ISessionService>();
+                b.RegisterInstance(Substitute.For<ISessionService>()).As<ISessionService>();
                 b.RegisterType<Reputation>().As<IReputation>();
                 b.RegisterInstance(Substitute.For<IAchievementService>()).As<IAchievementService>();
             },
@@ -79,7 +76,7 @@ public class ReputationControllerTests
         this.board.BoardSettings.ReputationMinDownVoting = 100;
 
         this.board.LoginAs(this.voter);
-        this.ShowPost(this.post, this.author);
+        this.board.GrantAccess(this.voter, forum);
     }
 
     [TearDown]
@@ -125,8 +122,9 @@ public class ReputationControllerTests
     [Description("Users can not vote for their own posts")]
     public async Task Own_Post_Test()
     {
-        var own = this.board.Database.AddMessage(this.board.Database.AddTopic(this.board.Database.AddForum(), this.voter), this.voter);
-        this.ShowPost(own, this.voter);
+        var forum = this.board.Database.AddForum();
+        this.board.GrantAccess(this.voter, forum);
+        var own = this.board.Database.AddMessage(this.board.Database.AddTopic(forum, this.voter), this.voter);
 
         await this.Controller().AddReputation(own);
 
@@ -159,7 +157,30 @@ public class ReputationControllerTests
     }
 
     [Test]
-    [Description("A post that was not shown to the user can not be voted for")]
+    [Description("A post the user can not read, a deleted one and one that waits for the approval can not be voted for")]
+    public async Task Hidden_Post_Test()
+    {
+        var db = this.board.Database;
+        var hidden = db.AddMessage(db.AddTopic(db.AddForum(), this.author), this.author);
+
+        await this.Controller().AddReputation(hidden);
+
+        this.Points(this.author).Should().Be(10);
+
+        foreach (var flags in new[] { new MessageFlags { IsApproved = true, IsDeleted = true }, new MessageFlags { IsApproved = false } })
+        {
+            await this.board.Current.GetRepository<Message>().UpdateOnlyAsync(
+                () => new Message { Flags = flags.BitValue },
+                m => m.ID == this.post);
+
+            await this.Controller().AddReputation(this.post);
+
+            this.Points(this.author).Should().Be(10);
+        }
+    }
+
+    [Test]
+    [Description("An unknown post can not be voted for")]
     public async Task Unknown_Post_Test()
     {
         await this.Controller().AddReputation(99999);
@@ -181,26 +202,6 @@ public class ReputationControllerTests
     private ReputationController Controller()
     {
         return this.board.CreateController<ReputationController>();
-    }
-
-    /// <summary>
-    /// The post page stores the shown posts in the session, the vote date is the one at render time.
-    /// </summary>
-    private void ShowPost(int messageId, int userId)
-    {
-        this.session.GetPageData<List<PagedMessage>>().Returns(
-            [
-                new PagedMessage
-                {
-                    MessageID = messageId,
-                    UserID = userId,
-                    Topic = "Topic",
-                    UserName = "Author",
-                    DisplayName = "Author",
-                    Points = this.Points(userId),
-                    ReputationVoteDate = DateTime.MinValue
-                }
-            ]);
     }
 
     private int Points(int userId)

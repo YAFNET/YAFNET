@@ -26,9 +26,9 @@ namespace YAF.Core.Controllers;
 using Microsoft.AspNetCore.Authorization;
 
 using System;
-using System.Collections.Generic;
 
 using YAF.Core.BasePages;
+using YAF.Core.Extensions;
 using YAF.Types.Constants;
 using YAF.Types.Objects.Model;
 
@@ -56,10 +56,7 @@ public class IgnoredUserController : ForumBaseController
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
 
-        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-        // no page data: the session is expired
-        var source = messages?.Find(message => message.MessageID == m);
+        var source = this.GetPostOfButton(m);
 
         if (source == null)
         {
@@ -87,10 +84,7 @@ public class IgnoredUserController : ForumBaseController
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
 
-        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-        // no page data: the session is expired
-        var source = messages?.Find(message => message.MessageID == m);
+        var source = this.GetPostOfButton(m);
 
         if (source == null)
         {

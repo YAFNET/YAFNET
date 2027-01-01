@@ -614,20 +614,20 @@ public class ControllerActionTests
         var bobsReply = this.db.AddMessage(this.topic, this.bob, "answer 1");
         var carolsReply = this.db.AddMessage(this.topic, this.db.AddUser("Carol"), "answer 2");
         this.board.LoginAs(this.alice);
-        this.SessionMessages(bobsReply, carolsReply);
+        this.GrantReadAccess();
 
         await this.CreateController<PostsController>().MarkAsAnswer(bobsReply);
 
         this.Topics.GetAnswerMessage(this.topic).Should().Be(bobsReply);
         (await this.Messages.GetByIdAsync(bobsReply)).MessageFlags.IsAnswer.Should().BeTrue();
 
-        this.SessionMessages(bobsReply, carolsReply);
+        this.GrantReadAccess();
         await this.CreateController<PostsController>().MarkAsAnswer(carolsReply);
 
         this.Topics.GetAnswerMessage(this.topic).Should().Be(carolsReply);
         (await this.Messages.GetByIdAsync(bobsReply)).MessageFlags.IsAnswer.Should().BeFalse("the old answer is unmarked");
 
-        this.SessionMessages(bobsReply, carolsReply);
+        this.GrantReadAccess();
         await this.CreateController<PostsController>().MarkAsAnswer(carolsReply);
 
         this.Topics.GetAnswerMessage(this.topic).Should().BeNull("marking the answer again removes it");
@@ -637,14 +637,14 @@ public class ControllerActionTests
     [Description("A new answer can be marked when the old answer was erased (the topic kept the id of the erased post and no new answer could be marked)")]
     public async Task MarkAsAnswer_Old_Answer_Erased_Test()
     {
-        var bobsReply = this.db.AddMessage(this.topic, this.bob, "answer 1");
+        this.db.AddMessage(this.topic, this.bob, "answer 1");
         var carolsReply = this.db.AddMessage(this.topic, this.db.AddUser("Carol"), "answer 2");
 
         // the topic points to an answer that does not exist anymore (erased before it was cleared)
         await this.Topics.SetAnswerMessageAsync(this.topic, 999999);
 
         this.board.LoginAs(this.alice);
-        this.SessionMessages(bobsReply, carolsReply);
+        this.GrantReadAccess();
 
         await this.CreateController<PostsController>().MarkAsAnswer(carolsReply);
 
@@ -660,7 +660,7 @@ public class ControllerActionTests
         this.board.LoginAs(this.alice);
 
         // the topic page was loaded before a moderator deleted the post
-        this.SessionMessages(bobsReply);
+        this.GrantReadAccess();
 
         var deleted = new MessageFlags((await this.Messages.GetByIdAsync(bobsReply)).Flags) { IsDeleted = true };
         await this.Messages.UpdateOnlyAsync(() => new Message { Flags = deleted.BitValue }, x => x.ID == bobsReply);
@@ -681,12 +681,12 @@ public class ControllerActionTests
         var alicesReply = this.db.AddMessage(this.topic, this.alice, "own reply");
 
         // Bob isn't the topic owner
-        this.SessionMessages(bobsReply, alicesReply);
+        this.GrantReadAccess();
         await this.CreateController<PostsController>().MarkAsAnswer(bobsReply);
 
         // Alice can't mark her own post
         this.board.LoginAs(this.alice);
-        this.SessionMessages(bobsReply, alicesReply);
+        this.GrantReadAccess();
         await this.CreateController<PostsController>().MarkAsAnswer(alicesReply);
 
         this.Topics.GetAnswerMessage(this.topic).Should().BeNull();
@@ -918,27 +918,10 @@ public class ControllerActionTests
         Notification(result).MessageType.Should().Be(nameof(MessageTypes.danger));
     }
 
-    private void SessionMessages(params int[] messageIds)
+    private void GrantReadAccess()
     {
-        var topicRow = this.Topics.GetById(this.topic);
-
-        var messages = messageIds.Select(
-            id =>
-            {
-                var message = this.Messages.GetById(id);
-
-                return new PagedMessage
-                {
-                    MessageID = id,
-                    TopicID = this.topic,
-                    Topic = topicRow.TopicName,
-                    TopicOwnerID = topicRow.UserID,
-                    UserID = message.UserID,
-                    Flags = message.Flags
-                };
-            }).ToList();
-
-        this.session.GetPageData<List<PagedMessage>>().Returns(messages);
+        this.board.GrantAccess(this.alice, this.forum);
+        this.board.GrantAccess(this.bob, this.forum);
     }
 
     private (int PollId, int ChoiceA, int ChoiceB) AddPoll(int topicId, bool multipleChoice)

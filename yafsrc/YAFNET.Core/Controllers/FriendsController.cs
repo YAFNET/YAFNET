@@ -22,11 +22,11 @@
 namespace YAF.Core.Controllers;
 
 using System;
-using System.Collections.Generic;
 
 using Microsoft.AspNetCore.Authorization;
 
 using YAF.Core.BasePages;
+using YAF.Core.Extensions;
 using YAF.Types.Constants;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
@@ -50,10 +50,7 @@ public class FriendsController : ForumBaseController
     [Route("AddFriend/{m:int}")]
     public IActionResult AddFriend(int m)
     {
-        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-        // no page data: the session is expired
-        var source = messages?.Find(message => message.MessageID == m);
+        var source = this.GetPostOfButton(m);
 
         if (source == null)
         {
@@ -131,10 +128,7 @@ public class FriendsController : ForumBaseController
     [Route("RemoveFriend/{m:int}")]
     public IActionResult RemoveFriend(int m)
     {
-        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-        // no page data: the session is expired
-        var source = messages?.Find(message => message.MessageID == m);
+        var source = this.GetPostOfButton(m);
 
         if (source == null)
         {

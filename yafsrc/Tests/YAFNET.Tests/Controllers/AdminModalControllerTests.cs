@@ -513,8 +513,7 @@ public class AdminModalControllerTests
     {
         var post = this.db.AddMessage(this.db.AddTopic(this.forum, authorId), authorId);
 
-        this.session.GetPageData<List<PagedMessage>>().Returns(
-            [new PagedMessage { MessageID = post, UserID = authorId, Topic = "Topic" }]);
+        this.board.GrantAccess(this.alice, this.forum);
 
         return post;
     }

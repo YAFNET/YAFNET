@@ -26,9 +26,9 @@ using Microsoft.AspNetCore.Authorization;
 namespace YAF.Core.Controllers;
 
 using System;
-using System.Collections.Generic;
 
 using YAF.Core.BasePages;
+using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Core.Services;
@@ -56,10 +56,7 @@ public class PostsController : ForumBaseController
     [Route("MarkAsAnswer/{m:int}")]
     public async Task<IActionResult> MarkAsAnswer(int m)
     {
-        var messages = this.Get<ISessionService>().GetPageData<List<PagedMessage>>();
-
-        // no page data: the session is expired
-        var source = messages?.Find(message => message.MessageID == m);
+        var source = this.GetPostOfButton(m);
 
         if (source == null)
         {

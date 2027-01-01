@@ -209,8 +209,7 @@ public class PollForumTaskFriendTests
     public void Friend_From_Post_Test()
     {
         var post = this.db.AddMessage(this.db.AddTopic(this.forum, this.alice), this.alice);
-        this.session.GetPageData<List<PagedMessage>>().Returns(
-            [new PagedMessage { MessageID = post, UserID = this.alice, Topic = "Topic", UserName = "Alice", DisplayName = "Alice" }]);
+        this.board.GrantAccess(this.bob, this.forum);
 
         var controller = this.board.CreateController<FriendsController>();
 
@@ -221,7 +220,7 @@ public class PollForumTaskFriendTests
         this.Repository<Buddy>().Count(_ => true).Should().Be(0);
 
         controller.AddFriend(99999);
-        this.Repository<Buddy>().Count(_ => true).Should().Be(0, "only shown posts");
+        this.Repository<Buddy>().Count(_ => true).Should().Be(0, "the post does not exist");
     }
 
     private ForumDeleteTask NewTask(int forumId, int newForumId)
