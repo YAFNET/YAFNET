@@ -432,6 +432,12 @@ public class PostsModalController : ForumBaseController
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     private async Task UpdateWatchTopicAsync(int userId, int topicId, bool topicWatch)
     {
+        // all guests are the same user
+        if (this.PageBoardContext.IsGuest)
+        {
+            return;
+        }
+
         var topicWatchedId = await this.GetRepository<WatchTopic>().CheckAsync(userId, topicId);
 
         if (topicWatchedId.HasValue && !topicWatch)

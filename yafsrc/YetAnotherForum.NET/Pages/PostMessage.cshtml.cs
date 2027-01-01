@@ -564,6 +564,12 @@ public class PostMessageModel : ForumPage
     /// </param>
     private async Task UpdateWatchTopicAsync(int userId, int topicId)
     {
+        // all guests are the same user
+        if (this.PageBoardContext.IsGuest)
+        {
+            return;
+        }
+
         var topicWatchedId = await this.GetRepository<WatchTopic>().CheckAsync(userId, topicId);
 
         if (topicWatchedId.HasValue && !this.Input.TopicWatch)

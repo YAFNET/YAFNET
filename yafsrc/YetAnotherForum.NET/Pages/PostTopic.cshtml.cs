@@ -557,6 +557,12 @@ public class PostTopicModel : ForumPage
     /// </param>
     private async Task UpdateWatchTopicAsync(int userId, int topicId)
     {
+        // all guests are the same user
+        if (this.PageBoardContext.IsGuest)
+        {
+            return;
+        }
+
         if (this.Input.TopicWatch)
         {
             // subscribe to this topic...

@@ -75,7 +75,7 @@ public partial class ScenarioTests
                 guest,
                 page,
                 "PostReply",
-                new Dictionary<string, string> { ["Input.From"] = from, ["Input.Editor"] = "A reply of a guest" });
+                new Dictionary<string, string> { ["Input.From"] = from, ["Input.Editor"] = "A reply of a guest", ["Input.TopicWatch"] = "true" });
 
         var (response, body) = await GuestReplyAsync(new string('g', 101));
 
@@ -95,6 +95,7 @@ public partial class ScenarioTests
         this.Scalar(string.Format(Replies, topicId)).Should().Be(2, Shorten(body));
         this.Value($"select u.Name from yaf_Message m join yaf_User u on u.UserID = m.UserID where m.TopicID = {topicId} order by m.MessageID desc limit 1")
             .Should().Be("Guest");
+        this.Scalar($"select count(*) from yaf_WatchTopic where TopicID = {topicId}").Should().Be(0, "all guests are the same user, a guest watches no topic");
 
         // all guests are the same user: the reply is moved back, the post delay would refuse the posts of other guest tests
         this.Scalar($"update yaf_Message set Posted = '2025-12-01 10:00:00' where TopicID = {topicId} and Message = 'A reply of a guest'; select 1");
