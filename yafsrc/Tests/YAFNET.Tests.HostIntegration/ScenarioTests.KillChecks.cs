@@ -96,6 +96,8 @@ public partial class ScenarioTests
             this.Scalar("select count(*) from yaf_BannedIP where Mask = '192.0.2.66'").Should().Be(1, "the address is banned");
             Convert.ToDateTime(this.Value($"select Suspended from yaf_User where UserID = {suspendedId}"))
                 .Should().BeAfter(DateTime.UtcNow.AddYears(4), "the account is suspended");
+            this.Scalar($"select count(*) from yaf_ModerationAction where UserID = {suspendedId}")
+                .Should().Be(1, "the suspension is in the moderation log");
 
             // a refused key is logged, the account is deleted
             await this.HostSettingsAsync(host, new Dictionary<string, string> { ["Input.StopForumSpamApiKey"] = HostApplication.RefusedStopForumSpamKey });

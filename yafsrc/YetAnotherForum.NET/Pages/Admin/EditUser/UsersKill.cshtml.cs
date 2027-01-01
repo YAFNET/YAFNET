@@ -204,10 +204,26 @@ public class UsersKillModel : AdminPage
             case "suspend":
                 if (this.Input.UserId > 0)
                 {
+                    var until = DateTime.UtcNow.AddYears(5);
+
                     await this.GetRepository<User>().SuspendAsync(
                         this.Input.UserId,
-                        DateTime.UtcNow.AddYears(5),
+                        until,
                         suspendBy: this.PageBoardContext.PageUserID);
+
+                    await this.Get<IModerationLog>().AddAsync(
+                        ModerationActionType.Suspend,
+                        this.Input.UserId,
+                        details: until.ToString("o", System.Globalization.CultureInfo.InvariantCulture));
+
+                    if (this.PageBoardContext.BoardSettings.LogUserSuspendedUnsuspended)
+                    {
+                        this.Get<ILogger<UsersKillModel>>().Log(
+                            this.PageBoardContext.PageUserID,
+                            "YAF.Controls.EditUsersKill",
+                            $"User {user.Item1.DisplayOrUserName()} was suspended by {this.PageBoardContext.PageUser.DisplayOrUserName()} until: {until} (UTC)",
+                            EventLogTypes.UserSuspended);
+                    }
 
                     // the cached data of the user (otherwise the suspension works only after the cache expires)
                     this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.Input.UserId));
