@@ -21,6 +21,7 @@
 namespace YAF.Tests.HostIntegration;
 
 using System.Net;
+using System.Text.RegularExpressions;
 
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
@@ -129,5 +130,50 @@ public partial class ScenarioTests
         this.Scalar($"select count(*) from yaf_User where UserID = {newId}").Should().Be(1, "the new account stays");
 
         this.Scalar("delete from yaf_BannedIP where Mask = '192.0.2.77'; select 1");
+    }
+
+    [Test]
+    [Description("The dialog of a banned visitor shows the ban, and the chosen number of unapproved users is used")]
+    public async Task Dashboard_Edits_A_Ban_And_Shows_The_Chosen_Number_Of_Users()
+    {
+        const string Address = "192.0.2.78";
+
+        foreach (var name in new[] { "ManyWaiting1", "ManyWaiting2", "ManyWaiting3", "ManyWaiting4", "ManyWaiting5", "ManyWaiting6" })
+        {
+            await this.RegisterAsync(name);
+        }
+
+        this.Scalar("update yaf_User set Flags = Flags & ~2 where Name like 'ManyWaiting%'; select 1");
+
+        using var visitor = this.Host.CreateBrowser(IPAddress.Parse(Address));
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        // a guest is an active user from the second request on
+        await visitor.GetAsync("/");
+        await visitor.GetAsync("/");
+
+        try
+        {
+            this.Scalar($"insert into yaf_BannedIP (BoardID, Mask, Since, Reason, UserID) values (1, '{Address}', '2026-01-01', 'Test ban', 1); select 1");
+
+            var (_, body) = await HtmlForms.SubmitAsync(admin, "/Admin/Admin", string.Empty, new Dictionary<string, string> { ["Size"] = "50", ["Input.UnverifiedPageSize"] = "5" });
+
+            Regex.Matches(body, "fw-semibold\">\\s*ManyWaiting\\d").Should().HaveCount(5);
+
+            // other visitors can be banned too
+            var id = this.Value($"select ID from yaf_BannedIP where Mask = '{Address}'");
+            var dialog = Regex.Matches(body, "data-url=\"([^\"]*BannedIps[^\"]*)\"").Select(match => match.Groups[1].Value.Replace("&amp;", "&"))
+                .Single(address => Regex.IsMatch(address, $"[?&]id={id}(&|$)"));
+
+            (await admin.GetStringAsync(dialog)).Should().Contain(Address).And.Contain("Test ban");
+
+            (_, body) = await HtmlForms.SubmitAsync(admin, "/Admin/Admin", string.Empty, new Dictionary<string, string> { ["Input.UnverifiedPageSize"] = "20" });
+
+            Regex.Matches(body, "fw-semibold\">\\s*ManyWaiting\\d").Should().HaveCount(6);
+        }
+        finally
+        {
+            this.Scalar($"delete from yaf_BannedIP where Mask = '{Address}'; update yaf_User set Flags = Flags | 2 where Name like 'ManyWaiting%'; select 1");
+        }
     }
 }

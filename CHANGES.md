@@ -63,6 +63,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit User > Roles: with a changed form a user could lose the last role of the board
 * Admin dashboard: an IP address that is banned in another board could not be banned, and the ban was not in the event log
 * Admin dashboard: "Approve all" was not in the event log
+* Dashboard: "Edit" in the menu of a banned visitor opened an empty dialog for a new ban
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
