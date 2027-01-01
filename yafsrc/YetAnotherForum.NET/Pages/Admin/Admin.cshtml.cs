@@ -218,23 +218,21 @@ public class AdminModel : AdminPage
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
 
-        if (await this.GetRepository<BannedIP>().ExistsAsync(x => x.Mask == mask))
+        // a ban of another board is none of this board
+        if (!this.GetRepository<BannedIP>().Save(null, mask, "-", this.PageBoardContext.PageUserID))
         {
             await this.BindDataAsync(p, p2);
             return this.Page();
         }
 
-        var bannedIp = new BannedIP
+        if (this.PageBoardContext.BoardSettings.LogBannedIP)
         {
-            BoardID = this.PageBoardContext.PageBoardID,
-            Mask = mask,
-            Reason = "-",
-            UserID = this.PageBoardContext.PageUserID,
-            Since = DateTime.UtcNow
-        };
-
-
-        await this.GetRepository<BannedIP>().InsertAsync(bannedIp);
+            this.Get<ILogger<AdminModel>>().Log(
+                this.PageBoardContext.PageUserID,
+                " YAF.Pages.Admin.bannedip",
+                $"IP or mask {mask} was saved by {this.PageBoardContext.PageUser.DisplayOrUserName()}.",
+                EventLogTypes.IpBanSet);
+        }
 
         await this.BindDataAsync(p, p2);
 
