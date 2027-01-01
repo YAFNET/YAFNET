@@ -438,7 +438,7 @@ public class EditForumModel : AdminPage
             this.Input.CategoryID,
             parentId,
             this.Input.Name.Trim(),
-            this.Input.Description.Trim(),
+            this.Input.Description?.Trim(),
             this.Input.SortOrder,
             this.Input.Locked,
             this.Input.HideNoAccess,

@@ -78,6 +78,12 @@ public partial class ScenarioTests
         body.Should().Contain("The chosen forum cannot be a child forum as it");
         this.Value($"select ParentID from yaf_Forum where ForumID = {parent}").Should().BeOfType<DBNull>("nothing is saved");
 
+        // no description
+        (response, body) = await SaveAsync(new Dictionary<string, string> { ["Input.Description"] = "" });
+
+        OkPage(response, body);
+        this.Value($"select Description from yaf_Forum where ForumID = {parent}").Should().BeOfType<DBNull>("a description is not required");
+
         // the access mask of another board
         this.Scalar(
             """

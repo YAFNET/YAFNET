@@ -66,6 +66,7 @@ YetAnotherForum.NET Changelog
 * Dashboard: "Edit" in the menu of a banned visitor opened an empty dialog for a new ban
 * Dashboard: the chosen number of entries of the unverified users was ignored, always the page size of the user was used
 * Admin > Edit Forum: with a changed form an admin could give a role of another board, or an access mask of another board, access to a forum
+* Admin > Edit Forum: a forum without a description could not be saved
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
