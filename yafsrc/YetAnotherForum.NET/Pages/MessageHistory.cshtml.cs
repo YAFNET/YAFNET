@@ -182,6 +182,13 @@ public class MessageHistoryModel : ForumPageRegistered
             messageUser,
             this.PageBoardContext.PageUserID);
 
+        // a moderator changed the post, like an edit (not in the log for the own post)
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.EditPost,
+            this.PageBoardContext.PageMessage.UserID,
+            this.PageBoardContext.PageTopic,
+            this.PageBoardContext.PageMessage.ID);
+
         this.BindData();
 
         return this.PageBoardContext.Notify(this.GetText("MESSAGE_RESTORED"), MessageTypes.success);
