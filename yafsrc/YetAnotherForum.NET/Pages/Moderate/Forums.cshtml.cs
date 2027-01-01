@@ -210,14 +210,14 @@ public class ForumsModel : ModerateForumPage
             // the page is shown again with the topics
             this.BindData();
 
-            return this.PageBoardContext.Notify(this.GetText("POINTER_DAYS_INVALID"), MessageTypes.warning);
+            return this.PageBoardContext.Notify(this.GetText("MOVETOPIC", "POINTER_DAYS_INVALID"), MessageTypes.warning);
         }
 
         if (this.Input.ForumListSelected <= 0)
         {
             this.BindData();
 
-            return this.PageBoardContext.Notify(this.GetText("CANNOT_MOVE_TO_CATEGORY"), MessageTypes.warning);
+            return this.PageBoardContext.Notify(this.GetText("MODERATE", "CANNOT_MOVE_TO_CATEGORY"), MessageTypes.warning);
         }
 
         // only move if it's a destination is a different forum.

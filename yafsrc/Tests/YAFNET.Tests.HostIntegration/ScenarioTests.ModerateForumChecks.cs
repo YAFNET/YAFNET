@@ -78,6 +78,23 @@ public partial class ScenarioTests
         movedBody.Should().Contain("The forum you want to move the topic(s) to must be different from the current forum.");
         this.Scalar($"select ForumID from yaf_Topic where TopicID = {topicId}").Should().Be(forumId);
 
+        // no forum, and a link without its days
+        values["forumList"] = "0";
+        values["Input.ForumListSelected"] = "0";
+
+        (moved, movedBody) = await HtmlForms.SubmitAsync(admin, moderate, "Move", values);
+
+        OkPage(moved, movedBody);
+        movedBody.Should().Contain("please select a Forum and not a Category");
+
+        values["Input.LeavePointer"] = "true";
+        values["Input.LinkDays"] = "0";
+
+        (moved, movedBody) = await HtmlForms.SubmitAsync(admin, moderate, "Move", values);
+
+        OkPage(moved, movedBody);
+        movedBody.Should().Contain("You should enter a positive integer value for the link");
+
         // a locked topic is not locked again
         this.Scalar($"update yaf_Topic set Flags = Flags | 1 where TopicID = {topicId}; select 1");
 
