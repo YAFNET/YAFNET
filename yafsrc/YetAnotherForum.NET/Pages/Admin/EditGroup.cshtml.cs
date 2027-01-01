@@ -213,6 +213,14 @@ public class EditGroupModel : AdminPage
             return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITGROUP", "MSG_GROUP_EXISTS"), MessageTypes.warning);
         }
 
+        // a new role gets a mask of the board (the id is sent by the client)
+        if (!roleId.HasValue && !await this.GetRepository<AccessMask>().ExistsAsync(
+                m => m.ID == this.Input.NewAccessMaskID && m.BoardID == this.PageBoardContext.PageBoardID))
+        {
+            this.Input.NewAccessMaskID = this.GetRepository<AccessMask>()
+                .GetDefaultForumAccessMaskId(this.PageBoardContext.BoardSettings.ForumDefaultAccessMask);
+        }
+
         var groupFlags = new GroupFlags {
                                                 IsGuest = this.Input.IsGuestX,
                                                 IsAdmin = this.Input.IsAdminX,

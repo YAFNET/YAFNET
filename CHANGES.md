@@ -67,6 +67,7 @@ YetAnotherForum.NET Changelog
 * Dashboard: the chosen number of entries of the unverified users was ignored, always the page size of the user was used
 * Admin > Edit Forum: with a changed form an admin could give a role of another board, or an access mask of another board, access to a forum
 * Admin > Edit Forum: a forum without a description could not be saved
+* Admin > Edit Role: a new role could get an access mask of another board with a changed form
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

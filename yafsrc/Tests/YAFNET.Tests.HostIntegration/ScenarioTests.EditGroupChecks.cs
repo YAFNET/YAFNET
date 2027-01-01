@@ -45,11 +45,14 @@ public partial class ScenarioTests
         }
 
         // a new group with its role
-        await SaveAsync(0, new Dictionary<string, string> { ["Input.Name"] = "Checked testers" });
+        // (the access mask is not one of the board, the default one is used)
+        await SaveAsync(0, new Dictionary<string, string> { ["Input.Name"] = "Checked testers", ["Input.NewAccessMaskID"] = "999999" });
 
         var groupId = this.Scalar("select GroupID from yaf_Group where Name = 'Checked testers'");
 
         groupId.Should().BeGreaterThan(0, "the group is created");
+        this.Scalar($"select count(*) from yaf_ForumAccess where GroupID = {groupId}").Should().BeGreaterThan(0);
+        this.Scalar($"select count(*) from yaf_ForumAccess where GroupID = {groupId} and AccessMaskID = 999999").Should().Be(0);
         this.Scalar("select count(*) from yaf_AspNetRoles where Name = 'Checked testers'").Should().Be(1, "the role is created");
 
         // the name of another group
