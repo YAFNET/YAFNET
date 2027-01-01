@@ -71,6 +71,7 @@ YetAnotherForum.NET Changelog
 * Admin > Roles: adding a role twice (e.g. a double click) showed an error page
 * Admin > New Board: the page did not wait until the default BB codes were imported
 * Admin > Edit Medal: the mail about an award took the name of the medal from the sent form
+* Admin > Audit Log: with a changed form an admin who can only open the audit log could delete the entries of the event log
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

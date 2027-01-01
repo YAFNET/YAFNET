@@ -252,6 +252,13 @@ public class EventLogModel : AdminPage
     /// </summary>
     public async Task OnPostDeleteAllAsync()
     {
+        // the entries of the audit log can't be deleted, and its page deletes no entries of the event log
+        if (this.IsAuditLog)
+        {
+            this.BindData();
+            return;
+        }
+
         // only the entries of this board (like they are listed), not the audit log
         await this.GetRepository<EventLog>().DeleteBoardEntriesAsync(
             this.PageBoardContext.PageBoardID,
@@ -374,6 +381,13 @@ public class EventLogModel : AdminPage
     /// <param name="id">The identifier.</param>
     public async Task OnPostDeleteAsync(int id)
     {
+        // the entries of the audit log can't be deleted, and its page deletes no entries of the event log
+        if (this.IsAuditLog)
+        {
+            this.BindData();
+            return;
+        }
+
         // delete just this particular log entry (of this board, the id is sent by the client), not an entry of the
         // audit log
         await this.GetRepository<EventLog>().DeleteBoardEntriesAsync(

@@ -59,7 +59,8 @@ public partial class ScenarioTests
         OkPage(response, body);
         body.Should().NotContain("AuditLogMember", "the event log does not list the audit entries");
 
-        // the delete of all entries of the event log does not delete an entry of the audit log
+        // the delete of all entries of the event log does not delete an entry of the audit log, the page of the audit log
+        // deletes nothing
         var now = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
 
         this.Scalar(
@@ -67,6 +68,19 @@ public partial class ScenarioTests
 
         var id = this.Scalar(
             "select max(EventLogID) from yaf_EventLog where Type = 1006 and Description like '%AuditLogMember%'").ToString();
+
+        var diagnostic = this.Scalar("select EventLogID from yaf_EventLog where Source = 'Audit log test'");
+
+        foreach (var handler in new[] { "DeleteAll", $"Delete&id={diagnostic}" })
+        {
+            using var refused = await admin.PostAsync(
+                $"/Admin/AuditLog?handler={handler}",
+                new FormUrlEncodedContent(await AntiforgeryAsync(admin, "/Admin/AuditLog")));
+
+            refused.EnsureSuccessStatusCode();
+        }
+
+        this.Scalar("select count(*) from yaf_EventLog where Source = 'Audit log test'").Should().Be(1, "only the page of the event log deletes it");
 
         (response, body) = await HtmlForms.SubmitAsync(
             admin,
