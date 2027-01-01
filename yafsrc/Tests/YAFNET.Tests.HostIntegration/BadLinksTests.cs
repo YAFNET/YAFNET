@@ -32,8 +32,8 @@ using Microsoft.Extensions.DependencyInjection;
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
-/// Opens every page and calls every handler of the forum with links that do not fit: without an id, with unknown and negative
-/// ids and with the id of only one of the topic, the forum, the message or the user (an old link, a deleted post, a crawler). The
+/// Opens every page and calls every handler of the forum with links that do not fit: without an id, with unknown, negative
+/// and unreadable ids and with the id of only one of the topic, the forum, the message or the user (an old link, a deleted post, a crawler). The
 /// pages can refuse them or show their list, but no one fails with a server error.
 /// </summary>
 [TestFixture]
@@ -66,6 +66,7 @@ public partial class BadLinksTests : ForumHostTests
             [],
             Ids("999999"),
             Ids("-1"),
+            Ids("abc"),
             new() { ["t"] = $"{topic}" },
             new() { ["f"] = $"{forum}" },
             new() { ["m"] = $"{message}" },

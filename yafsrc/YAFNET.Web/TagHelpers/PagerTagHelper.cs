@@ -356,7 +356,7 @@ public class PagerTagHelper : TagHelper, IPager, IHaveServiceLocator, IHaveLocal
         if (this.ViewContext.HttpContext.Request.Query.ContainsKey(this.QueryName))
         {
             var query = this.ViewContext.HttpContext.Request.Query[this.QueryName].FirstOrDefault()
-            .ToType<int>();
+            .ToTypeOrDefault(0);
 
             index = query > 0 ? query - 1 : 0;
         }
