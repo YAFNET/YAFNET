@@ -94,7 +94,10 @@ public class MoveMessageModel : ForumPageRegistered
     /// </summary>
     public async Task<IActionResult> OnPostCreateAndMoveAsync()
     {
-        if (this.Input.TopicSubject.IsNotSet())
+        // checked like the title of other topics
+        var subject = this.Get<IBadWordReplace>().Replace((this.Input.TopicSubject ?? string.Empty).Trim());
+
+        if (subject.IsNotSet())
         {
             return this.PageBoardContext.Notify(this.GetText("Empty_Topic"), MessageTypes.warning);
         }
@@ -105,10 +108,15 @@ public class MoveMessageModel : ForumPageRegistered
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
+        if (subject.Length > 100)
+        {
+            subject = subject[..100];
+        }
+
         var topicId = await this.GetRepository<Topic>().CreateByMessageAsync(
             this.PageBoardContext.PageMessage.ID,
             this.Input.ForumListSelected,
-            this.Input.TopicSubject);
+            subject);
 
         await this.GetRepository<Message>().MoveAsync(
             this.PageBoardContext.PageTopic,
@@ -121,7 +129,7 @@ public class MoveMessageModel : ForumPageRegistered
             this.PageBoardContext.PageMessage.UserID,
             this.PageBoardContext.PageTopic,
             this.PageBoardContext.PageMessage.ID,
-            details: this.Input.TopicSubject);
+            details: subject);
 
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Topics,

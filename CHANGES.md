@@ -30,6 +30,7 @@ YetAnotherForum.NET Changelog
 * A guest could watch a topic with a changed form (all guests are the same user)
 * The page of a single post (the link of a post, e.g. in a notification) didn't show which posts were changed since the last visit
 * Polls: when a poll was closed, the members who had voted didn't see its choices and results, only the number of votes
+* Move a post into a new topic: the title was not checked like the title of other topics (bad words, spaces at the start and end, at most 100 characters)
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

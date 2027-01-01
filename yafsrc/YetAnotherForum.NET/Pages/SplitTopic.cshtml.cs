@@ -118,7 +118,7 @@ public class SplitTopicModel : ForumPageRegistered
             return this.PageBoardContext.Notify(this.GetText("NO_POSTS"), MessageTypes.warning);
         }
 
-        var subject = this.Input.TopicSubject?.Trim();
+        var subject = this.Get<IBadWordReplace>().Replace((this.Input.TopicSubject ?? string.Empty).Trim());
 
         if (subject.IsNotSet())
         {
