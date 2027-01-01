@@ -13,6 +13,7 @@ YetAnotherForum.NET Changelog
 * An account without roles in the board (the forum treats it as a guest) could open the pages that are only for members, as the guest user
 * Passkeys: a new passkey and the login with a passkey always failed in a browser with the default settings (the browser hides the origin of the form because of the referrer policy `no-referrer`)
 * Admin > Prune Topics: "{0} days" was shown behind the number of days
+* Admin > Edit Forum: on a board without a category the page for a new forum was an error page
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
