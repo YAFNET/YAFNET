@@ -36,7 +36,7 @@
 		"@w8tcha/bootswatch": "^5.3.9",
 		"@w8tcha/bs5-lightbox": "npm:@w8tcha/bs5-lightbox@^1.8.8",
 		"@w8tcha/dark-editable": "^2.1.8",
-		"@yafnet/sceditor": "^3.2.29",
+		"@yafnet/sceditor": "^3.2.30",
 		"bootstrap": "^5.3.9",
 		"choices.js": "^11.2.4",
 		"codemirror": "^6.0.2",
