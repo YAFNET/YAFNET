@@ -102,6 +102,23 @@ public static partial class BBCodeHelper
     }
 
     /// <summary>
+    /// Removes the BB code tags from the text like <see cref="StripBBCode"/>, but keeps the addresses of links and
+    /// images (<c>[url=address]text[/url]</c>): the spam check has to see them.
+    /// </summary>
+    /// <param name="text">The text.</param>
+    /// <returns>The text without the tags.</returns>
+    public static string StripBBCodeKeepLinks(string text)
+    {
+        // a link with its address as text stays one link
+        return StripBBCode(
+            LinkTagRegex().Replace(
+                text,
+                match => match.Groups["text"].Value.Trim() == match.Groups["address"].Value.Trim()
+                             ? $" {match.Groups["address"].Value} "
+                             : $" {match.Groups["address"].Value} {match.Groups["text"].Value}"));
+    }
+
+    /// <summary>
     /// HTML encodes the content of the code blocks (<c>[code]...[/code]</c> and <c>[code=language]...[/code]</c>);
     /// the text outside of them is kept.
     /// </summary>
@@ -134,6 +151,16 @@ public static partial class BBCodeHelper
             text,
             match => $"{match.Groups["open"].Value}{HttpUtility.HtmlDecode(match.Groups["inner"].Value)}[/code]");
     }
+
+    /// <summary>
+    /// Regex for a link or an image with the address in the tag.
+    /// </summary>
+    /// <returns>Regex.</returns>
+    [GeneratedRegex(
+        @"\[(?<tag>url|img)=(?<quote>""?)(?<address>[^\]""]+)\k<quote>\](?<text>.*?)\[/\k<tag>\]",
+        RegexOptions.IgnoreCase | RegexOptions.Singleline,
+        2000)]
+    private static partial Regex LinkTagRegex();
 
     /// <summary>
     /// Regex for the code block: the opening tag (with the language) and the content up to the closing tag.

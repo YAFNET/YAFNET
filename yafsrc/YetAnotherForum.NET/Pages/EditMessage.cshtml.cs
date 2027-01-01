@@ -413,7 +413,7 @@ public class EditMessageModel : ForumPage
                     ? this.Input.From
                     : this.PageBoardContext.PageUser.DisplayOrUserName(),
                 this.HttpContext.GetUserRealIPAddress(),
-                BBCodeHelper.StripBBCode(HtmlTagHelper.StripHtml(HtmlTagHelper.CleanHtmlString(this.Input.Editor)))
+                BBCodeHelper.StripBBCodeKeepLinks(HtmlTagHelper.StripHtml(HtmlTagHelper.CleanHtmlString(this.Input.Editor)))
                     .RemoveMultipleWhitespace(),
                 this.PageBoardContext.IsGuest ? null : this.PageBoardContext.MembershipUser.Email,
                 out var spamResult))

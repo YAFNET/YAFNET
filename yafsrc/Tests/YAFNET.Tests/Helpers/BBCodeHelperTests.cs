@@ -40,4 +40,17 @@ public class BBCodeHelperTests
         BBCodeHelper.StripBBCode(testMessage).Should()
             .Be("This is a test text containing bold and italic text and other bbcodes http://test.com/testimage.jpg");
     }
+
+    /// <summary>
+    /// The address of a link and an image is kept, an address that is the text too only once.
+    /// </summary>
+    [Test]
+    public void StripBBCodeKeepLinksTest()
+    {
+        BBCodeHelper.StripBBCodeKeepLinks("[b]see[/b] [url=https://a.example.com]this[/url] [img=https://b.example.com/x.png]pic[/img]")
+            .Should().Contain("see").And.Contain("https://a.example.com this").And.Contain("https://b.example.com/x.png pic").And.NotContain("[");
+
+        BBCodeHelper.StripBBCodeKeepLinks("[url=\"https://a.example.com\"]https://a.example.com[/url]").Trim()
+            .Should().Be("https://a.example.com");
+    }
 }
