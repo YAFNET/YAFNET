@@ -475,10 +475,11 @@ public static class JavaScriptBlocks
                           createEditor();
                       }
                   })();
-                                    function setStyle(style,option) {
+                                    /* global: the script of a dialog runs in a function */
+                                    window.setStyle = function (style,option) {
                                              {{editorId}}.FormatText(style,option);
-                                    }
-                                    function insertAttachment(id,url) {
+                                    };
+                                    window.insertAttachment = function (id,url) {
                                         {{editorId}}.FormatText("attach", id);
                                         
                                         var modal = bootstrap.Modal.getInstance(document.getElementById('UploadDialog'));
@@ -489,7 +490,7 @@ public static class JavaScriptBlocks
                                         } else if (modal && modal._isShown) {
                                             modal.hide();
                                         }
-                                    }
+                                    };
                   
                   """;
     }

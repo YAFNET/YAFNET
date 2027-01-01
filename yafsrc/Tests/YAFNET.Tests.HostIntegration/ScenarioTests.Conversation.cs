@@ -79,7 +79,8 @@ public partial class ScenarioTests
 
         OkPage(response, body);
         body.Should().Contain("id=\"ReplyMap\"").And.Contain($"id=\"post{replies[0]}\"").And.Contain($"id=\"post{replies[1]}\"")
-            .And.Contain($"data-message=\"{replies[1]}\" data-depth=\"1\"").And.Contain("id=\"ShowAllPosts\"");
+            .And.Contain($"data-message=\"{replies[1]}\" data-depth=\"1\"").And.Contain("id=\"ShowAllPosts\"")
+            .And.Contain("/js/editor.min.js", "the dialog of the quick reply has a message editor");
         body.Should().NotContain($"id=\"post{first}\"", "the first post is not part of the conversation");
 
         // the first post has no conversation: its post in the topic

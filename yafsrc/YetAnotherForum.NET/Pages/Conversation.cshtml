@@ -1,6 +1,8 @@
 ﻿@page "{t:int}/{m:int}/{name?}"
 
 @using YAF.Core.Extensions
+@using YAF.Core.Helpers
+@using YAF.Core.Utilities
 @using YAF.Web.HtmlHelpers
 @using YAF.Types.Constants
 @using YAF.Types.Extensions
@@ -62,4 +64,27 @@
 
 @section Scripts {
     @await Html.PartialAsync("_PostScriptsPartial")
+
+    @* the dialog of the quick reply *@
+    @if (Model.PageBoardContext.BoardSettings.ShowQuickAnswer && Model.PageBoardContext.ForumReplyAccess
+         && (Model.PageBoardContext.ForumModeratorAccess || !topic.TopicFlags.IsLocked && !Model.PageBoardContext.PageForum.ForumFlags.IsLocked))
+    {
+        var editorJs = JavaScriptBlocks.CreateEditorJs(
+            "QuickReplyEditor",
+            Model.GetText("COMMON", "TT_URL_TITLE"),
+            Model.GetText("COMMON", "TT_URL_DESC"),
+            Model.GetText("COMMON", "TT_IMAGE_TITLE"),
+            Model.GetText("COMMON", "TT_IMAGE_DESC"),
+            Model.GetText("COMMON", "TT_DESCRIPTION"),
+            Model.GetText("COMMON", "TT_MEDIA"),
+            Model.GetText("COMMON", "TT_NOTE"),
+            Model.GetText("COMMON", "TT_NOTE_TYPE"));
+
+        @await Html.PartialAsync("_EditorScriptsPartial")
+        <script>
+            @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.ModalNotifyJs()));
+
+            @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.DialogFunctionsJs(editorJs)))
+        </script>
+    }
 }

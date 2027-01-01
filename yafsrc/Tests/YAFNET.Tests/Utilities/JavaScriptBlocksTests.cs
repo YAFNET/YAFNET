@@ -190,4 +190,12 @@ public class JavaScriptBlocksTests
     {
         FluentActions.Invoking(() => new Parser().ParseScript(script)).Should().NotThrow(script);
     }
+
+    [Test]
+    [Description("The functions of the editor toolbar are global: the script of a dialog runs in a function")]
+    public void Editor_Functions_Are_Global_Test()
+    {
+        JavaScriptBlocks.CreateEditorJs("Editor", "", "", "", "", "", "", "", "")
+            .Should().Contain("window.setStyle = ").And.Contain("window.insertAttachment = ");
+    }
 }

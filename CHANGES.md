@@ -81,6 +81,7 @@ YetAnotherForum.NET Changelog
 * BB code editor: the menu of the fonts was inside of its button (invalid HTML)
 * Notifications, account: a filter that was changed while the list was still loading was ignored
 * Account: the list of the own activities had empty entries when another member had mentioned the user
+* Conversation of a post: the buttons of the editor (bold, link ...) in the dialog of the quick reply did nothing
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
