@@ -72,6 +72,7 @@ YetAnotherForum.NET Changelog
 * Admin > New Board: the page did not wait until the default BB codes were imported
 * Admin > Edit Medal: the mail about an award took the name of the medal from the sent form
 * Admin > Audit Log: with a changed form an admin who can only open the audit log could delete the entries of the event log
+* Admin > Board Settings: with a changed form a theme, culture or logo that does not exist, or the access mask of another board, could be saved
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

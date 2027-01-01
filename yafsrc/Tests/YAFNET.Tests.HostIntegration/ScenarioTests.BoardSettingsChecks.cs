@@ -48,5 +48,23 @@ public partial class ScenarioTests
             .Should().Contain("The hours between digest sending must be at least 1.");
 
         this.Value("select Name from yaf_Board where BoardID = 1").Should().Be(name, "nothing is saved");
+
+        // values that are not in the lists
+        string Saved(string setting) =>
+            this.Value($"select coalesce(max(Value), '') from yaf_Registry where BoardID = 1 and Name = '{setting}'").ToString();
+
+        await SaveAsync(
+            new Dictionary<string, string>
+            {
+                ["Input.Theme"] = "no-theme",
+                ["Input.Culture"] = "xx-XX",
+                ["Input.BoardLogo"] = "../../appsettings.json",
+                ["Input.ForumDefaultAccessMask"] = "999999"
+            });
+
+        Saved("theme").Should().NotBe("no-theme");
+        Saved("culture").Should().NotBe("xx-XX");
+        Saved("forumlogo").Should().NotContain("appsettings");
+        Saved("forumdefaultaccessmask").Should().NotBe("999999");
     }
 }

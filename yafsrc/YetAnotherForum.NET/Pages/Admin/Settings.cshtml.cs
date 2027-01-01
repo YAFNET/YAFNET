@@ -201,29 +201,36 @@ public class SettingsModel : AdminPage
                 MessageTypes.danger);
         }
 
-        var languageFile = "english.json";
+        // save poll group
+        var boardSettings = this.Get<BoardSettingsService>().LoadBoardSettings(this.PageBoardContext.PageBoardID, null);
 
-        var cultures = StaticDataHelper.Cultures().Where(c => c.CultureTag.Equals(this.Input.Culture)).ToList();
+        // the values of the lists are sent by the client, an unknown one keeps the saved value
+        var culture = StaticDataHelper.Cultures().FirstOrDefault(c => c.CultureTag.Equals(this.Input.Culture));
 
-        if (cultures.Count != 0)
+        if (culture is not null)
         {
-            languageFile = cultures.FirstOrDefault()!.CultureFile;
+            boardSettings.Language = culture.CultureFile;
+            boardSettings.Culture = culture.CultureTag;
         }
 
         this.GetRepository<Board>().Save(
             this.PageBoardContext.PageBoardID,
             this.Input.Name.Trim(),
             this.Input.Description,
-            languageFile,
-            this.Input.Culture);
+            boardSettings.Language,
+            boardSettings.Culture);
 
-        // save poll group
-        var boardSettings = this.Get<BoardSettingsService>().LoadBoardSettings(this.PageBoardContext.PageBoardID, null);
+        if (StaticDataHelper.Themes().Any(theme => theme.Value == this.Input.Theme))
+        {
+            boardSettings.Theme = this.Input.Theme;
+        }
 
-        boardSettings.Language = languageFile;
-        boardSettings.Culture = this.Input.Culture;
-        boardSettings.Theme = this.Input.Theme;
-        boardSettings.ForumDefaultAccessMask = this.Input.ForumDefaultAccessMask;
+        if (await this.GetRepository<AccessMask>().ExistsAsync(
+                m => m.ID == this.Input.ForumDefaultAccessMask && m.BoardID == this.PageBoardContext.PageBoardID))
+        {
+            boardSettings.ForumDefaultAccessMask = this.Input.ForumDefaultAccessMask;
+        }
+
         boardSettings.ShowTopicsDefault = this.Input.ShowTopic;
         boardSettings.NotificationOnUserRegisterEmailList = this.Input.NotificationOnUserRegisterEmailList;
         boardSettings.EmailModeratorsOnModeratedPost = this.Input.EmailModeratorsOnModeratedPost;
@@ -245,7 +252,8 @@ public class SettingsModel : AdminPage
             boardSettings.PageSizeDefault = this.Input.DefaultPageSize;
         }
 
-        if (this.Input.BoardLogo.IsSet())
+        if (this.Input.BoardLogo.IsSet() && this.Input.BoardLogo == Path.GetFileName(this.Input.BoardLogo)
+            && System.IO.File.Exists(Path.Combine(this.Get<BoardInfo>().WebRootPath, this.Get<BoardFolders>().Logos, this.Input.BoardLogo)))
         {
             boardSettings.ForumLogo = this.Input.BoardLogo;
         }
