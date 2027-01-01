@@ -29,6 +29,7 @@ YetAnotherForum.NET Changelog
 * Scheduled topics that need the approval of a moderator: the moderators got no email when the topic was published
 * A guest could watch a topic with a changed form (all guests are the same user)
 * The page of a single post (the link of a post, e.g. in a notification) didn't show which posts were changed since the last visit
+* Polls: when a poll was closed, the members who had voted didn't see its choices and results, only the number of votes
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

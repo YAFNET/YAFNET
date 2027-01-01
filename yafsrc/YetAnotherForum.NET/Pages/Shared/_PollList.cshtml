@@ -220,98 +220,95 @@
                                      src="@poll.ObjectPath" />
                             }
 
-                            @if (!(!hasVoteAccess && userPollVotes.HasItems()))
-                            {
-                                <ul class="list-group">
-                                    @foreach (var choice in pollAndChoices)
+                            <ul class="list-group">
+                                @foreach (var choice in pollAndChoices)
+                                {
+                                    var voterNames = new StringBuilder();
+
+                                    var voteEnabled = hasVoteAccess && isNotVoted && userPollVotes.TrueForAll(v => choice.Item2.ID != v.ChoiceID) ||
+                                    choice.Item1.PollFlags.AllowMultipleChoice && hasVoteAccess && userPollVotes.TrueForAll(v => choice.Item2.ID != v.ChoiceID);
+
+                                    if (!voters.NullOrEmpty())
                                     {
-                                        var voterNames = new StringBuilder();
+                                        var votersByChoice = voters.Where(i => i.Item1.ChoiceID == choice.Item2.ID).ToList();
 
-                                        var voteEnabled = hasVoteAccess && isNotVoted && userPollVotes.TrueForAll(v => choice.Item2.ID != v.ChoiceID) ||
-                                        choice.Item1.PollFlags.AllowMultipleChoice && hasVoteAccess && userPollVotes.TrueForAll(v => choice.Item2.ID != v.ChoiceID);
-
-                                        if (!voters.NullOrEmpty())
+                                        if (votersByChoice.HasItems())
                                         {
-                                            var votersByChoice = voters.Where(i => i.Item1.ChoiceID == choice.Item2.ID).ToList();
+                                            voterNames.Append("(");
 
-                                            if (votersByChoice.HasItems())
+                                            votersByChoice.ForEach(itemTuple => voterNames.AppendFormat("{0}, ", itemTuple.Item2.DisplayOrUserName()));
+
+                                            voterNames.Remove(voterNames.Length - 2, 2);
+
+                                            voterNames.Append(")");
+                                        }
+                                    }
+
+                                    <li class="list-group-item list-group-item-action">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h5>
+                                                @if (choice.Item2.ObjectPath.IsSet())
+                                                {
+                                                    <img src="@(choice.Item2.ObjectPath)" class="img-fluid me-1" data-bs-toggle="tooltip"
+                                                         title="@(Current.Get<IBadWordReplace>().Replace(choice.Item2.ChoiceName))" alt="@(Current.Get<IBadWordReplace>().Replace(choice.Item2.ChoiceName))"
+                                                         style="max-height: 80px" />
+                                                }
+
+                                                @(Current.Get<IBadWordReplace>().Replace(choice.Item2.ChoiceName))
+                                            </h5>
+
+                                            @if (userPollVotes.Exists(v => choice.Item2.ID == v.ChoiceID))
                                             {
-                                                voterNames.Append("(");
-
-                                                votersByChoice.ForEach(itemTuple => voterNames.AppendFormat("{0}, ", itemTuple.Item2.DisplayOrUserName()));
-
-                                                voterNames.Remove(voterNames.Length - 2, 2);
-
-                                                voterNames.Append(")");
+                                                <small>
+                                                    <span class="badge text-bg-success" title="@Html.LocalizedText("POLLEDIT", "POLL_VOTED")">
+                                                        <i class="fa fa-check-circle"></i>&nbsp;@Html.LocalizedText("POLLEDIT", "POLL_VOTED")
+                                                    </span>
+                                                </small>
                                             }
+
+                                        </div>
+                                        @if (voteEnabled)
+                                        {
+                                            <button ID="@Html.Raw($"VoteButton{choice.Item2.ID}")"
+                                                    class="mb-2"
+                                                    button-style="Success"
+                                                    button-size="Small"
+                                                    asp-controller="Poll"
+                                                    asp-action="Vote"
+                                                    asp-route-choiceId="@choice.Item2.ID"
+                                                    asp-route-pollId="@choice.Item1.ID"
+                                                    asp-route-topicId="@Current.PageTopicID"
+                                                    asp-route-forumId="@Current.PageForumID"
+                                                    icon="vote-yea"
+                                                    title-localized-page="POLLEDIT"
+                                                    title-localized-tag="POLL_PLEASEVOTE">
+                                                @Html.HtmlEncode(Current.Get<IBadWordReplace>().Replace(choice.Item2.ChoiceName))
+                                            </button>
+
                                         }
 
-                                        <li class="list-group-item list-group-item-action">
-                                            <div class="d-flex w-100 justify-content-between">
-                                                <h5>
-                                                    @if (choice.Item2.ObjectPath.IsSet())
-                                                    {
-                                                        <img src="@(choice.Item2.ObjectPath)" class="img-fluid me-1" data-bs-toggle="tooltip"
-                                                             title="@(Current.Get<IBadWordReplace>().Replace(choice.Item2.ChoiceName))" alt="@(Current.Get<IBadWordReplace>().Replace(choice.Item2.ChoiceName))"
-                                                             style="max-height: 80px" />
-                                                    }
-
-                                                    @(Current.Get<IBadWordReplace>().Replace(choice.Item2.ChoiceName))
-                                                </h5>
-
-                                                @if (userPollVotes.Exists(v => choice.Item2.ID == v.ChoiceID))
-                                                {
-                                                    <small>
-                                                        <span class="badge text-bg-success" title="@Html.LocalizedText("POLLEDIT", "POLL_VOTED")">
-                                                            <i class="fa fa-check-circle"></i>&nbsp;@Html.LocalizedText("POLLEDIT", "POLL_VOTED")
-                                                        </span>
-                                                    </small>
-                                                }
-
-                                            </div>
-                                            @if (voteEnabled)
-                                            {
-                                                <button ID="@Html.Raw($"VoteButton{choice.Item2.ID}")"
-                                                        class="mb-2"
-                                                        button-style="Success"
-                                                        button-size="Small"
-                                                        asp-controller="Poll"
-                                                        asp-action="Vote"
-                                                        asp-route-choiceId="@choice.Item2.ID"
-                                                        asp-route-pollId="@choice.Item1.ID"
-                                                        asp-route-topicId="@Current.PageTopicID"
-                                                        asp-route-forumId="@Current.PageForumID"
-                                                        icon="vote-yea"
-                                                        title-localized-page="POLLEDIT"
-                                                        title-localized-tag="POLL_PLEASEVOTE">
-                                                    @Html.HtmlEncode(Current.Get<IBadWordReplace>().Replace(choice.Item2.ChoiceName))
-                                                </button>
-
-                                            }
-
-                                            @if (showResults)
-                                            {
-                                                <div class="progress">
-                                                    <div class="progress-bar progress-bar-striped" role="progressbar"
-                                                         style="width: @(Current.Get<PollService>().VoteWidth(pollAndChoices, choice))%"
-                                                         aria-valuenow="@(Current.Get<PollService>().VoteWidth(pollAndChoices, choice))" aria-valuemin="0" aria-valuemax="100">
-                                                        @(Current.Get<PollService>().VoteWidth(pollAndChoices, choice))
-                                                    </div>
+                                        @if (showResults)
+                                        {
+                                            <div class="progress">
+                                                <div class="progress-bar progress-bar-striped" role="progressbar"
+                                                     style="width: @(Current.Get<PollService>().VoteWidth(pollAndChoices, choice))%"
+                                                     aria-valuenow="@(Current.Get<PollService>().VoteWidth(pollAndChoices, choice))" aria-valuemin="0" aria-valuemax="100">
+                                                    @(Current.Get<PollService>().VoteWidth(pollAndChoices, choice))
                                                 </div>
+                                            </div>
 
-                                                @(choice.Item2.Votes)
+                                            @(choice.Item2.Votes)
 
-                                                <span class="ms-1">@Html.LocalizedText("VOTES")</span>
+                                            <span class="ms-1">@Html.LocalizedText("VOTES")</span>
 
-                                                @if (voterNames.Length > 0)
-                                                {
-                                                    <span class="ms-1 text-body-secondary">@(voterNames.ToString())</span>
-                                                }
+                                            @if (voterNames.Length > 0)
+                                            {
+                                                <span class="ms-1 text-body-secondary">@(voterNames.ToString())</span>
                                             }
-                                        </li>
-                                    }
-                                </ul>
-                            }
+                                        }
+                                    </li>
+                                }
+                            </ul>
 
                             <p class="card-text">
                                 @Html.LocalizedText("total"): @Html.Raw(pollAndChoices.Sum(x => x.Item2.Votes).ToString())
