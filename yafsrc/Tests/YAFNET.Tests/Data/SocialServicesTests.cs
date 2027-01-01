@@ -438,6 +438,26 @@ public class SocialServicesTests
     }
 
     [Test]
+    [Description("A request that was accepted in the meantime can't be taken back or denied, it removed only one side of the friendship")]
+    public void Friends_Accepted_Request_Test()
+    {
+        var friends = this.board.Resolve<IFriends>();
+
+        friends.AddRequest(this.bob);
+
+        this.LoginAs(this.bob);
+        friends.AddRequest(this.alice).Should().BeTrue();
+
+        // the pages were opened before
+        friends.DenyRequest(this.alice);
+        this.LoginAs(this.alice);
+        this.Buddies.RemoveRequest(this.alice, this.bob);
+
+        this.Buddies.GetAllFriends(this.alice).Select(b => b.UserID).Should().Equal(this.bob);
+        this.Buddies.GetAllFriends(this.bob).Select(b => b.UserID).Should().Equal(this.alice);
+    }
+
+    [Test]
     [Description("Approve all approves every received request")]
     public void Friends_Approve_All_Test()
     {

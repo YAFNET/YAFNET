@@ -145,7 +145,7 @@ public static class BuddyRepositoryExtensions
         public void DenyRequest(int fromUserId,
             int toUserId)
         {
-            repository.Delete(b => b.FromUserID == fromUserId && b.ToUserID == toUserId);
+            repository.Delete(b => b.FromUserID == fromUserId && b.ToUserID == toUserId && !b.Approved);
         }
 
         /// <summary>
@@ -159,7 +159,7 @@ public static class BuddyRepositoryExtensions
         /// </param>
         public void RemoveRequest(int fromUserId, int toUserId)
         {
-            repository.Delete(b => b.FromUserID == fromUserId && b.ToUserID == toUserId);
+            repository.Delete(b => b.FromUserID == fromUserId && b.ToUserID == toUserId && !b.Approved);
         }
 
         /// <summary>
