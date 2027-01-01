@@ -107,7 +107,7 @@ public partial class ScenarioTests
         // an unknown post, an approved post again (not counted twice)
         var numPosts = this.Scalar("select NumPosts from yaf_User where Name = 'Queued1'");
 
-        foreach (var (handler, expected) in new[] { ("Approve?messageId=999999", "Info"), ("Delete?messageId=999999", "Info"), ($"Approve?messageId={first}", "UnapprovedPosts") })
+        foreach (var (handler, expected) in new[] { ("Approve?messageId=999999", "Info"), ("Delete?messageId=999999", "Info"), ($"Approve?messageId={first}", "UnapprovedPosts"), ($"Delete?messageId={first}", "UnapprovedPosts") })
         {
             var form = await AntiforgeryAsync(admin, page);
 
@@ -119,6 +119,7 @@ public partial class ScenarioTests
         }
 
         this.Scalar("select NumPosts from yaf_User where Name = 'Queued1'").Should().Be(numPosts, "the approved post is not counted again");
+        this.Scalar($"select count(*) from yaf_Message where MessageID = {first} and (Flags & 8) = 0").Should().Be(1, "the approved post is not deleted");
     }
 
     /// <summary>

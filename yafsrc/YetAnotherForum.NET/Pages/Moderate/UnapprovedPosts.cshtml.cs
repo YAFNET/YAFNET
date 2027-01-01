@@ -110,6 +110,12 @@ public class UnapprovedPostsModel : ModerateForumPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
+        // approved by another moderator in the meantime: the post is no longer in the queue and stays
+        if (message.MessageFlags.IsApproved)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
+        }
+
         await this.DeleteMessageAsync(message);
 
         // tell user message was deleted
