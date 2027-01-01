@@ -190,8 +190,11 @@ public class PostRulesStatsRobotsTests
     [Description("Guest posts can be edited from the same IP address only")]
     public void Guest_Post_Test()
     {
-        Post(Other, isGuest: true, ip: "203.0.113.10").CanEditPost.Should().BeTrue("the request comes from that address");
-        Post(Other, isGuest: true, ip: "198.51.100.1").CanEditPost.Should().BeFalse();
+        // all guests are the same user
+        Post(Me, isGuest: true, ip: "203.0.113.10").CanEditPost.Should().BeTrue("the request comes from that address");
+        Post(Me, isGuest: true, ip: "198.51.100.1").CanEditPost.Should().BeFalse();
+        Post(Other, isGuest: true, ip: "203.0.113.10").CanEditPost.Should().BeFalse("a member did not write the guest post");
+        Post(Other, isGuest: true, ip: "203.0.113.10").CanDeletePost.Should().BeFalse();
     }
 
     [Test]

@@ -133,9 +133,7 @@ public class PostDataHelperWrapper
     /// </summary>
     public bool CanEditPost =>
         (!this.PostLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked &&
-         (this.UserId == BoardContext.Current.PageUserID && !this.DataRow.IsGuest || this.DataRow.IsGuest &&
-          this.DataRow.IP == BoardContext.Current.Get<IHttpContextAccessor>().HttpContext
-              .GetUserRealIPAddress()) || BoardContext.Current.ForumModeratorAccess) &&
+         this.IsAuthor || BoardContext.Current.ForumModeratorAccess) &&
         BoardContext.Current.ForumEditAccess
         || WikiPostHelper.CanEditAsWiki(BoardContext.Current, this.messageFlags, this.topicFlags, this.forumFlags);
 
@@ -190,9 +188,7 @@ public class PostDataHelperWrapper
     /// </summary>
     public bool CanDeletePost =>
         (!this.PostLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked &&
-         (this.UserId == BoardContext.Current.PageUserID && !this.DataRow.IsGuest || this.DataRow.IsGuest &&
-          this.DataRow.IP == BoardContext.Current.Get<IHttpContextAccessor>().HttpContext
-              .GetUserRealIPAddress()) || BoardContext.Current.ForumModeratorAccess) &&
+         this.IsAuthor || BoardContext.Current.ForumModeratorAccess) &&
         BoardContext.Current.ForumDeleteAccess;
 
     /// <summary>
@@ -210,4 +206,12 @@ public class PostDataHelperWrapper
     public bool CanReply =>
         (!this.messageFlags.IsLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked ||
          BoardContext.Current.ForumModeratorAccess) && BoardContext.Current.ForumReplyAccess;
+
+    /// <summary>
+    /// Gets a value indicating whether the current user wrote the post. All guests are the same user, a guest is the
+    /// author of the posts from the same IP address; a member is not the author of a guest post.
+    /// </summary>
+    private bool IsAuthor =>
+        this.UserId == BoardContext.Current.PageUserID
+        && (!this.DataRow.IsGuest || this.DataRow.IP == BoardContext.Current.Get<IHttpContextAccessor>().HttpContext.GetUserRealIPAddress());
 }

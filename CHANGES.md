@@ -75,6 +75,7 @@ YetAnotherForum.NET Changelog
 * Admin > Board Settings: with a changed form a theme, culture or logo that does not exist, or the access mask of another board, could be saved
 * The buttons add friend, remove friend, ignore and vote for the author of a post did nothing when the session was expired or another topic was opened in a second tab
 * The pages of a topic no longer save all shown posts in the session of the user
+* Topic: a member saw the buttons edit and delete at a guest post that was written from the same IP address, but the edit page refused the access
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features
