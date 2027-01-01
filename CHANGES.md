@@ -12,6 +12,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit User > Profile: saving the profile restored the old password, email address and lock of the user if they were changed while the editor was open
 * An account without roles in the board (the forum treats it as a guest) could open the pages that are only for members, as the guest user
 * Passkeys: a new passkey and the login with a passkey always failed in a browser with the default settings (the browser hides the origin of the form because of the referrer policy `no-referrer`)
+* Admin > Prune Topics: "{0} days" was shown behind the number of days
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

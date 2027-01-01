@@ -50,6 +50,9 @@ public partial class ScenarioTests
         OkPage(response, body);
 
         body.Should().ContainAny("Prune Task Scheduled", "Prune Task is currently RUNNING");
+
+        // the text behind the number had a placeholder
+        body.Should().NotMatchRegex("input-group-text\">\\s*\\{0\\}");
     }
 
     [Test]
