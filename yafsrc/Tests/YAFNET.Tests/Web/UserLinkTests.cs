@@ -83,6 +83,9 @@ public class UserLinkTests
             .Should().Be("<span>Visitor &lt;b&gt;</span>", "the name a guest entered is encoded");
 
         Render(this.html.UserLink(-1, "Nobody", null, string.Empty)).Should().BeEmpty();
+
+        Render(this.html.UserLink(this.board.Current.GuestUserID, "Guest", null, string.Empty))
+            .Should().Be("<span>Guest</span>", "the profile of the guest account is empty");
     }
 
     [Test]

@@ -166,7 +166,8 @@ public static class UserLinkHtmlHelper
 
             var isCrawler = crawlerName.IsSet();
 
-            if (isCrawler)
+            // the profile of the guest account is empty
+            if (isCrawler || userId == context.GuestUserID)
             {
                 isGuest = true;
             }
