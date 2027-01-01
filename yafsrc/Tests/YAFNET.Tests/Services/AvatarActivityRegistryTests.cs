@@ -152,6 +152,7 @@ public class AvatarActivityRegistryTests
         notifications.Should().HaveCount(2).And.OnlyContain(n => n.Item2.ID == this.bob && n.Item3.TopicName == "Thread");
 
         this.Activities.Timeline(this.alice).Select(t => t.Item1.ActivityFlags.CreatedTopic).Should().Contain(true);
+        this.Activities.Timeline(this.alice).Should().NotContain(t => t.Item1.ActivityFlags.WasMentioned);
         this.Activities.Timeline(this.alice).Should().NotContain(t => t.Item1.ActivityFlags.WatchTopicReply);
 
         this.Activities.GetUnreadWatchTopics(this.alice).Should().Be(1);

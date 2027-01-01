@@ -80,6 +80,7 @@ YetAnotherForum.NET Changelog
 * New topic: the preview didn't save the draft, a text entered just before was lost when the page was closed; offline, "Cancel" was blocked
 * BB code editor: the menu of the fonts was inside of its button (invalid HTML)
 * Notifications, account: a filter that was changed while the list was still loading was ignored
+* Account: the list of the own activities had empty entries when another member had mentioned the user
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

@@ -100,7 +100,7 @@ public static class ActivityRepositoryExtensions
             var expression = repository.DbAccess.From<Activity>();
 
             expression.LeftJoin<Topic>((a, t) => t.ID == a.TopicID).Where<Activity>(
-                a => a.UserID == userId && (a.Flags & 1024) != 1024 && (a.Flags & 4096) != 4096
+                a => a.UserID == userId && (a.Flags & 512) != 512 && (a.Flags & 1024) != 1024 && (a.Flags & 4096) != 4096
                      && (a.Flags & 8192) != 8192 && (a.Flags & 16384) != 16384 && (a.Flags & 65536) != 65536
                      && (a.Flags & 131072) != 131072 && (a.Flags & 262144) != 262144)
             .OrderByDescending(a => a.Created);
