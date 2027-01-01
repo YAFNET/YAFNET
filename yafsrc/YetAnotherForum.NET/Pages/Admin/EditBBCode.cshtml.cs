@@ -157,11 +157,11 @@ public class EditBBCodeModel : AdminPage
     {
         this.Input = new EditBBCodeInputModel();
 
-        var strAddEdit = b is null ? this.GetText("COMMON", "ADD") : this.GetText("COMMON", "EDIT");
+        this.PageTitle = b is null or 0
+                             ? this.GetText("ADMIN_BBCODE", "ADD")
+                             : string.Format(this.GetText("ADMIN_BBCODE_EDIT", "TITLE"), this.GetText("COMMON", "EDIT"));
 
-        this.PageBoardContext.PageLinks.AddLink(string.Format(this.GetText("ADMIN_BBCODE_EDIT", "TITLE"), strAddEdit), string.Empty);
-
-        this.PageTitle = string.Format(this.GetText("ADMIN_BBCODE_EDIT", "TITLE"), strAddEdit);
+        this.PageBoardContext.PageLinks.AddLink(this.PageTitle, string.Empty);
 
         this.BindData(b);
 
