@@ -69,6 +69,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit Forum: a forum without a description could not be saved
 * Admin > Edit Role: a new role could get an access mask of another board with a changed form
 * Admin > Roles: adding a role twice (e.g. a double click) showed an error page
+* Admin > New Board: the page did not wait until the default BB codes were imported
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

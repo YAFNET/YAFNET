@@ -348,30 +348,36 @@ public class EditBoardModel : AdminPage
             string.Empty,
             this.HttpContext.GetUserRealIPAddress());
 
-        var loadWrapper = new Action<string, Action<Stream>>(
-            (file, streamAction) =>
-            {
-                var fullFile = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, this.Get<BoardFolders>().Resources, file);
-
-                if (!System.IO.File.Exists(fullFile))
-                {
-                    return;
-                }
-
-                // import into board...
-                using var stream = new StreamReader(fullFile);
-
-                streamAction(stream.BaseStream);
-                stream.Close();
-            });
-
         // load default bbcode if available...
-        loadWrapper("bbCodeExtensions.xml", s => this.Get<IDataImporter>().BBCodeExtensionImportAsync(newBoardId, s, true));
+        await using (var stream = this.OpenResource("bbCodeExtensions.xml"))
+        {
+            if (stream is not null)
+            {
+                await this.Get<IDataImporter>().BBCodeExtensionImportAsync(newBoardId, stream, true);
+            }
+        }
 
         // load default spam word if available...
-        loadWrapper("SpamWords.xml", s => this.Get<IDataImporter>().SpamWordsImport(newBoardId, s));
+        await using (var stream = this.OpenResource("SpamWords.xml"))
+        {
+            if (stream is not null)
+            {
+                this.Get<IDataImporter>().SpamWordsImport(newBoardId, stream);
+            }
+        }
 
         return newBoardId;
+    }
+
+    /// <summary>
+    /// Opens a file of the resources folder, null if there is none.
+    /// </summary>
+    /// <param name="file">The name of the file.</param>
+    private FileStream OpenResource(string file)
+    {
+        var path = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, this.Get<BoardFolders>().Resources, file);
+
+        return System.IO.File.Exists(path) ? System.IO.File.OpenRead(path) : null;
     }
 
     /// <summary>
