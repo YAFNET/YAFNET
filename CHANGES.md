@@ -39,6 +39,7 @@ YetAnotherForum.NET Changelog
 * My drafts: the name of a topic or forum was still shown after the user lost the access to the forum
 * Friends: taking back or denying a request that was accepted in the meantime removed the friendship only for one of the two
 * Profile, team: the buttons for a private message and an email were shown although the member ignores the user (or the user can't send private messages yet), the pages behind them refused it
+* Login box: after too many failed attempts "wrong password" was shown too, next to the message that the account is locked
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

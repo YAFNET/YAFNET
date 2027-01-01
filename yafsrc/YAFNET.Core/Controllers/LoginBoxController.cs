@@ -152,13 +152,14 @@ public class LoginBox : ForumBaseController
                 {
                     // Lockout for 15 minutes if more than 10 failed attempts
                     user.AccessFailedCount++;
-                    if (user.AccessFailedCount >= 10)
+
+                    var isLockedOut = user.AccessFailedCount >= 10;
+
+                    if (isLockedOut)
                     {
                         user.LockoutEndDateUtc = DateTime.UtcNow.AddMinutes(15);
 
                         this.Get<ILogger<LoginBox>>().UserLockedOut(user.UserName, user.LockoutEndDateUtc);
-
-                        this.PageBoardContext.SessionNotify(this.GetText("LOGIN", "ERROR_LOCKEDOUT"), MessageTypes.danger);
                     }
 
                     await this.Get<IAspNetUsersHelper>().UpdateUserAsync(user);
@@ -169,7 +170,9 @@ public class LoginBox : ForumBaseController
                         $"Login Failure for User: {model.UserName} with the IP Address: {this.Request.GetUserRealIPAddress()}",
                         EventLogTypes.LoginFailure);
 
-                    this.PageBoardContext.SessionNotify(this.GetText("PASSWORD_ERROR"), MessageTypes.danger);
+                    this.PageBoardContext.SessionNotify(
+                        isLockedOut ? this.GetText("LOGIN", "ERROR_LOCKEDOUT") : this.GetText("PASSWORD_ERROR"),
+                        MessageTypes.danger);
 
                     return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
                 }
