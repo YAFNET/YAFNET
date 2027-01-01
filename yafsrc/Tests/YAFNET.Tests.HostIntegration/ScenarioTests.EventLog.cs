@@ -53,9 +53,18 @@ public partial class ScenarioTests
 
         const string Page = "/Admin/EventLog";
 
-        var (response, body) = await HtmlForms.GetAsync(admin, Page);
+        // two pages: an entry that is written in the background at the same time moves the entries
+        var (response, body) = await HtmlForms.GetAsync(admin, $"{Page}?p=2");
 
         OkPage(response, body);
+
+        var secondPage = body;
+
+        (response, body) = await HtmlForms.GetAsync(admin, Page);
+
+        OkPage(response, body);
+
+        body += secondPage;
 
         body.Should().Contain("The &lt;details&gt;", "the details are shown as text").And.Contain("Plain &lt;text&gt;");
 
