@@ -23,6 +23,7 @@ namespace YAF.Tests.HostIntegration;
 using System.IO;
 using System.Net;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
@@ -73,7 +74,7 @@ public partial class ScenarioTests
 
             OkPage(response, body);
 
-            body.Should().Contain("value=\"GET_LOCATION\"", "the texts of the page come from the english file");
+            body.Should().Contain("data-resource=\"GET_LOCATION\"", "the texts of the page come from the english file");
 
             (response, body) = await HtmlForms.SubmitAsync(
                 admin,
@@ -81,11 +82,8 @@ public partial class ScenarioTests
                 "Save",
                 new Dictionary<string, string>
                 {
-                    ["Input.Pages"] = "EDIT_PROFILE",
-                    ["Locals[0].PageName"] = "EDIT_PROFILE",
-                    ["Locals[0].ResourceName"] = "GET_LOCATION",
-                    ["Locals[0].OriginalResourceText"] = "Get location",
-                    ["Locals[0].LocalizedResourceText"] = "Hent placering"
+                    ["ShownPage"] = "EDIT_PROFILE",
+                    ["Texts[GET_LOCATION]"] = "Hent placering"
                 });
 
             OkPage(response, body);
@@ -114,6 +112,46 @@ public partial class ScenarioTests
                 refused.StatusCode.Should().Be(HttpStatusCode.Found, handler);
                 refused.Headers.Location!.OriginalString.Should().StartWith("/Info", $"{handler}: no language file");
             }
+        }
+        finally
+        {
+            await File.WriteAllTextAsync(file, original);
+        }
+    }
+
+    [Test]
+    public async Task Edit_Language_Saves_The_Page_With_The_Most_Texts()
+    {
+        const string Page = "/Admin/EditLanguage/danish.json";
+
+        var file = Path.Combine(this.Host.App.Environment.WebRootPath, "languages", "danish.json");
+        var original = await File.ReadAllTextAsync(file);
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        try
+        {
+            // more than 500 texts, a form has at most 1024 fields
+            var (response, body) = await HtmlForms.SubmitAsync(
+                                       admin,
+                                       Page,
+                                       "LoadPageLocalization",
+                                       button: b => b.GetAttribute("value") == "ADMIN_HOSTSETTINGS");
+
+            OkPage(response, body);
+
+            var form = Regex.Matches(body, @"name=""(?<n>Texts\[\w+\])""[^>]*>(?<v>[^<]*)</textarea>")
+                .ToDictionary(field => field.Groups["n"].Value, field => System.Net.WebUtility.HtmlDecode(field.Groups["v"].Value).Trim());
+
+            form.Count.Should().BeGreaterThan(500);
+            form["ShownPage"] = "ADMIN_HOSTSETTINGS";
+            form["Texts[ABANDON_TRACKUSR]"] = "Alle indstillinger";
+            form["__RequestVerificationToken"] = Regex.Match(body, @"name=""__RequestVerificationToken"" type=""hidden"" value=""(?<t>[^""]+)""").Groups["t"].Value;
+
+            using var saved = await admin.PostAsync($"{Page}/Save", new FormUrlEncodedContent(form));
+
+            OkPage(saved, await saved.Content.ReadAsStringAsync());
+            (await File.ReadAllTextAsync(file)).Should().Contain("Alle indstillinger", "the texts are saved");
         }
         finally
         {

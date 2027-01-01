@@ -77,9 +77,9 @@ public class HostTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 await LoadPageAsync(page, this.TestSettings, "ADMIN_TAGS");
 
-                var text = page.Locator("#Locals_0__LocalizedResourceText");
+                var text = page.Locator("#Text_0");
                 var translated = await text.InputValueAsync();
-                var original = await page.Locator("input#Locals_0__OriginalResourceText").InputValueAsync();
+                var original = await page.Locator("#Original_0").InnerTextAsync();
 
                 try
                 {

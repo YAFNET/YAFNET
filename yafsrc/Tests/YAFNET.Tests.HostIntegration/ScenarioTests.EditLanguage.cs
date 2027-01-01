@@ -63,40 +63,23 @@ public partial class ScenarioTests
 
         OkPage(response, body);
 
-        int IndexOf(string tag)
-        {
-            var index = Regex.Match(body, $@"value=""{tag}"" id=""Locals_(?<i>\d+)__ResourceName""").Groups["i"].Value;
-
-            index.Should().NotBeEmpty($"the page has the text {tag}: {Shorten(body)}");
-
-            return int.Parse(index);
-        }
-
-        var getLocation = IndexOf("GET_LOCATION");
-        var hideMe = IndexOf("HIDEME");
-
-        IndexOf("LOCATION_NOT_FOUND");
+        body.Should().Contain("data-resource=\"LOCATION_NOT_FOUND\"", "the missing text is shown");
 
         // the form of the page with the changed texts
         var form = new Dictionary<string, string>
         {
             ["__RequestVerificationToken"] =
                 Regex.Match(body, @"name=""__RequestVerificationToken"" type=""hidden"" value=""(?<t>[^""]+)""").Groups["t"].Value,
-            ["Input.Pages"] = "EDIT_PROFILE"
+            ["ShownPage"] = "EDIT_PROFILE"
         };
 
-        foreach (Match field in Regex.Matches(body, @"value=""(?<v>[^""]*)"" id=""[^""]*"" name=""(?<n>Locals\[\d+\]\.\w+)"""))
-        {
-            form[field.Groups["n"].Value] = WebUtility.HtmlDecode(field.Groups["v"].Value);
-        }
-
-        foreach (Match field in Regex.Matches(body, @"name=""(?<n>Locals\[\d+\]\.LocalizedResourceText)""[^>]*>(?<v>[^<]*)</textarea>"))
+        foreach (Match field in Regex.Matches(body, @"name=""(?<n>Texts\[\w+\])""[^>]*>(?<v>[^<]*)</textarea>"))
         {
             form[field.Groups["n"].Value] = WebUtility.HtmlDecode(field.Groups["v"].Value).Trim();
         }
 
-        form[$"Locals[{getLocation}].LocalizedResourceText"] = "Standort aus der IP-Adresse holen";
-        form[$"Locals[{hideMe}].LocalizedResourceText"] = string.Empty;
+        form["Texts[GET_LOCATION]"] = "Standort aus der IP-Adresse holen";
+        form["Texts[HIDEME]"] = string.Empty;
 
         using (var saved = await admin.PostAsync($"{Page}/Save", new FormUrlEncodedContent(form)))
         {

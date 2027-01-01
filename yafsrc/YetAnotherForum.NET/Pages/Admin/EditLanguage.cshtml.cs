@@ -46,10 +46,22 @@ public class EditLanguageModel : AdminPage
     public EditLanguageInputModel Input { get; set; }
 
     /// <summary>
-    /// Gets or sets the attachments.
+    /// Gets or sets the texts of the shown page.
+    /// </summary>
+    public List<Translation> Locals { get; set; }
+
+    /// <summary>
+    /// Gets or sets the name of the shown page the sent texts belong to.
     /// </summary>
     [BindProperty]
-    public List<Translation> Locals { get; set; }
+    public string ShownPage { get; set; }
+
+    /// <summary>
+    /// Gets or sets the sent texts by their tag. Only one field for each text: a form can have at most 1024 fields and the
+    /// largest page has more than 500 texts.
+    /// </summary>
+    [BindProperty]
+    public Dictionary<string, string> Texts { get; set; }
 
     public List<SelectListItem> PagesList { get; set; }
 
@@ -152,7 +164,7 @@ public class EditLanguageModel : AdminPage
         return JsonSerializer.Serialize(
             new Dictionary<string, string>
             {
-                [$"#Locals_{index}__LocalizedResourceText"] = this.Locals[index].OriginalResourceText ?? string.Empty
+                [$"#Text_{index}"] = this.Locals[index].OriginalResourceText ?? string.Empty
             });
     }
 
@@ -203,12 +215,19 @@ public class EditLanguageModel : AdminPage
 
         var translationResource = this.Get<ILocalization>().LoadLanguageFile(Path.Combine(langPath, x));
 
-        var pageTranslations = this.Locals ?? [];
-
         // the texts of the shown page are saved (another page can be selected without loading it, it failed then)
-        var pageName = pageTranslations.FirstOrDefault()?.PageName ?? this.Input.Pages;
+        var pageName = this.ShownPage.IsSet() ? this.ShownPage : this.Input.Pages;
 
         this.Input.Pages = pageName;
+
+        // the original texts, a tag or a page that does not exist is not added to the file
+        var originals = this.Get<ILocalization>().LoadLanguageFile(Path.Combine(langPath, "english.json")).Resources.Page
+            .Find(p => p.Name.Equals(pageName, StringComparison.OrdinalIgnoreCase))?.Resource;
+
+        if (originals is null || this.Texts.NullOrEmpty())
+        {
+            return;
+        }
 
         // a page or text that is missing in the translation file is added (it threw an exception, the texts
         // could not be translated)
@@ -223,23 +242,26 @@ public class EditLanguageModel : AdminPage
 
         page.Resource ??= [];
 
-        pageTranslations.Where(translation => translation.ResourceName.IsSet()).ForEach(
-            translation =>
+        foreach (var (tag, text) in this.Texts)
+        {
+            var original = originals.Find(r => r.Tag.Equals(tag, StringComparison.OrdinalIgnoreCase));
+
+            if (original is null)
             {
-                var resource = page.Resource.Find(
-                    r => r.Tag.Equals(translation.ResourceName, StringComparison.OrdinalIgnoreCase));
+                continue;
+            }
 
-                if (resource is null)
-                {
-                    resource = new YAF.Types.Objects.Language.Resource { Tag = translation.ResourceName };
-                    page.Resource.Add(resource);
-                }
+            var resource = page.Resource.Find(r => r.Tag.Equals(original.Tag, StringComparison.OrdinalIgnoreCase));
 
-                // an empty text is not translated, the english text is used (null was written to the file)
-                resource.Text = translation.LocalizedResourceText.IsSet()
-                                    ? translation.LocalizedResourceText
-                                    : translation.OriginalResourceText;
-            });
+            if (resource is null)
+            {
+                resource = new YAF.Types.Objects.Language.Resource { Tag = original.Tag };
+                page.Resource.Add(resource);
+            }
+
+            // an empty text is not translated, the english text is used (null was written to the file)
+            resource.Text = text.IsSet() ? text : original.Text;
+        }
 
         YAF.Types.Objects.Language.LanguageJson.Save(Path.Combine(langPath, x), translationResource);
     }

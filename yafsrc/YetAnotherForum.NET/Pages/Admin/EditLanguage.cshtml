@@ -23,6 +23,7 @@
         </div>
     </div>
 
+    <input type="hidden" name="ShownPage" value="@Model.Input.Pages" />
     <div class="row g-3">
         <div class="col-lg-4 col-xl-3">
             <div class="card language-pages">
@@ -85,9 +86,6 @@
                                         <span class="badge text-bg-warning">@Html.LocalizedText("ADMIN_EDITLANGUAGE", "NEED_TRANSLATION")</span>
                                     }
                                 </div>
-                                <input type="hidden" asp-for="Locals[index].ResourceName" value="@local.ResourceName" />
-                                <input type="hidden" asp-for="Locals[index].PageName" value="@local.PageName" />
-                                <input type="hidden" asp-for="Locals[index].OriginalResourceText" value="@local.OriginalResourceText" />
                                 <div class="row g-2">
                                     <div class="col-md-6">
                                         <div class="small text-body-secondary mb-1">
@@ -97,7 +95,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="d-flex justify-content-between align-items-center small text-body-secondary mb-1">
-                                            <label asp-for="Locals[index].LocalizedResourceText" class="mb-0">
+                                            <label for="@($"Text_{index}")" class="mb-0">
                                                 @Html.LocalizedText("ADMIN_EDITLANGUAGE", "LOCALIZED_RESOURCE")
                                             </label>
                                             <button type="button"
@@ -106,8 +104,9 @@
                                                 @Html.Icon("copy")@Html.LocalizedText("ADMIN_EDITLANGUAGE", "COPY_ORIGINAL")
                                             </button>
                                         </div>
-                                        <textarea asp-for="Locals[index].LocalizedResourceText" rows="3"
-                                                  class="@(Model.LocalizedTextBoxClass(local))"></textarea>
+                                        <textarea id="@($"Text_{index}")" name="Texts[@local.ResourceName]" rows="3"
+                                                  class="@(Model.LocalizedTextBoxClass(local))">
+@local.LocalizedResourceText</textarea>
                                         <div class="invalid-feedback">
                                             @Html.LocalizedText("NEED_TRANSLATION")
                                         </div>
