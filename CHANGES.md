@@ -42,6 +42,7 @@ YetAnotherForum.NET Changelog
 * Login box: after too many failed attempts "wrong password" was shown too, next to the message that the account is locked
 * Members: the name of the filter was ignored when a letter was selected
 * Profile: a friend who doesn't accept friend requests any more could not be removed on the profile page
+* Active users: the word "Country" was shown instead of the name of the country
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

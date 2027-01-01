@@ -142,10 +142,10 @@
                             @if (user.Country.IsSet() && !user.Country.Equals("--"))
                             {
                                 <span class="active-user-detail"
-                                      title="@(Model.GetText("COUNTRY", user.Country))"
+                                      title="@Html.LocalizedText("ADMIN_ADMIN", "COUNTRY")"
                                       data-bs-toggle="tooltip">
                                     <span class="@($"fi fi-{user.Country.ToLower()}")"></span>
-                                    @Html.LocalizedText("COUNTRY")
+                                    @Model.GetText("COUNTRY", user.Country)
                                 </span>
                             }
                         </div>
