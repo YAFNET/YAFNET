@@ -544,6 +544,15 @@ public class FileAndAlbumControllerTests
         this.Repository<UserAlbum>().GetById(foreign).Title.Should().Be("Album");
         this.Repository<UserAlbumImage>().GetById(ownImage).Caption.Should().Be("Beach");
         this.Repository<UserAlbumImage>().GetById(foreignImage).Caption.Should().BeNull();
+
+        // the albums are turned off
+        this.board.BoardSettings.EnableAlbum = false;
+
+        controller.ChangeAlbumTitle(own, "Too late");
+        controller.ChangeImageCaption(ownImage, "Too late");
+
+        this.Repository<UserAlbum>().GetById(own).Title.Should().Be("Holidays");
+        this.Repository<UserAlbumImage>().GetById(ownImage).Caption.Should().Be("Beach");
     }
 
     [Test]

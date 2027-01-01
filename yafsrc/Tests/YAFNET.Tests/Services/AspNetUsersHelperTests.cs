@@ -590,6 +590,11 @@ public class AspNetUsersHelperTests
         // a letter lists the names in both cases (SQLite compares letters that aren't ASCII with case, PostgreSQL all)
         Names(this.Members(sortName: 1, startLetter: 'Б')).Should().BeEquivalentTo(["борис"], "the letter button is upper case");
         Names(this.Members(sortName: 1, startLetter: 'A')).Should().BeEquivalentTo("alice");
+
+        // the name works together with a letter (it was ignored)
+        Names(this.Members(sortName: 1, startLetter: 'A', name: "ali")).Should().BeEquivalentTo("alice");
+        Names(this.Members(sortName: 1, startLetter: 'A', name: "carl")).Should().BeEmpty();
+        Names(this.Members(sortName: 1, startLetter: '#', name: "carl")).Should().BeEquivalentTo("carl");
     }
 
     [Test]
