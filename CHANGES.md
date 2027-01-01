@@ -6,6 +6,8 @@ YetAnotherForum.NET Changelog
 * New topic, reply: a member could make the own topic or reply persistent with a changed form (the option is only shown to admins and moderators), the prune of the forum did not delete the topic then
 * Polls: the member who created a poll could still change it with the address of the edit page after the first vote (although the host setting forbids it) and after it was closed, only the button was hidden
 * Unapproved posts: "Delete" erased a post that another moderator had approved in the meantime
+* Login: the verification mail was not sent again when the email address has capital letters
+* Edit settings: a new email address with capital letters could not be confirmed, the link of the mail was always refused
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

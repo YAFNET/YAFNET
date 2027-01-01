@@ -336,7 +336,9 @@ public class LoginModel : AccountPage
             return this.Page();
         }
 
-        var checkMail = await this.GetRepository<CheckEmail>().GetSingleAsync(mail => mail.Email == this.Email);
+        // the addresses of the keys are stored in lower case
+        var address = this.Email.Trim().ToLower();
+        var checkMail = await this.GetRepository<CheckEmail>().GetSingleAsync(mail => mail.Email == address);
         var user = checkMail is null ? null : await this.Get<IAspNetUsersHelper>().GetUserByEmailAsync(checkMail.Email);
 
         if (user is null)

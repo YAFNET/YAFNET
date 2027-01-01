@@ -123,6 +123,65 @@ public partial class ScenarioTests
         this.Value(Email).Should().Be("mover.new@example.com", $"the link confirms the new address: {Shorten(body)}");
     }
 
+    [Test]
+    public async Task Addresses_With_Capital_Letters_Are_Verified_And_Changed()
+    {
+        using var guest = this.Host.CreateBrowser();
+
+        // the mail is sent again on the login page
+        var (response, body) = await HtmlForms.SubmitAsync(
+            guest,
+            "/Account/Register",
+            values: new Dictionary<string, string>
+            {
+                ["Input.UserName"] = "Capital",
+                ["Input.DisplayName"] = "Capital",
+                ["Input.Email"] = "Capital.User@Example.com",
+                ["Input.Password"] = HostApplication.Password,
+                ["Input.ConfirmPassword"] = HostApplication.Password
+            });
+
+        OkPage(response, body);
+
+        body = await this.LoginBodyAsync(guest, "Capital", HostApplication.Password);
+
+        body.Should().Contain("id=\"NotApproved\"");
+
+        int Sent() => this.Mails.Sent.Count(m => m.To.Mailboxes.Any(a => a.Address.Equals("capital.user@example.com", StringComparison.OrdinalIgnoreCase)));
+
+        var before = Sent();
+
+        using var resend = await guest.PostAsync("/Account/Login?handler=ResendConfirm", new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = Regex.Match(body, "name=\"__RequestVerificationToken\" type=\"hidden\" value=\"(?<t>[^\"]+)\"").Groups["t"].Value
+            }));
+
+        Sent().Should().Be(before + 1, "the verification mail is sent again");
+
+        // a new address of a member
+        await this.RegisterAsync("CapitalMover");
+
+        using var member = await this.SignInAsync("CapitalMover");
+
+        (response, body) = await HtmlForms.SubmitAsync(
+            member,
+            "/Profile/EditSettings",
+            values: new Dictionary<string, string>
+            {
+                ["Email"] = "Capital.Mover@Example.com", ["CurrentPassword"] = HostApplication.Password
+            });
+
+        OkPage(response, body);
+
+        (response, body) = await HtmlForms.GetAsync(member, this.VerificationLink("Capital.Mover@Example.com"));
+
+        OkPage(response, body);
+
+        this.Value("select lower(Email) from yaf_AspNetUsers where UserName = 'CapitalMover'").Should().Be(
+            "capital.mover@example.com",
+            $"the link confirms the new address: {Shorten(body)}");
+    }
+
     /// <summary>
     /// The verification link (Account/Approve) of the last mail to an address, relative to the forum.
     /// </summary>

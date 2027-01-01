@@ -685,7 +685,8 @@ public class EditSettingsModel : ProfilePage
     /// <param name="newEmail">The new email address.</param>
     private async Task SendChangeEmailConfirmationAsync(AspNetUsers user, string newEmail)
     {
-        var token = await this.Get<AspNetUsersManager>().GenerateChangeEmailTokenAsync(user, newEmail);
+        // the address is stored in lower case, the token is only valid for exactly the same text
+        var token = await this.Get<AspNetUsersManager>().GenerateChangeEmailTokenAsync(user, newEmail.ToLower());
 
         var code = HttpUtility.UrlEncode(token, Encoding.UTF8);
 
