@@ -406,6 +406,12 @@ public class EditForumModel : AdminPage
             return this.Warning(this.GetText("ADMIN_EDITFORUM", "MSG_FORUMNAME_EXISTS"));
         }
 
+        // only the roles and the access masks of the board (the ids are sent by the client)
+        var boardGroups = (await this.GetRepository<Group>().GetByBoardIdAsync()).Select(g => g.ID).ToHashSet();
+        var boardMasks = (await this.GetRepository<AccessMask>().GetByBoardIdAsync()).Select(m => m.ID).ToHashSet();
+
+        this.AccessList = [.. this.AccessList.Where(a => boardGroups.Contains(a.GroupID) && boardMasks.Contains(a.AccessMaskID))];
+
         var themeUrl = string.Empty;
 
         if (this.Input.ThemeURL.IsSet())

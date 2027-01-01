@@ -78,6 +78,23 @@ public partial class ScenarioTests
         body.Should().Contain("The chosen forum cannot be a child forum as it");
         this.Value($"select ParentID from yaf_Forum where ForumID = {parent}").Should().BeOfType<DBNull>("nothing is saved");
 
+        // the access mask of another board
+        this.Scalar(
+            """
+            insert into yaf_Board (Name) values ('Edit checks board');
+            insert into yaf_AccessMask (BoardID, Name, Flags, SortOrder) values ((select BoardID from yaf_Board where Name = 'Edit checks board'), 'Edit checks mask', 1023, 1);
+            select 1
+            """);
+
+        var foreignMask = this.Scalar("select AccessMaskID from yaf_AccessMask where Name = 'Edit checks mask'");
+
+        (response, body) = await SaveAsync(new Dictionary<string, string> { ["AccessList[0].AccessMaskID"] = foreignMask.ToString() });
+
+        OkPage(response, body);
+        this.Scalar($"select count(*) from yaf_ForumAccess where AccessMaskID = {foreignMask}").Should().Be(0, "the mask belongs to another board");
+
+        this.Scalar("delete from yaf_AccessMask where Name = 'Edit checks mask'; delete from yaf_Board where Name = 'Edit checks board'; select 1");
+
         // a theme, a moderated post count and an image (only the name of the file)
         var (_, editor) = await HtmlForms.GetAsync(admin, page);
         var document = await new HtmlParser().ParseDocumentAsync(editor);
