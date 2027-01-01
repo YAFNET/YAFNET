@@ -27,6 +27,7 @@ using System.Linq;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
+using YAF.Core.Services;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
 
@@ -392,7 +393,9 @@ public class PollEditModel : ForumPage
                 return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
             }
 
-            return null;
+            return isModerator || this.CanOwnerChange(poll)
+                       ? null
+                       : this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.AccessDenied);
         }
 
         // a new poll only for an own topic (moderators: any topic) without a poll
@@ -402,6 +405,19 @@ public class PollEditModel : ForumPage
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// Checks if the owner can change the poll (the same rule as for the button in the topic): not a closed poll,
+    /// and after the first vote only when the host setting allows it.
+    /// </summary>
+    /// <param name="poll">The poll.</param>
+    /// <returns>Returns if the owner can change the poll</returns>
+    private bool CanOwnerChange(Poll poll)
+    {
+        return !this.Get<PollService>().IsPollClosed(poll)
+               && (this.PageBoardContext.BoardSettings.AllowPollChangesAfterFirstVote
+                   || !this.GetRepository<Choice>().Exists(c => c.PollID == poll.ID && c.Votes > 0));
     }
 
     /// <summary>
