@@ -37,6 +37,7 @@ using YAF.Types.Models;
 /// their user).
 /// </summary>
 /// <param name="logger">The logger.</param>
+/// <param name="boardSettings">Gets the current settings of the board.</param>
 /// <param name="localization">Gets the texts in the language of the current user.</param>
 /// <param name="sendNotification">The send notification.</param>
 /// <param name="activityStream">The activity stream.</param>
@@ -50,6 +51,7 @@ using YAF.Types.Models;
 /// <param name="watchTopicRepository">The watch topic repository.</param>
 public class ScheduledTopicPublisher(
     ILogger<ScheduledTopicPublisher> logger,
+    Func<BoardSettings> boardSettings,
     Func<ILocalization> localization,
     ISendNotification sendNotification,
     IActivityStream activityStream,
@@ -202,6 +204,10 @@ public class ScheduledTopicPublisher(
                     topic.TopicName,
                     scheduled.MessageText);
             }
+        }
+        else if (boardSettings().EmailModeratorsOnModeratedPost)
+        {
+            await sendNotification.ToModeratorsThatMessageNeedsApprovalAsync(forum.ID, message.ID, false);
         }
 
         logger.ScheduledTopicPublished(scheduled.Subject, user.ID, topic.ID);

@@ -27,6 +27,8 @@ using YAF.Orm;
 
 using Autofac;
 
+using NSubstitute;
+
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Migrations;
@@ -137,6 +139,27 @@ public class ScheduledTopicTests
         (await this.board.Resolve<IScheduledTopicPublisher>().PublishAsync(scheduled)).Should().BeNull();
 
         (await this.board.Current.GetRepository<Topic>().CountAsync(t => t.TopicName == "Scheduled")).Should().Be(1);
+    }
+
+    [Test]
+    [Description("In a moderated forum the topic waits for the approval and the moderators are told (they got no email)")]
+    public async Task Publish_In_Moderated_Forum_Test()
+    {
+        this.board.BoardSettings.EmailModeratorsOnModeratedPost = true;
+        await this.board.Current.GetRepository<Forum>().UpdateOnlyAsync(
+            () => new Forum { Flags = new ForumFlags { IsModerated = true }.BitValue },
+            f => f.ID == this.forum);
+
+        this.Schedule(this.member, DateTime.UtcNow.AddMinutes(-1), subject: "Waiting topic");
+
+        (await this.board.Resolve<IScheduledTopicPublisher>().PublishDueAsync(DateTime.UtcNow)).Should().Be(1);
+
+        var topic = await this.board.Current.GetRepository<Topic>().GetSingleAsync(t => t.TopicName == "Waiting topic");
+        var message = await this.board.Current.GetRepository<Message>().GetSingleAsync(m => m.TopicID == topic.ID);
+
+        message.MessageFlags.IsApproved.Should().BeFalse();
+        await this.board.Notifications.Received(1)
+            .ToModeratorsThatMessageNeedsApprovalAsync(this.forum, message.ID, false);
     }
 
     [Test]
