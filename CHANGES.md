@@ -46,6 +46,7 @@ YetAnotherForum.NET Changelog
 * Email to a member: the address of "Cancel" had the unchanged user name in it
 * Albums: the title and the captions of an own album could still be changed with a changed form after the albums were turned off
 * Admin > Edit User > Avatar: nothing was shown when the file is no image or no file was selected
+* Admin > Edit User > Settings: an email address that another user has was called invalid
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

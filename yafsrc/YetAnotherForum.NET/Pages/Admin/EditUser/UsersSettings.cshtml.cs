@@ -139,7 +139,7 @@ public class UsersSettingsModel : AdminPage
 
             if (userFromEmail != null)
             {
-                this.PageBoardContext.SessionNotify(this.GetText("EDIT_PROFILE", "BAD_EMAIL"), MessageTypes.warning);
+                this.PageBoardContext.SessionNotify(this.GetText("EDIT_PROFILE", "DUPLICATED_EMAIL"), MessageTypes.warning);
                 return this.Get<ILinkBuilder>().Redirect(
                     ForumPages.Admin_EditUser,
                     new { u = this.Input.UserId, tab = "View10" });
