@@ -196,8 +196,6 @@ public class ChatHub(
         // the time in UTC, every page shows it in the time zone of its user (the formatted time is in the one of the sender)
         var createdUtc = currentDateTime.ToString("o", CultureInfo.InvariantCulture);
 
-        var flags = new PrivateMessageFlags();
-
         var bodyFormatted = await this.FormatMessageAsync(body, fromConnectUser.UserId);
 
         // the connections (browser tabs) of the other user that show the conversation with the sender,
@@ -206,18 +204,9 @@ public class ChatHub(
             x => x.UserId == toUserId && OpenConversations.TryGetValue(x.ConnectionId, out var openUserId)
                                       && openUserId == fromConnectUser.UserId).ToList();
 
-        flags.IsRead = toConnections.Count > 0;
-
         // saved first, the pages need the id of the message (to delete it)
-        var messageId = await privateMessageRepository.InsertAsync(
-            new PrivateMessage
-                {
-                    Body = body,
-                    Created = currentDateTime,
-                    Flags = flags.BitValue,
-                    FromUserId = fromConnectUser.UserId,
-                    ToUserId = toUserId
-                });
+        var saved = await privateMessageRepository.AddMessageAsync(fromConnectUser.UserId, toUserId, body, toConnections.Count > 0);
+        var messageId = saved.ID;
 
         foreach (var toConnectUser in toConnections)
         {

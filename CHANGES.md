@@ -35,6 +35,7 @@ YetAnotherForum.NET Changelog
 * Moderate forum, move topics: the warnings that no forum is selected or that the days of the link are missing were shown as an internal name instead of a text
 * Edit poll: the field "days" showed one day more than left (5 days entered were 6), each save extended the poll
 * Edit poll: with one free choice left the field for it was missing
+* Private messages: the number of unread messages in the menu was up to 10 minutes late for the recipient, also for the welcome message and the message of a warning
 
 # YetAnotherForum.NET v4.2.4
 ## 💫 New Features

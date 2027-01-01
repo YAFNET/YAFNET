@@ -265,5 +265,32 @@ public static class PrivateMessageRepositoryExtensions
                     return db.RowCount(q);
                 });
         }
+
+        /// <summary>
+        /// Saves a private message.
+        /// </summary>
+        /// <param name="fromUserId">The author.</param>
+        /// <param name="toUserId">The recipient.</param>
+        /// <param name="body">The text (BB code).</param>
+        /// <param name="isRead">Whether the recipient has read it already (the conversation is open).</param>
+        /// <returns>The message with its id.</returns>
+        public async Task<PrivateMessage> AddMessageAsync(int fromUserId, int toUserId, string body, bool isRead = false)
+        {
+            var message = new PrivateMessage
+                          {
+                              Body = body,
+                              Created = DateTime.UtcNow,
+                              Flags = new PrivateMessageFlags { IsRead = isRead }.BitValue,
+                              FromUserId = fromUserId,
+                              ToUserId = toUserId
+                          };
+
+            message.ID = await repository.InsertAsync(message);
+
+            // the number of unread messages of the recipient
+            repository.DbEvent.Raise(new UpdateUserEvent(toUserId));
+
+            return message;
+        }
     }
 }

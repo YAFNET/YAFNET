@@ -603,15 +603,7 @@ public class SendNotification(
 
                 if (hostUser != null)
                 {
-                    await privateMessageRepository.InsertAsync(
-                        new PrivateMessage
-                            {
-                                Created = DateTime.UtcNow,
-                                Flags = 0,
-                                FromUserId = hostUser.ID,
-                                ToUserId = user.ID,
-                                Body = emailBody
-                            });
+                    await privateMessageRepository.AddMessageAsync(hostUser.ID, user.ID, emailBody);
                 }
         }
         else

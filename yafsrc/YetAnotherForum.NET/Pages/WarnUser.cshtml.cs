@@ -254,15 +254,10 @@ public class WarnUserModel : ForumPageRegistered
             expires,
             activePoints);
 
-        return this.GetRepository<PrivateMessage>().InsertAsync(
-            new PrivateMessage
-            {
-                Body = body,
-                Created = DateTime.UtcNow,
-                Flags = new PrivateMessageFlags().BitValue,
-                FromUserId = this.PageBoardContext.PageUserID,
-                ToUserId = this.Author.ID
-            });
+        return this.GetRepository<PrivateMessage>().AddMessageAsync(
+            this.PageBoardContext.PageUserID,
+            this.Author.ID,
+            body);
     }
 
     /// <summary>
