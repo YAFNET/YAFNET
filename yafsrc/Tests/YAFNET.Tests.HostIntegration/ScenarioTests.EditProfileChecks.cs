@@ -34,7 +34,7 @@ public partial class ScenarioTests
     {
         const string Page = "/Profile/EditProfile";
         const string Spam = "https://sportschoenenoutletonlinenl.example.com";
-        const string Detected = "select count(*) from yaf_EventLog where Type = 2001 and Description like '%profile Homepage%'";
+        const string Detected = "select count(*) from yaf_EventLog where Type = 2001 and Description like '%home page or the blog in the profile%'";
 
         await this.RegisterAsync("ProfileOwner");
         await this.RegisterAsync("ProfileBot");

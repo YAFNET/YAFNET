@@ -525,6 +525,8 @@ public class FileAndAlbumControllerTests
     [Description("Renaming albums and captions only works for own albums and ignores unknown ids")]
     public void Album_Rename_Test()
     {
+        this.board.BoardSettings.EnableAlbum = true;
+
         var own = this.AddAlbum(this.alice);
         var foreign = this.AddAlbum(this.bob);
         var ownImage = this.AddAlbumImage(own, "a.png", "image/png");
