@@ -115,7 +115,7 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <PropertyGroup>
-    <ExcludeFilesFromDeployment>package-lock.json;packages.config;Gruntfile.js;YetAnotherForum.NET.snk;Content\bootstrap-notify.css;Content\prism.css;
+    <ExcludeFilesFromDeployment>package-lock.json;packages.config;build.js;YetAnotherForum.NET.snk;Content\bootstrap-notify.css;Content\prism.css;
   web.config;app.config;db.config;mail.config;
   Scripts\bootbox.js;Scripts\bootstrap.js;Scripts\bootstrap.min.js;Scripts\bootstrap.bundle.js;Scripts\bootstrap.bundle.min.js;Scripts\bootstrap-notify.js;
   Scripts\editor\autoCloseTags.js;Scripts\editor\editor.comb.js;Scripts\fileUploader.js;Scripts\editor\undoManager.js;Scripts\editor\mentions.js;Scripts\editor\editor.js;
@@ -2227,7 +2227,7 @@
     <Content Include="default.aspx" />
     <Content Include="error.aspx" />
     <Content Include="Global.asax" />
-    <Content Include="Gruntfile.js" />
+    <Content Include="build.js" />
     <Content Include="Images\Avatars\SampleAvatar.webp" />
     <Content Include="Images\Medals\award_star_bronze_3.png" />
     <Content Include="Images\Medals\award_star_bronze_3_small.png" />

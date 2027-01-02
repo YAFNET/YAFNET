@@ -27,7 +27,7 @@ Prerequisites: Visual Studio 2026 (or its Build Tools) with the .NET Framework 4
 ```bash
 cd yafsrc/YetAnotherForum.NET
 npm install
-npm run build                           # compile the JS and CSS files (grunt)
+npm run build                           # compile the JS and CSS files (build.js)
 
 cd ..
 msbuild YAF.NET-SqlServer.slnx -t:restore -p:RestorePackagesConfig=true

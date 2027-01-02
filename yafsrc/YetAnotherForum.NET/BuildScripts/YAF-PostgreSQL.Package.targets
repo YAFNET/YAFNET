@@ -65,7 +65,7 @@
       <DefaultExclude Include="**\.nuget\**" />
       <DefaultExclude Include="**\_source\**" />
       <DefaultExclude Include="$(MSBuildProjectDirectory)\node_modules\**\*.*" />
-      <DefaultExclude Include="$(MSBuildProjectDirectory)\Gruntfile.js" />
+      <DefaultExclude Include="$(MSBuildProjectDirectory)\build.js" />
       <DefaultExclude Include="$(MSBuildProjectDirectory)\Scripts\fileUploader.js" />
       <DefaultExclude Include="$(MSBuildProjectDirectory)\Scripts\bootbox.js" />
       <DefaultExclude Include="$(MSBuildProjectDirectory)\Scripts\dark-editable.js" />
