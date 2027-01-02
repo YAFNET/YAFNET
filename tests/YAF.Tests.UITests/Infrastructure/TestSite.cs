@@ -172,7 +172,7 @@ public sealed class TestSite : IDisposable
     /// Finds the folder of the site (yafsrc\YetAnotherForum.NET) above the test folder.
     /// </summary>
     /// <returns>Returns the folder.</returns>
-    private static string FindSiteSource()
+    public static string FindSiteSource()
     {
         var directory = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
 

@@ -45,3 +45,15 @@ set YAF_UITEST_COVERAGE_SESSION=yafui
 dotnet test tests\YAF.Tests.UITests
 ```
 
+## Screenshots of the README
+
+The screenshots in the README (also the one of the DNN module) are created with the demo community of
+`Screenshots\DemoContent.cs` (a new forum with the same requirements, port and database as the tests, so not at the same time):
+
+```
+cd yafsrc\YetAnotherForum.NET
+npm run updateScreenshots
+```
+
+They are written into the folder `screenshots` of the repository, or into the folder of the environment variable
+`YAF_SCREENSHOTS_OUTPUT`. A normal test run does not create them.

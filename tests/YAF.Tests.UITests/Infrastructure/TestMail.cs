@@ -83,14 +83,15 @@ public class TestMail
     /// </summary>
     /// <param name="address">The address.</param>
     /// <param name="sentAfter">Only mails written after this time.</param>
+    /// <param name="site">The forum, by default the one of the UI tests.</param>
     /// <returns>Returns the mail.</returns>
-    public static async Task<TestMail> WaitForAsync(string address, DateTime sentAfter)
+    public static async Task<TestMail> WaitForAsync(string address, DateTime sentAfter, TestSite site = null)
     {
         var until = DateTime.UtcNow.AddSeconds(30);
 
         while (DateTime.UtcNow < until)
         {
-            var mail = UiTestSetup.Site.GetMails().Where(f => f.CreationTimeUtc >= sentAfter.AddSeconds(-1))
+            var mail = (site ?? UiTestSetup.Site).GetMails().Where(f => f.CreationTimeUtc >= sentAfter.AddSeconds(-1))
                 .Select(f => Read(f.FullName))
                 .FirstOrDefault(m => m.To.IndexOf(address, StringComparison.OrdinalIgnoreCase) >= 0);
 

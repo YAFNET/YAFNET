@@ -3,6 +3,7 @@ YetAnotherForum.NET Changelog
 
 # YetAnotherForum.NET v3.2.24
 * [CHANGES] For developers: the js and css files are built with a node script (build.js) instead of Grunt, like in YAF.NET 4.x; "npm run build" stays the same, the other Grunt tasks are npm scripts with the same name now (e.g. "npm run updateBootstrap"). Run "npm install" once
+* [CHANGES] The README shows screenshots of YAF.NET 3.x instead of 4.x; they are created with "npm run updateScreenshots"
 
 # YetAnotherForum.NET v3.2.23
 * [CHANGES] The seven old files in the folder App_Browsers were replaced by one small file (yaf.browser), the old ones can be deleted on an upgrade. The names of the search engines and bots in the active users list come from the user agent now (e.g. "bingbot 2.0" or "GPTBot 1.3" instead of "Chrome 143.0" or "Mozilla 0.0")

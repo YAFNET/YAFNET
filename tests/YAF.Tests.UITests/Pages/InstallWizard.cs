@@ -42,7 +42,9 @@ public class InstallWizard(IPage page)
     /// <summary>
     /// Runs all steps of the wizard.
     /// </summary>
-    public async Task InstallAsync()
+    /// <param name="boardName">The name of the board, by default the one of the UI tests.</param>
+    /// <param name="adminUserName">The name of the admin, by default the one of the UI tests.</param>
+    public async Task InstallAsync(string boardName = null, string adminUserName = null)
     {
         page.SetDefaultTimeout(StepTimeout);
         page.SetDefaultNavigationTimeout(StepTimeout);
@@ -74,7 +76,9 @@ public class InstallWizard(IPage page)
 
             if (await page.Locator("[id$='TheForumName']").IsVisibleAsync())
             {
-                await this.FillCreateForumAsync();
+                await this.FillCreateForumAsync(
+                    boardName ?? TestConfig.BoardName,
+                    adminUserName ?? TestConfig.AdminUserName);
             }
 
             // the test buttons of the steps (a failed test shows an error)
@@ -123,12 +127,12 @@ public class InstallWizard(IPage page)
     /// <summary>
     /// The board and the admin of the forum.
     /// </summary>
-    private async Task FillCreateForumAsync()
+    private async Task FillCreateForumAsync(string boardName, string adminUserName)
     {
-        await page.Locator("[id$='TheForumName']").FillAsync(TestConfig.BoardName);
+        await page.Locator("[id$='TheForumName']").FillAsync(boardName);
         await page.Locator("[id$='ForumEmailAddress']").FillAsync(TestConfig.ForumEmail);
         await page.Locator("[id$='ForumBaseUrlMask']").FillAsync(TestConfig.BaseUrl);
-        await page.Locator("[id$='UserName']").FillAsync(TestConfig.AdminUserName);
+        await page.Locator("[id$='UserName']").FillAsync(adminUserName);
         await page.Locator("[id$='AdminEmail']").FillAsync(TestConfig.AdminEmail);
         await page.Locator("[id$='Password1']").FillAsync(TestConfig.AdminPassword);
         await page.Locator("[id$='Password2']").FillAsync(TestConfig.AdminPassword);

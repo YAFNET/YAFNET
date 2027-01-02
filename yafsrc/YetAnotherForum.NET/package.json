@@ -51,7 +51,8 @@
 		"webp": "simple-webp-converter",
 		"updatePackages": "set npm_config_allow_scripts=&& npm-check -y",
 		"syncLanguages": "@echo off && yaf-langmgr %CD%\\languages\\ -sync",
-		"translateLanguages": "@echo off && yaf-langmgr %CD%\\languages\\ -translateGoogle"
+		"translateLanguages": "@echo off && yaf-langmgr %CD%\\languages\\ -translateGoogle",
+		"updateScreenshots": "dotnet test ..\\..\\tests\\YAF.Tests.UITests --filter Category=Screenshots"
 	},
 	"simple-webp-converter": {
 		"src": "Images/**/*.{png,jpg,gif}"
